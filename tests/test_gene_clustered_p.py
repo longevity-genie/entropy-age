@@ -1,7 +1,6 @@
 import numpy as np
 
 
-
 def test_gene_clustered_p_counts_genes_not_cpgs():
     """Twenty genes whose five CpGs share one shift: the CpG permutation calls it, the gene-level p is calibrated."""
     from entropy_age.stochasticity import gene_clustered_p

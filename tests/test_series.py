@@ -74,7 +74,10 @@ def test_sample_table_refuses_titles_without_a_donor():
 
 
 def test_age_labels_map_to_numbers():
-    """A series with young/old labels and no numeric ages enters age as the mapped value; an unmapped label is dropped."""
+    """A series with young/old labels and no numeric ages enters age as the mapped value.
+
+    An unmapped label is dropped.
+    """
     import polars as pl
 
     from entropy_age.experiments.series import sample_table

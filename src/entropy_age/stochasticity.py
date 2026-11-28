@@ -333,7 +333,9 @@ def _stratified_permutation(
     return observed, (exceed + 1) / (n_permutations + 1)
 
 
-def gene_clustered_p(values: np.ndarray, labels: np.ndarray, strata: np.ndarray, genes: np.ndarray) -> tuple[float, int]:
+def gene_clustered_p(
+    values: np.ndarray, labels: np.ndarray, strata: np.ndarray, genes: np.ndarray
+) -> tuple[float, int]:
     """Two-sided p of the matched difference with genes, not CpGs, as the independent units.
 
     The matched difference equals the mean over set CpGs of ``v_i`` minus the control mean of ``i``'s stratum. Those

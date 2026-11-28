@@ -596,7 +596,8 @@ def _figure(ctx: Context, point, boot_life, boot_same, contrasts) -> Path:
     diff_panel(axes[3], contrasts.filter(pl.col("part") == "same donors"), "Blood minus each region")
     plots.label_panel(axes[3], "d")
     fig.suptitle(
-        "Essential promoters drift less than matched CpGs, more so in blood than in brain", x=0.02, ha="left", fontsize=12, fontweight="bold"
+        "Essential promoters drift less than matched CpGs, more so in blood than in brain",
+        x=0.02, ha="left", fontsize=12, fontweight="bold",
     )
     fig.tight_layout()
     return plots.save(fig, ctx.figure_path("tissue_contrast"))

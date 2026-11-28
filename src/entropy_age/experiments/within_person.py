@@ -208,7 +208,9 @@ def run_idats(ctx: Context) -> list[Path]:
         pl.scan_parquet(path).select("cpg", *people["sample"].to_list()).filter(pl.col("cpg").is_in(features)).collect()
     )
     x = frame.drop("cpg").to_numpy().T.astype(float)
-    return analyse(ctx, people, frame["cpg"].to_list(), x, probes, membership, "satsa_idats", "SATSA rebuilt from raw arrays")
+    return analyse(
+        ctx, people, frame["cpg"].to_list(), x, probes, membership, "satsa_idats", "SATSA rebuilt from raw arrays"
+    )
 
 
 def run_450k(ctx: Context) -> list[Path]:
