@@ -622,3 +622,55 @@ def test_serial_and_spawned_resampling_agree(task):
     again = pl.DataFrame(lmr._parallel(jobs[::-1], 1, state, fn))  # a draw depends on its seed, not its turn
     cols = ["reference", "scope", "matching", "group", "metric", key]
     assert_frame_equal(serial.sort(cols), again.sort(cols))
+
+
+def test_cohort_table_reports_the_cpgs_left_after_the_finite_filter():
+    from entropy_age.experiments.level_match_reference import cohort_summary, finite_cpgs
+
+    features = [f"c{i}" for i in range(30)]
+    plan = {"d": {SAME: ("d", True), "other": ("r", False)}}
+    drift, ref = _prepared(100, 30, 3, "d", features), _prepared(40, 30, 4, "r", features)
+    cohorts = {"d": (drift, drift.x), "r": (ref, ref.x)}
+    probes = _probes(features)
+    assert finite_cpgs(cohorts, probes, plan) == {"d": 30}
+    raw = ref.x.copy()
+    raw[:35, 7] = np.nan  # c7 measured in 5 reference rows only: dropped before the point estimates
+    finite = finite_cpgs({"d": (drift, drift.x), "r": (ref, raw)}, probes, plan)
+    assert finite == {"d": 29}
+    cohorts = {k: (p := _prepared(50, 2, i, k, features[:2]), p.x) for i, k in enumerate(PLAN_KEYS)}
+    rows = {r["key"]: r for r in cohort_summary(cohorts, 30, finite={"hannum": 29})}
+    assert rows["hannum"]["cpgs"] == 30 and rows["hannum"]["finite_cpgs"] == 29
+    assert rows["erisk"]["finite_cpgs"] is None  # only a reference
+
+
+PLAN_KEYS = ("hannum", "epic_italy", "charge", "young_adults", "erisk")
+
+
+def test_subsample_draws_have_their_own_default(monkeypatch):
+    from entropy_age.experiments import level_match_reference as lmr
+
+    monkeypatch.delenv("ENTROPY_AGE_SUBSAMPLE_DRAWS", raising=False)
+    monkeypatch.setenv("ENTROPY_AGE_BOOT", "7")  # the drift resamples do not set the draw count
+    assert lmr.subsample_draws() == lmr.SUBSAMPLE_DRAWS == 200
+    monkeypatch.setenv("ENTROPY_AGE_SUBSAMPLE_DRAWS", "3")
+    assert lmr.subsample_draws() == 3
+    monkeypatch.setenv("ENTROPY_AGE_SUBSAMPLE_DRAWS", "-1")
+    with pytest.raises(ValueError, match="negative"):
+        lmr.subsample_draws()
+    plan = {"a": {}, "b": {}}
+    jobs = lmr.subsample_jobs(plan, lambda: np.random.default_rng([42, 60_019]), 3)
+    assert [k for k, _ in jobs] == ["a"] * 3 + ["b"] * 3
+    assert [s for k, s in jobs if k == "a"] == [s for k, s in jobs if k == "b"]  # same seeds per drift cohort
+    assert lmr.subsample_jobs(plan, lambda: np.random.default_rng(0), 0) == []
+
+
+def test_zero_draws_remove_an_earlier_subsample_table(tmp_path, monkeypatch):
+    from entropy_age.experiments import level_match_reference as lmr
+
+    for suffix in (".csv", ".parquet"):
+        (tmp_path / f"subsample{suffix}").write_text("old")
+    (tmp_path / "gaps.csv").write_text("kept")
+    monkeypatch.setattr(lmr, "_parallel", lambda *a, **k: pytest.fail("no draws should run"))
+    lmr.write_subsamples(tmp_path, [], 1, {}, pl.DataFrame())
+    assert not (tmp_path / "subsample.csv").exists() and not (tmp_path / "subsample.parquet").exists()
+    assert (tmp_path / "gaps.csv").read_text() == "kept"

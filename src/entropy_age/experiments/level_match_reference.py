@@ -27,8 +27,9 @@ donors of the drift cohort and of the reference cohort independently (``ENTROPY_
 
 Equal-size references (``subsample``): every reference, the same-donor youngest fifth included, cut to
 ``SUBSAMPLE_SIZE`` donors drawn with replacement from its reference rows (an m-out-of-n bootstrap, so the share of a
-cohort a draw uses does not set its spread), the drift cohort kept whole; as many draws as resamples. The spread over
-draws is the sampling variation of each reference's matching variables, and of the gaps matched on them, at one
+cohort a draw uses does not set its spread), the drift cohort kept whole; ``SUBSAMPLE_DRAWS`` (200) draws whatever
+the resample count, ``ENTROPY_AGE_SUBSAMPLE_DRAWS`` to change it (0 skips them and removes an earlier table). The spread
+over draws is the sampling variation of each reference's matching variables, and of the gaps matched on them, at one
 reference size; ``sd_diff`` is the set-minus-matched young SD, a summary of those SDs, and its spread over draws is
 that summary's precision at 100 donors.
 
@@ -94,6 +95,7 @@ ERISK_CSV = "GSE105018_NormalisedData.csv.gz"
 ERISK_AGE = 18.0  # every E-Risk participant was sampled at age 18
 ERISK_ROWS_PER_PART = 20_000
 SUBSAMPLE_SIZE = 100
+SUBSAMPLE_DRAWS = 200  # equal-size draws per drift cohort, set apart from the drift resamples
 #: the age band of the young-adult reference (GSE73103 also holds 130 adolescents aged 14-16 and ten people aged 31-34)
 ADULT_AGES = (18.0, 30.0)
 POOLS = ("rest",)
@@ -434,13 +436,7 @@ def sample_rows(
     many, drawn by ``rng`` with replacement. Also the SD of each drift measure over the drift cohort's CpGs (the
     divisor, used from the full sample only). ``plan`` maps drift cohorts to references (default ``PLAN``)."""
     drift, drift_raw = cohorts[key]
-    references = {}
-    for name, (ref_key, youngest) in (plan or PLAN)[key].items():
-        ref, raw = cohorts[ref_key]
-        rows = reference_rows(ref, draws[ref_key], youngest)
-        if size is not None:
-            rows = np.sort(rng.choice(rows, size=size, replace=True))
-        references[name] = (ref, raw, rows)
+    references = _references(key, cohorts, draws, plan, size, rng)
     out, spread = [], []
     for name, t in tables(drift, draws[key], references, probes, drift_raw).items():
         long = _long(gaps(t, membership, POOLS, OWN))
@@ -450,6 +446,33 @@ def sample_rows(
                 v = t[metric].filter(t[metric].is_finite())
                 spread.append({"tissue": drift.label, "metric": metric, "sd": float(v.std()) if v.len() > 1 else None})
     return pl.concat(out).with_columns(tissue=pl.lit(drift.label)), pl.DataFrame(spread)
+
+
+def _references(key: str, cohorts: dict, draws: dict, plan: dict | None, size=None, rng=None) -> dict:
+    """Each reference of drift cohort ``key`` as ``(cohort, matrix with gaps kept, rows)`` (``sample_rows``)."""
+    references = {}
+    for name, (ref_key, youngest) in (plan or PLAN)[key].items():
+        ref, raw = cohorts[ref_key]
+        rows = reference_rows(ref, draws[ref_key], youngest)
+        if size is not None:
+            rows = np.sort(rng.choice(rows, size=size, replace=True))
+        references[name] = (ref, raw, rows)
+    return references
+
+
+def finite_cpgs(cohorts: dict, probes: pl.DataFrame, plan: dict | None = None) -> dict[str, int]:
+    """Per drift cohort of ``plan``: the CpGs left by ``tables``' shared finite filter on the full sample, before
+    matching (every reference of that cohort is read on them; its point estimates and scaling divisor use them)."""
+    full = {k: np.arange(p.x.shape[0]) for k, (p, _) in cohorts.items()}
+    out = {}
+    for key in plan or PLAN:
+        drift, drift_raw = cohorts[key]
+        t = tables(drift, full[key], _references(key, cohorts, full, plan), probes, drift_raw)
+        heights = {f.height for f in t.values()}
+        if len(heights) != 1:
+            raise ValueError("level_match_reference: references of one drift cohort on different CpGs")
+        out[key] = heights.pop()
+    return out
 
 
 def _long(rows: list[dict]) -> pl.DataFrame:
@@ -596,11 +619,14 @@ def cohort_summary(
     own: dict[str, set[str]] | None = None,
     mode: str = "deposited",
     recipes: dict[str, str] | None = None,
+    finite: dict[str, int] | None = None,
 ) -> list[dict]:
     """One row per cohort: arrays and ages, and the rows that give matching variables when it is another cohort's
     reference (the same ``reference_rows`` call the matching uses). With ``own`` (each cohort's CpGs passing its own
     missingness rule, before the intersection) also that count and how many CpGs the intersection of the other
-    cohorts would hold without this one (what this cohort costs the common set)."""
+    cohorts would hold without this one (what this cohort costs the common set). ``cpgs`` is the intersection;
+    ``finite_cpgs`` (from ``finite``, ``finite_cpgs()``) is the part of it a drift cohort's point estimates use,
+    after the shared finite filter and before matching, null for a cohort that is only a reference."""
     out = []
     for k, (p, raw) in cohorts.items():
         youngest = reference_rule(k)
@@ -624,6 +650,7 @@ def cohort_summary(
                 "cpgs": cpgs,
                 "own_cpgs": len(own[k]) if own else None,
                 "common_cpgs_without": len(set.intersection(*(v for j, v in own.items() if j != k))) if own else None,
+                "finite_cpgs": (finite or {}).get(k),
                 "missing_share": float(np.isnan(raw).mean()),
             }
         )
@@ -767,11 +794,37 @@ def processing_table(
     return pl.DataFrame(out)
 
 
-def run(ctx: Context) -> list[Path]:
-    mode = processing(ctx.paths)
-    plan = active_plan(mode)
-    out = ctx.out_dir("level_match_reference")
-    workers, n_boot = _settings(ctx)
+def subsample_draws() -> int:
+    """Equal-size draws per drift cohort: ``SUBSAMPLE_DRAWS``, or ``ENTROPY_AGE_SUBSAMPLE_DRAWS``; the drift
+    resample count (``ENTROPY_AGE_BOOT``, scale) does not change it."""
+    n = int(os.environ.get("ENTROPY_AGE_SUBSAMPLE_DRAWS", SUBSAMPLE_DRAWS))
+    if n < 0:
+        raise ValueError(f"level_match_reference: ENTROPY_AGE_SUBSAMPLE_DRAWS={n} is negative")
+    if n != SUBSAMPLE_DRAWS:
+        print(f"level_match_reference: {n} equal-size draws replace the default {SUBSAMPLE_DRAWS}", file=sys.stderr)
+    return n
+
+
+def subsample_jobs(plan: dict, rng, n: int) -> list[tuple[str, int]]:
+    """``n`` draw seeds per drift cohort of ``plan``; ``rng()`` gives a fresh generator, so every drift cohort gets
+    the same seeds (as the tracked tables were drawn)."""
+    return [(key, int(s)) for key in plan for s in rng().integers(0, 2**31 - 1, size=n)] if n else []
+
+
+def write_subsamples(out: Path, jobs, workers: int, state: dict, spread: pl.DataFrame) -> None:
+    """The ``subsample`` table from ``jobs``; with no jobs, an earlier run's table is removed so none is read as
+    current."""
+    if not jobs:
+        for suffix in (".csv", ".parquet"):
+            (out / "subsample").with_suffix(suffix).unlink(missing_ok=True)
+        return
+    draws = pl.DataFrame(_parallel(jobs, workers, state, _subsample))
+    write_table(summarise_subsamples(draws, spread), out / "subsample")
+
+
+def _prepare(ctx: Context, mode: str, out: Path, n_boot: int, compare: bool = True):
+    """Every cohort of the run on the common CpGs, with the probes and membership; writes the cohort table and, on
+    rebuilt betas with ``compare``, the ``processing`` table."""
     features, probes, membership = _features(ctx.paths, ctx.rng(120_000))  # the background draw of `figures tissues`
     cohorts = {}
     if mode == "deposited":
@@ -784,7 +837,7 @@ def run(ctx: Context) -> list[Path]:
         "young_adults": _young_adults(ctx.paths, features),
         "erisk": _erisk(ctx.paths, features, ctx.rng(60_018)),
     }
-    if mode == "sesame":  # the two young-adult cohorts read both ways, same donors, before the five-cohort cut
+    if mode == "sesame" and compare:  # the two young-adult cohorts read both ways, same donors, before the cut
         versions = {}
         for key in YOUNG_LABELS:
             p, raw = cohorts[key]
@@ -803,9 +856,27 @@ def run(ctx: Context) -> list[Path]:
     cohorts = {k: restrict(p, common, raw) for k, (p, raw) in cohorts.items()}
     membership = membership.filter(pl.col("feature").is_in(common))
     recipes = {k: recipe(ctx.paths, REBUILT[k]) for k in cohorts} if mode == "sesame" else None
-    summary = cohort_summary(cohorts, len(common), own, mode, recipes)
+    finite = finite_cpgs(cohorts, probes, active_plan(mode))
+    summary = cohort_summary(cohorts, len(common), own, mode, recipes, finite)
     write_table(pl.DataFrame(summary), out / "cohorts")
     print(f"level_match_reference ({mode}): {summary}", file=sys.stderr, flush=True)
+    return cohorts, probes, membership
+
+
+def cohorts_only(ctx: Context) -> Path:
+    """Only the ``cohorts`` table (the run's first step, without the processing comparison and the resamples)."""
+    mode = processing(ctx.paths)
+    out = ctx.out_dir("level_match_reference")
+    _prepare(ctx, mode, out, 0, compare=False)
+    return out / "cohorts.csv"
+
+
+def run(ctx: Context) -> list[Path]:
+    mode = processing(ctx.paths)
+    plan = active_plan(mode)
+    out = ctx.out_dir("level_match_reference")
+    workers, n_boot = _settings(ctx)
+    cohorts, probes, membership = _prepare(ctx, mode, out, n_boot)
     point, spread = [], []
     full = {k: np.arange(p.x.shape[0]) for k, (p, _) in cohorts.items()}
     for key in plan:
@@ -824,8 +895,6 @@ def run(ctx: Context) -> list[Path]:
     write_table(table, out / "gaps", csv_max_rows=CSV_ROWS)
     if boot.height:
         write_table(boot, out / "boot")
-    sub_jobs = [(key, int(s)) for key in plan for s in ctx.rng(60_019).integers(0, 2**31 - 1, size=n_boot)]
-    if sub_jobs:
-        draws = pl.DataFrame(_parallel(sub_jobs, workers, state, _subsample))
-        write_table(summarise_subsamples(draws, spread), out / "subsample")
+    sub_jobs = subsample_jobs(plan, lambda: ctx.rng(60_019), subsample_draws())
+    write_subsamples(out, sub_jobs, workers, state, spread)
     return []
