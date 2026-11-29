@@ -23,7 +23,10 @@ are paired with the dividing arm of the same culture at the same oxygen, never w
 interval over cultures where a series has three or more, and a bootstrap over lines (the biological intervals); a
 bootstrap over housekeeping genes for the gap and the ratio, conditional on the cultures. The ratio is given only
 where the matched loss slope is positive. Every pooled slope is also given with chip intercepts; a slope whose
-exposure the intercepts leave with under 2 % of its variance is not estimated.
+exposure the intercepts leave with under 2 % of its variance is not estimated. In Sturm every array of a line sits
+on its own chip, so chip intercepts leave little of the doublings; :func:`batch_adjusted` (``entropy-age figures
+solo_wcgw_chip``) refits the Sturm loss and gap with chip, sample-plate or extraction-batch intercepts, with the
+intervals of the main result.
 
 Replication timing (housekeeping promoters replicate early, and solo-WCGW loss is a late-replication signal) is
 taken up in :func:`timing_shield`: Repli-seq timing of BJ and IMR-90 fibroblasts joins the strata, and the gap is
@@ -1315,6 +1318,185 @@ def context_loss(units: list[dict], n_lines: int, rng) -> pl.DataFrame:
                 row["difference_low"], row["difference_high"] = _interval(frame.line_boot(diff, draws))
             rows.append(row)
     return pl.DataFrame(rows)
+
+
+# ------------------------------------------------------------------------------------------- the Sturm chip effect
+
+#: the dividing selection read for the chip effect, and its gap designs (main matching, then timing quintiles)
+CHIP_SELECTION = "Sturm, 5 lines"
+CHIP_DESIGNS = ("island x start", "island x start x timing")
+#: adjustment -> batch column held with one intercept per level (beside the unit intercepts); ``none`` repeats the
+#: published fit. ``chip`` is the Sentrix slide of the QC table; ``plate`` and ``extraction`` are the series
+#: matrix's sample plate and DNeasy extraction batch.
+ADJUSTMENTS: dict[str, str | None] = {"none": None, "chip": "chip", "plate": "plate", "extraction": "extraction"}
+
+
+def batch_slopes(y: np.ndarray, t: np.ndarray, units: np.ndarray, batch: np.ndarray | None = None) -> np.ndarray:
+    """Slopes on ``t`` of every column of ``y`` (arrays x metrics) with one intercept per unit and, when ``batch`` is
+    given, one per batch level: :func:`within_slope` for many metrics at once (NaN for all when unit and batch leave
+    ``t`` under ``MIN_LEFT`` of its variance)."""
+    y = np.asarray(y, dtype=float).reshape(t.size, -1)
+    cols = [np.ones(t.size), dummies(units)]
+    if batch is not None:
+        cols.append(dummies(batch))
+    nuisance = np.column_stack(cols)
+    if left_share(t, nuisance) < MIN_LEFT:
+        return np.full(y.shape[1], np.nan)
+    coef, *_ = np.linalg.lstsq(np.column_stack([t, nuisance]), y, rcond=None)
+    return coef[0]
+
+
+def batch_design(meta: pl.DataFrame) -> pl.DataFrame:
+    """Per batch field and level of the selection's arrays: arrays, lines, the doublings they span; and per field the
+    share of the doublings' variance left after unit intercepts and the field's intercepts (``left_share``)."""
+    t = meta["doublings_gained"].to_numpy().astype(float)
+    units = meta["unit"].to_numpy()
+    frames = []
+    for field in (b for b in ADJUSTMENTS.values() if b is not None):
+        nuisance = np.column_stack([np.ones(t.size), dummies(units), dummies(meta[field].to_numpy())])
+        frames.append(
+            meta.group_by(field)
+            .agg(
+                pl.len().alias("arrays"),
+                pl.col("donor").n_unique().alias("lines"),
+                pl.col("donor").unique().sort().str.join(",").alias("line_names"),
+                pl.col("doublings").min().alias("doublings_min"),
+                pl.col("doublings").max().alias("doublings_max"),
+            )
+            .sort("doublings_min")
+            .select(
+                pl.lit(field).alias("batch"),
+                pl.col(field).cast(pl.String).alias("level"),
+                pl.exclude(field),
+                pl.lit(meta[field].n_unique()).alias("levels"),
+                pl.lit(left_share(t, nuisance)).alias("left_share"),
+            )
+        )
+    return pl.concat(frames)
+
+
+def batch_adjusted(units: list[dict], n_genes: int, n_lines: int, rng) -> pl.DataFrame:
+    """The Sturm loss per 10 doublings and the housekeeping gap refitted with batch intercepts (:data:`ADJUSTMENTS`).
+
+    ``units``: the dividing units of :data:`CHIP_SELECTION`, every context and the timing annotation in their tables
+    (as :func:`timing_shield` takes them), their metadata carrying the batch columns. Every metric is a fixed
+    weighted mean over CpGs within a unit, so its slope equals the same mean of the per-CpG slopes under the same
+    design; the fit is made on the means. Per adjustment and metric: the slope, the share of the doublings' variance
+    the intercepts leave (``left_share``; under ``MIN_LEFT`` no slope), the bootstrap over lines (a line drawn twice
+    counts as two units and keeps its chips) and, for the gap and its two sides, the bootstrap over housekeeping
+    genes as blocks, cultures held."""
+    solo = scores(subset_units(units, "solo_wcgw"), 0.0)
+    meta = pl.concat([u["meta"] for u in units], how="vertical_relaxed")
+    if solo["sample"].to_list() != meta["sample"].to_list():
+        raise ValueError("solo-WCGW scores and unit metadata are out of order")
+    genes_all = sorted({g for u in units for g in u["table"].filter(pl.col("hk"))["hk_gene"].to_list() if g})
+    genes = {g: i for i, g in enumerate(genes_all)}
+    n = len(genes_all)
+
+    names = ["loss_pmd", "loss_all"]
+    columns = [solo[m].to_numpy().astype(float) for m in names]
+    parts = {d: [design_parts(u, TIMING_DESIGNS[d], genes) for u in units] for d in CHIP_DESIGNS}
+    gap_keys = [(d, pool) for d in CHIP_DESIGNS for pool in ("other", "promoter")]
+
+    def design_columns(counts):
+        out = []
+        for design, pool in gap_keys:
+            hk, matched = [], []
+            for u, p in zip(units, parts[design], strict=True):
+                r = score_parts(p, pool, counts) if p is not None else None
+                nan = np.full(u["loss"].shape[0], np.nan)
+                hk.append(nan if r is None else r[0]), matched.append(nan if r is None else r[1])
+            hk, matched = np.concatenate(hk), np.concatenate(matched)
+            out += [hk, matched, hk - matched]
+        return out
+
+    for design, pool in gap_keys:
+        names += [f"{side} | {design} | {pool}" for side in ("hk_loss", "matched_loss", "gap")]
+    y = np.column_stack(columns + design_columns(np.ones(n)))
+    gene_cols = np.arange(2, y.shape[1])
+    if not np.isfinite(y).all():
+        raise ValueError("a Sturm unit has no score under a chip design")
+    t = meta["doublings_gained"].to_numpy().astype(float) / 10.0
+    unit_labels = meta["unit"].to_numpy()
+    batches = {a: (meta[b].cast(pl.String).to_numpy() if b else None) for a, b in ADJUSTMENTS.items()}
+
+    donors = meta["donor"].to_numpy()
+    lines = list(dict.fromkeys(donors.tolist()))
+    rows_of = [np.flatnonzero(donors == line) for line in lines]
+    line_boot = {a: [] for a in ADJUSTMENTS}
+    for _ in range(n_lines if len(lines) >= 4 else 0):
+        draw = rng.choice(len(lines), size=len(lines), replace=True)
+        idx = np.concatenate([rows_of[i] for i in draw])
+        relabelled = np.concatenate(
+            [np.char.add(unit_labels[rows_of[i]].astype(str), f"#{j}") for j, i in enumerate(draw)]
+        )
+        for a, b in batches.items():
+            line_boot[a].append(batch_slopes(y[idx], t[idx], relabelled, None if b is None else b[idx]))
+    gene_boot = {a: [] for a in ADJUSTMENTS}
+    for _ in range(n_genes):
+        counts = np.bincount(rng.choice(n, n), minlength=n).astype(float)
+        yg = np.column_stack(design_columns(counts))
+        for a, b in batches.items():
+            gene_boot[a].append(batch_slopes(yg, t, unit_labels, b))
+
+    rows = []
+    for a, b in batches.items():
+        nuisance = [np.ones(t.size), dummies(unit_labels)] + ([dummies(b)] if b is not None else [])
+        point = batch_slopes(y, t, unit_labels, b)
+        lb = np.array(line_boot[a]).reshape(-1, y.shape[1])
+        gb = np.array(gene_boot[a]).reshape(-1, gene_cols.size)
+        for k, name in enumerate(names):
+            metric, design, pool = (name.split(" | ") + [None, None])[:3]
+            row = {
+                "selection": CHIP_SELECTION,
+                "adjustment": a,
+                "metric": metric,
+                "design": design,
+                "pool": pool,
+                "arrays": int(t.size),
+                "lines": len(lines),
+                "levels": int(np.unique(b).size) if b is not None else None,
+                "left_share": left_share(t, np.column_stack(nuisance)),
+                "per_10_pd": float(point[k]),
+                "lines_low": _interval(lb[:, k])[0] if lb.size else np.nan,
+                "lines_high": _interval(lb[:, k])[1] if lb.size else np.nan,
+                "lines_valid": int(np.isfinite(lb[:, k]).sum()) if lb.size else 0,
+                "genes_low": np.nan,
+                "genes_high": np.nan,
+                "genes_valid": 0,
+            }
+            if k >= 2 and gb.size:
+                col = gb[:, k - 2]
+                row["genes_low"], row["genes_high"] = _interval(col)
+                row["genes_valid"] = int(np.isfinite(col).sum())
+            rows.append(row)
+    return pl.DataFrame(rows)
+
+
+def sturm_batches(paths) -> pl.DataFrame:
+    """Per Sturm array: ``plate`` (sample plate) and ``extraction`` (DNeasy batch) from the series matrix."""
+    chars = _characteristics(cohort_layout("sturm", paths).matrix)
+    return chars.select(
+        "sample", pl.col("sample_plate").alias("plate"), pl.col("dneasy_batch").cast(pl.String).alias("extraction")
+    )
+
+
+def run_chip(ctx: Context) -> list[Path]:
+    """``entropy-age figures solo_wcgw_chip``: the Sturm chip effect. Tables ``chip_design`` (arrays and doublings
+    per chip, plate and extraction batch) and ``chip_adjusted`` (:func:`batch_adjusted`) beside the main tables."""
+    paths = ctx.paths
+    out = ctx.out_dir("solo_wcgw_culture")
+    n_boot = N_BOOT[str(ctx.scale.name)]
+    samples = cultures(paths)
+    samples = samples.filter(DIVIDING[CHIP_SELECTION](samples) & ~pl.col("arrested"))
+    samples = samples.join(sturm_batches(paths), on="sample", how="left")
+    if samples["plate"].null_count() or samples["extraction"].null_count():
+        raise ValueError("a Sturm array has no plate or extraction batch in the series matrix")
+    units = prepare(paths, samples, cpg_universe(paths))
+    meta = pl.concat([u["meta"] for u in units], how="vertical_relaxed")
+    write_table(batch_design(meta), out / "chip_design")
+    write_table(batch_adjusted(units, n_boot // 2, n_boot, ctx.rng(310_006)), out / "chip_adjusted")
+    return []
 
 
 def run(ctx: Context) -> list[Path]:

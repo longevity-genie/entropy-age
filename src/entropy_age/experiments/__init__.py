@@ -248,6 +248,7 @@ FIGURES: dict[str, Callable[[Context], list[Path]]] = {
     "orbitofrontal": orbitofrontal.run,
     "sorted_cells": sorted_cells.run,
     "solo_wcgw_culture": solo_wcgw_culture.run,
+    "solo_wcgw_chip": solo_wcgw_culture.run_chip,
     "pseudobulk_clocks": pseudobulk_clocks.run,
     "drift_onset": drift_onset.run,
     "chip": chip_methylation.run,

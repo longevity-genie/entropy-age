@@ -430,3 +430,115 @@ def test_sturm_series_end_to_end_from_metadata_qc_and_betas(tmp_path):
         assert sturm[f"gap_{pool}"]["slope_per_10_pd"] == pytest.approx(10 * (0.25 - 0.5), abs=1e-6)
         assert sturm[f"loss_hk_{pool}"]["slope_chip_held"] == pytest.approx(2.5, abs=1e-6)
     assert sturm["loss_all"]["arrays"] == 8 and sturm["loss_all"]["units"] == 2
+
+
+def test_batch_slopes_recover_the_slope_under_chip_level_shifts():
+    """Chips shift every array on them by their own offset, and the late chips hold the late arrays: the plain fit is
+    biased, the chip-held fit recovers the planted slope for every metric at once."""
+    from entropy_age.experiments.solo_wcgw_culture import batch_slopes
+
+    rng = np.random.default_rng(21)
+    rows = []
+    for line in range(5):
+        for k in range(8):
+            d = 5.0 * k + rng.uniform(0, 3)
+            chip = f"c{(k + line) // 2}"  # pairs of neighbouring time points of different lines share a chip
+            rows.append((f"u{line}", chip, d))
+    units = np.array([r[0] for r in rows])
+    chips = np.array([r[1] for r in rows])
+    t = np.array([r[2] for r in rows]) / 10.0
+    shift = {c: 0.8 * int(c[1:]) + rng.normal(0, 0.5) for c in np.unique(chips)}  # later chips read lower
+    unit_offset = {u: rng.normal(0, 1) for u in np.unique(units)}
+    true = np.array([1.5, -0.4])
+    base = np.array([unit_offset[u] + shift[c] for u, c in zip(units, chips, strict=True)])
+    y = base[:, None] + t[:, None] * true + rng.normal(0, 0.01, (t.size, 2))
+    held = batch_slopes(y, t, units, chips)
+    plain = batch_slopes(y, t, units)
+    assert held == pytest.approx(true, abs=0.02)
+    assert abs(plain[0] - true[0]) > 0.3  # the chip shifts bias the plain fit
+    assert held[0] == pytest.approx(within_slope(y[:, 0], t, units, chips))
+    assert plain[1] == pytest.approx(within_slope(y[:, 1], t, units))
+
+
+def test_batch_slopes_give_no_slope_when_each_array_has_its_own_chip():
+    from entropy_age.experiments.solo_wcgw_culture import batch_slopes
+
+    t = np.arange(8.0)
+    units = np.repeat(["a", "b"], 4)
+    chips = np.array([f"c{i}" for i in range(8)])  # one chip per array: chip absorbs the doublings
+    assert np.isnan(batch_slopes(np.column_stack([t, -t]), t, units, chips)).all()
+
+
+def _chip_unit(rng, line, doublings, chips, n=400, rate_hk=0.25, rate=0.5, shift=None):
+    hk = np.arange(n) % 10 == 0
+    table = pl.DataFrame(
+        {
+            "cpg": [f"cg{i:04d}" for i in range(n)],
+            "context": ["solo_wcgw"] * n,
+            "island": np.array(["OpenSea", "Shore"])[np.arange(n) % 2],
+            "hk": hk,
+            "hk_gene": [f"g{i // 20}" if h else None for i, h in enumerate(hk)],
+            "promoter": hk | (np.arange(n) % 3 == 0),
+            "non_essential": np.zeros(n, dtype=bool),
+            "pmd": np.arange(n) % 2 == 1,
+            "timing": np.linspace(0, 100, n),
+            "timing_class": ["early"] * n,
+            "timing_stratum": np.arange(n) % 3,
+            "domain": ["commonHMD"] * n,
+        }
+    )
+    d = np.asarray(doublings, dtype=float)
+    per_cpg = np.where(hk, rate_hk, rate)
+    offsets = np.array([shift[c] for c in chips])
+    loss = d[:, None] * per_cpg[None, :] + offsets[:, None] + rng.normal(0, 0.001, (d.size, n))
+    meta = pl.DataFrame(
+        {
+            "sample": [f"{line}-{i}" for i in range(d.size)],
+            "unit": [f"Baseline profiling | {line} | agent=control"] * d.size,
+            "donor": [line] * d.size,
+            "gse": ["GSE179847"] * d.size,
+            "subexperiment": ["Baseline profiling"] * d.size,
+            "arrested": [False] * d.size,
+            "doublings": d,
+            "doublings_gained": d,
+            "chip": list(chips),
+            "plate": ["p1" if x < 30 else "p2" for x in d],
+            "extraction": ["e1"] * d.size,
+        }
+    )
+    return {"meta": meta, "loss": loss, "reference": rng.uniform(0.3, 0.9, n), "table": table}
+
+
+def test_batch_adjusted_recovers_loss_and_gap_under_chip_shifts():
+    """Five lines whose arrays share chips across lines; a chip offset tied to time inflates the plain loss slope.
+    The chip-held slopes recover the planted loss (0.5 points per doubling outside housekeeping CpGs) and gap
+    (-0.25 per doubling), with intervals over lines and genes; the offset cancels in the plain gap."""
+    from entropy_age.experiments.solo_wcgw_culture import batch_adjusted, batch_design
+
+    rng = np.random.default_rng(31)
+    shift = {f"c{i}": 0.15 * i**1.5 for i in range(12)}  # a nonlinear drift of chip level with chip order
+    units = []
+    for line in range(5):
+        d = np.array([5.0 * k + line for k in range(1, 9)])
+        chips = [f"c{(k + line) // 2}" for k in range(1, 9)]
+        units.append(_chip_unit(rng, f"L{line}", d, chips, shift=shift))
+    out = batch_adjusted(units, 30, 40, np.random.default_rng(0))
+    get = {(r["adjustment"], r["metric"], r["design"], r["pool"]): r for r in out.iter_rows(named=True)}
+    loss_pmd = 10 * 0.5  # PMD CpGs are odd-numbered, never housekeeping
+    assert get[("chip", "loss_pmd", None, None)]["per_10_pd"] == pytest.approx(loss_pmd, abs=0.01)
+    assert abs(get[("none", "loss_pmd", None, None)]["per_10_pd"] - loss_pmd) > 0.2
+    for design in ("island x start", "island x start x timing"):
+        for pool in ("other", "promoter"):
+            chip = get[("chip", "gap", design, pool)]
+            assert chip["per_10_pd"] == pytest.approx(10 * (0.25 - 0.5), abs=0.01)
+            assert get[("none", "gap", design, pool)]["per_10_pd"] == pytest.approx(-2.5, abs=0.01)
+            assert chip["lines_valid"] > 0 and chip["genes_valid"] == 30
+            assert chip["genes_low"] <= chip["per_10_pd"] <= chip["genes_high"]
+    assert set(out["adjustment"]) == {"none", "chip", "plate", "extraction"}
+    one = get[("extraction", "loss_pmd", None, None)]  # a single batch level changes nothing
+    assert one["levels"] == 1 and one["per_10_pd"] == pytest.approx(get[("none", "loss_pmd", None, None)]["per_10_pd"])
+    design = batch_design(pl.concat([u["meta"] for u in units]))
+    assert set(design["batch"]) == {"chip", "plate", "extraction"}
+    chip_rows = design.filter(pl.col("batch") == "chip")
+    assert chip_rows["arrays"].sum() == 40 and chip_rows["levels"][0] == chip_rows.height
+    assert 0 < chip_rows["left_share"][0] < 1
