@@ -391,7 +391,7 @@ both sides, no other CpG within 35 bp) lose methylation with each division, most
 (Zhou, Dinh et al. 2018). In six culture series rebuilt from IDATs, loss from each culture's earliest arrays at the
 678 such CpGs of HypoClock rose with population doublings in every series: per 10 doublings, 1.86 percentage
 points in seven primary lines (Endicott et al. 2022, GSE197512; 1.64 to 2.48 resampling lines; positive in 7 of 7;
-1.55 with chip intercepts), 1.56 in five fibroblast lines (Sturm et al. 2022, GSE179847; 1.05 to 2.06; 5 of 5), 1.03
+1.55 with chip intercepts), 1.56 in five fibroblast lines (Sturm et al. 2022, GSE179847; 1.05 to 2.06; 5 of 5; 0.80 with chip intercepts), 1.03
 to 1.08 in mortal and 1.50 in telomerase-immortalised BJ fibroblasts, and 0.33 in immortalised astrocytes (three
 lines, −0.13 to 0.78). Over all autosomal solo-WCGWs on the array the rates were smaller (0.67 and 0.46). Days
 without division added none. With doublings and days in one model, Sturm's 149 arrays in 21 arms (41 of them
@@ -426,7 +426,8 @@ more than matched ones with timing quintiles in the matching (above zero = they 
 +0.91, 0.77 to 1.19 over lines; Sturm +1.16, 0.48 to 1.41), within early-replicating domains, where matched
 solo-WCGWs barely lost (+0.03 and −0.15), +1.01 (0.78 to 1.82) and +1.28 (−0.10 to +1.76), and in the late third
 +0.52 (0.20 to 0.72) and +1.10 (0.46 to 1.46). In Sturm's lines, where nearly every array has a
-chip of its own, no gap is resolved with chip intercepts (+0.24 with timing). Timing was matched on two fibroblast
+chip of its own, chip intercepts leave 5 % of the spread in doublings (21 arrays on 10 shared chips), and the gap's
+direction is unresolved with them (+0.11, and +0.24 with timing; the line intervals span zero). Timing was matched on two fibroblast
 lines' Repli-seq; matching on timing quintiles left the common-PMD share unequal (0.02 against 0.14 in Endicott's
 lines), which the domain-restricted fits address.
 
