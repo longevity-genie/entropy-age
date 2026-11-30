@@ -469,7 +469,7 @@ def test_batch_slopes_give_no_slope_when_each_array_has_its_own_chip():
     assert np.isnan(batch_slopes(np.column_stack([t, -t]), t, units, chips)).all()
 
 
-def _chip_unit(rng, line, doublings, chips, n=400, rate_hk=0.25, rate=0.5, shift=None):
+def _chip_unit(rng, line, doublings, chips, n=400, rate_hk=0.25, rate=0.5, shift=None, hk_shift=None):
     hk = np.arange(n) % 10 == 0
     table = pl.DataFrame(
         {
@@ -491,6 +491,8 @@ def _chip_unit(rng, line, doublings, chips, n=400, rate_hk=0.25, rate=0.5, shift
     per_cpg = np.where(hk, rate_hk, rate)
     offsets = np.array([shift[c] for c in chips])
     loss = d[:, None] * per_cpg[None, :] + offsets[:, None] + rng.normal(0, 0.001, (d.size, n))
+    if hk_shift is not None:  # a chip offset carried by housekeeping CpGs alone
+        loss[:, hk] += np.array([hk_shift[c] for c in chips])[:, None]
     meta = pl.DataFrame(
         {
             "sample": [f"{line}-{i}" for i in range(d.size)],
@@ -542,3 +544,24 @@ def test_batch_adjusted_recovers_loss_and_gap_under_chip_shifts():
     chip_rows = design.filter(pl.col("batch") == "chip")
     assert chip_rows["arrays"].sum() == 40 and chip_rows["levels"][0] == chip_rows.height
     assert 0 < chip_rows["left_share"][0] < 1
+
+
+def test_batch_adjusted_recovers_gap_under_a_chip_offset_on_housekeeping_cpgs_alone():
+    """A chip offset that moves housekeeping CpGs but not their matched CpGs does not cancel in the gap: the plain
+    gap is biased by it, and the chip-held gap recovers the planted -0.25 per doubling (Codex review 20, low)."""
+    from entropy_age.experiments.solo_wcgw_culture import batch_adjusted
+
+    rng = np.random.default_rng(37)
+    shift = {f"c{i}": 0.0 for i in range(12)}
+    hk_shift = {f"c{i}": 0.1 * i**1.5 for i in range(12)}
+    units = []
+    for line in range(5):
+        d = np.array([5.0 * k + line for k in range(1, 9)])
+        chips = [f"c{(k + line) // 2}" for k in range(1, 9)]
+        units.append(_chip_unit(rng, f"L{line}", d, chips, shift=shift, hk_shift=hk_shift))
+    out = batch_adjusted(units, 30, 40, np.random.default_rng(0))
+    get = {(r["adjustment"], r["metric"], r["design"], r["pool"]): r for r in out.iter_rows(named=True)}
+    for design in ("island x start", "island x start x timing"):
+        for pool in ("other", "promoter"):
+            assert get[("chip", "gap", design, pool)]["per_10_pd"] == pytest.approx(-2.5, abs=0.01)
+            assert abs(get[("none", "gap", design, pool)]["per_10_pd"] + 2.5) > 0.2
