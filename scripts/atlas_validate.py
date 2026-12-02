@@ -49,7 +49,9 @@ def main() -> None:
     named = ax.CARD_FILE.findall(card)
     check("card names every table", set(f"{t}.parquet" for t in TABLES) <= set(named), str(named))
     check("every file the card names exists", all((out / f).exists() for f in named))
-    check("inputs pinned", len(m.get("inputs", [])) > 0 and all("sha256" in i or "mtime" in i for i in m["inputs"]))
+    private = out.parent / f".{out.name}_inputs.json"
+    pins = json.loads(private.read_text()) if private.exists() else []
+    check("inputs pinned in the private record", len(pins) > 0 and all("sha256" in i or "mtime" in i for i in pins))
 
     t = {name: pl.read_parquet(out / f"{name}.parquet") for name in TABLES}
     series = t["series"]
