@@ -67,9 +67,16 @@ def main() -> None:
         except ValueError as e:
             check(f"{name}: public strings and ids only", False, str(e))
     people = t["people"]
+    check("people: no per-person clock columns", not set(ax.CLOCK_COLUMNS) & set(people.columns))
+    check("people: CC BY on every row", people.filter(pl.col("licence_derived").ne_missing(ax.LICENCE_DERIVED)).height == 0)
+    manifest_doc = json.loads((out / "manifest.json").read_text())
+    check("manifest: no input pins in the release", not isinstance(manifest_doc.get("inputs"), list))
+    listed = {f["file"] for f in manifest_doc["files"]}
+    check("manifest: lists exactly the expected files", listed == {f"{n}.parquet" for n in TABLES} | {"README.md"}, str(sorted(listed)))
+    check("no per-person clock file in the release", not (out / "people_dunedin.parquet").exists())
     check(
-        "people: one row per series, group, array and clock",
-        people.select("series", "group", "record_id", "clock").n_unique() == people.height,
+        "people: one row per series, group and array",
+        people.select("series", "group", "record_id").n_unique() == people.height,
     )
     per = people.select("accession", "record_id", "donor_key").unique()
     check("people: one donor_key per array", per.height == per.select("accession", "record_id").n_unique())
@@ -90,6 +97,21 @@ def main() -> None:
     ages = people.with_columns(pl.col("series").replace_strict(unit, default=None).alias("unit"))
     human = ages.filter(pl.col("unit") == "years")
     check("people: human ages within 0-120 years", human.filter(~pl.col("age").is_between(0, 120)).height == 0)
+    coarse = human.filter(pl.col("age_precision") != "exact")
+    check(f"people: coarsened human ages at most {ax.AGE_CAP}", coarse.filter(pl.col("age") > ax.AGE_CAP).height == 0)
+    check("people: 5y human ages on bin bounds", coarse.filter((pl.col("age_precision") == "5y") & (pl.col("age") % 5 != 0)).height == 0)
+    check("people: every human age in a 5-year bin", human.filter(pl.col("age_precision").ne_missing("5y")).height == 0)
+    hseries = series.filter(pl.col("species") == "human")["series"].to_list()
+    check("people: human series carry ages in years", ages.filter(pl.col("series").is_in(hseries) & pl.col("unit").ne_missing("years")).height == 0)
+    hs = series.filter(pl.col("species") == "human")
+    hnames = hs["series"].to_list()
+    for label, frame in (("series", hs), ("clock_atlas", t["clock_atlas"].filter(pl.col("series").is_in(hnames)))):
+        for c in ("age_min", "age_max"):
+            vals = frame[c].drop_nulls()
+            check(f"{label}: human {c} on 5-year bin bounds at most {ax.AGE_CAP}", ((vals % 5 == 0) & (vals <= ax.AGE_CAP)).all())
+    for c in ("group_age_min", "group_age_max"):
+        vals = hs[c].explode().drop_nulls()
+        check(f"series: human {c} on 5-year bin bounds at most {ax.AGE_CAP}", ((vals % 5 == 0) & (vals <= ax.AGE_CAP)).all())
     days = ages.filter(pl.col("unit") == "days")
     check("people: mouse ages within 0-1500 days", days.filter(~pl.col("age").is_between(0, 1500)).height == 0)
     if people["age_precision"].unique().to_list() == ["exact"]:

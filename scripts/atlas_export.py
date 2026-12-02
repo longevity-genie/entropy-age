@@ -110,6 +110,31 @@ FOREST_MODULE = {
     "Meer RRBS": "entropy_age.experiments.meer_tissues",
 }
 BUILD_DATE = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+#: human ages at or above the cap are deposited as the cap (an age of 90 means 90 or older)
+AGE_CAP = 90
+#: licences of the derived tables (the owner's choice, desk #94 option 1, 2026-12-02)
+LICENCE_DERIVED = "CC BY 4.0"
+#: per-person clock rows: off in the public release, since a person's predictions with the per-group age statistics
+#: of the clock tables give the exact ages back, and several clock models restrict commercial use
+CLOCK_COLUMNS = ["clock", "clock_source", "generation", "valid", "output", "measured_weight_share", "prediction",
+                 "acceleration", "clock_track"]
+
+
+def bin_age(e: pl.Expr) -> pl.Expr:
+    """Lower bound of the 5-year bin, capped at AGE_CAP (human ages in years)."""
+    return (e // 5 * 5).clip(upper_bound=AGE_CAP)
+
+
+def coarsen_ranges(t: pl.DataFrame, human: pl.Expr) -> pl.DataFrame:
+    """Exact extremes of a group pin its oldest and youngest person: report human ranges by their 5-year bins."""
+    cols = []
+    for c in ("age_min", "age_max"):
+        if c in t.columns:
+            cols.append(pl.when(human).then(bin_age(pl.col(c))).otherwise(pl.col(c)).alias(c))
+    for c in ("group_age_min", "group_age_max"):
+        if c in t.columns:
+            cols.append(pl.when(human).then(pl.col(c).list.eval(bin_age(pl.element()))).otherwise(pl.col(c)).alias(c))
+    return t.with_columns(cols)
 
 
 def licence_expr(acc: pl.Expr) -> pl.Expr:
@@ -383,6 +408,9 @@ def clock_tables(out: Path) -> None:
                 pl.lit(LICENCE["GEO"] + " | " + LICENCE["TCGA"]).alias("licence_access"),
             )
         t = t.with_columns(pl.lit("SeSAMe rebuilds (drift and clock tracks)").alias("preprocessing_track"))
+        if name == "clock_atlas":
+            human = [n for n, s in specs().items() if species_of(s) == "human"]
+            t = coarsen_ranges(t, pl.col("series").is_in(human))
         write(derived(t, module, csv).with_columns(row_id(key).alias("row_id")), out, name)
 
 
@@ -648,12 +676,14 @@ def enrich(out: Path, precision: str) -> None:
                     }
                 )
     t = pl.concat([*parts, pl.DataFrame(extra, infer_schema_length=None)], how="diagonal_relaxed")
+    # coarsening applies to human ages (years); mouse ages (days) stay exact
+    human = pl.col("series").is_in([n for n, s in specs().items() if species_of(s) == "human"])
     if precision == "year":
-        t = t.with_columns(pl.col("age").floor())
+        t = t.with_columns(pl.when(human).then(pl.col("age").floor().clip(upper_bound=AGE_CAP)).otherwise(pl.col("age")))
     elif precision == "5y":
-        t = t.with_columns(pl.col("age") // 5 * 5)
+        t = t.with_columns(pl.when(human).then((pl.col("age") // 5 * 5).clip(upper_bound=AGE_CAP)).otherwise(pl.col("age")))
     t = t.with_columns(
-        pl.lit(precision).alias("age_precision"),
+        pl.when(human).then(pl.lit(precision)).otherwise(pl.lit("exact")).alias("age_precision"),
         pl.col("sample_id").alias("record_id"),
         pl.col("accession").alias("source_accession"),
         pl.col("sample_id").alias("source_record_id"),
@@ -675,7 +705,13 @@ def enrich(out: Path, precision: str) -> None:
     t = t.select(*first, *[c for c in t.columns if c not in first]).sort(
         "series", "group", "status", "record_id", "clock", nulls_last=True
     )
+    # one row per array and group: the per-person clock rows stay out (see CLOCK_COLUMNS)
+    t = t.drop([c for c in CLOCK_COLUMNS if c in t.columns]).unique(
+        subset=["series", "group", "record_id"], keep="first", maintain_order=True
+    )
+    t = t.with_columns(row_id(["series", "group", "sample_id"]).alias("row_id"), pl.lit(LICENCE_DERIVED).alias("licence_derived"))
     write(t, out, "people")
+    (out / "people_dunedin.parquet").unlink(missing_ok=True)
 
 
 CARD_FILE = re.compile(r"^## (\S+\.(?:parquet|json))\s*$", re.M)
@@ -780,15 +816,18 @@ def manifest(out: Path) -> None:
         "validator": "scripts/atlas_validate.py",
         "working_tree_changes": uncommitted(),
         "files": files,
-        "inputs": pinned_inputs(),
     }
+    # the input pins stay beside the folder, unpublished: an input's size and sha256 can confirm a guess at its
+    # content, and some inputs (the runner's sizes.csv) hold exact group ages
+    inputs = pinned_inputs()
+    doc["inputs"] = f"{len(inputs)} input files pinned by sha256 in the build's private record"
+    (out.parent / f".{out.name}_inputs.json").write_text(json.dumps(inputs, indent=2) + "\n")
     (out / "manifest.json").write_text(json.dumps(doc, indent=2) + "\n")
 
 
 README = r"""---
 pretty_name: entropy-age atlas v1
-license: other
-license_name: per-row (column licence_access); a licence for the derived tables is the owner's choice and still open
+license: cc-by-4.0
 tags: [dna-methylation, ageing, epigenetic-clocks, illumina-arrays]
 configs:
   - {config_name: series, data_files: series.parquet}
@@ -812,8 +851,18 @@ or an account name, and any sample id that is not a GEO or TCGA id.
 
 **Licence and access.** Each row carries `licence_access`: GEO series are public (NCBI places no restrictions on
 their use; submitters may hold rights); TCGA arrays and their age and sex come from the open-access tier of the
-GDC. Cite the source series of any row you use. The repository's code is AGPL-3.0; the licence of these derived
-tables has not been chosen yet.
+GDC. Cite the source series of any row you use. The derived tables are released under CC BY 4.0. The clock tables are
+group summaries (correlations, errors); they hold no clock's per-person output, and some clock models (DunedinPACE,
+DunedinPoAm38, and others listed by biolearn) restrict commercial use of the models themselves. The repository's
+code is AGPL-3.0.
+
+**Privacy.** Every input is already public, and the public sample ids join back to the source records; the
+binning below lowers the precision of the ages this release adds, nothing more. The group statistics (gap slopes,
+clock correlations and errors) were fitted on the exact ages; they are summaries over a group and give no
+person's age back. Human ages in `people` are the
+lower bound of a 5-year bin, capped at 90 (90 means 90 or older); the age ranges in `series` and `clock_atlas` are
+given by the same bins. `people` carries no per-person clock prediction: with the per-group age correlations of the
+clock tables, the predictions would give the exact ages back. Mouse ages (days) and group codes stay exact.
 
 **Citation.** The entropy-age repository (github.com/longevity-genie/entropy-age), at the commit in `manifest.json`,
 and its manuscript (in preparation); and each source series.
@@ -821,8 +870,9 @@ and its manuscript (in preparation); and each source series.
 **Build and checks.** `uv run python scripts/atlas_export.py OUT_DIR` (parts: `light`, `people` (heavy, Slurm),
 `enrich`, `manifest`); the build fails when a file this card describes is missing. `uv run python
 scripts/atlas_validate.py OUT_DIR` reads the files back and checks checksums, keys, joins, ages, counts against the
-QC tables and licences. `manifest.json` pins every input by sha256 (inputs above 300 MB by size and modification
-time) and lists any code that differed from the commit at build time.
+QC tables and licences. The build pins every input by sha256 in a record kept with the build, outside this release
+(an input's checksum could confirm a guess at its content, and some inputs hold exact ages); `manifest.json` lists
+any code that differed from the commit at build time.
 
 **Columns every table carries.**
 
@@ -917,18 +967,18 @@ cortex from `tissue_contrast`, RRBS cohorts from `jena_rrbs`, `mouse_atlas_rrbs`
 
 ## people.parquet
 
-Long format: one row per series x group x array x clock for included arrays, and one row per array for every array
-a group's filters select that the scores leave out (`status = excluded`, clock columns null, `status_reason` says
-why: not in the rebuild, failed QC by detection or intensity, a repeat array of a donor, missing from the clock
+One row per series x group x array: the included arrays with their drift scores, and every array a group's filters
+select that the scores leave out (`status = excluded`, scores null, `status_reason` says why: not in the rebuild, failed QC by detection or intensity, a repeat array of a donor, missing from the clock
 track, a group under 25 arrays, a mouse series). Rows are never dropped between versions; an array that leaves the
-analysis stays with its reason. Human series only, chosen exactly as
+analysis stays with its reason. Scores are for human series only (mouse arrays appear as excluded rows), chosen exactly as
 `entropy_age.experiments.clock_drift` chooses them (`series.selection`: QC on both rebuilds, one array per donor,
 arrays present in the drift betas, the clock-track betas and the clock scores; groups with at least 25 arrays). An
 array in two groups of one series (a `controls` subset of `every donor`) appears under each, with scores against
 that group's own references. Drift CpGs: autosomal 450k promoter CpGs (gene-set members and a seeded promoter
 background, `tissue_contrast._features`) measured in every array of the group, without any CpG a mitotic clock reads
 and without the file's `exclude_cpgs`. The drift scores are `entropy_age.experiments.health_states.loo_scores`
-(through `per_person.score_against`).
+(through `per_person.score_against`). The clocks' per-person predictions are not in this release (see Privacy); their
+group summaries are in the clock tables.
 
 | column | type | meaning |
 |---|---|---|
@@ -939,21 +989,14 @@ and without the file's `exclude_cpgs`. The drift scores are `entropy_age.experim
 | status_reason | str | why an array is excluded (null when included) |
 | group_arrays | int | arrays in the group |
 | drift_cpgs | int | CpGs behind B, F and P in that group |
-| age | float | age as deposited (years; TCGA: age at diagnosis from GDC), at `age_precision` |
-| age_precision | str | exact, year (floored) or 5y (lower bound of a 5-year bin) |
-| drift_track, clock_track | str | SeSAMe prep code of the array's drift rebuild and clock rebuild |
+| age | float | age as deposited (years; TCGA: age at diagnosis from GDC; mouse: days), at `age_precision`; human ages capped at 90 |
+| age_precision | str | exact, year (floored) or 5y (lower bound of a 5-year bin); mouse rows are always exact |
+| drift_track | str | SeSAMe prep code of the array's drift rebuild |
 | sex | str | female, male or unknown, as deposited |
 | B | float | look-alike drift: matched mean deviation of the housekeeping look-alikes from the leave-one-out reference (unitless) |
 | F | float | shield share, P / B |
 | P | float | matched mean deviation of housekeeping promoter CpGs (unitless) |
-| clock | str | clock name |
-| clock_source | str | `biolearn panel` (`data/interim/clocks/series_unmasked/<accession>_clocks.csv`, `scripts/clocks_biolearn.py` on the clock-track rebuild: SeSAMe without the design-flag mask) or `mitotic_clocks` (epiTOC2/3, HypoClock, RepliTali, epiCMIT scored per group by `entropy_age.experiments.mitotic_clocks.score`) |
-| generation | str | clock generation (`clock_increment.GENERATION`); `other` for trait and other predictors |
-| valid | bool | the clock was trained on this tissue or is pan-tissue (`clock_atlas.valid`); false rows are negative controls |
-| output | str | the clock's output (e.g. `Age (Years)`); null for mitotic clocks |
-| measured_weight_share | float | share of the clock's absolute weight measured on this array (biolearn panel) |
-| prediction | float | the clock's value, in its output's unit; NaN when the array measures too little of the clock |
-| acceleration | float | residual of the prediction on age (linear fit within the group over the arrays the clock scored); NaN when fewer than 25 arrays carry a score or the scores do not vary |
+| licence_derived | str | licence of the row's derived values: CC BY 4.0 |
 
 ## clock_atlas.parquet
 
@@ -962,9 +1005,11 @@ and without the file's `exclude_cpgs`. The drift scores are `entropy_age.experim
 | column | type | meaning |
 |---|---|---|
 | series, accession, group | str | as above |
-| clock, generation, valid | | as in people.parquet |
+| clock | str | clock name |
+| generation | str | clock generation (`clock_increment.GENERATION`); `other` for trait and other predictors |
+| valid | bool | the clock was trained on this tissue or is pan-tissue; false rows are negative controls |
 | arrays | int | arrays scored |
-| age_min, age_max | float | age range |
+| age_min, age_max | float | age range of the scored arrays, by 5-year bin (lower bound, capped at 90) |
 | r_age | float | Pearson correlation of the prediction with age |
 | median_abs_error | float | median absolute prediction error in years (meaningful where the output is years) |
 
@@ -1024,15 +1069,16 @@ def main() -> None:
     ap.add_argument(
         "--age-precision",
         choices=["exact", "year", "5y"],
-        default="exact",
-        help="people.age as deposited, floored to whole years, or to the lower bound of a 5-year bin",
+        default="5y",
+        help="human people.age as deposited, floored to whole years, or to the lower bound of a 5-year bin; "
+        "coarsened ages are capped at 90 and leave out the acceleration column",
     )
     a = ap.parse_args()
     out = a.out_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
     paths = ProjectPaths.default()
     if a.part in ("light", "all"):
-        write(series_rows(paths), out, "series")
+        write(coarsen_ranges(series_rows(paths), pl.col("species") == "human"), out, "series")
         write(gap_rows(), out, "gaps")
         clock_tables(out)
         (out / "README.md").write_text(README)
