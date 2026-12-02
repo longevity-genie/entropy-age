@@ -23,7 +23,6 @@ import polars as pl
 from entropy_age import plots
 from entropy_age.data.annotation import AnnotationLayout
 from entropy_age.experiments.common import Context, write_table
-from entropy_age.experiments.rna_gtex import contrast_panel
 from entropy_age.experiments.rna_rodents import analyse_species
 from entropy_age.experiments.tissue_contrast import _settings
 
@@ -85,6 +84,30 @@ def run(ctx: Context) -> list[Path]:
 
 
 def _figure(ctx: Context, contrasts: pl.DataFrame) -> Path:
-    fig, axes = plots.panels(1, ncols=1, size=5.0)
-    contrast_panel(axes[0], contrasts.filter(pl.col("adjustment") == "covariates"), "Tabula Muris Senis bulk")
+    """Figure S19a at the page width it prints at: one row per set, contrast and measure, each row named by its
+    measure (|mean change| or spread), core-essential and housekeeping genes only."""
+    measure = {"abs_slope": "|mean change|", "dispersion_slope": "spread"}
+    sets = {"core_essential": "core essential", "housekeeping": "housekeeping"}
+    frame = (
+        contrasts.filter((pl.col("adjustment") == "covariates") & pl.col("group").is_in(list(sets)))
+        .with_columns(
+            label=pl.format(
+                "{} · {} · {}",
+                pl.col("group").replace_strict(sets),
+                pl.col("contrast").str.replace(" - ", " − "),
+                pl.col("metric").replace_strict(measure),
+            )
+        )
+        .sort("group", "contrast", "metric")
+    )
+    plots.print_style()
+    fig, ax = plots.plt.subplots(figsize=(plots.PAGE, 3.9), layout="constrained")
+    plots.contrast_rows(
+        ax, frame, "Tabula Muris Senis bulk RNA", "Difference (SD); < 0 = more protection\nin the first"
+    )
     return plots.save(fig, ctx.figure_path("rna_tms"))
+
+
+def redraw(ctx: Context) -> list[Path]:
+    """Figure S19a again from ``rna_tms/contrasts``, with nothing recomputed."""
+    return [_figure(ctx, pl.read_parquet(ctx.paths.output / "rna_tms" / "contrasts.parquet"))]

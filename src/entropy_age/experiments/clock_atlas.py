@@ -142,7 +142,28 @@ def run(ctx: Context) -> list[Path]:
     return [draw(table, ctx.figure_path("clock_atlas"))]
 
 
+#: what tells a series apart from another of the same tissue and accession, for the figure's row labels
+QUALIFIERS = {
+    "_450k_no_field_d10": "450k, tumour-field CpGs out (0.10)",
+    "_450k_no_field_d20": "450k, tumour-field CpGs out (0.20)",
+    "_450k": "450k",
+    "_epicv2": "EPICv2",
+    "_epic": "EPIC",
+    "_mammal40": "mammalian array",
+}
+
+
+def row_label(series: str, accession: str, group: str) -> str:
+    """A readable row label: the group, then the accession unless the group names it, then what tells the series
+    apart from another of the same accession (platform, CpGs left out)."""
+    parts = [] if accession in group else [accession]
+    parts += [q for suffix, q in QUALIFIERS.items() if series.endswith(suffix)][:1]
+    group = group.replace("_", " ")
+    return f"{group} ({', '.join(parts)})" if parts else group
+
+
 def draw(table: pl.DataFrame, path: Path) -> Path:
+    """Groups by clock at the page width it prints (Figure S23): row and column labels 6 pt, title 7.5 pt."""
     gens = [
         "1st: chronological",
         "2nd: phenotypic and mortality",
@@ -157,24 +178,36 @@ def draw(table: pl.DataFrame, path: Path) -> Path:
         .sort("rank", "n_valid", "clock", descending=[False, True, False])["clock"]
         .to_list()
     )
-    groups = table.select("series", "group").unique(maintain_order=True).sort("series", "group")
-    labels = [f"{g} ({n})" for n, g in groups.iter_rows()]
+    groups = table.select("series", "accession", "group").unique(maintain_order=True).sort("series", "group")
+    labels = [row_label(*r) for r in groups.iter_rows()]
     grid = np.full((len(labels), len(clocks)), np.nan)
     invalid = np.zeros_like(grid, dtype=bool)
-    index = {(s, g): i for i, (s, g) in enumerate(groups.iter_rows())}
+    index = {(s, g): i for i, (s, _, g) in enumerate(groups.iter_rows())}
     for row in table.iter_rows(named=True):
         i, j = index[(row["series"], row["group"])], clocks.index(row["clock"])
         grid[i, j] = row["r_age"]
         invalid[i, j] = not row["valid"]
-    plots.apply_style()
-    fig, ax = plots.plt.subplots(figsize=(0.24 * len(clocks) + 4, 0.26 * len(labels) + 2.2))
+    plots.print_style()
+    fig, ax = plots.plt.subplots(figsize=(plots.PAGE, 0.1 * len(labels) + 1.9), layout="constrained")
     im = ax.imshow(grid, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
     yy, xx = np.nonzero(invalid & np.isfinite(grid))
-    ax.scatter(xx, yy, marker="x", s=8, color=plots.MUTED, lw=0.6, label="outside the clock's tissue")
+    ax.scatter(xx, yy, marker="x", s=5, color=plots.INK, lw=0.4)
     ax.set_xticks(range(len(clocks)), clocks, rotation=90, fontsize=6)
     ax.set_yticks(range(len(labels)), labels, fontsize=6)
-    ax.set_title("Each clock's correlation with age in each tissue group (rebuilt raw arrays)", fontsize=9, loc="left")
-    fig.colorbar(im, ax=ax, fraction=0.02, pad=0.01, label="r with age")
-    ax.legend(fontsize=6, frameon=False, loc="upper left", bbox_to_anchor=(0, -0.25))
-    fig.tight_layout()
+    ax.tick_params(length=1.5, pad=1)
+    fig.suptitle(
+        "Each clock's correlation with age in each tissue group (rebuilt raw arrays); ×, outside the clock's tissue",
+        x=0.01,
+        ha="left",
+        fontsize=7.5,
+        fontweight="bold",
+    )
+    bar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.01, aspect=40)
+    bar.set_label("r with age", fontsize=6.5)
+    bar.ax.tick_params(labelsize=6)
     return plots.save(fig, path)
+
+
+def redraw(ctx: Context) -> list[Path]:
+    """Figure S23 again from ``clock_atlas/clocks``, with nothing recomputed."""
+    return [draw(pl.read_parquet(ctx.paths.output / "clock_atlas" / "clocks.parquet"), ctx.figure_path("clock_atlas"))]

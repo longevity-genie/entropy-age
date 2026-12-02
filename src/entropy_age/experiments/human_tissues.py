@@ -375,7 +375,11 @@ def _contrast_panel(ax, frame: pl.DataFrame, title: str, xlabel: str) -> None:
 
 
 def _figure_gtex(ctx: Context, boot: pl.DataFrame, summary: pl.DataFrame) -> Path:
-    fig, axes = plots.panels(4, ncols=2, size=5.6)
+    """Figure S8 at the page width it prints at, on the relative-entropy slope the text quotes."""
+    plots.print_style()
+    fig = plots.plt.figure(figsize=(plots.PAGE, 6.6), layout="constrained")
+    top, bottom = fig.subfigures(2, 1, height_ratios=(1, 1.45))
+    axes = [*top.subplots(1, 2), *bottom.subplots(1, 2)]
     colors = {g: plots.PALETTE[i] for i, g in enumerate(SETS)}
     tissues = [t for t in TURNOVER if t in set(boot["tissue"].to_list())]
 
@@ -392,23 +396,24 @@ def _figure_gtex(ctx: Context, boot: pl.DataFrame, summary: pl.DataFrame) -> Pat
                     continue
                 xx = i + (j - 1) * 0.22
                 lo, hi = np.quantile(v, [0.025, 0.975])
-                ax.plot([xx, xx], [lo, hi], color=colors[group], lw=1.1)
-                ax.scatter([xx], [np.median(v)], color=colors[group], s=14, label=SET_LABELS[group] if i == 0 else None)
+                ax.plot([xx, xx], [lo, hi], color=colors[group], lw=0.8)
+                ax.scatter([xx], [np.median(v)], color=colors[group], s=7, label=SET_LABELS[group] if i == 0 else None)
         for boundary in (2.5, 7.5):
-            ax.axvline(boundary, color=plots.MUTED, lw=0.6, ls=":")
-        ax.axhline(0, color=plots.MUTED, lw=0.8)
-        ax.set_xticks(range(len(tissues)), tissues, rotation=45, ha="right", fontsize=7)
-        ax.set(ylabel="Set minus matched CpGs (SD)", title=title)
+            ax.axvline(boundary, color=plots.MUTED, lw=0.5, ls=":")
+        ax.axhline(0, color=plots.MUTED, lw=0.6)
+        ax.set_xticks(range(len(tissues)), tissues, rotation=45, ha="right")
+        ax.set(ylabel="Set minus matched CpGs (SD)")
+        ax.set_title(title, loc="left")
 
-    by_tissue(axes[0], "covariates", "entropy_slope", f"Entropy gain with age, {SUBSAMPLE} donors per tissue")
-    plots.label_panel(axes[0], "a")
+    by_tissue(axes[0], "covariates", "kl_slope", f"Relative-entropy gain, {SUBSAMPLE} donors per tissue")
     # age-free components leave every age slope of the mean or of entropy unchanged (they are orthogonal
     # to age), so the composition check is shown on between-donor spread, which they can change
-    by_tissue(axes[1], "pc5_age_free", "dispersion_slope", "Spread gain with age, plus 5 age-free components")
-    plots.label_panel(axes[1], "b")
+    by_tissue(axes[1], "pc5_age_free", "dispersion_slope", "Spread gain, plus 5 age-free components")
+    axes[1].set_ylabel("")
+    top.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=3, handletextpad=0.1)
 
-    entropy = summary.filter(pl.col("metric") == "entropy_slope")
-    shown = ((pl.col("metric") == "entropy_slope") & (pl.col("adjustment") == "covariates")) | (
+    measure = {"kl_slope": "relative entropy", "dispersion_slope": "spread"}
+    shown = ((pl.col("metric") == "kl_slope") & (pl.col("adjustment") == "covariates")) | (
         pl.col("metric") == "dispersion_slope"
     )
     classes = summary.filter(shown & pl.col("contrast").str.ends_with("post-mitotic")).with_columns(
@@ -418,20 +423,20 @@ def _figure_gtex(ctx: Context, boot: pl.DataFrame, summary: pl.DataFrame) -> Pat
             pl.col("contrast").str.replace(" - post-mitotic", ""),
             pl.format(
                 "{}{}",
-                pl.col("metric").replace({"entropy_slope": "entropy", "dispersion_slope": "spread"}),
+                pl.col("metric").replace(measure),
                 pl.col("adjustment").replace({"covariates": "", "pc5_age_free": " +PCs"}),
             ),
         )
     )
-    _contrast_panel(
+    plots.contrast_rows(
         axes[2],
-        classes.sort("group", "contrast", "metric", "adjustment", descending=[False, False, True, False]),
+        classes.sort("group", "contrast", "metric", "adjustment", descending=[False, False, False, False]),
         "Turnover class minus skeletal muscle",
-        "Difference (SD); < 0 = more protection than in muscle",
+        "Difference (SD); < 0 = more protection\nthan in muscle",
     )
-    plots.label_panel(axes[2], "c")
-    each = entropy.filter(
-        pl.col("contrast").str.ends_with("skeletal muscle")
+    each = summary.filter(
+        (pl.col("metric") == "kl_slope")
+        & pl.col("contrast").str.ends_with("skeletal muscle")
         & (pl.col("adjustment") == "covariates")
         & pl.col("group").is_in(["core_essential", "housekeeping"])
     ).with_columns(
@@ -441,19 +446,11 @@ def _figure_gtex(ctx: Context, boot: pl.DataFrame, summary: pl.DataFrame) -> Pat
             pl.col("contrast").str.replace(" - skeletal muscle", ""),
         )
     )
-    _contrast_panel(
-        axes[3], each.sort("group", "contrast"), "Each tissue minus skeletal muscle", "Difference (SD), entropy gain"
+    plots.contrast_rows(
+        axes[3], each.sort("group", "contrast"), "Each tissue minus muscle", "Difference (SD), relative entropy"
     )
-    plots.label_panel(axes[3], "d")
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3, fontsize=8, frameon=False)
-    fig.suptitle(
-        "Is muscle the human tissue without the protection? GTEx, 9 tissues",
-        x=0.02,
-        ha="left",
-        fontsize=12,
-        fontweight="bold",
-    )
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    for ax, letter in zip(axes, "abcd", strict=True):  # the letter in the title, so the layout keeps it in the figure
+        ax.set_title(f"{letter}   {ax.get_title(loc='left')}", loc="left", fontsize=7.5)
     return plots.save(fig, ctx.figure_path("gtex_tissues"))
 
 
@@ -503,3 +500,9 @@ def _figure_fibres(ctx: Context, point: pl.DataFrame, boot: pl.DataFrame, summar
     )
     fig.tight_layout()
     return plots.save(fig, ctx.figure_path("muscle_fibres"))
+
+
+def redraw(ctx: Context) -> list[Path]:
+    """Figure S8 again from the GTEx tables ``run`` wrote, with nothing recomputed."""
+    out = ctx.paths.output / "gtex_tissues"
+    return [_figure_gtex(ctx, pl.read_parquet(out / "bootstrap.parquet"), pl.read_parquet(out / "contrasts.parquet"))]

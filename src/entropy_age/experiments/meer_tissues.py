@@ -128,10 +128,14 @@ def run(ctx: Context) -> list[Path]:
 
 
 def _figure(ctx: Context, gaps: pl.DataFrame) -> Path:
-    fig, axes = plots.panels(2, ncols=2, size=4.4)
+    """Figure S9 at the page width it prints at; panel a on the relative-entropy slope the text quotes."""
+    plots.print_style()
+    fig, axes = plots.plt.subplots(1, 2, figsize=(plots.PAGE, 2.6), layout="constrained", sharey=True)
     groups = ["core_essential", "housekeeping", "non_essential"]
+    names = {"core_essential": "core essential", "housekeeping": "housekeeping", "non_essential": "non-essential"}
     tissues = gaps["tissue"].unique(maintain_order=True).to_list()
-    for ax, metric, letter in zip(axes, ("entropy_slope", "dispersion_slope"), "ab", strict=True):
+    titles = {"kl_slope": "Relative-entropy slope", "dispersion_slope": "Dispersion slope"}
+    for ax, metric, letter in zip(axes, ("kl_slope", "dispersion_slope"), "ab", strict=True):
         for i, group in enumerate(groups):
             t = gaps.filter((pl.col("metric") == metric) & (pl.col("group") == group))
             t = pl.DataFrame({"tissue": tissues}).join(t, on="tissue", how="left")
@@ -141,18 +145,20 @@ def _figure(ctx: Context, gaps: pl.DataFrame) -> Path:
                 y,
                 xerr=[t["gap_sd"] - t["ci_low"], t["ci_high"] - t["gap_sd"]],
                 fmt="o",
-                ms=4,
-                lw=1,
+                ms=3,
+                lw=0.8,
                 color=plots.PALETTE[i],
-                label=group.replace("_", " "),
+                label=names[group],
             )
-        ax.set_yticks(range(len(tissues)), tissues if letter == "a" else [""] * len(tissues))
-        ax.axvline(0, color=plots.MUTED, lw=0.8)
-        ax.invert_yaxis()
-        ax.set(xlabel="set minus look-alikes (SD)", title=metric.replace("_slope", " slope"))
-        if letter == "a":
-            ax.legend(fontsize=7)
-        plots.label_panel(ax, letter)
-    fig.suptitle("Four mouse tissues, 6-30 months (Meer 2018, RRBS)", x=0.02, y=1.03, ha="left", fontsize=11)
-    fig.subplots_adjust(wspace=0.15)
+        ax.set_yticks(range(len(tissues)), tissues)
+        ax.axvline(0, color=plots.MUTED, lw=0.6)
+        ax.set(xlabel="Set minus look-alikes (SD)")
+        ax.set_title(f"{letter}   {titles[metric]}", loc="left")
+    axes[0].invert_yaxis()
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=3, handletextpad=0.1)
     return plots.save(fig, ctx.figure_path("meer_tissues"))
+
+
+def redraw(ctx: Context) -> list[Path]:
+    """Figure S9 again from ``meer_tissues/aging_gaps``, with nothing recomputed."""
+    return [_figure(ctx, pl.read_parquet(ctx.paths.output / "meer_tissues" / "aging_gaps.parquet"))]

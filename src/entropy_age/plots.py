@@ -103,6 +103,38 @@ def panel_letter(ax: plt.Axes, letter: str) -> None:
     ).set_in_layout(False)
 
 
+#: an interval wider than this many SD is not estimable (the within-chip dispersion resamples, whose chips leave the
+#: slope nearly unidentified, reach 10^12); it is drawn to the axis edge with an arrow so that it does not set the scale
+UNBOUNDED_SD = 5.0
+
+
+def contrast_rows(ax: plt.Axes, frame: pl.DataFrame, title: str, xlabel: str) -> None:
+    """Contrasts at printed size, one row each (columns ``label``, ``difference``, ``ci_low``, ``ci_high``), accent
+    where the interval excludes zero; intervals past ``UNBOUNDED_SD`` are clipped to the axis and end in an arrow."""
+    bounded = frame.filter((pl.col("ci_low").abs() <= UNBOUNDED_SD) & (pl.col("ci_high").abs() <= UNBOUNDED_SD))
+    lim = 1.08 * float(
+        max(bounded["ci_low"].abs().max(), bounded["ci_high"].abs().max(), frame["difference"].abs().max())
+    )
+    clipped = False
+    for y, row in enumerate(frame.iter_rows(named=True)):
+        color = ACCENT if row["ci_high"] < 0 or row["ci_low"] > 0 else MUTED
+        lo, hi = max(row["ci_low"], -lim), min(row["ci_high"], lim)
+        ax.plot([lo, hi], [y, y], color=color, lw=0.9)
+        ax.scatter([row["difference"]], [y], color=color, s=8, zorder=3)
+        for end, edge, marker in ((row["ci_low"], -lim, "<"), (row["ci_high"], lim, ">")):
+            if abs(end) > lim:
+                ax.plot([edge], [y], marker=marker, color=color, ms=3)
+                clipped = True
+    ax.set_xlim(-lim, lim)
+    ax.axvline(0, color=MUTED, lw=0.6)
+    ax.set_yticks(range(frame.height), frame["label"].to_list(), fontsize=6)
+    ax.set_ylim(frame.height - 0.5, -0.5)
+    if clipped:
+        xlabel += "\n(arrow: interval runs past the axis)"
+    ax.set(xlabel=xlabel)
+    ax.set_title(title, loc="left", fontsize=7)
+
+
 def panels(n: int, *, ncols: int | None = None, size: float = 3.0) -> tuple[plt.Figure, np.ndarray]:
     ncols = ncols or n
     nrows = int(np.ceil(n / ncols))

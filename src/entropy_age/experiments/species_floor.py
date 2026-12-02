@@ -158,27 +158,34 @@ def run(ctx: Context) -> list[Path]:
 
 
 def _figure(ctx: Context, gaps: pl.DataFrame) -> Path:
-    fig, axes = plots.panels(2, ncols=2, size=4.4)
+    """Figure S7 at the page width it prints at, on the relative-entropy slope the text quotes."""
+    plots.print_style()
+    fig, axes = plots.plt.subplots(1, 2, figsize=(plots.PAGE, 3.2), layout="constrained")
     for ax, group, letter in zip(axes, ("housekeeping", "core_essential"), "ab", strict=True):
         wide = (
-            gaps.filter((pl.col("metric") == "entropy_slope") & (pl.col("group") == group))
+            gaps.filter((pl.col("metric") == "kl_slope") & (pl.col("group") == group))
             .select("variant", "species", "tissue", "gap_sd")
             .pivot(on="variant", index=["species", "tissue"], values="gap_sd")
             .drop_nulls()
         )
-        ax.scatter(wide[VARIANTS[0]], wide[VARIANTS[1]], s=10, alpha=0.6, color=plots.PALETTE[0])
+        ax.scatter(wide[VARIANTS[0]], wide[VARIANTS[1]], s=6, alpha=0.6, color=plots.PALETTE[0], lw=0)
         lim = [
             min(wide[VARIANTS[0]].min(), wide[VARIANTS[1]].min()),
             max(wide[VARIANTS[0]].max(), wide[VARIANTS[1]].max()),
         ]
-        ax.plot(lim, lim, color=plots.MUTED, lw=0.8)
-        ax.axhline(0, color=plots.MUTED, lw=0.6, ls=":")
-        ax.axvline(0, color=plots.MUTED, lw=0.6, ls=":")
+        ax.plot(lim, lim, color=plots.MUTED, lw=0.6)
+        ax.axhline(0, color=plots.MUTED, lw=0.5, ls=":")
+        ax.axvline(0, color=plots.MUTED, lw=0.5, ls=":")
         ax.set(
-            xlabel="entropy gap, all CpGs (SD)",
-            ylabel=f"entropy gap, CpGs at {LOW:.0%}-{HIGH:.0%} (SD)",
-            title=f"{group.replace('_', ' ')} ({wide.height} groups)",
+            xlabel="Relative-entropy gap, all CpGs (SD)",
+            ylabel=f"Gap, CpGs starting at {LOW:.0%}-{HIGH:.0%} (SD)",
         )
-        plots.label_panel(ax, letter)
-    fig.subplots_adjust(wspace=0.4)
+        name = group.replace("_", "-") if group == "core_essential" else group
+        ax.set_title(f"{name} ({wide.height} species-tissue groups)", loc="left")
+        plots.panel_letter(ax, letter)
     return plots.save(fig, ctx.figure_path("species_floor"))
+
+
+def redraw(ctx: Context) -> list[Path]:
+    """Figure S7 again from ``species_floor/species_gaps``, with nothing recomputed."""
+    return [_figure(ctx, pl.read_parquet(ctx.paths.output / "species_floor" / "species_gaps.parquet"))]

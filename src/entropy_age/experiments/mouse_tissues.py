@@ -400,87 +400,97 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame) -> pl.DataFrame:
 
 
 # ----------------------------------------------------------------------------- figure
+METRIC_NAMES = {
+    "entropy_slope": "binary entropy",
+    "kl_slope": "relative entropy",
+    "abs_slope": "|mean change|",
+    "dispersion_slope": "dispersion",
+    "dispersion": "spread",
+}
+MEASURE_NAMES = {
+    "aging": "all tissues",
+    "aging, same tissues": "shared chips",
+    "aging, within chip": "within chip",
+    "aged dispersion": "aged mice",
+}
+
+
 def _figure(ctx: Context, point: pl.DataFrame, boot: pl.DataFrame, summary: pl.DataFrame) -> Path:
-    fig, axes = plots.panels(4, ncols=2, size=5.6)
+    """Figure S6 at the page width it prints at."""
+    plots.print_style()
+    fig = plots.plt.figure(figsize=(plots.PAGE, 7.6), layout="constrained")
+    top, bottom = fig.subfigures(2, 1, height_ratios=(1, 2.0))
+    axes = [*top.subplots(1, 2), *bottom.subplots(1, 2, gridspec_kw={"width_ratios": (1, 1)})]
     colors = {g: plots.PALETTE[i] for i, g in enumerate(SETS)}
     tissues = [t for t in TURNOVER if t in set(point["tissue"].to_list())]
 
     def by_tissue(ax, measure: str, metric: str, title: str) -> None:
         for j, group in enumerate(SETS):
             for i, tissue in enumerate(tissues):
-                est = point.filter(
+                where = (
                     (pl.col("tissue") == tissue)
                     & (pl.col("measure") == measure)
                     & (pl.col("metric") == metric)
                     & (pl.col("group") == group)
                 )
+                est = point.filter(where)
                 if est.height == 0:
                     continue
-                v = boot.filter(
-                    (pl.col("tissue") == tissue)
-                    & (pl.col("measure") == measure)
-                    & (pl.col("metric") == metric)
-                    & (pl.col("group") == group)
-                )["matched_diff_sd"].to_numpy()
+                v = boot.filter(where)["matched_diff_sd"].to_numpy()
                 xx = i + (j - 1) * 0.22
                 if v.size:
                     lo, hi = np.quantile(v, [0.025, 0.975])
-                    ax.plot([xx, xx], [lo, hi], color=colors[group], lw=1.1)
+                    ax.plot([xx, xx], [lo, hi], color=colors[group], lw=0.8)
                 ax.scatter(
-                    [xx], est["matched_diff_sd"], color=colors[group], s=14, label=SET_LABELS[group] if i == 0 else None
+                    [xx], est["matched_diff_sd"], color=colors[group], s=7, label=SET_LABELS[group] if i == 0 else None
                 )
         for boundary in (2.5, 5.5):
-            ax.axvline(boundary, color=plots.MUTED, lw=0.6, ls=":")
-        ax.axhline(0, color=plots.MUTED, lw=0.8)
-        ax.set_xticks(range(len(tissues)), tissues, rotation=45, ha="right", fontsize=7)
-        ax.set(ylabel="Set minus matched CpGs (SD)", title=title)
+            ax.axvline(boundary, color=plots.MUTED, lw=0.5, ls=":")
+        ax.axhline(0, color=plots.MUTED, lw=0.6)
+        ax.set_xticks(range(len(tissues)), tissues, rotation=45, ha="right")
+        ax.set(ylabel="Set minus matched CpGs (SD)")
+        ax.set_title(title, loc="left", fontsize=7)
 
-    by_tissue(axes[0], "aging", "entropy_slope", "Entropy gain with age (aged minus young)")
-    axes[0].legend(fontsize=7, loc="upper left")
-    plots.label_panel(axes[0], "a")
+    by_tissue(axes[0], "aging", "kl_slope", "Relative-entropy gain with age (aged minus young)")
+    top.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncol=3, handletextpad=0.1)
     by_tissue(axes[1], "aged dispersion", "dispersion", "Spread among aged mice")
-    plots.label_panel(axes[1], "b")
+    axes[1].set_ylabel("")
 
-    def contrast_panel(ax, frame: pl.DataFrame, title: str, xlabel: str) -> None:
-        y, ticks, labels = 0.0, [], []
-        for row in frame.iter_rows(named=True):
-            color = plots.ACCENT if row["ci_high"] < 0 or row["ci_low"] > 0 else plots.MUTED
-            ax.plot([row["ci_low"], row["ci_high"]], [y, y], color=color, lw=1.2)
-            ax.scatter([row["difference"]], [y], color=color, s=16)
-            ticks.append(y)
-            labels.append(f"{SET_LABELS[row['group']]} · {row['label']}")
-            y += 1
-        ax.axvline(0, color=plots.MUTED, lw=0.8)
-        ax.set_yticks(ticks, labels, fontsize=6.5)
-        ax.invert_yaxis()
-        ax.set(xlabel=xlabel, title=title)
-
+    names = pl.col("metric").replace_strict(METRIC_NAMES)
     gradient = summary.filter(pl.col("contrast") == "renewing - post-mitotic").with_columns(
-        label=pl.format("{} {}", pl.col("measure"), pl.col("metric").str.replace_all("_", " "))
+        label=pl.format(
+            "{} · {} · {}",
+            pl.col("group").replace_strict(SET_LABELS),
+            pl.col("measure").replace_strict(MEASURE_NAMES),
+            names,
+        )
     )
-    contrast_panel(
+    plots.contrast_rows(
         axes[2],
         gradient.sort("group", "measure", "metric"),
-        "Renewing minus post-mitotic tissues",
-        "Difference (SD); < 0 = more protection where cells renew",
+        "Renewing − post-mitotic",
+        "Difference (SD); < 0 = more protection\nwhere cells renew",
     )
-    plots.label_panel(axes[2], "c")
     arms = summary.filter(pl.col("contrast").str.contains("- Aged_ctrl")).with_columns(
-        label=pl.col("contrast").str.replace("Aged_", "").str.replace(" - Aged_ctrl", " vs control")
+        label=pl.format(
+            "{} · {}",
+            pl.col("group").replace_strict(SET_LABELS),
+            pl.col("contrast").str.replace("Aged_", "").str.replace(" - Aged_ctrl", ""),
+        )
     )
-    contrast_panel(
+    plots.contrast_rows(
         axes[3],
         arms.sort("group", "contrast"),
-        "Treatment effect on the protection (aged mice)",
-        "Change of the set's dispersion difference (SD)",
+        "Treatment effect",
+        "Change of the gap (SD)",
     )
-    plots.label_panel(axes[3], "d")
-    fig.suptitle(
-        "Does the protection follow cell turnover? 11 tissues of the same mice",
-        x=0.02,
-        ha="left",
-        fontsize=12,
-        fontweight="bold",
-    )
-    fig.tight_layout()
+    for ax, letter in zip(axes, "abcd", strict=True):  # the letter in the title, so the layout keeps it in the figure
+        ax.set_title(f"{letter}   {ax.get_title(loc='left')}", loc="left", fontsize=7.5)
     return plots.save(fig, ctx.figure_path("mouse_tissues"))
+
+
+def redraw(ctx: Context) -> list[Path]:
+    """Figure S6 again from the tables ``run`` wrote, with nothing recomputed."""
+    out = ctx.paths.output / "mouse_tissues"
+    point, boot = pl.read_parquet(out / "point_estimates.parquet"), pl.read_parquet(out / "bootstrap.parquet")
+    return [_figure(ctx, point, boot, pl.read_parquet(out / "contrasts.parquet"))]

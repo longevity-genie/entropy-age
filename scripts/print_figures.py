@@ -1,4 +1,4 @@
-"""Redraw the main figures from the cached output tables and measure them at their printed width.
+"""Redraw the figures from the cached output tables and measure them at their printed width.
 
 Clinical Epigenetics prints a figure one column (85 mm) or the page (170 mm) wide and asks for text of at least 6 pt
 at that size and 300 dpi. Every figure here is drawn by its own module from tables an earlier run wrote; nothing is
@@ -46,10 +46,19 @@ def _figures() -> dict[str, tuple[str, float, Callable]]:
     """name -> (file, printed width in mm, drawing function taking the Context)."""
     from entropy_age.experiments import (
         chromatin_match,
+        clock_atlas,
         clock_drift,
         clock_panel,
+        composition_gaps,
+        gill_reprogramming,
         headline_figures,
+        human_tissues,
+        meer_tissues,
+        mouse_tissues,
         placebo_sets,
+        probe_robustness,
+        rna_tms,
+        species_floor,
         species_shield,
         tissue_contrast,
     )
@@ -66,6 +75,16 @@ def _figures() -> dict[str, tuple[str, float, Callable]]:
         "fig7": ("clock_drift", PAGE_MM, clock_drift.redraw),
         "fig8": ("clock_panel", PAGE_MM, clock_panel.run),
         "figS27": ("clock_panel_cancer", PAGE_MM, clock_panel.run),
+        # supplementary figures redrawn from their cached tables (figure review follow-up, 2 Dec)
+        "figS5": ("composition_gaps", COLUMN_MM, composition_gaps.redraw),
+        "figS6": ("mouse_tissues", PAGE_MM, mouse_tissues.redraw),
+        "figS7": ("species_floor", PAGE_MM, species_floor.redraw),
+        "figS8": ("gtex_tissues", PAGE_MM, human_tissues.redraw),
+        "figS9": ("meer_tissues", PAGE_MM, meer_tissues.redraw),
+        "figS13": ("probe_robustness", PAGE_MM, probe_robustness.redraw),
+        "figS16": ("gill_reprogramming", PAGE_MM, gill_reprogramming.redraw),
+        "figS19a": ("rna_tms", PAGE_MM, rna_tms.redraw),
+        "figS23": ("clock_atlas", PAGE_MM, clock_atlas.redraw),
     }
 
 

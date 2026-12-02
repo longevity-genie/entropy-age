@@ -183,30 +183,31 @@ def run(ctx: Context) -> list[Path]:
 
 
 def _figure(ctx: Context, scores: pl.DataFrame) -> Path:
+    """Figure S16 at the page width it prints at; panel d on the relative-entropy gap ``K`` the text's measure uses."""
     arms = ["control", "failed", "reprogrammed"]
     panels = [
         ("clock_sum", "Horvath skin & blood (raw sum)"),
-        ("B_housekeeping", "drift B, housekeeping"),
-        ("F_housekeeping", "shield share F, housekeeping"),
-        ("E_housekeeping", "entropy gap E, housekeeping"),
+        ("B_housekeeping", "Drift B, housekeeping"),
+        ("F_housekeeping", "Shield share F, housekeeping"),
+        ("K_housekeeping", "Relative-entropy gap K, housekeeping"),
     ]
-    fig, axes = plots.panels(len(panels), ncols=4, size=3.2)
+    plots.print_style()
+    fig, axes = plots.plt.subplots(2, 2, figsize=(plots.PAGE, 4.4), layout="constrained")
     donors = scores["donor"].unique(maintain_order=True).to_list()
-    for ax, (col, title), letter in zip(axes, panels, "abcd", strict=True):
+    for ax, (col, title), letter in zip(axes.ravel(), panels, "abcd", strict=True):
         for j, d in enumerate(donors):
             for k, a in enumerate(arms):
                 v = scores.filter((pl.col("donor") == d) & (pl.col("arm") == a))[col].to_numpy()
                 xs = np.full(v.size, k + 0.2 * (j - 1))
-                ax.scatter(xs, v, s=14, color=plots.PALETTE[j], label=d if k == 0 else None)
-        ax.set_xticks(range(len(arms)), arms, fontsize=7)
-        ax.set_title(title, fontsize=9)
+                ax.scatter(xs, v, s=8, color=plots.PALETTE[j], lw=0, label=d if k == 0 else None)
+        ax.set_xticks(range(len(arms)), arms)
+        ax.set_title(f"{letter}   {title}", loc="left")
         if col != "clock_sum":
-            ax.axhline(0, color=plots.MUTED, lw=0.8)
-        if letter == "a":
-            ax.legend(fontsize=7, title="donor", title_fontsize=7)
-        plots.label_panel(ax, letter)
-    fig.suptitle(
-        "Transient reprogramming of human fibroblasts (Gill 2022, IDATs)", x=0.02, y=1.05, ha="left", fontsize=11
-    )
-    fig.subplots_adjust(wspace=0.45)
+            ax.axhline(0, color=plots.MUTED, lw=0.6)
+    fig.legend(*axes[0, 0].get_legend_handles_labels(), title="donor", loc="outside right center")
     return plots.save(fig, ctx.figure_path("gill_reprogramming"))
+
+
+def redraw(ctx: Context) -> list[Path]:
+    """Figure S16 again from ``gill_reprogramming/sample_scores``, with nothing recomputed."""
+    return [_figure(ctx, pl.read_parquet(ctx.paths.output / "gill_reprogramming" / "sample_scores.parquet"))]

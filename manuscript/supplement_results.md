@@ -77,12 +77,12 @@ in cell mix (Supplementary Fig. S5). In sorted CD14+ monocytes of 1,202 people (
 214 people it was small (−0.015 SD, −0.024 to −0.006 over genes; no donor resampling interval computed; Supplementary Fig. S10). The shield is therefore present inside a single cell type, but its
 size varies between cell types. Whether its size follows promoter activity is tested below with expression from the same samples.
 
-Adding probe design to the matching changed no sign, masking unreliable probes moved no essential-set gap by more
-than 0.012 SD, and rebuilding Jaffe's cortex series from its raw arrays did not weaken the gap. On the same 208 donors and the
+Adding probe design to the matching changed no sign, and masking unreliable probes moved no essential-set gap by more
+than 0.012 SD (Supplementary Fig. S13). Rebuilding Jaffe's cortex series from its raw arrays did not weaken the gap. On the same 208 donors and the
 89,446 CpGs measured in every donor by every route, R SeSAMe and methylprep agreed within 0.004 SD. Both strengthened the gap over the deposited values: the
 housekeeping gap on relative entropy was −0.064 (95 % interval −0.091 to −0.034) deposited against −0.081 (−0.125 to
 −0.046) rebuilt, and on spread −0.072 against −0.119 (paired difference
-−0.047, −0.081 to −0.003; Supplementary Note 3; Supplementary Figs. S12, S13). Judging from this rebuild, a gap's
+−0.047, −0.081 to −0.003; Supplementary Note 3). Judging from this rebuild, a gap's
 size carries a few hundredths of an SD of preprocessing uncertainty, in the direction of a weaker gap in the
 deposited data.
 
@@ -157,9 +157,9 @@ Huang et al. 2025). The mice were the untreated young and aged controls of an ex
 positive in four of five post-mitotic tissues and in adipose tissue (+0.03 to +0.09); the hypothalamus, with four
 aged controls, was the exception (−0.08; values per tissue in Supplementary Note 3). Renewing tissues (blood cells, colon, spleen) minus post-mitotic tissues was −0.19 SD (−0.45 to −0.07; Supplementary Fig. S6), and slowly renewing liver, kidney and adipose tissue minus post-mitotic −0.10 (−0.20 to −0.02). Neither contrast holds once array chip is held. Aged and young controls shared no chip in spleen and adipose and one in colon and kidney, so in those tissues age cannot be separated from chip (Supplementary Note 3). Restricted to animals on chips shared by both ages, and with a chip intercept, the renewing contrast was +0.02 (−0.06 to +0.19) and the slowly renewing one +0.03 (−0.04 to +0.18). White blood cells were the one renewing tissue left, and their gap moved from −0.08 to +0.04. On the same tissues without the chip terms the renewing contrast was −0.13 (−0.94 to +0.08), so losing tissues widens the interval and holding chip moves the estimate to zero. In post-mitotic tissues, essential
 promoters still shifted their mean less (|mean change| −0.05 to −0.09 SD) but scattered more between animals. By
-reduced-representation bisulfite sequencing (RRBS), which covers far more promoter CpGs, cortex kept a small shield (−0.06 SD, interval excluding zero) and heart
+reduced-representation bisulfite sequencing (RRBS), which covers far more promoter CpGs, cortex kept a small shield (−0.07 SD, interval excluding zero) and heart
 −0.07, against −0.22 in liver and −0.15 in lung (Meer et al. 2018; about 20 mice; the heart, liver and lung intervals
-include zero). Other RRBS series gave −0.08 (adipose, blood) to −0.24 SD (lung) in six tissues (Thompson et al. 2018) and −0.30
+include zero; Supplementary Fig. S9). Other RRBS series gave −0.08 (adipose, blood) to −0.24 SD (lung) in six tissues (Thompson et al. 2018) and −0.30
 in whole blood (Petkovich et al. 2017), and the mammalian array gave −0.30 in BXD liver (Mozhui et al. 2022; −0.28, −0.45 to −0.14, re-processed from the IDATs). In a further RRBS series of the same mice at 3, 15 and 24 months, with sex and sequencing lane held and every
 lane mixing the ages (GSE225166; 30 to 32 mice per tissue), on the CpGs covered at least 10 times in every library, the housekeeping gap was −0.09 SD in lung (−0.14 to −0.02;
 28,727 CpGs), −0.05 in heart (−0.13 to +0.01; 30,312) and −0.01 in cortex (−0.08 to +0.13; 12,335; intervals from
@@ -178,7 +178,7 @@ Across mammals (Mammalian Methylation Consortium, GSE223748; Lu et al. 2023; Hag
 species-tissue groups of 65 species had at least 15 animals spanning 15 % of the species' maximum lifespan. The
 housekeeping gap was negative in 88 % of groups (mean −0.12 SD; Fig. 3a). Conserved array CpGs at essential promoters
 sit near 0 %, where drift is floored; with only CpGs whose young level lies between 10 and 90 %, the gap stayed
-negative in 73 % of groups (−0.10 SD).
+negative in 73 % of groups (−0.10 SD; Supplementary Fig. S7).
 
 ## Supplementary Note 8. Chromatin accounts for most of the shield in blood and less in cortex
 
@@ -604,7 +604,8 @@ and non-essential promoters the reverse.
 
 *A transcriptional counterpart.* Housekeeping genes gained less between-individual expression spread with age than
 expression-matched genes outside brain in a large mouse atlas, but the rat signal was weak, GTEx showed no turnover
-effect, and in Tabula Muris Senis bulk RNA the gap's interval included zero in 15 of 17 organs. In the same GTEx
+effect, and in Tabula Muris Senis bulk RNA the gap's interval included zero in 15 of 17 organs (turnover-class
+contrasts in Supplementary Fig. S19). In the same GTEx
 donors, unusual promoter methylation was barely reflected in expression (mean |r| above a permutation null by
 0.015-0.022). Chromatin accessibility gave no counterpart either. In single-nucleus data of human prefrontal cortex (121 to 348
 donors per cell type), the spread of log counts rose faster with age at essential promoters than at matched ones,

@@ -126,8 +126,17 @@ def _design_share(probes: pl.DataFrame, membership: pl.DataFrame, masked: set[st
 
 
 def _figure(ctx: Context, table: pl.DataFrame) -> Path:
-    parts = [("lifespan", "entropy_slope"), ("lifespan", "dispersion_slope"), ("same donors", "dispersion")]
-    fig, axes = plots.panels(3, ncols=3, size=4.2)
+    """Figure S13 at the page width it prints at; panel a on the relative-entropy slope the text quotes."""
+    parts = [("lifespan", "kl_slope"), ("lifespan", "dispersion_slope"), ("same donors", "dispersion")]
+    titles = {
+        "kl_slope": "Relative-entropy slope",
+        "dispersion_slope": "Dispersion slope",
+        "dispersion": "Between-person dispersion",
+    }
+    plots.print_style()
+    fig = plots.plt.figure(figsize=(plots.PAGE, 6.2), layout="constrained")
+    top, bottom = fig.subfigures(2, 1, height_ratios=(1, 1.25))
+    axes = [*top.subplots(1, 2, sharey=True), bottom.subplots(1, 1)]
     for i, (part, metric) in enumerate(parts):
         ax = axes[i]
         sel = table.filter((pl.col("part") == part) & (pl.col("metric") == metric))
@@ -143,29 +152,30 @@ def _figure(ctx: Context, table: pl.DataFrame) -> Path:
                     ax.scatter(
                         r["matched_diff_sd"][0],
                         y + 0.18 * v,
-                        s=14,
+                        s=7,
                         color=plots.PALETTE[g],
                         marker="osD^"[v],
                         alpha=1.0 if v else 0.6,
+                        lw=0,
                     )
                 labels.append((y + 0.27, f"{tissue} · {SET_LABELS[group]}"))
                 y += 1
             y += 0.5
-        ax.axvline(0, color=plots.MUTED, lw=0.8)
+        ax.axvline(0, color=plots.MUTED, lw=0.6)
         ax.set_yticks([p for p, _ in labels], [t for _, t in labels], fontsize=6)
-        ax.invert_yaxis()
-        ax.set(xlabel="Set minus matched CpGs (SD)", title=f"{part}: {metric.replace('_', ' ')}")
-        plots.label_panel(ax, "abc"[i])
+        if i != 1:  # a and b share their rows
+            ax.invert_yaxis()
+        ax.set(xlabel="Set minus matched CpGs (SD)")
+        where = "blood and cortex" if part == "lifespan" else "five tissues of the same donors (GSE59685)"
+        ax.set_title(f"{'abc'[i]}   {titles[metric]}, {where}", loc="left", fontsize=7)
     handles = [
-        Line2D([], [], marker="osD^"[v], ls="", color=plots.MUTED, label=variant) for v, variant in enumerate(VARIANTS)
+        Line2D([], [], marker="osD^"[v], ls="", color=plots.MUTED, label=variant, ms=3)
+        for v, variant in enumerate(VARIANTS)
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.04))
-    fig.suptitle(
-        "Gaps with probe design in the strata and unreliable probes masked (Zhou 2017)",
-        x=0.02,
-        y=1.04,
-        ha="left",
-        fontsize=11,
-        fontweight="bold",
-    )
+    top.legend(handles=handles, loc="outside lower center", ncol=4)
     return plots.save(fig, ctx.figure_path("probe_robustness"))
+
+
+def redraw(ctx: Context) -> list[Path]:
+    """Figure S13 again from ``probe_robustness/gaps``, with nothing recomputed."""
+    return [_figure(ctx, pl.read_parquet(ctx.paths.output / "probe_robustness" / "gaps.parquet"))]
