@@ -19,11 +19,19 @@ CpGs and core-essential CpGs 0.09 SD less; non-essential CpGs drifted 0.13 SD mo
 and +0.06 to +0.21;
 Fig. 1a). In prefrontal cortex of 213 adult controls (Jaffe et al. 2016), the housekeeping and core-essential gaps
 were −0.06 and −0.07 SD, and non-essential CpGs did not differ from their look-alikes (−0.00; −0.06 to +0.07). The
-housekeeping gap was larger in blood than in cortex by 0.09 SD (95 % interval −0.19 to −0.02); for core-essential
+housekeeping gap was 0.09 SD more negative in blood than in cortex (95 % interval −0.19 to −0.02); for core-essential
 genes the difference was not resolved (−0.02, −0.09 to +0.04; Fig. 1b). These are two studies, processed by different
 pipelines, over different age ranges (19-101 and 21-85 years), with neuron fraction held in cortex but no cell fractions
 in blood; the difference is therefore descriptive. Restricted to the ages both cohorts cover and with blood-cell
-fractions held, it is −0.07 (−0.13 to −0.01); with the cortex arrays rebuilt from raw files, −0.07 (−0.15 to +0.01). Essential promoters start near 0 % methylation, where there is little room to drift, so a set that still starts lower than its look-alikes could drift less for that reason alone. After island × decile matching, housekeeping CpGs started 0.10 percentage points lower than their look-alikes in blood (95 % interval 0.09 to 0.12) and in cortex (0.08 to 0.12). Matched one by one on young level within island status and probe design, which leaves no level difference, the housekeeping gap (below zero = drifts less) was −0.12 SD (−0.18 to −0.07) in blood, −0.06 (−0.09 to −0.02) in cortex and −0.07 (−0.11 to −0.03) in cortex rebuilt from raw files; cutting the lowest decile into 20 or 50 level bins moved the gap by at most 0.003 SD beyond the shift that probe design alone brings (blood +0.025, +0.015 to +0.037). Among CpGs starting above 2 % and above 5 % the blood gap was −0.17 (−0.26 to −0.11) and −0.16 (−0.25 to −0.09), and the lowest decile on its own carried little of it (−0.02, −0.04 to −0.01), so the floor inside that decile does not make the gap. Matched also on the spread across young donors, the blood gap halved (−0.07, −0.12 to −0.05; cortex −0.05, −0.08 to −0.02). The halving remains when the young level and spread come from another 450k blood cohort, so that no donor enters both the matching and the drift (on the 74,886 CpGs measured in all five cohorts): with EPIC-Italy's youngest fifth (34 to 47 years) as reference, the Hannum gap was −0.16 SD (−0.24 to −0.10) matched on level and −0.10 (−0.16 to −0.06) on level and spread, and in EPIC-Italy with Hannum's youngest fifth as reference −0.17 (−0.24 to −0.10) and −0.11 (−0.15 to −0.06). Two young-adult references disagree on how much the spread removes. With the 216 healthy donors aged 18 to 30 of GSE73103 (betas normalised by their depositors with BMIQ), the Hannum gap went from −0.17 (−0.25 to −0.11) on level to −0.08 (−0.12 to −0.05) on level and spread, and the EPIC-Italy gap from −0.21 (−0.30 to −0.12) to −0.11 (−0.15 to −0.06). With E-Risk (924 twins aged 18, one per family, betas normalised by their depositors with dasen), the Hannum gap went from −0.20 (−0.30 to −0.13) to −0.14 (−0.20 to −0.09) and the EPIC-Italy gap from −0.24 (−0.33 to −0.14) to −0.17 (−0.23 to −0.10), a reduction of about a third. With children as reference (124 controls of GSE97362, 2 to 19 years) the spread removed almost nothing (Hannum −0.19, −0.29 to −0.12, on level and −0.18, −0.28 to −0.12, on level and spread; EPIC-Italy −0.23 and −0.22). After island × decile matching, housekeeping CpGs varied between donors less than their look-alikes by 0.03 percentage points in children (0.02 to 0.04), by 0.06 (0.06 to 0.07) in E-Risk, by 0.18 (0.16 to 0.20) in GSE73103 and by 0.11 to 0.16 in the adult youngest fifths. Drawn down to 100 donors each, every reference kept its value within 0.03 percentage points (95 % of draws), so these differences do not come from unequal sample sizes. Rebuilding both young-adult cohorts from their raw arrays with the one SeSAMe pipeline used elsewhere (185 GSE73103 donors aged 18 to 30 and 923 E-Risk twins passing its quality control) leaves them apart. On the same donors and the 82,285 CpGs all four versions measure, GSE73103's housekeeping spread lay below E-Risk's by 0.11 percentage points (0.09 to 0.12) with the deposited betas and by 0.12 (0.10 to 0.13) with the rebuilt ones, a change of −0.006 (−0.011 to +0.001) on rebuilding; rebuilding lowered both cohorts' values by about 0.03 percentage points (GSE73103 −0.19, −0.21 to −0.17; E-Risk −0.08, −0.08 to −0.07). With every cohort rebuilt (EPIC-Italy drift, Hannum having no raw arrays), matching on spread took the EPIC-Italy gap from −0.19 SD (−0.28 to −0.12) to −0.07 (−0.11 to −0.04) with GSE73103 as reference, from −0.21 (−0.32 to −0.14) to −0.14 (−0.21 to −0.09) with E-Risk, and from −0.21 (−0.31 to −0.13) to −0.19 (−0.28 to −0.12) with children. A lower housekeeping spread is therefore present by age 18 and nearly absent in childhood, and its size in young adults differs between the two cohorts themselves: the Swedish donors aged 18 to 30 and the British twins aged 18 differ in the same direction whichever normalisation reads them. If the lower spread is itself drift held back, matching on it removes part of the effect it measures; the two young-adult cohorts bound that share between a third and about two thirds. Children's blood differs in cell mix, which limits the comparison with them. On one common scale (the
+fractions held, it is −0.07 (−0.13 to −0.01); with the cortex arrays rebuilt from raw files, −0.07 (−0.15 to +0.01).
+
+Essential promoters start near 0 % methylation, where there is little room to drift, so a set that still starts lower than its look-alikes could drift less for that reason alone. After island × decile matching, housekeeping CpGs started 0.10 percentage points lower than their look-alikes in blood (95 % interval 0.09 to 0.12) and in cortex (0.08 to 0.12). Matched one by one on young level within island status and probe design, which leaves no level difference, the housekeeping gap (below zero = drifts less) was −0.12 SD (−0.18 to −0.07) in blood, −0.06 (−0.09 to −0.02) in cortex and −0.07 (−0.11 to −0.03) in cortex rebuilt from raw files; cutting the lowest decile into 20 or 50 level bins moved the gap by at most 0.003 SD beyond the shift that probe design alone brings (blood +0.025, +0.015 to +0.037). Among CpGs starting above 2 % and above 5 % the blood gap was −0.17 (−0.26 to −0.11) and −0.16 (−0.25 to −0.09), and the lowest decile on its own carried little of it (−0.02, −0.04 to −0.01), so the floor inside that decile does not make the gap.
+
+Matched also on the spread across young donors, the blood gap halved (−0.07, −0.12 to −0.05; cortex −0.05, −0.08 to −0.02). The halving remains when the young level and spread come from another 450k blood cohort, so that no donor enters both the matching and the drift (on the 74,886 CpGs measured in all five cohorts): with EPIC-Italy's youngest fifth (34 to 47 years) as reference, the Hannum gap was −0.16 SD (−0.24 to −0.10) matched on level and −0.10 (−0.16 to −0.06) on level and spread, and in EPIC-Italy with Hannum's youngest fifth as reference −0.17 (−0.24 to −0.10) and −0.11 (−0.15 to −0.06). Two young-adult references disagree on how much the spread removes. With the 216 healthy donors aged 18 to 30 of GSE73103 (betas normalised by their depositors with BMIQ), the Hannum gap went from −0.17 (−0.25 to −0.11) on level to −0.08 (−0.12 to −0.05) on level and spread, and the EPIC-Italy gap from −0.21 (−0.30 to −0.12) to −0.11 (−0.15 to −0.06). With E-Risk (924 twins aged 18, one per family, betas normalised by their depositors with dasen), the Hannum gap went from −0.20 (−0.30 to −0.13) to −0.14 (−0.20 to −0.09) and the EPIC-Italy gap from −0.24 (−0.33 to −0.14) to −0.17 (−0.23 to −0.10), a reduction of about a third. With children as reference (124 controls of GSE97362, 2 to 19 years) the spread removed almost nothing (Hannum −0.19, −0.29 to −0.12, on level and −0.18, −0.28 to −0.12, on level and spread; EPIC-Italy −0.23 and −0.22). After island × decile matching, housekeeping CpGs varied between donors less than their look-alikes by 0.03 percentage points in children (0.02 to 0.04), by 0.06 (0.06 to 0.07) in E-Risk, by 0.18 (0.16 to 0.20) in GSE73103 and by 0.11 to 0.16 in the adult youngest fifths. Drawn down to 100 donors each, every reference kept its value within 0.03 percentage points (95 % of draws), so these differences do not come from unequal sample sizes.
+
+Rebuilding both young-adult cohorts from their raw arrays with the one SeSAMe pipeline used elsewhere (185 GSE73103 donors aged 18 to 30 and 923 E-Risk twins passing its quality control) leaves them apart. On the same donors and the 82,285 CpGs all four versions measure, GSE73103's housekeeping spread lay below E-Risk's by 0.11 percentage points (0.09 to 0.12) with the deposited betas and by 0.12 (0.10 to 0.13) with the rebuilt ones, a change of −0.006 (−0.011 to +0.001) on rebuilding; rebuilding lowered both cohorts' values by about 0.03 percentage points (GSE73103 −0.19, −0.21 to −0.17; E-Risk −0.08, −0.08 to −0.07). With every cohort rebuilt (EPIC-Italy drift, Hannum having no raw arrays), matching on spread took the EPIC-Italy gap from −0.19 SD (−0.28 to −0.12) to −0.07 (−0.11 to −0.04) with GSE73103 as reference, from −0.21 (−0.32 to −0.14) to −0.14 (−0.21 to −0.09) with E-Risk, and from −0.21 (−0.31 to −0.13) to −0.19 (−0.28 to −0.12) with children. A lower housekeeping spread is therefore present by age 18 and nearly absent in childhood, and its size in young adults differs between the two cohorts themselves: the Swedish donors aged 18 to 30 and the British twins aged 18 differ in the same direction whichever normalisation reads them. If the lower spread is itself drift held back, matching on it removes part of the effect it measures; the two young-adult cohorts bound that share between a third and about two thirds. Children's blood differs in cell mix, which limits the comparison with them.
+
+On one common scale (the
 SD over all CpGs), the blood housekeeping gap among CpGs starting between 10 and 90 % was −0.10 SD (−0.20 to −0.04),
 and between 20 and 80 % it was 0.00 (−0.08 to +0.07). In cortex the same bands gave −0.08 (−0.14 to +0.00) and −0.06
 (−0.14 to +0.07): the estimate keeps its size, but neither interval excludes zero. The blood gap therefore does not
@@ -42,12 +50,12 @@ donors; 294 donors), −0.070 in amygdala (−0.098 to −0.047; 297) and −0.0
 
 In blood and four brain regions from the same donors (Lunnon et al. 2014; 71-80 donors per tissue), between-person
 dispersion was lower at housekeeping promoters than at matched CpGs in every tissue (blood −0.15 SD, brain regions
-−0.04 to −0.07), and blood exceeded each brain region by 0.07-0.10 SD, every interval excluding zero (Fig. 1c, d).
+−0.04 to −0.07), and the blood gap was 0.07-0.10 SD more negative than each brain region's, every interval excluding zero (Fig. 1c, d).
 A per-person version of the comparison (Methods) found the same donor's blood more shielded than each brain region
 in 86-91 % of donors. In this series tissue cannot be separated from array batch: the blood arrays sit on slides
 that hold only blood, the authors normalised each tissue separately, and blood was drawn in life (70-99 years) while
 brain was taken at death (71-105). The separate normalisation did not make the difference: with all 531 arrays
-normalised together from the deposited raw intensities, blood exceeded each brain region by 0.08-0.10 SD (frontal
+normalised together from the deposited raw intensities, the blood gap was 0.08-0.10 SD more negative than each brain region's (frontal
 cortex −0.105, 95 % interval −0.127 to −0.081, against −0.092 on the authors' values). Slide still goes with tissue,
 so the contrast stays confounded with batch.
 
@@ -184,7 +192,7 @@ of the dispersion gap and blood's state 25-27 % (12-18 % and 35-40 % with the ti
 neutrophils that make up most of whole blood; E030 (neutrophils) is the second blood reference, and with both maps
 held at once 96 % of the housekeeping gap was removed (−0.006 SD left, interval reaching zero). The gain and loss rates, the drift hotspots and
 the essentiality gradient in blood read the same with the neutrophil map in place of the mononuclear one
-(Supplementary Note 3). In cortex, the bulk state removed 25 % and sorted neuron
+(Supplementary Note 3). In cortex, the bulk state removed 25 % (44 % on the arrays processed from raw files, from −0.082 to −0.046 SD) and sorted neuron
 and glia accessibility (Rizzardi et al. 2019) together with the state 56 %. With the decile of the gene's expression in GTEx frontal cortex also held, on the
 arrays processed from raw files, the gap fell from −0.082 to −0.019 SD (−0.030 to −0.005; 77 % removed). On dispersion, the shares were 83-88 %
 in blood and 22-46 % in cortex.
@@ -291,8 +299,7 @@ and skin −0.22, against cortex −0.06, heart −0.04, kidney −0.04, hippoca
 in unsorted nuclei (housekeeping −0.053 SD, −0.062 to −0.043; 148 donors) and was −0.077 in NeuN−/SOX10− glia
 (−0.086 to −0.068; 89 donors), −0.034 in the oligodendrocyte lineage (−0.045 to −0.020; 127) and −0.021 in neurons
 (−0.032 to −0.009; 130), where it was not distinguishable from zero once chip was held (−0.008, −0.019 to +0.003). In the
-65 donors with both fractions, glia exceeded neurons by −0.055 (−0.121 to −0.007; donor bootstrap of both fractions
-together, p 0.025); the oligodendrocyte lineage did not (−0.003). A second sorted series on the 450k array (31 donors, only two under 60) gave −0.044 (−0.108 to +0.015). By whole-genome bisulfite
+65 donors with both fractions, the glial gap was more negative than the neurons' (difference −0.055, −0.121 to −0.007; donor bootstrap of both fractions together, p 0.025); the oligodendrocyte lineage's was not (difference −0.003). A second sorted series on the 450k array (31 donors, only two under 60) gave −0.044 (−0.108 to +0.015). By whole-genome bisulfite
 sequencing of NeuN+ and OLIG2+ nuclei of the same 41 prefrontal cortices (GSE107729; aged 25 to 85; diagnosis held;
 reduced to the 450k probe positions), both fractions carried a housekeeping gap (oligodendrocyte lineage −0.049,
 −0.132 to −0.020; neurons −0.076, −0.183 to −0.012; donors resampled) and they did not differ (+0.027, −0.081 to
@@ -319,12 +326,7 @@ doxorubicin, and in replicative senescence housekeeping promoters carried 39 % l
 −0.39; −0.36 to −0.46 with each donor left out in turn). In a
 separate series, fibroblasts held confluent and non-dividing were sampled monthly for six months: the two donors
 whose arrays were not ordered by time along the chip showed no drift (0.88 and 0.86 of the value under reordered
-months), and no gap exceeded 0.02 SD. The approach to senescence is not needed. Two further cultured series gave a housekeeping gap per doubling of the same sign as untreated fibroblasts and of similar size, with one exception we cannot explain, the mortal
-cells of the telomerase line, (−0.102 SD; see the section on expression): −0.134 SD (95 % interval −0.141 to −0.127) in a foreskin fibroblast line
-immortalised with telomerase (GSE268145, 21 cultures), which divides without approaching senescence (the line's
-mortal cells, 14 cultures on the same chips and an earlier batch on other chips, both gave −0.029, −0.038 to −0.020), and −0.102
-(−0.111 to −0.094) in fetal astrocytes (GSE202554, 45 cultures of two donors, 37 from one, over 15 doublings); chip intercepts left the astrocytes' gap unchanged (−0.101). Those intervals resample genes with the cultures held fixed; resampling cultures within each line
-gives −0.150 to −0.079 for the telomerase line and −0.128 to −0.052 for the astrocytes. Astrocytes immortalised with telomerase (GSE226079; 43 cultures in three
+months), and no gap exceeded 0.02 SD. The approach to senescence is not needed. Two further cultured series gave a housekeeping gap per doubling of the same sign as untreated fibroblasts (−0.102 SD; see the section on expression) and of similar size: −0.134 SD (95 % interval −0.141 to −0.127) in a foreskin fibroblast line immortalised with telomerase (GSE268145, 21 cultures), which divides without approaching senescence, and −0.102 (−0.111 to −0.094) in fetal astrocytes (GSE202554, 45 cultures of two donors, 37 from one, over 15 doublings); chip intercepts left the astrocytes' gap unchanged (−0.101). Those intervals resample genes with the cultures held fixed; resampling cultures within each line gives −0.150 to −0.079 for the telomerase line and −0.128 to −0.052 for the astrocytes. The one exception, which we cannot explain, is the mortal cells of the telomerase line: 14 cultures on the same chips and an earlier batch on other chips both gave −0.029 (−0.038 to −0.020). Astrocytes immortalised with telomerase (GSE226079; 43 cultures in three
 replicate lines, 29 to 72 doublings) gave −0.083 (−0.092 to −0.074; −0.089 to −0.080 resampling cultures), and −0.084 with chip
 intercepts; 81 % of the
 spread in doublings lies within line and chip. None of the three series has an arrested control, and each is one cell line, three replicate lines of one immortalisation, or two donors (Supplementary Note 3).
@@ -377,8 +379,7 @@ lines), which the domain-restricted fits address.
 *Renewing tissues of the same adults.* Among tissues that all renew, no ordering was resolved. Buccal swabs, dried
 blood spots and blood mononuclear cells of the same adults aged 19 to 70 (GSE280465, EPIC v2, rebuilt; tissues of
 a person spread over shared chips; saliva left out, 16 of 37 arrays failing detection) had housekeeping gaps on
-between-person dispersion of −0.04 to −0.11 SD. Mononuclear cells exceeded buccal swabs without chip in the model
-(difference +0.064, +0.012 to +0.095; 43 donors), but with chip intercepts no pair differed (+0.012, +0.042 and
+between-person dispersion of −0.04 to −0.11 SD. Without chip in the model, the gap of mononuclear cells was more negative than that of buccal swabs (buccal minus mononuclear cells +0.064, +0.012 to +0.095; 43 donors), but with chip intercepts no pair differed (+0.012, +0.042 and
 +0.039, every interval including zero; 32 to 43 donors per pair). Swabs mix epithelial cells and leukocytes in
 proportions that were not held.
 
@@ -388,6 +389,13 @@ does not order by turnover (testis and muscle in GTEx, muscle and blood in Thomp
 within chip). Each has limits (two tissues of one strain; one glial fraction of two
 separating from neurons; replicative and arrested cultures from different experiments, with donors and doublings
 not recorded; one immortalised line and two astrocyte donors), and none separates selection among dividing cells from maintenance that is coupled to replication.
+
+*Figure 6, series and intervals.* Mouse colon and hippocampus of one cohort (mice resampled);
+NeuN−/SOX10− glia and neurons sorted from the same human cortices (donors resampled together) and neurons of a
+second series with chip intercepts (donors resampled); the oligodendrocyte lineage and neurons of the same cortices
+by whole-genome bisulfite sequencing (donors resampled together); cells in culture (cultures resampled within line,
+except untreated fibroblasts, whose interval resamples genes); confluent fibroblasts kept from dividing (the two
+donors whose arrays are not ordered by time along the chip; genes resampled).
 
 ## Supplementary Note 12. The shield within one person over time
 
@@ -415,8 +423,8 @@ settled; its direction agrees with every cross-sectional cohort.
 for their age in non-brain tissues; matched non-housekeeping promoters and matched non-promoter CpGs carry the association
 more weakly, the links in neurons are inconsistent, and pace-of-ageing clocks do not show it (Figs. 7, 8).**
 
-*Every clock on every rebuilt series.* We scored every clock in the biolearn gallery that keeps at least 90 % of its
-weight measured on every rebuilt series with donor ages (60 tissue groups, 44 clocks; scored on the clock track, without the design-flag mask; clocks taken outside the tissue
+**Published clocks agree only partly on who is ageing fast.** Across 60 rebuilt tissue groups we scored 44 clocks that keep at least 90 % of their weight measured.
+They are every clock in the biolearn gallery that does so on every rebuilt series with donor ages (scored on the clock track, without the design-flag mask; clocks taken outside the tissue
 they were trained on kept as negative controls; Supplementary Fig. S23). The pan-tissue clock of Horvath tracked age in
 nearly every group (median r 0.86, up to 0.96; median error 5.2 years) and failed only in retina (r −0.07 and +0.03). Blood clocks taken into solid tissues still ranked donors by age (PhenoAge median r
 0.68, Hannum 0.80) but missed their age by a median 24 and 8 years. Once age was removed, the valid clocks of a group
@@ -430,7 +438,8 @@ Weidner and others), phenotypic and mortality (second: PhenoAge, GrimAge v1 and 
 pace of ageing (third: DunedinPACE, DunedinPoAm38), and mitotic and stochastic clocks. Their accelerations agreed
 only within generation: the first-generation clocks formed one block, GrimAge, DunedinPACE and Zhang another (Fig.
 8a). What each generation read of drift differed (Fig. 8b): first-generation accelerations went with a stronger
-shield share (r −0.23 to −0.36 for Horvath, Hannum, Lin and Weidner), the mitotic clock epiTOC1 tracked it closely
+shield share (r −0.23 to −0.36 for both versions of Horvath's clock, Hannum, Lin and Weidner, five clocks) and three more weakly (Bocklandt, Garagnani and
+Vidal-Bralo, r −0.05 to −0.13), the mitotic clock epiTOC1 tracked it closely
 (r −0.63), while GrimAge and DunedinPACE were unrelated to it (|r| ≤ 0.09). How far the clocks disagreed in a woman
 went with her look-alike drift B when accelerations were adjusted for age alone (r 0.44) or also for chip, signal
 intensity, detection and cell mix (0.28), and was unrelated to it once her mean methylation level was held as well
@@ -444,9 +453,9 @@ pre-specified PhenoAge did not (1.12, 0.81-1.59).
 mammalian-array human tissues), we scored each person's drift at look-alike promoters (B) and shield share (F)
 against everyone else in the group, with every CpG any mitotic clock reads left out of both, and correlated them,
 within each group, with each clock's acceleration (its prediction minus the group's age trend). Six mitotic clocks were
-scored: epiTOC1 (Yang et al. 2016), epiTOC2 and its successor epiTOC3 (Teschendorff 2020), which estimate cumulative
+scored: epiTOC1 (Yang et al. 2016), epiTOC2 (Teschendorff 2020) and its successor epiTOC3 (EpiMitClocks R package, https://github.com/aet21/EpiMitClocks, commit 2c236cd), which estimate cumulative
 stem-cell divisions from promoter CpGs that gain methylation; epiCMIT (Duran-Ferrer et al. 2020); RepliTali (Endicott
-et al. 2022), a replicative-age model measured only on the EPIC array; and HypoClock (Zhou, Dinh et al. 2018), the mean
+et al. 2022), a replicative-age model measured only on the EPIC array; and HypoClock (Teschendorff 2020; its CpGs from Zhou, Dinh et al. 2018), the mean
 methylation of 678 solo-WCGW CpGs in partially methylated domains, which falls with division and shares no CpG with
 the epiTOC clocks. Outside neural tissue every one went with a stronger shield: epiTOC1 in all 31 groups where it passed
 coverage (20 studies; median r −0.50, from −0.10 in normal kidney to −0.88 in prostate next to a tumour), epiTOC2 in
@@ -482,7 +491,8 @@ small-study correction; −0.055, −0.103 to −0.006, when donors were resampl
 promoters minus non-promoters +0.050 (0.026 to 0.074). EpiTOC1 and epiTOC3 gave the same pattern; HypoClock showed no
 housekeeping margin (+0.022, −0.010 to +0.055). In these cross-sectional data, a person whom an epiTOC clock calls older
 for their age deviates less from their peers across the methylome, and most of all at housekeeping promoters. Clocks were scored on the
-clock track (protocol change 4); drift on the standard rebuild.
+clock track (protocol change 4); drift on the standard rebuild. In Fig. 7 the mitotic and stochastic column pools epiTOC1, epiTOC2, epiTOC3, epiCMIT, RepliTali, HypoClock and the three
+stochastic clocks across all groups, brain included.
 
 *What clocks read in simulation.* Retrained on simulated change, clocks read directed change and are largely blind
 to a shield simulated as damped undirected noise, which suggests that the first-generation clocks' link to the shield
@@ -516,14 +526,14 @@ on the 314 genes with promoter CpGs on both arrays, the signs stay opposite: hou
 (p ≤ 3·10⁻⁵) against +0.17 in Tet3 heterozygous cortex and +0.25 in striatum (p ≤ 0.009).
 
 Because F is a ratio, a perturbation of the look-alikes moves it as much as one of the set, and two other
-perturbations act on the look-alikes instead. A DNMT3A gain-of-function mutation (W326R; Sarni et al.
+perturbations act on the look-alikes. A DNMT3A gain-of-function mutation (W326R; Sarni et al.
 2026), which retargets methylation to Polycomb-marked regions (Heyn et al. 2019), moved essential sets' look-alikes
 (F about −0.6 in bone marrow, intestine and liver; −0.54 to −0.68 re-processed from the IDATs). Children with constitutional variants in chromatin writers
 (NSD1, EZH2, KMT2D, CHD7) drifted more while keeping the shield share (Supplementary Note 3; Supplementary Fig. S21).
 In both syndrome series the arrays' bisulfite-conversion index differs between cases and controls, a sign that they
 were not processed alike; the effects do not change when the index is held (Supplementary Note 4).
 
-## Supplementary Note 15. What the shield is not
+## Supplementary Note 15. Further tests that bound what the shield is
 
 **The shield is not reset by transient reprogramming, has no clear counterpart in RNA and shows no resolved relation
 to species lifespan; the tests of selection among cells in this section are inconclusive.**
@@ -565,7 +575,7 @@ contrasts in which the shield goes with division are those of the section on cel
 about lifespan^−1.15 (weight and tissue held). But a relation of the gap itself to lifespan was not resolved off the 0 % floor (relative
 entropy +0.004 per log-unit, 95 % interval −0.036 to +0.044, p 0.84). A phylogenetic generalised least-squares fit, run on the binary-entropy and dispersion slopes, gave no lifespan relation
 either. The shield's share of drift does not grow with lifespan on relative entropy either (+0.59, p 0.29). This agrees with Crofts et al. (2026),
-who explain lifespan scaling of methylation rates by stem-cell dynamics rather than maintenance efficiency.
+whose model of blood stem cells in 11 mammals suggests that stem-cell dynamics drive the lifespan scaling of methylation rates, with no change in maintenance efficiency needed.
 
 *Restoration by reprogramming.* Transient OSKM reprogramming of fibroblasts from three donors (Gill et al. 2022;
 rebuilt from IDATs) about doubled promoter drift against cells that failed to reprogram (housekeeping look-alike drift
@@ -611,8 +621,7 @@ more added variability at housekeeping genes, the opposite of the methylation pa
 amplification noise, so this bounds a counterpart in measured expression variability without testing intrinsic
 transcriptional noise.
 
-*Muscle identity.* Skeletal muscle has little shield (GTEx −0.003). Asked whether ageing muscle instead loses its
-identity toward fat, we placed each person's muscle methylome on an axis from myofibre to isolated adipocyte (7,108 CpGs
+*Muscle identity.* Skeletal muscle has little shield (GTEx −0.003). To ask whether ageing muscle instead loses its identity toward fat, we placed each person's muscle methylome on an axis from myofibre to isolated adipocyte (7,108 CpGs
 scored with each platform's own adipocyte reference; muscle and fat of the same six bodies sit at 0.09 to 0.11 and 0.91
 to 0.94). No cohort moved toward fat with age: 78 men aged 68 to 83 (GSE154980) −0.012 per decade (−0.068 to +0.051),
 Gene SMART +0.002, GTEx −0.023 and post-mortem muscle −0.022; only 13 obese donors whose age is fixed by chip showed a
@@ -631,7 +640,7 @@ change was too small to give a share.
 **In one prospective cohort, drift at look-alike promoters in blood was not robustly associated with breast cancer
 diagnosed years later: an apparent association came largely from arrays whose raw signal had failed, and what remains
 depends on preprocessing.**
-EPIC-Italy (GSE51032; Durso et al. 2017) holds blood drawn at enrolment from 845 people. In the raw files, 127 arrays
+EPIC-Italy (GSE51032; Durso et al. 2017) holds prospectively collected blood from 845 people. In the raw files, 127 arrays
 read at about a tenth of the series' median signal yet passed the usual detection check; all 127 belong to the breast
 part of the study (61 women later diagnosed with breast cancer, 64 without cancer, on 15-16 chips), so breast cases
 carry a failed array twice as often as controls (Methods, "Analysis practices"; Supplementary Note 4).
@@ -650,7 +659,7 @@ colorectal signal (0.92). An association of drift with later breast cancer is th
 once failed arrays are removed; the small residual estimate on the processed data is not robust to how the arrays are
 processed.
 
-In childhood-cancer survivors (SJLIFE, 277 deaths among 4,518), B added nothing to DunedinPACE for death (1.01; Supplementary Fig. S20), so in this cohort it adds nothing to DunedinPACE for death. Genome-wide hypomethylation before breast cancer reported in EPIC-Italy (van
+In another cohort, of childhood-cancer survivors (SJLIFE, 277 deaths among 4,518), B added nothing to DunedinPACE for death (1.01; Supplementary Fig. S20). Genome-wide hypomethylation before breast cancer reported in EPIC-Italy (van
 Veldhoven et al. 2015) did not replicate in NOWAC; B survives adjustment for mean methylation, but a cohort-specific
 finding remains possible until a second prospective cohort is tested. A second series, not prospective (GSE283951; 32 cases
 and 53 controls on the EPIC array, rebuilt from raw files, scores centred within chip; blood not shown to precede

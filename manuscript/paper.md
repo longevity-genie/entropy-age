@@ -5,42 +5,42 @@ Anton Kulaga, …
 
 ## Abstract
 
-DNA methylation drifts with age, and epigenetic clocks read that drift. Whether drift strikes every CpG alike has
-been suspected but never measured with a fair comparison: promoters of essential genes sit at unmethylated CpG islands, which
-move differently from other sites whatever genes they serve. We matched each promoter CpG of essential and
+**Background:** DNA methylation drifts with age, and epigenetic clocks read that drift. That drift spares some CpGs has
+been suspected, but earlier comparisons did not separate a gene set from the island status and starting level of its CpGs: promoters of essential genes sit at unmethylated CpG islands, which
+move differently from other sites whatever genes they serve.
+
+**Methods:** We matched each promoter CpG of essential and
 housekeeping genes with CpGs of the same island status and starting level, and measured drift as the distance of
-methylation from its young state. In most human tissues, in most mouse organs and in 88 % of species-tissue groups of
-65 mammals, essential promoters drift less than their matches: they are shielded. No control we built (placebo gene
-sets, cell composition, probe design, raw-data reprocessing) produces the shield. It follows how strongly a promoter
-is used, and in culture it accrues with cell division. Six clocks that count cell divisions, among them one built on CpGs in partially methylated domains that shares none
-with the epiTOC clocks, call people whose housekeeping promoters drift less than their look-alikes older for their age
-in nearly every non-brain tissue where they could be scored. The association extends to matched promoters outside the
-housekeeping set and to matched CpGs outside promoters, and it is strongest at housekeeping promoters (epiTOC2: median
-partial r −0.49 at housekeeping promoters, −0.34 at other promoters and −0.42 at non-promoter CpGs, at a given background
-deviation), so these clocks track how far a person's methylome as a whole deviates from their peers, with a modest
-additional share at the shield. In sorted neurons, which do not
-divide, the two available series disagree, and pace-of-ageing clocks such as DunedinPACE show no link.
+methylation from its young state.
+
+**Results:** In most human tissues, in most mouse organs and in 88 % of species-tissue groups of
+65 mammals, essential promoters drift less than these matched CpGs: they are shielded. Random placebo gene
+sets show no shield, and holding cell composition, masking unreliable probes or reprocessing the raw data does not remove it. It follows how strongly a promoter
+is used, and in culture it accrues with cell division. Six clocks that count cell divisions call people whose housekeeping promoters (those of broadly expressed genes) drift less than their matched CpGs older for their age, in nearly every non-brain tissue where they could be scored. One of them, HypoClock, shares no CpG with three of the others, the epiTOC clocks, so the association holds for clocks built on different CpGs. The association extends to matched promoters outside the housekeeping set and to matched CpGs outside promoters, so a person these clocks call older deviates less from their peers across the methylome as a whole, with a modest additional share at housekeeping promoters. In sorted neurons, which do not
+divide, the two available series disagree on whether these clocks track the shield. Pace-of-ageing clocks such as DunedinPACE show at most a weak link to it.
+
+**Keywords:** DNA methylation; Epigenetic drift; Ageing; Epigenetic clocks; Mitotic clocks; Essential genes; Housekeeping genes; CpG islands; Cell division
 
 ![Graphical abstract](../docs/figures/forest_series.png)
 
-**Graphical abstract.** The shield in 42 independent series: housekeeping promoters minus matched CpGs, in SD of the
+**Graphical abstract.** The shield in 42 independent series: housekeeping promoters minus matched CpGs, in standard deviations of the
 drift rate; below zero, the promoters drift less (Box 1 shows how the measure is built).
 
-## Introduction
+## Background
 
 DNA methylation changes with age across mammalian tissues (Lu et al. 2023), and clocks built from a few hundred CpGs predict
 chronological age closely (Horvath 2013; Hannum et al. 2013). Later clocks were trained on phenotypic age
 (Levine et al. 2018) or on the pace of ageing (Belsky et al. 2022), and clocks built on the same arrays
-need not agree about who is ageing fast. What they read is drift, and Meyer and Schumacher (2024) showed that random
+need not agree about who is ageing fast. What they read may be largely drift: Meyer and Schumacher (2024) showed in simulations that random
 maintenance errors at sites bounded between 0 and 100 % methylation are enough to produce an age predictor. Their
 basic model gives every CpG the same maintenance efficiency, although they also fitted site-specific rates estimated from data. Whether drift is the same at every CpG is an old question.
-Teschendorff, West and Beck (2013) suggested that genes doing core housekeeping functions are more protected from drift.
-West, Widschwendter and Teschendorff (2013) showed that age-associated drift falls preferentially on genes of low connectivity in the protein interaction network, sparing highly connected ones.
+Teschendorff, West and Beck (2013) suggested that genes doing core housekeeping functions are more protected from drift. Rud et al. (2021) found that essential genes keep their methylation better than other genes between replicate cell lines and between colon crypts of one person, and attributed this to selection among cells.
+West, Widschwendter and Teschendorff (2013) showed that age-associated drift falls preferentially on genes of low connectivity in the protein interaction network.
 Day et al. (2013) linked age-related methylation change to tissue expression and chromatin, and age-related gain and variability of methylation
 at Polycomb targets are well established (Teschendorff et al. 2010; Rakyan et al. 2010; Slieker et al. 2016).
 
-The idea that essential genes are protected is therefore not new; it has lacked a quantitative
-measurement that separates a gene set's own behaviour from the properties that travel with it. Essential promoters
+Earlier work therefore proposed that essential genes are protected, without a quantitative measurement that
+separates a gene set's own behaviour from the properties that travel with it. Essential promoters
 are mostly unmethylated CpG islands: in our 27k reference set, 93 % of core-essential CpGs sit in islands near 0 %,
 against 33 % of non-essential CpGs. A site near 0 % cannot drift down and moves differently from a site at 50 %,
 whatever gene it belongs to. A comparison that does not match on island status and starting level measures mostly
@@ -50,7 +50,7 @@ Two broad explanations of a real shield make different predictions. Selection am
 corrupt an essential promoter; it needs cell turnover and should accumulate with divisions. Chromatin maintenance
 would hold active promoters unmethylated in every cell, divide or not; it should follow the tissue's own chromatin
 and act on a fixed share of the errors. A third possibility concerns removal: Krepelova et
-al. (2025) showed that age-related drift in the mouse intestine is driven by impaired TET activity, arises
+al. (2025) showed that an age-related gain of methylation at hundreds of promoters in the mouse intestine is driven by impaired TET activity, arises
 cell-intrinsically in stem cells and spreads through crypt clonality. That finding points to the removal side of methylation turnover.
 
 Here we measure how far each CpG drifts with age and ask whether CpGs in essential promoters drift less than
@@ -59,36 +59,34 @@ methylation level has moved from its level in young people, counting a move up o
 away from 0 % or 100 % more, because chance variation is smallest there. Its slope on age is the drift rate of that
 CpG. For a gene set we compare these drift rates with those of matched CpGs, the CpGs outside the set that have the
 same CpG-island status and the same young level, so that a set made of unmethylated islands is compared with other
-unmethylated islands. The difference, in standard deviations of the drift rate over all CpGs, is the gap; a gap below
+unmethylated islands. The difference, in standard deviations (SD) of the drift rate over all CpGs, is the gap; a gap below
 zero means the set drifts less than comparable CpGs, and throughout the paper "shield" means a negative gap (Box 1
-lists the measures and how to read them). Binary entropy, the usual measure, instead counts how close a level is to
+lists the measures and how to read them). Binary entropy, the usual measure, counts how close a level is to
 50 %, so a loss of methylation at a low-methylated site reads as a gain in order; because essential promoters lose
 methylation faster than matched CpGs, it roughly doubles the gap, and all sizes reported here are on relative
 entropy.
 
 We measure the gap across human and mouse tissues, cultured cells, read-level bisulfite data and 65 mammal
 species, and test it against placebo gene sets, cell composition, probe design and preprocessing. We then ask how the
-shield is produced, whether it is visible within one person over time, what it is not, whether drift outside it
-carries health information, and which clocks read it. The shield turns out to follow promoter activity, to accrue
-with division where batch cannot make the contrast, and to be read most strongly by a clock of cell division (Figs. 7, 8).
+shield is produced, whether it is visible within one person over time, which clocks read it, which further tests
+bound it, and whether drift at the unshielded matched CpGs carries health information. The shield follows promoter activity, accrues
+with division where the compared cells share array chips or sequencing flowcells, and is read most strongly by clocks of cell division.
 
 ## Results
 
 **Box 1. How to read the drift measures.** At each CpG, a tissue sample gives a methylation level between 0 % (no cell
 methylated) and 100 % (every cell methylated). With age the level moves, and people come to differ from each other.
-We summarise this per CpG as an age slope of one of four measures, then ask whether the CpGs of a gene set change
+We summarise this per CpG as an age slope of one of four measures (table), then ask whether the CpGs of a gene set change
 less than comparable CpGs (the gap).
 
 | Measure | What it counts | Higher slope means | Use it for |
 |---|---|---|---|
 | Relative entropy (headline) | How far a sample has moved from the young level at that CpG, up or down alike; a move away from 0 % or 100 % counts more, as chance variation is smallest there | The CpG leaves its young state faster | All main comparisons, across tissues and species |
-| Binary entropy | How close the level is to 50 % (most mixed) | The level moves toward 50 % | Comparison with earlier work only: a CpG falling from 2 % to 0 % reads as more ordered, which overstated our gaps |
+| Binary entropy | How close the level is to 50 % (most mixed) | The level moves toward 50 % | Comparison with earlier work only: a CpG falling from 2 % to 0 % reads as more ordered, which overstates the gaps |
 | Dispersion | How much people differ from each other at that CpG | People diverge faster | Random, person-to-person drift |
 | Absolute mean change | How much the average level shifts | The shared shift is faster | Directed change, the kind that clocks read |
 
-The gap is the gene set's slope minus that of matched CpGs (same CpG-island status and young level), in standard
-deviations of the slope over all CpGs. In every figure, a gap below zero means the gene set drifts less than
-comparable CpGs (protected), above zero more. A gap of −0.1 SD is a modest shift of the whole distribution,
+The gap is the mean age slope of a gene set's CpGs on one measure minus that of matched CpGs. Matched CpGs share the set's CpG-island status and young level, the mean level of the youngest fifth of donors. The gap is expressed in standard deviations of the slope over all CpGs. In every figure, a gap below zero means the gene set drifts less than comparable CpGs (protected; we call this the shield), above zero more. A gap of −0.1 SD is a modest shift of the whole distribution,
 detectable because thousands of CpGs are averaged. Gaps from relative entropy and dispersion read as
 "drifts less"; on binary entropy a negative gap can also come from CpGs pinned at 0 %, which is why we test CpGs
 starting between 10 and 90 % separately ("off the floor").
@@ -99,102 +97,100 @@ starting between 10 and 90 % separately ("off the floor").
 people of three ages; the dashed line is its young level. (b) Relative entropy of each sample's level from the young
 level, against age; the slope is the CpG's drift rate, smaller for a CpG in an essential promoter (blue) than for a
 matched CpG (orange). (c) Drift rates of all CpGs of a gene set and of matched CpGs, in SD over all CpGs; the gap is
-the difference of their means, here drawn larger than the real gaps (−0.06 to −0.26 SD) for clarity. Below zero, the
-set drifts less than comparable CpGs.
+the difference of their means, here drawn larger than the real gaps (−0.06 to −0.26 SD) for clarity.
 
 ### Essential promoters drift less than matched CpGs in human blood and cortex
 
-We compared every promoter CpG of three gene sets (core-essential genes from CRISPR screens, broadly expressed
-housekeeping genes, and non-essential genes) with CpGs of the same island status and young-adult methylation decile
-(matched CpGs, or look-alikes). The drift rate of a CpG is the age slope of its relative entropy from the young state,
-and the gap is a set's drift rate minus that of its matched CpGs, in SD over all CpGs (Box 1; Methods).
+We compared every promoter CpG of three gene sets with matched CpGs, or look-alikes, of the same island status and
+young level (Box 1; Methods). The sets are core-essential genes, which CRISPR screens find needed in nearly
+every cell line, broadly expressed housekeeping genes, and non-essential genes, the screens' reference set of
+dispensable genes.
 
 **In blood and cortex, essential and housekeeping promoters drift less with age than matched CpGs.** In 656 blood
-donors aged 19-101 (Hannum et al. 2013), housekeeping promoter CpGs drifted 0.15 SD less than matched CpGs (95 %
-interval −0.23 to −0.09) and core-essential CpGs 0.09 SD less, while non-essential CpGs drifted 0.13 SD more. In
-prefrontal cortex of 213 adult controls (Jaffe et al. 2016), the housekeeping and core-essential gaps were −0.06 and
-−0.07 SD (Fig. 1a). The housekeeping gap was larger in blood than in cortex by 0.09 SD; the two studies differ in
-pipeline and age range, so this difference is descriptive (Fig. 1b; Supplementary Note 5).
+donors (Hannum et al. 2013), housekeeping promoter CpGs drifted 0.15 SD less than matched CpGs on relative entropy;
+core-essential CpGs also drifted less and non-essential CpGs more, and the other drift measures gave the same signs.
+In prefrontal cortex of adult controls (Jaffe et al. 2016) the housekeeping gap was smaller (−0.06 SD; Fig. 1a).
 
-**The gap does not come from the 0 % floor or from a residual difference in starting level.** Matched one by one on
-young level, which leaves no level difference, the blood housekeeping gap was −0.12 SD (−0.18 to −0.07) and the cortex
-gap −0.06; among blood CpGs starting above 5 % it was −0.16. The other drift measures gave the same signs (Fig. 1a).
-In blood the gap does not extend to CpGs of intermediate methylation: among CpGs starting between 10 and 90 %
-it was −0.10 SD (−0.20 to −0.04), and between 20 and 80 % it was 0.00 (Supplementary Note 5).
+**The gap was more negative in blood than in cortex, a difference that stays descriptive.** The two studies differ
+in pipeline and age range (Fig. 1b; Supplementary Note 5). Dispersion showed the same difference between blood and
+four brain regions of the same donors (Lunnon et al. 2014; Fig. 1c, d), but there tissue goes with array slide (chip), so
+the contrast stays confounded with batch.
 
-**Part of the gap is already present in young adults as a lower spread between people.** Matched also on the spread
-across young donors, the Hannum gap shrank from −0.17 to −0.08 SD with one young-adult reference (GSE73103) and from
-−0.20 to −0.14 with another (E-Risk). The lower housekeeping spread is present by age 18 and nearly absent in
-childhood. If it is itself drift held back, matching on it removes part of the effect it measures, and the two
-young-adult cohorts bound that share between a third and about two thirds (Supplementary Note 5).
+**The gap does not come from the floor at zero methylation or from a residual difference in starting level.**
+Matched one by one on young level, which leaves no level difference, the blood housekeeping gap was −0.12 SD; among
+blood CpGs starting between 10 and 90 %, off the floor, it was −0.10 SD, with an interval excluding zero. Among those
+starting between 20 and 80 % it was absent, so in blood the gap does not extend to CpGs of intermediate methylation
+(Supplementary Note 5). In cortex the gap off the floor kept its size but was not resolved.
 
-**The cortex gap replicates in further brain series.** In three brain regions of about 300 donors (GSE349373), with
-chip intercepts, the housekeeping gap was −0.081 SD in prefrontal cortex, −0.070 in amygdala and −0.069 in
-hippocampus, each donor interval excluding zero; two smaller cortex series gave small gaps of the same sign. In blood
-and four brain regions of the same donors (Lunnon et al. 2014), dispersion was lower at housekeeping promoters in
-every tissue, and blood exceeded each brain region by 0.07-0.10 SD (Fig. 1c, d); in that series tissue goes with
-array slide, so the contrast stays confounded with batch (Supplementary Note 5).
+**Part of the gap is already present in young adults as a lower spread between people.** Matching also on that
+spread removed between a third and about two thirds of the blood gap, depending on the young-adult reference cohort
+(GSE73103 or the E-Risk twins; Supplementary Note 5). If the lower spread is itself drift held back, this matching
+removes part of the effect the gap measures.
+
+**The cortex gap replicates in further brain series.** In three brain regions of about 300 donors (GSE349373), the
+housekeeping gap was −0.081 SD in prefrontal cortex and of similar size in amygdala and hippocampus. Each interval
+over resampled donors excluded zero, and two smaller cortex series gave small gaps of the same sign (Supplementary
+Note 5).
 
 ![Figure 1](../docs/figures/tissue_contrast.png)
 
 **Figure 1. Essential and housekeeping promoters drift less than matched CpGs in human blood and cortex.** (a) Set
-minus matched CpGs (same island status and young-level decile), in SD of four drift measures (binary entropy,
+minus matched CpGs, in SD of four drift measures (binary entropy,
 dispersion, |mean change| and relative entropy, each as an age slope), Hannum blood (656 donors) and Jaffe cortex
 (213 adult controls); 95 % donor-bootstrap intervals. (b) Blood minus cortex for each set and measure; grey marks a
 difference whose interval includes zero. (c) Same donors (Lunnon): between-person dispersion gap in blood and four
 brain regions. (d) Blood minus each brain region. Sizes in the text are the relative-entropy rows; binary entropy
-overstates the gap. Gap as in Box 1: below zero, the set drifts less than comparable CpGs.
+overstates the gap. Below zero, the set drifts less (Box 1).
 
 ### The gap is not made by the matching, the cell mix, the array or its preprocessing
 
-**Placebo gene sets do not produce a shield.** We passed 200 random gene sets of the same sizes, drawn from genes
-outside all three sets, through the same matching. Their means sat at +0.01 to +0.05 SD, and none of the 200 draws
-reached any essential set's gap, in blood or cortex, on any of four measures (Fig. 2).
+**Placebo gene sets do not produce a shield.** Of 200 random gene sets of the same sizes passed through the same
+matching, none reached any essential set's gap, in blood or cortex, on any of four measures; their means sat slightly
+above zero (Fig. 2).
 
 **Cell composition does not make the gap.** Holding 11 of 12 reference-based blood-cell fractions left the blood
-housekeeping gap unchanged (−0.152 → −0.152 SD). The gap was present inside sorted CD14+ monocytes of 1,202 people
-(−0.10 SD) and small in CD4+ T cells (−0.015 SD), so its size varies between cell types (Supplementary Note 6).
+housekeeping gap unchanged at −0.152 SD. Within single sorted cell types the gap was present in monocytes and small
+in CD4+ T cells, so its size varies between cell types (Supplementary Note 6).
 
-**Probe design and preprocessing do not make it either.** Masking unreliable probes moved no essential-set gap by more
-than 0.012 SD. Rebuilding Jaffe's cortex series from its raw arrays strengthened the housekeeping gap (−0.064 deposited
-against −0.081 rebuilt), so a gap's size carries a few hundredths of an SD of preprocessing uncertainty. In
-whole-genome bisulfite reads, discordant reads accumulated more slowly with age at housekeeping promoters than at
-look-alikes (white blood cells −0.059 SD), so the shield is not an averaging artefact of arrays. Our claims rest on
-intervals that resample donors, animals or cultures and on the placebo sets; the set-label p-values in the result
-tables do not test an association with age (Supplementary Note 6).
+**Probe design and preprocessing do not make it either.** Masking unreliable probes (the probe mask of Zhou et al. 2017) moved no essential-set gap by
+more than 0.012 SD, and rebuilding Jaffe's cortex series from its raw arrays strengthened the housekeeping gap, so a
+gap's size carries a few hundredths of an SD of preprocessing uncertainty (Supplementary Note 6;
+Methods, Uncertainty).
+
+**The shield is also seen within single DNA molecules.** In whole-genome bisulfite reads, each from one DNA
+molecule, discordant reads (some CpGs methylated, some not) accumulated more slowly with age at housekeeping promoters
+than at look-alikes (white blood cells −0.059 SD), with no averaging over cells (Supplementary Note 6).
 
 ![Figure 2](../docs/figures/placebo_sets.png)
 
 **Figure 2. Placebo gene sets do not produce a shield.** For each gene set, 200 random gene sets of the same size,
 drawn from genes outside all three sets, were passed through the same
-island × young-level matching in (a) Hannum blood and (b) Jaffe cortex. Grey: mean and central 95 % of the 200 placebo gaps; blue: the real set's gap, for core-essential, housekeeping and non-essential genes on four drift measures. Gap as in Box 1: below zero, the set drifts less than comparable CpGs.
+island × young-level matching in (a) Hannum blood and (b) Jaffe cortex. Grey: mean and central 95 % of the 200 placebo gaps, whose means lie at +0.01 to +0.05 SD; blue: the real set's gap, for core-essential, housekeeping and non-essential genes on four drift measures. Below zero, the set drifts less (Box 1).
 
 ### The shield across tissues, platforms and species
 
-**The shield is present in most tissues and species tested.** Across 56 independent cohort-tissue series on one
-measure (37 human, 19 mouse), the housekeeping gap was negative in 45; 27 intervals over donors or animals lie below
-zero and none above it (Supplementary Fig. S22).
+**The shield is present in most tissues and species tested.** On relative entropy the housekeeping gap was negative in
+45 of 56 cohort-tissue series of human and mouse, and its interval over donors or animals lay below zero in 27 and
+above zero in none (Supplementary Fig. S22).
 
-**Among human tissues, the gap varies in size and does not follow turnover.** In nine GTEx tissues it ranged from
-−0.18 SD in colon and −0.13 in whole blood to about 0 in skeletal muscle and testis, the tissue that renews fastest.
-Tissues rebuilt from raw arrays agreed: normal colon of 206 people carried the gap (−0.17, −0.27 to −0.09), while
-three breast cohorts carried little of it (−0.05 to +0.00), and retina and neuronal nuclei showed none
+**Among human tissues, the gap varies in size and does not follow turnover.** In nine tissues of the Genotype-Tissue Expression (GTEx) project it ranged from
+−0.18 SD in colon to about 0 in skeletal muscle and in testis, which renews fastest. Tissues rebuilt from raw arrays
+agreed: normal colon carried the gap, three breast cohorts little of it, and retina and neuronal nuclei none
 (Supplementary Note 7).
 
-**The shield is weaker in diseased lung.** Disease-free lungs carried a strong gap (−0.26 SD, −0.45 to −0.13). Tissue
-next to lung tumours (−0.07 to −0.11) and lungs with idiopathic pulmonary fibrosis (−0.08, −0.22 to +0.05) carried a
-weaker one. Smoking does not account for the difference: within disease-free lungs the gap was −0.26 in never-smokers
-and −0.19 in ever-smokers (Supplementary Note 7).
-
-**Mouse tissues carry the shield on several platforms.** By reduced-representation bisulfite sequencing (RRBS), six
-tissues gave −0.08 to −0.24 SD (Thompson et al. 2018) and whole blood −0.30 (Petkovich et al. 2017), and BXD liver on
-the mammalian array gave −0.30. In 11 tissues of the same mice (Huang et al. 2025), renewing tissues appeared more
-shielded than post-mitotic ones, but the ordering vanished once array chip was held (+0.02, −0.06 to +0.19)
+**The shield is weaker in diseased lung.** Disease-free lungs carried a strong gap (−0.26 SD), and tissue next to
+lung tumours and lungs with idiopathic pulmonary fibrosis carried a weaker one. Smoking does not account for the
+difference: among disease-free lungs, never-smokers and ever-smokers both carried a stronger gap than diseased lungs
 (Supplementary Note 7).
 
-**Across 65 mammals the shield is the rule.** In 139 species-tissue groups of the Mammalian Methylation Consortium,
-the housekeeping gap was negative in 88 % (mean −0.12 SD), and in 73 % among CpGs whose young level lies between 10
-and 90 % (Fig. 3).
+**Mouse tissues carry the shield on several platforms.** Six tissues and whole blood measured by
+reduced-representation bisulfite sequencing (Thompson et al. 2018; Petkovich et al. 2017) and liver of BXD recombinant inbred mice
+on the mammalian array all carried the gap, from −0.08 to −0.30 SD. In 11 tissues of the
+same mice (Huang et al. 2025), renewing tissues appeared more shielded than post-mitotic ones, but the ordering
+vanished once array chip was held (Supplementary Note 7).
+
+**Across 65 mammals the shield is the rule.** In the species-tissue groups of the Mammalian Methylation Consortium,
+the housekeeping gap was negative in 88 %, and in 73 % off the floor (Fig. 3).
 
 ![Figure 3](../docs/figures/species_shield.png)
 
@@ -203,25 +199,22 @@ within each tissue, tissues with at least four species shown separately and the 
 medians, labels give the number of species and the share below zero (Mammalian Methylation Consortium array). (b)
 All 139 species-tissue groups: 88 % lie below zero. (c) Change of the gap per natural-log unit of maximum lifespan,
 weight and tissue held (95 % interval); the housekeeping coefficient (+0.031, or +0.071 per tenfold lifespan; p 0.04)
-vanishes off the 0 % floor (+0.004, p 0.83; Supplementary Fig. S7). Gap as in Box 1: below zero, the set drifts less than comparable CpGs.
+vanishes off the 0 % floor (+0.004, p 0.83; Supplementary Note 15). Below zero, the set drifts less (Box 1).
 
 ### Chromatin accounts for most of the shield in blood and less in cortex
 
-**Active chromatin accounts for most of the gap in blood and for 25 to 44 % in cortex.** In blood, 80-85 % of
-essential and housekeeping CpGs sit in active TSS states, against 38 % of background CpGs. Adding the tissue's own
-reference chromatin state (Roadmap chromHMM) to the matching removed 83-91 % of the blood housekeeping gap and 25 % of
-the cortex gap. In cortex, sorted neuron and glia accessibility together with the state removed 56 %, and with the
-gene's expression decile also held the gap fell to −0.019 SD (77 % removed) (Fig. 4; Supplementary Note 8). This
-matching may be partly circular, because active chromatin and an unmethylated promoter can both be outcomes of the
-same protection.
+**Active chromatin accounts for most of the gap in blood and for less of it in cortex.** Adding the tissue's own
+reference chromatin state (Roadmap chromHMM) to the matching removed 83-91 % of the blood housekeeping gap and 25 %
+of the cortex gap (Fig. 4; Supplementary Note 8). In cortex, the state together with sorted neuron and glia
+accessibility and the gene's expression decile removed 77 %. This matching may be partly circular, because active
+chromatin and an unmethylated promoter can both be outcomes of the same protection.
 
-**Essentiality itself adds little once chromatin and expression are held.** Regressing drift on a gene's DepMap
-essentiality left no remainder in blood (−0.007 SD per unit) and a small one in cortex (+0.022) (Supplementary
+**Essentiality itself adds little once chromatin and expression are held.** Regressing drift on a gene's DepMap essentiality left no remainder in blood (−0.007 SD per unit of CRISPR gene effect) and a small one in cortex (+0.022) (Supplementary
 Fig. S15).
 
 **Drift concentrates where the shield is absent.** Among the 5 % of CpGs whose between-person spread rises fastest
-with age, Polycomb-repressed CpGs in blood carried 2.1 times their expected share and housekeeping promoters 0.42×; in
-cortex every class lay between 0.71× and 1.32× (Supplementary Fig. S2).
+with age, Polycomb-repressed CpGs in blood carried 2.1 times their expected share and housekeeping promoters 0.42
+times; cortex was closer to even (Supplementary Note 8; Supplementary Fig. S2).
 
 ![Figure 4](../docs/figures/chromatin_match.png)
 
@@ -231,25 +224,22 @@ other tissue's state, blood's second map (neutrophils, E030) and, in cortex, sor
 (a) State composition of set and background promoter CpGs in blood (E062). (b) Hannum blood and Jaffe cortex,
 relative-entropy slope. (c) Lunnon's tissues of the same donors, between-person dispersion (no age slope).
 (d) Share of the housekeeping relative-entropy gap removed by the own state, sorted accessibility and both. 95 %
-intervals resample the set's genes; all shares are listed in Supplementary Table S2. Gap as in Box 1: below zero, the set drifts less than comparable CpGs.
+intervals resample the set's genes; all shares in Supplementary Note 8. Below zero, the set drifts less (Box 1).
 
 ### The shield follows promoter expression measured in the same samples
 
 **Where expression and methylation come from the same samples, the gene's own expression accounts for most of the
-housekeeping gap.** Adding the decile of each gene's expression to the matching removed 82 % of the gap in sorted
-monocytes of 1,202 people (−0.099 → −0.017 SD), 72 % in fibroblasts grown for up to 79 population doublings (−0.102 →
-−0.028) and 71 % in epidermis on both array types (−0.106 and −0.105 → −0.031). It removed all of the core-essential
-gap in each (Fig. 5a; Supplementary Note 9).
+housekeeping gap.** Adding the decile of each gene's expression to the matching removed 71 to 82 % of the gap in
+sorted monocytes, cultured fibroblasts and epidermis (Fig. 5a), and all of the core-essential gap in each
+(Supplementary Note 9).
 
-**Genes outside every gene set are shielded in step with their expression.** Among the 11,678 such genes in
-monocytes, drift relative to matched CpGs fell from +0.07 SD in the lowest expression decile to −0.20 in the highest,
-and drift fell with expression in fibroblasts and epidermis as well (Fig. 5b). In these cells the shield follows how
-strongly a promoter is used, whether or not the gene is essential. CD4+ T cells, which have almost no gap, show no
-such gradient.
-
-**The pattern repeats between single cells.** In muscle stem cells of three young and three old mice, age added less
-cell-to-cell variation at housekeeping promoters than at matched ones (−0.056 SD), about half of it accounted for by
-the gene's expression in those cells. With three mice per age this is a first indication (Supplementary Note 9).
+**Genes outside every gene set are shielded in step with their expression.** Among such genes in monocytes, drift
+relative to matched CpGs fell from +0.07 SD in the lowest expression decile to −0.20 in the highest, and drift fell
+with expression in fibroblasts and epidermis as well (Fig. 5b). In these cells the shield follows how strongly a
+promoter is used, whether or not the gene is essential. CD4+ T cells, which have almost no gap, show no such
+gradient. The pattern repeats between single cells: in muscle stem cells of three young and three old mice, age added
+less cell-to-cell variation at housekeeping promoters, partly in step with the gene's expression in those cells. With
+three mice per age this is a first indication (Supplementary Note 9).
 
 ![Figure 5](../docs/figures/expression_shield.png)
 
@@ -258,109 +248,97 @@ matched CpGs (SD of the relative-entropy slope; 95 % intervals from resampling t
 on island status and starting level (grey) and with the decile of the gene's own expression in the same samples
 added (orange); the share of the gap removed is printed. Slopes are on age in monocytes and epidermis and on
 population doublings in fibroblasts. (b) Genes outside every gene set: drift of their promoter CpGs relative to
-matched CpGs, by decile of the gene's expression in the same samples (mean and 95 % interval). Gap as in Box 1: below zero, the set drifts less than comparable CpGs.
+matched CpGs, by decile of the gene's expression in the same samples (mean and 95 % interval). Below zero, the set drifts less (Box 1).
 
 ### Essential promoters lose methylation faster and rest lower
 
 **Essential island promoters lose methylation faster than look-alikes and so rest at a lower level.** In a two-state
-model of gain and loss (Methods), pooled per gene set in blood, the housekeeping loss rate was +0.0018 per decade
-higher than that of look-alikes (+0.0009 to +0.0026) and the gain rate 0.0012 lower; in cortex the loss rate was
-+0.0042 higher. The faster loss persisted among promoters in the active-TSS state, while the lower resting level was
-largely chromatin: adding the state to the matching shrank it by about four fifths in blood (Supplementary Note 10;
-Supplementary Fig. S24).
+model of gain and loss pooled per gene set (Methods), the housekeeping loss rate, the share of methylated copies that
+lose methylation per decade, exceeded that of look-alikes by 0.0018 in blood and by 0.0042 in cortex. Near zero methylation, faster
+loss holds a promoter near its young level, so it goes with less drift. The faster loss
+persisted among promoters in the active transcription-start-site state. The lower resting level was largely
+explained by chromatin: adding the state to the matching shrank it by about four fifths in blood (Supplementary Note
+10; Supplementary Fig. S24).
 
 ### The shield goes with cell division
 
 **Where batch cannot make the contrast, the shield is larger in dividing cells.** In one mouse cohort whose colon and
-hippocampus ran on the same flowcells, the housekeeping gap was −0.19 SD in colon and −0.08 in hippocampus (difference
-−0.11, −0.22 to −0.09), and off the 0 % floor only colon kept it (−0.30 against +0.00) (Fig. 6). In nuclei sorted
-from human cortex, NeuN−/SOX10− glia exceeded neurons of the same 65 donors by −0.055 (−0.121 to −0.007). The
-oligodendrocyte lineage did not differ from neurons on arrays or by whole-genome sequencing, so the glial excess rests
-on one fraction of one series (Supplementary Note 11).
+hippocampus ran on the same flowcells, the housekeeping gap was −0.19 SD in colon and −0.08 in hippocampus, and off
+the floor only colon kept it (Fig. 6). In nuclei sorted from human cortex, the gap of NeuN−/SOX10− glia (nuclei
+neither neuronal nor of the oligodendrocyte lineage) minus that of neurons of the same 65 donors was −0.055 (Supplementary
+Note 11): the glia drifted less. The other glial fraction of the same donors, the oligodendrocyte lineage, did not differ from neurons on arrays or by whole-genome
+sequencing, so the glial excess rests on one fraction of one series.
 
-**Neurons carry at most a small gap.** In sorted neuronal nuclei it was −0.021 SD in one series and −0.030 with chip
-intercepts in a second (GSE112179), and in both it cannot be told from zero once chip is held and donors are
-resampled (Supplementary Note 11).
+**Neurons carry at most a small negative gap**, which in both sorted series cannot be told from zero once chip is
+held and donors are resampled (Supplementary Note 11).
 
-**In culture the shield accrues with division, and without division there is no drift to shield.** In fibroblasts
+**In culture the shield accrues with division, and cultures kept from dividing do not drift.** In fibroblasts
 driven to replicative senescence on shared chips, essential and housekeeping promoters carried less than half the
-squared drift of matched CpGs (share −0.58, −0.60 to −0.55), and a second series of fibroblasts and stromal cells
-repeated this (−0.39). Fibroblasts held confluent for six months showed no drift, and no gap exceeded 0.02 SD. A
-fibroblast line immortalised with telomerase, which divides without approaching senescence, carried a housekeeping
-gap of −0.134 SD per doubling, and passaged fetal astrocytes −0.102. The mortal cells of the telomerase line gave
-only −0.029, which we cannot explain (Fig. 6; Supplementary Note 11).
+squared drift of matched CpGs (share −0.58, the set's shortfall as a fraction of the matched CpGs' squared drift; Fig. 6; Methods). A second series of fibroblasts and stromal cells showed
+a smaller shortfall of the same sign. A fibroblast line immortalised with telomerase, which divides without
+approaching senescence, and passaged fetal astrocytes carried a housekeeping gap of the same sign, here a
+difference of drift slopes on population doublings. In the two donors whose arrays were not ordered by time along the chip,
+fibroblasts held confluent for six months showed no drift, and no gap exceeded 0.02 SD. The same fibroblast line without telomerase,
+whose cells stay mortal, carried only a small gap, which we cannot explain (Supplementary Note 11).
 
-**Division-linked loss of methylation spares housekeeping promoters.** At the 678 solo-WCGW CpGs of HypoClock, which
-lose methylation with each division, loss rose with population doublings in all six culture series (1.86 percentage
-points per 10 doublings in seven primary lines, 1.56 in five fibroblast lines), and arrested cultures lost none (−0.06
-per 10 days). Housekeeping solo-WCGWs lost less than matched ones, with replication timing matched (−0.35 and −0.22
-points per 10 doublings in the two series; below zero = less loss), and part of their advantage comes from
+**Division-linked loss of methylation spares housekeeping promoters.** The mitotic clock HypoClock reads solo-WCGW
+CpGs (isolated CpGs flanked by A or T on both sides), which lose methylation with each division. At these CpGs, loss
+rose with population doublings in all six culture series, and arrested cultures
+lost none. Housekeeping solo-WCGWs lost less than matched ones with replication timing matched (−0.35 and −0.22
+percentage points per 10 doublings in two series of primary lines), and part of their advantage comes from
 replicating early (Supplementary Note 11).
 
-**Across tissues, the size of the gap does not order by turnover.** Testis and muscle in GTEx and Huang's mouse
-tissues within chip break any ranking, and among renewing tissues of the same adults no ordering was resolved once
-chip was held. None of these contrasts separates selection among dividing cells from maintenance coupled to
-replication (Supplementary Note 11).
+**Across tissues, the size of the gap does not order by turnover** (Supplementary Notes 7 and 11), and none of these contrasts separates selection among dividing cells from
+maintenance coupled to replication.
 
 ![Figure 6](../docs/figures/division_shield.png)
 
 **Figure 6. The housekeeping gap in dividing and non-dividing cells.** Housekeeping promoter CpGs minus matched CpGs
 (SD of the relative-entropy slope; 95 % intervals), in series where the compared groups share chips or flowcells.
-Blue: cells that divide; orange: cells that do not. Mouse colon and hippocampus of one cohort (mice resampled);
-NeuN−/SOX10− glia and neurons sorted from the same human cortices (donors resampled together) and neurons of a
-second series with chip intercepts (donors resampled); the oligodendrocyte lineage and neurons of the same cortices
-by whole-genome bisulfite sequencing (donors resampled together); cells in culture (cultures resampled within line,
-except untreated fibroblasts, whose interval resamples genes); confluent fibroblasts kept from dividing (the two
-donors whose arrays are not ordered by time along the chip; genes resampled). Slopes are on age in tissues and
-nuclei, on population doublings in culture and on months in confluent cultures, so sizes are compared within a
-block. The glial excess is not seen in the oligodendrocyte lineage by either platform. Gap as in Box 1: below zero, the set drifts less than comparable CpGs.
+Blue: cells that divide; orange: cells that do not. Slopes are on age in tissues and nuclei, on population doublings in culture and on
+months in confluent cultures, so sizes are compared within a block. Supplementary Note 11 lists the series in the figure and how each interval resamples. Below zero, the set drifts less (Box 1).
 
 ### The shield within one person over time
 
-Per person, we scored drift B at look-alike promoters (each person against everyone else), the shield share F (the
-share of that drift that essential promoters avoid; more negative means a stronger shield) and the signed shift S
-(Methods).
+Per person, we scored drift B at look-alike promoters (each person against everyone else) and the shield share F, the share of that drift that essential promoters avoid; more negative means a stronger shield (Methods).
 
 **Within the same people followed for up to 20 years, housekeeping CpGs change less in direction than look-alikes.**
-In SATSA blood rebuilt from 1,072 raw arrays of 444 people, the within-person housekeeping gap in directed change was
-−0.14 SD. The shield share F fell by 0.08 per decade within a person (−0.18 to +0.02), against −0.26 between people,
-so the size within a person is not settled; its direction agrees with every cross-sectional cohort (Supplementary
-Note 12; Supplementary Fig. S25).
+In blood of the Swedish Adoption/Twin Study of Aging (SATSA), rebuilt from raw arrays of 444 people, the
+within-person housekeeping gap was −0.14 SD in directed change, the part of each person's change that the whole
+cohort shares (Supplementary Note 12). The shield share F also fell within a person, but less steeply than between
+people and with an interval that includes zero. Its size within a person is therefore not settled; its direction
+agrees with every cross-sectional cohort (Supplementary Fig. S25).
 
 ### Mitotic clock scores are associated with methylation deviation across the methylome, most at housekeeping promoters
 
-**Published clocks agree only partly on who is ageing fast.** Across 60 rebuilt tissue groups we scored 44 clocks
-that keep at least 90 % of their weight measured. Horvath's pan-tissue clock tracked age in nearly every group (median
-r 0.86), but once age was removed the valid clocks of a group agreed only partly (median correlation of accelerations
-0.48; Supplementary Fig. S23).
-
 **Clocks that count cell divisions call people with a stronger shield older for their age in nearly every non-brain
-tissue.** In 57 rebuilt tissue groups from 28 studies, with every CpG any mitotic clock reads left out of B and F,
-each of six mitotic clocks went with a stronger shield: epiTOC1 in all 31 groups where it passed coverage, epiTOC2 in
-33 of 34 (median r −0.51), and HypoClock, which shares no CpG with the epiTOC clocks, in 24 of 27 (+0.31, read in its
-own direction, since its score falls with division) (Fig. 7). With clock, B and F adjusted alike for array signal,
-chip and global methylation, the median r for the three epiTOC clocks was −0.52 to −0.53.
+tissue.** With every CpG any mitotic clock reads left out of B and F, each of six mitotic clocks, epiTOC1, epiTOC2,
+epiTOC3, epiCMIT, RepliTali and HypoClock (Yang et al. 2016; Teschendorff 2020; Duran-Ferrer et al. 2020; Endicott
+et al. 2022), went with a stronger shield (Fig. 7; Supplementary Note 13). Of these, epiTOC2 did so in 33 of 34
+tissue groups (median r −0.51), and so did HypoClock, which shares no CpG with the epiTOC clocks and whose score falls
+with division. In sorted neurons, which do not divide, the two available series disagreed on the mitotic clocks.
 
 **These clocks track how far a person's methylome deviates from their peers, most of all at housekeeping promoters.**
-At a given background deviation, epiTOC2 was related to the deviation of housekeeping promoter CpGs, other promoter
-CpGs and non-promoter CpGs with median partial r −0.49, −0.34 and −0.42; housekeeping minus other promoters was
-−0.071 (−0.113 to −0.029). HypoClock showed no housekeeping margin (Supplementary Note 13).
+With the deviation of each class's own matched background CpGs held, epiTOC2 was related to the deviation of
+housekeeping promoter CpGs (median partial r −0.49), other promoter CpGs (−0.34) and non-promoter CpGs (−0.42). For
+epiTOC2 the margin of housekeeping over other promoters had an interval excluding zero; HypoClock showed no such
+margin. Retrained on simulated change, clocks read mostly directed change (Supplementary Note 13).
 
-**Pace-of-ageing clocks show no link.** Across tissue groups, DunedinPACE (median r −0.07) and Horvath's clock (−0.10)
-were weakly linked, and trait predictors used as negative controls sat at −0.01. In the women of EPIC-Italy,
-accelerations agreed only within clock generation; first-generation clocks went with a stronger shield (r −0.23 to
-−0.36), epiTOC1 tracked it closely (r −0.63), and GrimAge and DunedinPACE were unrelated to it (|r| ≤ 0.09; Fig. 8).
-In sorted neurons, which do not divide, the two available series disagreed. Clocks retrained on simulated change keep
-70-80 % of their accuracy from each CpG's direction and 0-10 % from undirected noise (Supplementary Note 13).
+**Pace-of-ageing clocks show at most a weak link.** Across tissue groups, DunedinPACE (median r −0.07) and Horvath's
+age clock (−0.10) were weakly linked, close to the trait predictors (body-mass index, smoking) used as
+negative controls. In the women of EPIC-Italy, a prospective cohort, five first-generation clocks, which
+predict chronological age (two versions of Horvath's, Hannum's, Lin's and Weidner's), went with a stronger shield, and
+three others more weakly. epiTOC1 tracked the shield closely, and GrimAge and DunedinPACE were unrelated to it (Fig.
+8; Supplementary Note 13).
 
 ![Figure 7](../docs/figures/clock_drift.png)
 
 **Figure 7. What clocks read of drift, tissue by tissue.** Each dot is one clock in one rebuilt tissue group (57
 groups): the correlation of the clock's acceleration (prediction minus the age trend in the group) with each person's
-shield share F (a) and drift at look-alike promoters B (b), both scored against everyone else in the group; clocks
+shield share F (a) and drift at look-alike promoters B (b); clocks
 coloured by generation, bars at the median. How to read: a dot below zero in a means the clock calls people with a
-stronger shield older for their age in that tissue. Correlations of ±1 come from clocks that are constant or nearly
-so in small groups.
+stronger shield older for their age in that tissue. HypoClock's score falls with division, so its points lie above
+zero when it goes with a stronger shield. Column contents and per-clock counts and medians are in Supplementary Note 13.
 
 ![Figure 8](../docs/figures/clock_panel.png)
 
@@ -369,30 +347,31 @@ mask, failed arrays left out).** a, correlation between clocks' accelerations (p
 ordered by clustering, generation in the side strip. b, each clock's acceleration against drift at look-alike
 promoters (B), the shield share (F) and the absolute gap (P). c, odds ratio per SD for breast cancer diagnosed over 2
 years after the draw: circles, the clock alone (coloured by generation); squares, the shield share F once that clock
-and B are in the model (filled for the pre-specified PhenoAge); 109 matched sets, 95 % intervals over matched sets.
+and B are in the model (filled for the pre-specified PhenoAge); 109 matched sets, 95 % intervals over matched sets, odds ratios on a log scale.
 d, per woman, how far the adult clocks disagree (SD of their standardised accelerations) against B and F. How to read:
 a red block in a is a group of clocks that call the same women old for their age; a blue cell in b means the clock
 calls women with a stronger shield old for their age.
 
 ### Further analyses
 
+Each analysis below rests on few series (Supplementary Notes 14 to 16).
+
 **Heterozygous loss of Tet3 weakens the shield in mouse brain.** Against same-chip wild types, the housekeeping shield
 share F rose toward zero by +0.17 in cortex and +0.25 in striatum, and essential promoters gained methylation. Tet1
-knockout, in a separate study on another array, strengthened the shield (F −0.11 to −0.17). Each is one study of eight
-mutants per tissue in bulk tissue (Supplementary Note 14; Supplementary Figs. S3, S4).
+knockout, in a separate study on another array, strengthened the shield. Each is one study of eight mutants per
+tissue in bulk tissue (Supplementary Note 14; Supplementary Figs. S3, S4).
 
-**Further tests bound what the shield is.** It persisted through transient reprogramming (F −0.016, p 0.25), showed no
-resolved relation to species lifespan off the 0 % floor (+0.004 per log-unit, −0.036 to +0.044), and had no clear
-counterpart in the variability of expression. Within single DNA molecules, the entropy of four-CpG epialleles rose
-more slowly with age at housekeeping promoters (white blood cells −0.20 SD). The tests of selection among cells
-(clones, culture trajectories, clonal haematopoiesis, transplantation, caloric restriction) were inconclusive
+**Further tests bound what the shield is.** It persisted through transient reprogramming, showed no resolved relation
+to species lifespan off the floor, and had no clear counterpart in the variability of expression. On single DNA
+fragments, the entropy of the methylation patterns of four neighbouring CpGs rose more slowly with age at
+housekeeping promoters (white blood cells −0.20 SD). The tests of selection among cells were inconclusive
 (Supplementary Note 15).
 
-**Drift at unprotected promoters was not robustly associated with later breast cancer.** In EPIC-Italy, 127 arrays
-whose raw signal had failed, all in the breast part of the study, drove an apparent association. Without them (718
-people), the adjusted odds ratio per SD of look-alike drift B for breast cancer diagnosed over 2 years after the draw
-was 1.14 (0.91-1.44) on the authors' processed data and 1.01 (0.75-1.36) on arrays rebuilt from raw files
-(Supplementary Note 16; Supplementary Fig. S26).
+**Drift at unprotected promoters was not robustly associated with later breast cancer.** In EPIC-Italy, arrays
+whose raw signal had failed, all in the breast part of the study, drove an apparent association. Without them, the
+adjusted odds ratio per SD of look-alike drift B for breast cancer diagnosed more than 2 years after the draw was 1.01
+on arrays rebuilt from raw files. Its interval included 1 on the authors' processed data as well (Supplementary Note
+16; Supplementary Fig. S26).
 
 ## Discussion
 
@@ -417,7 +396,7 @@ described; the matched design adds the share explained and the gradient outside 
 mirror image: in blood the CpGs whose spread rises fastest are Polycomb targets, the known age-hypermethylated
 programme (Teschendorff et al. 2010; Rakyan et al. 2010; Slieker et al. 2016), so calling blood drift "stochastic"
 fits only the part outside that programme. The kinetic fits add a direction: essential island promoters lose
-methylation faster than look-alikes, also among promoters that share the active-TSS state, and so rest lower.
+methylation faster than look-alikes, also among promoters that share the active transcription-start-site (TSS) state, and so rest lower.
 
 **The shield is larger in some dividing cells and tissues.** In series where batch cannot make the contrast, the gap
 is more than twice as large in colon as in hippocampus of the same mouse cohort, larger in glia than in the same
@@ -441,22 +420,23 @@ replication-coupled maintenance; we have not tested this.
 promoters drifted less than their look-alikes older for their age in nearly every non-brain tissue where they could
 be scored, including HypoClock, whose CpGs lie in partially methylated domains and share none with the epiTOC clocks.
 Matched promoters outside the housekeeping set and matched CpGs outside promoters carried the association more
-weakly, so these clocks follow how far a person's methylome as a whole deviates from their peers, with a modest
-additional share at housekeeping promoters. Pace-of-ageing clocks such as DunedinPACE showed no such link, and in one
-cohort clock accelerations agreed only within generation. Which part of drift a clock reads is therefore one source
+weakly, so a person these clocks call older deviates less from their peers across the methylome as a whole, with a modest
+additional share at housekeeping promoters. Pace-of-ageing clocks such as DunedinPACE showed at most a weak link. In one
+cohort, clock accelerations agreed only within generation. Which part of drift a clock reads is therefore one source
 of the disagreement between clocks. Whether these clocks fail to read the shield in cells that no longer divide is
 unsettled, since the two sorted-neuron series disagree.
 
 **Further results.** Off the 0 % floor no relation of the shield to species lifespan is resolved, in line with
-Crofts et al. (2026); the shield persists through transient reprogramming and has no clear RNA counterpart. In
+Crofts et al. (2026), whose model ties the lifespan scaling of methylation rates to stem-cell dynamics and needs no change in maintenance efficiency. The shield persists through transient reprogramming and has no clear RNA counterpart. In
 EPIC-Italy, an association of drift at look-alike promoters with later breast cancer came largely from arrays whose
-raw signal had failed. Without them the adjusted estimate was 1.14 (0.91 to 1.44) on the authors' processed data and
-1.01 on rebuilt arrays, so drift B is not a marker of breast-cancer risk on this evidence.
+raw signal had failed. Without them the adjusted estimate's interval included 1 on the authors' processed data and on rebuilt arrays,
+so drift B is not a marker of breast-cancer risk on this evidence.
 
 **Limits.** (i) Processing moves results of this size. Effects of 0.02 to 0.1 in a gap are near the ±0.05 SD
-preprocessing uncertainty, a shield in one cultured series vanished on rebuilt arrays, and the breast-cancer
+preprocessing uncertainty. One cultured series (Endicott et al. 2022) shows a shield on deposited values and none
+on rebuilt arrays (Supplementary Table S4). The breast-cancer
 association came from arrays with failed signal that the usual detection check passes. Every array series with
-public raw IDATs was therefore rebuilt; Hannum, Lunnon, GTEx, MESA and the mammalian consortium keep the authors'
+public raw array files (IDATs) was therefore rebuilt; Hannum, Lunnon, GTEx, the Multi-Ethnic Study of Atherosclerosis (MESA) and the mammalian consortium keep the authors'
 processing (Supplementary Note 4). (ii) Array chip, the slide on which samples are hybridised together, confounds
 several contrasts; those that chip fully determines are reported as unidentifiable, and the evidence for division
 rests on the series where it does not. (iii) Each line of that evidence is narrow: two tissues of one mouse strain,
@@ -464,15 +444,17 @@ one glial fraction of two, one immortalised line and astrocytes of two donors. (
 expression may be circular, since an active, unmethylated promoter and its chromatin state may both be outcomes of
 the same protection. (v) The Tet3 result is one study of 16 mice per tissue on one array; the Tet1 comparison uses
 another array and homozygous mutants. (vi) Cell mix, body mass index, smoking and batch confound per-person
-methylation outlier burdens (Seeboth et al. 2020); our within-sample contrast removes about half of the slide-batch
-excess, so batch must be held in every per-person use. (vii) Most tissues have only the gap itself: chromatin
+methylation outlier burdens (Seeboth et al. 2020); our within-sample contrast (set against matched CpGs in the same sample) removes about half of the slide-batch
+excess (Supplementary Note 3), so batch must be held in every per-person use. (vii) Most tissues have only the gap itself: chromatin
 state, expression from the same samples and gain and loss rates were available in a few systems, and read-level
 epiallele entropy in one atlas (Supplementary Table S5). (viii) Bisulfite arrays and RRBS read
 5-hydroxymethylcytosine as methylation. It is abundant in neurons and is the product of the TET enzymes, so the Tet1
 and Tet3 shifts, the loss rates in cortex and the neuron-glia difference cannot be assigned to 5-methylcytosine
 alone.
 
-In sum, promoters of essential and housekeeping genes drift less with age than matched CpGs by a modest,
+## Conclusions
+
+Promoters of essential and housekeeping genes drift less with age than matched CpGs by a modest,
 reproducible margin. Most of that margin is what the promoter's own activity predicts. It is larger where cells
 divide, small and unresolved in neurons and absent, with drift itself, in cultures kept from dividing. Clocks of cell
 division read it in nearly every non-brain tissue tested; pace-of-ageing clocks do not. Whether selection among
@@ -486,49 +468,46 @@ with lineage-tracked or clonal cultures in which promoter activity is measured i
 The same rules apply to every series; the subsections below give the details.
 
 - **Raw data, one preprocessing.** Every array series with public raw (IDAT) files is rebuilt from them with one
-  pinned SeSAMe recipe; deposited beta values are used only where no raw files are public (GTEx, whose raw arrays are
+  pinned recipe of the R package SeSAMe; deposited beta values are used only where no raw files are public (GTEx, whose raw arrays are
   under controlled access, and the older cohorts listed under Preprocessing), and such results are labelled as
   deposited wherever they appear.
 - **One platform per estimate.** Arrays of different platforms (450k, EPIC, EPIC v2, mouse and mammalian arrays) are
-  never pooled; a study measured on several platforms is analysed as separate series. EPIC v2 replicate probes are
+  not pooled, except in the two studies named under Preprocessing, which carry a term for it; a study measured on several platforms is analysed as separate series. EPIC v2 replicate probes are
   averaged per CpG.
-- **Sample and CpG quality.** Arrays detected below 90 % are excluded, and so are arrays whose mean signal is below a
-  quarter of the series median (a failed hybridisation can still pass detection); one array per donor and group (the first when a
-  donor was arrayed more than once); only CpGs measured in every array of a group are used, so nothing is imputed and
-  the set and its controls share one quality-passing universe.
+- **Sample and CpG quality.** Arrays detected below 90 % are excluded, and so are arrays whose mean signal is below a quarter of the series median (a failed hybridisation can still pass detection; the failed arrays found read at about a tenth of the median); one array per donor and group is used (the first when a donor was arrayed more than once). CpGs missing in more than 5 % of a group's arrays are dropped (10 % for RRBS and Gill's transient-reprogramming series). In the dedicated analyses (below), the remaining sporadic missing values are filled with that CpG's median, alike for set and background, so the set and its controls share one quality-passing universe. The series run through the shared age-slope program (below) use only CpGs measured in every array of a group, so nothing is filled there. Rerun on complete CpGs, the headline gaps agree to the third decimal (Supplementary Note 4).
 - **Batch and chip.** Batch, centre and other technical variables are held where given; every age slope is fitted a
   second time with chip intercepts, and how far age is confounded with chip is tabulated for every series. A contrast
   that chip fully determines is reported as unidentifiable.
 - **Matching and scale.** Each gene set is compared with CpGs of the same island status and young-level decile, in SD
   of the drift measure over all CpGs; results are also given off the measurement floor (CpGs starting between 10 and
   90 %), on the all-CpG scale.
-- **Uncertainty.** Intervals resample donors (or animals, or cultures), each resample scaled by the full sample's
-  spread; an interval is not given when fewer than half the resamples leave enough degrees of freedom. A second interval
-  resamples genes. Claims rest on the donor intervals. P-values that permute or cluster set labels over CpGs or genes
-  hold the samples fixed; they reached small values with ages shuffled, so they do not test an association with age
+- **Uncertainty.** Intervals resample donors (or animals, or cultures). Each resampled gap is divided by the full sample's SD, so the scale stays the same across resamples. An interval is not given when fewer than half the resamples leave enough degrees of freedom to fit the age slope. A second interval
+  resamples genes. Claims about the size of a gap rest on the donor intervals. The shares of the gap removed by chromatin or expression matching, and series without donor resampling (Supplementary Table S5), carry gene-resampling intervals. These measure stability over genes with the donors held fixed. P-values that permute set labels over CpGs, or sum residuals per gene with a
+  cluster-robust error, hold the samples fixed. They reached small values with ages shuffled, so they do not test an association with age
   and are not used as evidence.
-- **One analysis for all series.** The age-slope series run through one shared program driven by a description file
-  per dataset (sample fields, covariates, groups), so no series is processed its own way.
+- **One program for the series with a description file.** The age-slope series that each have a description file run through one
+  shared program driven by that file (sample fields, covariates, groups), so none of them is processed its own way. The other analyses,
+  among them the blood and cortex discovery cohorts, use dedicated code with the quality rules above.
 - **Controls and review.** Random gene sets of the same size go through the same matching (placebo sets); code and
-  claims were reviewed by independent agents of two model families before results were relied on.
+  claims were reviewed by independent AI agents, built on language models of two families, before results were relied on.
 - **Epigenetic clocks.** Clocks are scored on a lighter preprocessing of the same raw files, without detection masking,
   so that no clock CpG is dropped and imputed; the share of each clock's weight that is measured is reported, EPIC v2
-  uses shared-probe clocks, and clock ages are compared as acceleration within a series, never across platforms.
+  uses shared-probe clocks (scored only on the clock CpGs present on that array, without imputation), and clock ages are compared as acceleration within one series and one platform.
+  The scores are indices computed on our matrices with each clock's published coefficients, without each clock's own
+  normalisation or missing-value rule (Supplementary Note 4).
 
 ### Datasets
 
 All data are public; Supplementary Table S1 lists every dataset with its accession, platform, whether deposited
 or rebuilt values were used, and the analyses that read it. The main human cohorts are Hannum blood (GSE40279, 450k,
 656 donors aged 19-101), Jaffe prefrontal cortex (GSE74193, 450k, 213 adult controls aged 21-85), Lunnon blood and
-four brain regions (GSE59685), GTEx nine tissues (GSE213478, EPIC), SATSA (E-MTAB-7309), EPIC-Italy (GSE51032) and
-SJLIFE (GSE314261; Eulalio et al. 2026); read-level WGBS is from GSE186458. Series added from the repository search, all rebuilt from
+four brain regions (GSE59685), GTEx nine tissues (GSE213478, EPIC), SATSA (Swedish twins, repeated draws; E-MTAB-7309), EPIC-Italy (a prospective cohort; GSE51032) and the St. Jude Lifetime cohort (SJLIFE) of childhood-cancer survivors (GSE314261; Eulalio et al. 2026); read-level whole-genome bisulfite sequencing (WGBS) is from GSE186458. Series found by a later search of the public repositories, all rebuilt from
 raw files, are epidermis with RNA-seq of the same women (E-MTAB-8993, E-MTAB-8992, E-MTAB-8995), fibroblasts with
 and without telomerase (GSE268145), four tissues of the same adults (GSE280465; Apsley et al. 2025), orbitofrontal cortex (GSE254293; Fröhlich et al. 2024),
 passaged astrocytes (GSE202554; Higgins-Chen et al. 2022), astrocytes immortalised with telomerase (GSE226079; Minteer et al. 2023), three brain regions of about 300 donors (GSE349373), sorted cortical neurons
 (GSE112179; Pai et al. 2019) and senescent fibroblasts and stromal cells (GSE227160; Kwiatkowska et al. 2023). Further series are sorted cortical nuclei
 (GSE279509, Walker et al. 2025; GSE66351, Gasparoni et al. 2018), a second cortex series (GSE252501; White et al. 2024), fibroblasts made senescent in three ways (GSE197723),
-arrested fibroblasts (E-MTAB-15859), mouse colon and hippocampus by RRBS (GSE233734, Olecka et al. 2024; GSE304754), MESA monocytes and
-T cells with expression (GSE56046, GSE56045, GSE56581, GSE56580), fibroblast cultures with RNA-seq (GSE179847,
+arrested fibroblasts (E-MTAB-15859), mouse colon and hippocampus by RRBS (GSE233734, Olecka et al. 2024; GSE304754), monocytes and T cells of MESA with expression (GSE56046, GSE56045, GSE56581, GSE56580), fibroblast cultures with RNA-seq (GSE179847,
 GSE179848; Sturm et al. 2022) and a breast case-control series (GSE283951; Sokolowska et al. 2025). Mouse and mammal data are the Mammalian Methylation Consortium
 (GSE223748), Huang et al. 2025 (GSE279437), RRBS series GSE80672, GSE120132 and GSE121141, and BXD liver on the mammalian array
 (GSE199979; Mozhui et al. 2022); Tet1 mutants are
@@ -543,32 +522,29 @@ ID; housekeeping genes from Eisenberg and Levanon (2013), matched by RefSeq acce
 reached through MGI orthologs. For the 450k cohorts each tissue used about 109,000 autosomal promoter CpGs: every
 CpG in a promoter of a gene in the three sets (6,891 core-essential, 42,173 housekeeping and 4,945 non-essential in cortex; 6,884, 42,133 and 4,935 in blood) and a
 fixed random background of 60,000 promoter CpGs. Placebo, hotspot and composition analyses used all autosomal
-promoter CpGs. For DepMap essentiality we used the mean CRISPR gene effect (DepMap 24Q4 Public, CRISPRGeneEffect.csv) among genes at 1+ TPM in 50+ of 54
-GTEx v8 tissues (gene median TPM).
+promoter CpGs. For DepMap essentiality we used the mean CRISPR gene effect (DepMap 24Q4 Public, CRISPRGeneEffect.csv) among broadly expressed genes, those at 1+ TPM in 50+ of 54 GTEx v8 tissues (gene median TPM).
 
 ### Preprocessing
 
-Every array series with raw IDAT files on GEO is rebuilt with one pinned recipe (SATSA and Gill earlier with methylprep 1.7.1), R SeSAMe 1.24.0 (R 4.4.3,
-sesameData 1.24.0): `prepSesame("QCDPB")` for human arrays (the mouse and mammalian arrays use SeSAMe's recipes for those platforms, TQCDPB and SHCDPB), that is the quality mask, channel-switch inference, non-linear dye-bias
-correction, pOOBAH detection masking and noob background correction (Triche et al. 2013; Zhou et al. 2017, 2018);
-samples detected below 90 % are excluded (counts per series in Supplementary Note 3). Three series were first rebuilt with methylprep 1.7.1 in
-SeSAMe-like mode; on Jaffe's cortex the two implementations agreed within 0.004 SD. Results from cohorts with no
+Every array series with raw IDAT files on GEO is rebuilt with one pinned recipe in R SeSAMe 1.24.0 (R 4.4.3, sesameData 1.24.0); SATSA and Gill's transient-reprogramming series are rebuilt with methylprep 1.7.1 in SeSAMe-like mode. The recipe is `prepSesame("QCDPB")` for human arrays (the mouse and mammalian arrays use SeSAMe's recipes for those platforms, TQCDPB and SHCDPB): the quality mask, channel-switch inference, non-linear dye-bias correction, pOOBAH detection masking and noob background correction (Triche et al. 2013; Zhou et al. 2017; Zhou, Triche et al. 2018);
+samples detected below 90 % are excluded (counts per series in Supplementary Note 3). On Jaffe's cortex, rebuilt both ways, the two implementations agreed within 0.004 SD
+(Supplementary Note 2). Results from cohorts with no
 raw IDATs on GEO (Hannum, Lunnon, GTEx, the sorted-cell MESA series, GSE41037 and the mammalian consortium's
 superseries) rest on the authors' processing and are marked as not rebuilt wherever they are reported; their
-normalisation is the authors' (GTEx noob and BMIQ; SATSA functional normalisation). Rebuilt arrays receive only
+normalisation is the authors' (GTEx: noob and BMIQ). SATSA, which was rebuilt, also has deposited betas with functional normalisation, reported beside its rebuild. Rebuilt arrays receive only
 SeSAMe's per-sample steps, with no between-sample normalisation (no quantile, BMIQ or functional normalisation);
-each sample's beta distribution is compared with its series' median (R103). Effects are estimated
+each sample's beta distribution is compared with its series' median (Supplementary Note 4). Effects are estimated
 within one dataset and platform, with two exceptions that pool platforms inside one study with a term for it:
 SATSA's 450k and EPIC waves (a chip-change term per pair of draws; the 450k-only rebuild is reported beside it) and
-the transplant series' batches (batch terms; each donor-recipient pair within one batch). Supplementary Table S4 lists,
+the stem-cell transplant series' batches (Supplementary Table S1) (batch terms; each donor-recipient pair within one batch). Supplementary Table S4 lists,
 for every analysis, the platform, processing, the source of any second track (chromatin, expression, outcome) and
-whether it comes from the same samples, the same study or another study. Quality control follows one written practice (Supplementary Note 4): every series has a sample flow from deposited
+whether it comes from the same samples, the same study or another study. Quality control (QC) follows one written practice (Supplementary Note 4): every series has a sample flow from deposited
 samples to IDAT pairs, QC and model rows; arrays are excluded on detection, with the bisulfite-conversion index,
 intensities and each sample's beta distribution recorded beside it; set and background CpGs share one quality-passing
 universe fixed before any group comparison, so missingness cannot differ between them; within each series the leading
 principal components are decomposed by chip, row and position, and each design variable's confounding with chip is
 measured; a contrast that chip fully determines is reported as unidentifiable and left unadjusted. Technical covariates were removed in every age slope (blood: plate, site, sex, ancestry; cortex: plate,
-sex, ancestry, neuron fraction; other cohorts as available). RRBS CpGs were kept when covered at least 10 times in 90 %
+sex, ancestry, neuron fraction; other cohorts as available). RRBS CpGs were kept when covered by at least 10 reads in 90 %
 of a tissue's samples.
 
 ### Drift measures
@@ -579,10 +555,9 @@ the absolute age slope of the mean. Relative entropy is the Kullback-Leibler div
 between a sample's methylation level x and the young reference level m_young at the same CpG, treated as Bernoulli
 probabilities: KL = x log2(x / m_young) + (1 − x) log2((1 − x) / (1 − m_young)); its age slope ("kl_slope") is the headline measure. The young reference m_young is the mean of the youngest fifth of donors by age in each cohort; these donors stay in the slope fit, and the same reference sets the young-level deciles used for matching. Relative entropy counts a move up or down alike, assumes no
 destination, weighs a move away from an extreme level more, as binomial sampling does, and is close to the squared
-standardised deviation, so it carries both mean change and spread. Binary entropy was the first measure used; because
-it reads a loss of methylation at a low-methylated site as a gain in order, it overstated the gaps
-(Supplementary Note 1, Table S2). Every analysis whose headline rested on entropy was rerun with all four measures side by side
-on the same seeds.
+standardised deviation, so it carries both mean change and spread. Binary entropy reads a loss of methylation at a
+low-methylated site as a gain in order and so overstates the gaps; every analysis whose headline rested on entropy is
+computed on all four measures side by side, on the same seeds (Supplementary Notes 1 and 2, Table S2).
 
 ### Matched comparison
 
@@ -591,14 +566,13 @@ young-reference methylation decile, the matched control CpGs ("look-alikes"). Wi
 c_k the controls there, n_k = |s_k| and v̄ a mean of the per-CpG measure v (an age slope), the gap is
 G = Σ_k n_k (v̄(s_k) − v̄(c_k)) / (Σ_k n_k · SD(v)), SD(v) taken over all CpGs analysed. P-values computed with the samples fixed, by permuting set labels among CpGs or by summing residuals per gene with a
 cluster-robust error, measure how consistently a set differs from its look-alikes and say nothing on whether the
-difference comes with age: with ages randomly shuffled they still reached small values (field mouse liver, five shuffles, p from
+difference comes with age: with ages randomly shuffled they still reached small values (liver of mice kept in an outdoor enclosure, five shuffles, p from
 3·10⁻¹⁷ to 0.012). They are therefore not used as evidence; every claim rests on intervals that resample donors,
-animals or cultures. Intervals came from 200 donor bootstraps, each resample divided by the full sample's
-spread (an earlier version divided by each resample's own spread and drew intervals toward zero). Series run through the shared program carry both a donor (or animal) interval and a gene-resampling interval; the expression-matched analyses resample the set's genes 200 times with the samples held fixed, which shows stability over genes, not the sampling of donors. For the three per-doubling series without expression data, a second interval resamples cultures within each line (200 resamples). Donors are resampled, both arrays of a donor together, in the glia-neuron and tissue-pair contrasts (400 resamples), and mice in colon and hippocampus (200 per tissue, independently). For blood minus
-brain, the two lifespan cohorts were resampled independently and Lunnon's tissues with the same resampled donors.
+animals or cultures. Intervals came from 200 donor bootstraps unless stated otherwise. Each resampled gap was divided by SD(v) of the full sample (Supplementary Note 2). Series run through the shared program carry both a donor (or animal) interval and a gene-resampling interval; the expression-matched analyses resample the set's genes 200 times with the samples held fixed, which measures stability over genes alone. For the three per-doubling series without expression data, a second interval resamples cultures within each line (200 resamples). Donors are resampled, both arrays of a donor together, in the glia-neuron and tissue-pair contrasts (400 resamples), and mice in colon and hippocampus (200 per tissue, independently). For blood minus
+brain, the two lifespan cohorts (Hannum blood and Jaffe cortex) were resampled independently and Lunnon's tissues with the same resampled donors.
 Probe design (type I/II), reference chromatin state, or cell-type accessibility quartiles were added to the strata
 where stated. Effects across tissues and species were compared only on size-matched resamples where group sizes
-differed (GTEx: 32 donors per resample). Tissues were grouped by cell turnover as renewing (mouse: white blood cells, colon, spleen; GTEx: whole blood, colon, testis), slowly renewing (mouse: liver, kidney, adipose; GTEx: lung, kidney, breast, prostate, ovary) and post-mitotic (mouse: skeletal muscle, heart, frontal cortex, hippocampus, hypothalamus; GTEx: skeletal muscle).
+differed (GTEx: 32 donors per resample). The change of the gap with species lifespan (Fig. 3c) was fitted by ordinary least squares over species-tissue groups. The model regressed the gap on log maximum lifespan and log adult weight with a term per tissue. Its model-based standard errors treat the groups of one species as independent, and the relative-entropy coefficient shown in Fig. 3c comes from this fit. A phylogenetic generalised least-squares fit, which allows for shared ancestry, was run on the binary-entropy and dispersion slopes alone (Supplementary Note 15). Tissues were grouped by cell turnover as renewing (mouse: white blood cells, colon, spleen; GTEx: whole blood, colon, testis), slowly renewing (mouse: liver, kidney, adipose; GTEx: lung, kidney, breast, prostate, ovary) and post-mitotic (mouse: skeletal muscle, heart, frontal cortex, hippocampus, hypothalamus; GTEx: skeletal muscle).
 
 ### Per-person scores
 
@@ -612,16 +586,16 @@ resampling the set's genes. Group differences in per-sample scores (consortium i
 noise floor were used, and the gap was regressed on drift and drift × population doublings. Within SATSA, each
 person's change between consecutive draws was split into the cohort-wide directed change and the person's departure
 from it, whose square was regressed on the interval between draws (slope: divergence per year; intercept: measurement
-floor). Within-person slopes of B, F and S carry intervals from 1,000 bootstraps that resample people. The within-person gaps' p-values take genes as units, as for the cross-sectional gaps, and neither they nor the bootstraps resample twin pairs together.
+floor). Within-person slopes of B, F and S carry intervals from 1,000 bootstraps that resample people. The within-person gaps' p-values take genes as units, as for the cross-sectional gaps, and neither they nor the bootstraps resample SATSA's twin pairs together.
 
 ### Gain and loss rates
 
 In the two-state model a CpG gains methylation at rate k_gain and loses it at k_loss, relaxing toward
-z = k_gain / (k_gain + k_loss). Pooled per set, the age slopes of donors outside the youngest fifth were regressed on
-the young levels (youngest fifth): the intercept estimates k_gain and the negative slope k_gain + k_loss; sets were
+z = k_gain / (k_gain + k_loss). Pooled over a set's CpGs, each CpG's age slope, fitted on the donors outside the youngest fifth, was regressed on
+its young level (the mean of the youngest fifth): the intercept estimates k_gain and the negative slope k_gain + k_loss. Sets were
 compared with look-alikes of the same island status, with 95 % intervals from 200 donor resamples. Per CpG,
 m(t) = z + (m0 − z) e^(−λt) was fitted with z in [0, 1] on a log grid of λ (z and m0 by linear least squares at each
-λ); CpGs whose fit fixed λ (76-84 %) were compared within island × young-level strata. To hold chromatin, the pooled
+λ). CpGs whose fit identified a resting level (76-84 % of CpGs) were compared within island × young-level strata. To hold chromatin, the pooled
 fit was repeated on active-TSS CpGs (state 1_TssA of E062 or E073), and the per-CpG strata were extended with the state.
 
 ### Chromatin matching and essentiality gradient
@@ -647,25 +621,22 @@ noise floor estimated from that untreated pair, giving one value per chip and tr
 exact sign-flip test over the 12 chips. In the series with every donor on every chip (GSE227160), methylation was
 regressed per CpG on donor, chip and treatment, and the squared treatment coefficient minus its squared standard
 error estimated the squared change without array noise. In the arrested cultures (E-MTAB-15859), the mean squared
-slope per month was compared, per donor, with its value under every reordering of the months. The EPIC-Italy
-analysis on arrays processed from raw files matched each case to cancer-free women within 3 years of age, on the
-same chip where possible, and used conditional logistic regression with intervals from resampling matched sets.
+slope per month was compared, per donor, with its value under every reordering of the months.
 
 ### Placebo sets, cell composition and multiple testing
 
-Placebo sets drew random genes with a promoter CpG on the array and in none of the three sets, as many as each real set,
+Placebo sets drew random genes with a promoter CpG on the array and in none of the three gene sets (core-essential, housekeeping, non-essential), as many as each real set,
 200 draws per set and tissue, and passed them through the same matching. Twelve blood-cell fractions per donor were
-estimated with EpiDISH's cent12CT450k reference (Teschendorff et al. 2017; Luo et al. 2023) by Houseman projection
-(Houseman et al. 2012), and 11 were added to the covariates of every
-age slope. Where no reference exists, leading principal components of background CpGs were used, and only for
-residual-based measures, since components orthogonal to age cannot change an age slope. No study-wide false-discovery correction is reported: most tabulated p-values are set-label tests with the samples
-fixed (see Matched comparison), and resampling intervals carry the inference.
+estimated with EpiDISH's cent12CT450k reference (Teschendorff et al. 2017; Luo et al. 2023), read from the package's GitHub repository, by our implementation of the Houseman projection
+(Houseman et al. 2012): non-negative least squares per sample, rescaled so the fractions sum to one. In the composition checks 11 fractions were added to the covariates of the blood age slopes, since the twelfth is fixed by the others. The headline blood gap is fitted without cell fractions (Supplementary Table S4). Where no reference exists, leading principal components of background CpGs were used, and only for
+measures built on residuals, such as dispersion: components orthogonal to age cannot change the age slope of the mean, so they matter only through the residuals. No study-wide false-discovery correction is reported: most tabulated p-values are set-label tests with the samples
+fixed (see Matched comparison), and resampling intervals carry the inference. The few p-values quoted in the text and figure legends (the species lifespan coefficient, transient reprogramming, the intervention contrasts) are nominal.
 
 ### Outcome models
 
 Incident cancer (EPIC-Italy) and death (SJLIFE) were modelled by logistic regression per SD of each score, with age and
 sex (SJLIFE: diagnosis and four treatment exposures), then with mean methylation over all array CpGs, 11 cell fractions
-and the score centred within chip. Lag analyses restricted cases to diagnoses over 2 or 5 years after the draw. In EPIC-Italy, controls were the participants without a cancer diagnosis. As a check on the breast-cancer result, the models were also fitted in women only. Arrays whose mean intensity was below a quarter of the series median among arrays passing detection were left out of every analysis, deposited or rebuilt (127 EPIC-Italy arrays; none in any other series).
+and the score centred within chip. Lag analyses left out cases diagnosed soon after the draw, keeping diagnoses over 2 or 5 years after it. In EPIC-Italy, controls were the participants without a cancer diagnosis. As a check on the breast-cancer result, the models were also fitted in women only. The odds ratios in Results come from these models. For Fig. 8c, on arrays processed from raw files, each breast case was matched to cancer-free women whose age differed by at most 3 years, on the same chip where possible, and conditional logistic regression was used, with intervals from resampling matched sets. Arrays whose mean intensity was below a quarter of the series median among arrays passing detection were left out of every analysis, deposited or rebuilt (127 EPIC-Italy arrays; none in any other series).
 
 ### Software and reproducibility
 
@@ -674,12 +645,14 @@ per figure with seed 42, except the joint outcome models of Supplementary Table 
 reproduces their noise-trained clock on blood (r 0.88 against 0.87). Published clock coefficients come from biolearn
 at commit 0d714f5 (each file checked against its hash).
 
-## Ethics
+## Declarations
+
+### Ethics approval and consent to participate
 
 This study reanalyses public, de-identified data. Ethical approval and consent were obtained by the original
 studies; no new samples were collected.
 
-## Data and code availability
+### Availability of data and materials
 
 All datasets are public; GTEx raw array files are under controlled access and were not used. Accessions are listed in Methods and Supplementary Table S1, and Supplementary Table S3 traces each claim to its run and output table. Code, result tables and
 figures are at https://github.com/longevity-genie/entropy-age (AGPL-3.0; ported functions of Meyer and Schumacher's
@@ -719,6 +692,8 @@ Duran-Ferrer M, et al. 2020. The proliferative history shapes the DNA methylome 
 Endicott JL, et al. 2022. Cell division drives DNA methylation loss in late-replicating domains in primary human cells. Nat Commun 13:6659. doi:10.1038/s41467-022-34268-8.
 
 Eulalio T, et al. 2026. Epigenome-wide analysis identifies DNA methylation mediators of treatment-related cardiometabolic risk in survivors of childhood cancer. Nat Commun 17:1979. doi:10.1038/s41467-026-68689-6.
+
+Flunkert J, Maierhofer A, Dittrich M, Müller T, Horvath S, Nanda I, Haaf T. 2018. Genetic and epigenetic changes in clonal descendants of irradiated human fibroblasts. Exp Cell Res 370:322-332. doi:10.1016/j.yexcr.2018.06.034.
 
 Foong YH, et al. 2024. TET1 displays catalytic and non-catalytic functions in the adult mouse cortex. Epigenetics 19:2374979. doi:10.1080/15592294.2024.2374979.
 
@@ -797,6 +772,8 @@ Reynolds LM, et al. 2014. Age-related variations in the methylome associated wit
 Rizzardi LF, et al. 2019. Neuronal brain-region-specific DNA methylation and chromatin accessibility are associated with neuropsychiatric trait heritability. Nat Neurosci 22:307-316. doi:10.1038/s41593-018-0297-8.
 
 Roadmap Epigenomics Consortium, Kundaje A, et al. 2015. Integrative analysis of 111 reference human epigenomes. Nature 518:317-330. doi:10.1038/nature14248.
+
+Rud D, Marjoram P, Siegmund K, Shibata D. 2021. Functional human genes typically exhibit epigenetic conservation. PLoS One 16:e0253250. doi:10.1371/journal.pone.0253250.
 
 Sarni D, et al. 2026. A progeria syndrome links DNA hypermethylation to age-related pathology. Nat Genet 58:1632-1642. doi:10.1038/s41588-026-02633-8.
 

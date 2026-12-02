@@ -41,13 +41,18 @@ Table S2. Results that rested on binary entropy, old against corrected (housekee
 
 Source: `docs/METRIC_AUDIT.md`; runs R68, R73.
 
-## Supplementary Note 2. Statements withdrawn after the audit
+## Supplementary Note 2. Statements withdrawn after the audit, and replaced steps of the method
 
 Three earlier statements are not made in the paper: (1) essentiality protects beyond chromatin in blood (R58; the
 remainder is entropy-only, and on relative entropy it is cortex's); (2) the shield's share of drift grows with species
 lifespan (R22; +1.43, p 0.23 on relative entropy); (3) a large shield in sorted CD4+ T cells (R44; −0.015 SD on
 relative entropy). Read-level epiallele entropy (R50-R53) is not yet recomputed; the paper quotes its partner measure,
 the share of discordant reads, instead.
+
+Two steps of the method were replaced. Donor-bootstrap intervals first divided each resample by its own spread across
+CpGs, which resampling inflates, and so drew intervals toward zero; each resample is now divided by the full sample's
+spread. Three series were first rebuilt with methylprep 1.7.1 in SeSAMe-like mode; SATSA and Gill keep that rebuild,
+and Jaffe's cortex, rebuilt again with R SeSAMe, agrees with it within 0.004 SD (R93).
 
 ## Supplementary Note 3. Further results
 
@@ -98,7 +103,7 @@ OSKM cycle (R62): no measurable aging between 13 and 52 weeks.
 **Species.** Phylogenetic GLS (taxonomy covariance, Pagel's λ) on entropy: housekeeping +0.025 per log lifespan
 (p 0.40). Look-alike drift rate falls with lifespan (exponent −1.42 on entropy, −1.15 on dispersion; R22). Human
 marrow and lymph node reversals are within donor noise (R54). Drift onset (R45): noise
-also builds from early life rather than switching on at maturity: in 68 species-tissue groups, look-alike noise rose
+also builds from early life: in 68 species-tissue groups, look-alike noise rose
 with age in 84 %, with a late change point in only 6 (at 2.4-18 times the age of maturity), and housekeeping CpGs
 gained noise more slowly in the same animals (median rank correlation with age 0.14 against 0.28).
 
@@ -189,7 +194,7 @@ hippocampus −0.079 and −0.069 (−0.094 to −0.043; 300, 57 chips). Core-es
 −0.026), −0.043 (−0.068 to −0.015), −0.053 (−0.082 to −0.032). Controls alone with chip: housekeeping −0.043 (−0.085
 to −0.005; 100), −0.036 (−0.072 to −0.008; 99), −0.078 (−0.124 to −0.029; 98). Off the 0 % floor (10-90 %), every
 donor, with chip: −0.061 (−0.130 to +0.004), −0.055 (−0.116 to −0.012), −0.045 (−0.095 to +0.004): resolved in the
-amygdala, not in the prefrontal cortex or hippocampus, where the interval reaches zero; in the amygdala controls
+amygdala only (the prefrontal cortex and hippocampus intervals reach zero); in the amygdala controls
 alone the off-floor gap is not resolved (−0.010). With diagnosis and chip held, 73 to 79 % of the variance of age is
 left (36 to 49 % in the controls alone).
 
@@ -199,7 +204,7 @@ donors aged 23 to 77 (28 controls, the others with schizophrenia or bipolar diso
 diagnosis held, on the 88,190 promoter CpGs measured in every array. Housekeeping gap −0.051 SD on relative entropy
 (−0.060 to −0.042), −0.030 (−0.040 to −0.020) with chip intercepts; core-essential −0.043 (−0.060 to −0.027), −0.009
 (−0.028 to +0.014) with chip. Off the 0 % floor (10-90 %): housekeeping −0.078, −0.043 with chip. On the dispersion
-slope the housekeeping gap is -0.048 without and +0.032 with chip intercepts. With diagnosis and chip held, 62 %
+slope the housekeeping gap is −0.048 without and +0.032 with chip intercepts. With diagnosis and chip held, 62 %
 of the variance of age is left. In the 28 controls alone 18 % is left within chips; without chip their housekeeping
 gap is −0.030 (−0.041 to −0.018), and with chip it is not estimable (+0.024).
 
@@ -262,7 +267,7 @@ aged and one young animal, so with chip intercepts its dispersion slope is zero 
 
 **Health states and outcomes.** Cross-sectional (R39): 19 of 522 effects pass a within-analysis FDR (models across people); schizophrenia cortex F +0.57 SD
 (5 components); smoking lung S −0.67 raw; Alzheimer's none. Vitality 90+ (R42): positive-control clocks fail, so
-uninformative. MESA monocytes (R44): plaque and calcium track DunedinPACE (+0.37 per SD), not the shield. Per-person
+uninformative. MESA monocytes (R44): plaque and calcium track DunedinPACE (+0.37 per SD) and do not track the shield. Per-person
 scores against confounders (R60): slide explains 36 % of B, 23 % of F, 20 % of S (13 % by chance); smoking moves S only.
 
 **Within one person, deposited betas (R52).** On the 450k draws alone (R119; 647 pairs of 447 people, no array
@@ -324,9 +329,8 @@ items still open).
   ranked against each other.
 - **Second tracks.** For each analysis Supplementary Table S4 says whether chromatin, expression or outcome comes
   from the same samples, the same study or another study, and from the same cell or tissue type.
-- **Published clocks.** Scoring with each clock's own inputs, reference and missing-data rule, and an audit of how
-  much coefficient weight is lost per person, are not yet done (RM41); results that use published clocks are
-  reported as indices on our matrices, not as the clocks' published outputs.
+- **Published clocks.** Scoring with each clock's own inputs, reference and missing-data rule is not yet done (RM41). The share of each clock's weight that is measured is audited per array, and a clock is scored in a tissue group only when at least 90 % of its weight is measured in 90 % of arrays (Supplementary Fig. S23); results that use published clocks are reported as indices computed on our matrices with each clock's published
+coefficients.
 
 ## Supplementary figures
 
@@ -582,7 +586,6 @@ itself. Runs are described in the run log of the repository.
 
 ## Open items for the authors
 
-- Reference metadata marked [verify] in `paper.md` (authors, journals or years not given in the project docs).
 - Read-level epiallele entropy and the per-person `K` measure are not yet recomputed on relative entropy.
 - Joint models with DunedinPACE/PhenoAge (EPIC-Italy, SJLIFE) and the clock-composition shares (R38 addendum) were run
   ad hoc from per-person tables and are not yet in the pipeline.
