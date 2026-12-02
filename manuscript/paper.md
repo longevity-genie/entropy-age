@@ -1,4 +1,4 @@
-# Promoters of essential genes drift less with age, in step with their expression and with cell division
+# Active promoters drift less with age across human tissues and mammals
 
 <!-- Author list and affiliations are for the authors to fill. -->
 Anton Kulaga, …
@@ -15,8 +15,8 @@ methylation from its young state.
 
 **Results:** In most human tissues, in most mouse organs and in 88 % of species-tissue groups of
 65 mammals, essential promoters drift less than these matched CpGs: they are shielded. Random placebo gene
-sets show no shield, and holding cell composition, masking unreliable probes or reprocessing the raw data does not remove it. It follows how strongly a promoter
-is used, and in culture it accrues with cell division. Six clocks that count cell divisions call people whose housekeeping promoters (those of broadly expressed genes) drift less than their matched CpGs older for their age, in nearly every non-brain tissue where they could be scored. One of them, HypoClock, shares no CpG with three of the others, the epiTOC clocks, so the association holds for clocks built on different CpGs. The association extends to matched promoters outside the housekeeping set and to matched CpGs outside promoters, so a person these clocks call older deviates less from their peers across the methylome as a whole, with a modest additional share at housekeeping promoters. In sorted neurons, which do not
+sets show no shield, and holding cell composition, masking unreliable probes or reprocessing the raw data does not remove it. In three systems where expression was measured in the same samples, matching on it removes most of the housekeeping gap, so in these cells the shield follows how strongly a promoter
+is used. In culture it accrues with cell division, and cultures kept from dividing show neither drift nor a shield. Six clocks that count cell divisions call people whose housekeeping promoters (those of broadly expressed genes) drift less than their matched CpGs older for their age, in nearly every non-brain tissue where they could be scored. One of them, HypoClock, shares no CpG with three of the others, the epiTOC clocks, so the association holds for clocks built on different CpGs. The association extends to matched promoters outside the housekeeping set and to matched CpGs outside promoters, so a person these clocks call older deviates less from their peers across the methylome as a whole, with a modest additional share at housekeeping promoters. In sorted neurons, which do not
 divide, the two available series disagree on whether these clocks track the shield. Pace-of-ageing clocks such as DunedinPACE show at most a weak link to it.
 
 **Keywords:** DNA methylation; Epigenetic drift; Ageing; Epigenetic clocks; Mitotic clocks; Essential genes; Housekeeping genes; CpG islands; Cell division
@@ -66,11 +66,18 @@ lists the measures and how to read them). Binary entropy, the usual measure, cou
 methylation faster than matched CpGs, it roughly doubles the gap, and all sizes reported here are on relative
 entropy.
 
+This matched gap is, to our knowledge, the first measure of drift protection that compares a gene set with CpGs of
+the same island status and starting level. It lets the size of the protection be compared across human tissues,
+mouse organs and mammals, and tied to promoter expression measured in the same samples. Per-person scores on the same
+design link clocks of cell division to how far a person's methylome as a whole deviates from their peers. The
+per-person drift scores, gap estimates and clock summaries are public as a dataset (Availability of data and
+materials).
+
 We measure the gap across human and mouse tissues, cultured cells, read-level bisulfite data and 65 mammal
 species, and test it against placebo gene sets, cell composition, probe design and preprocessing. We then ask how the
 shield is produced, whether it is visible within one person over time, which clocks read it, which further tests
-bound it, and whether drift at the unshielded matched CpGs carries health information. The shield follows promoter activity, accrues
-with division where the compared cells share array chips or sequencing flowcells, and is read most strongly by clocks of cell division.
+bound it, and whether drift at the unshielded matched CpGs carries health information. The shield follows promoter activity and accrues
+with cell division in culture. Clocks of cell division follow how far a person's methylome as a whole deviates from their peers, with a modest additional share at housekeeping promoters, and the two series of sorted neurons disagree on whether these clocks read the shield.
 
 ## Results
 
@@ -317,6 +324,8 @@ epiTOC3, epiCMIT, RepliTali and HypoClock (Yang et al. 2016; Teschendorff 2020; 
 et al. 2022), went with a stronger shield (Fig. 7; Supplementary Note 13). Of these, epiTOC2 did so in 34 of 35
 tissue groups (median r −0.51), and so did HypoClock, which shares no CpG with the epiTOC clocks and whose score falls
 with division. In sorted neurons, which do not divide, the two available series disagreed on the mitotic clocks.
+Cell composition could contribute to the link between mitotic clocks and the shield, because no cell fractions were estimated in these tissue groups, and
+our composition adjustment covers only the series with estimated cell fractions, such as blood.
 
 **These clocks track how far a person's methylome deviates from their peers, most of all at housekeeping promoters.**
 With the deviation of each class's own matched background CpGs held, epiTOC2 was related to the deviation of
@@ -382,7 +391,8 @@ The qualitative suggestion belongs to Teschendorff, West and Beck (2013), who dr
 (2013) that drift falls on genes of low network connectivity, and Day et al. (2013) already linked age-related
 methylation change with tissue-specific expression and chromatin state. Matched on island status and starting level,
 the protection becomes a size that can be compared across tissues and species and tested against a null. That size
-follows how strongly a promoter is used and whether the cells divide, and clocks of cell division read it.
+follows how strongly a promoter is used and accrues with division in culture, and clocks of cell division read it as
+part of a deviation across the whole methylome.
 
 **The shield belongs to active promoters.** In sorted monocytes, in epidermis and in cultured fibroblasts, three
 systems from different laboratories, matching on the decile of the gene's own expression removed 71 to 82 % of the
@@ -419,7 +429,9 @@ promoters drifted less than their look-alikes older for their age in nearly ever
 be scored, including HypoClock, whose CpGs lie in partially methylated domains and share none with the epiTOC clocks.
 Matched promoters outside the housekeeping set and matched CpGs outside promoters carried the association more
 weakly, so a person these clocks call older deviates less from their peers across the methylome as a whole, with a modest
-additional share at housekeeping promoters. Pace-of-ageing clocks such as DunedinPACE showed at most a weak link. In one
+additional share at housekeeping promoters. Cell composition could contribute to this link, since a shift in the
+cell mix can move a mitotic clock and promoter deviation together; the clock analyses hold no cell fractions, and our
+composition adjustment covers only the series with estimated cell fractions, such as blood. Pace-of-ageing clocks such as DunedinPACE showed at most a weak link. In one
 cohort, clock accelerations agreed only within generation. Which part of drift a clock reads is therefore one source
 of the disagreement between clocks. Whether these clocks fail to read the shield in cells that no longer divide is
 unsettled, since the two sorted-neuron series disagree.
@@ -454,9 +466,12 @@ alone.
 ## Conclusions
 
 Promoters of essential and housekeeping genes drift less with age than matched CpGs by a modest,
-reproducible margin. Most of that margin is what the promoter's own activity predicts. It is larger where cells
-divide, small and unresolved in neurons and absent, with drift itself, in cultures kept from dividing. Clocks of cell
-division read it in nearly every non-brain tissue tested; pace-of-ageing clocks do not. Whether selection among
+reproducible margin. Most of that margin is what the promoter's own activity predicts. In culture it accrues with
+cell division and is absent, with drift itself, in cultures kept from dividing; in neurons it is small and unresolved.
+Clocks of cell division call people with a stronger shield older for their age in nearly every non-brain tissue
+tested, and they follow how far a person's methylome as a whole deviates from their peers, with a modest additional
+share at housekeeping promoters. The two series of sorted neurons disagree on these clocks, and pace-of-ageing clocks
+show at most a weak link. Whether selection among
 dividing cells or maintenance coupled to replication produces it is the question the next experiment should answer,
 with lineage-tracked or clonal cultures in which promoter activity is measured in the same cells.
 

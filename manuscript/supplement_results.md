@@ -479,7 +479,8 @@ in the TCGA groups) and two global measures taken on 20,000 CpGs that no scored 
 DunedinPACE uses to normalise (mean level and compression of betas toward the middle), the links held: median adjusted
 r with F −0.52 to −0.53 for the three epiTOC clocks and +0.30 for HypoClock, whose score falls with division. The clocks
 also predicted housekeeping deviation at a given look-alike deviation (epiTOC2 −0.50). Cell composition was not
-measured in these tissues and remains a possible shared source. Second, against placebo sets of non-housekeeping
+estimated in these tissue groups, so no cell fractions entered the adjustment; mean level and compression stand in only
+for a change of cell mix that moves the whole array, and composition remains a possible shared source. Second, against placebo sets of non-housekeeping
 promoters sampled one CpG per gene and matched on island status, baseline level, variability across people and probe
 chemistry, each scored with the same background and stratum weights as a gene-balanced housekeeping subset, the median
 housekeeping advantage in r was 0.08 to 0.09 for the epiTOC clocks and 0.04 for HypoClock; it was positive in 16 to 17
