@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-02: paper: data availability names the public atlas dataset on Hugging Face.
+
 - 2026-12-02: atlas export ready for public release (desk #94, option 1): human ages in 5-year bins capped at 90, binned age ranges, no per-person clock predictions (with exact-age group statistics they gave exact ages back), input pins kept out of the public manifest, derived tables CC BY 4.0 (Codex reviews 21 and 22).
 
 - 2026-11-30: test for a chip offset carried by housekeeping CpGs alone: the plain gap moves with it and the chip-held gap recovers the planted value (Codex review 20, low item).

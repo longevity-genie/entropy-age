@@ -1157,7 +1157,10 @@ studies; no new samples were collected.
 
 All datasets are public; GTEx raw array files are under controlled access and were not used. Accessions are listed in Methods and Supplementary Table S1, and Supplementary Table S3 traces each claim to its run and output table. Code, result tables and
 figures are at https://github.com/longevity-genie/entropy-age (AGPL-3.0; ported functions of Meyer and Schumacher's
-MIT-licensed code keep their attribution).
+MIT-licensed code keep their attribution). The series descriptions, gap estimates, per-person drift scores and
+clock summaries are released as a dataset at https://huggingface.co/datasets/longevity-genie/entropy-age-atlas
+(CC BY 4.0). To protect donors, it gives human ages in 5-year bins capped at 90 and holds no per-person clock
+predictions.
 
 ## References
 
