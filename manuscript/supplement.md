@@ -21,13 +21,13 @@ Table S2. Results that rested on binary entropy, old against corrected (housekee
 | blood (Hannum), housekeeping / core-essential | −0.35 / −0.23 | −0.15 / −0.09 | kept, about 2.3× smaller |
 | cortex (Jaffe), housekeeping / core-essential | −0.21 / −0.13 | −0.06 / −0.07 | kept, 1.7-3.6× smaller |
 | non-essential genes drift more | blood +0.31, cortex +0.08 | blood +0.13, cortex −0.00 (p 0.94) | blood kept; cortex overturned |
-| Jaffe deposited → reprocessed | −0.22 → −0.15 | −0.07 → −0.09 | steadier across preprocessing |
+| Jaffe deposited → reprocessed | −0.22 → −0.15 | −0.06 → −0.08 | steadier across preprocessing |
 | chromatin share removed, blood | 77-84 % | 83-91 % | kept |
 | chromatin share removed, cortex | 43-69 % | 25 % own state, 56 % with sorted ATAC | resized |
 | essentiality beyond chromatin, blood | +0.022 (0.008-0.033) | −0.007 (−0.021, 0.008), p 0.33 | overturned |
 | essentiality beyond chromatin, cortex | +0.018, p 0.08 | +0.022 (0.009-0.040) | kept |
 | sorted CD4+ T cells | −0.22 | −0.015 (p 0.005) | resized; monocytes −0.10 |
-| GTEx whole blood / lung / muscle | −0.29 / −0.27 / −0.07 | −0.14 / −0.09 / −0.00 | kept, about halved |
+| GTEx whole blood / lung / muscle | −0.29 / −0.27 / −0.07 | −0.13 / −0.08 / −0.00 | kept, about halved |
 | mouse array, renewing tissues | −0.12 to −0.31 | −0.05 to −0.19 | kept |
 | mouse array, post-mitotic and adipose | −0.22 to +0.10 | +0.03 to +0.09, all p ≤ 0.002 | reframed (hypothalamus −0.08) |
 | species, share of 139 groups negative | 96 % (−0.30) | 88 % (−0.12) | kept, resized |
@@ -36,7 +36,7 @@ Table S2. Results that rested on binary entropy, old against corrected (housekee
 | same donors, blood minus brain region (Lunnon), tissues normalised together | n.a. | −0.08 to −0.10 against −0.07 to −0.10 on the deposited values | kept; still confounded with slide |
 | species off the floor (10-90 %) | 93 % (−0.24) | 73 % (−0.10) | kept, resized |
 | relative shield grows with lifespan | −2.42, p 0.04 | +1.43, p 0.23 | overturned |
-| no lifespan relation off the floor | −0.014, p 0.48 | +0.004, p 0.84 | kept |
+| no lifespan relation off the floor | −0.014, p 0.48 | +0.004, p 0.83 | kept |
 | mouse RRBS and array series (GSE80672, BXD, six RRBS tissues, Meer) | −0.09 to −0.52 | −0.03 to −0.32 | all keep sign |
 
 Source: `docs/METRIC_AUDIT.md`; runs R68, R73.
@@ -356,7 +356,7 @@ coefficients.
 | S19 | `docs/figures/rna_tms.png`, `rna_gtex.png`, `rna_rodents.png` | RNA tests (R75 and earlier) |
 | S20 | `docs/figures/sjlife_deaths.png` | SJLIFE deaths (R48) |
 | S21 | `docs/figures/syndromes.png`, `dnmt3a_gain.png` | chromatin writers, DNMT3A W326R (R18, R37) |
-| S22 | `docs/figures/forest_series.png`, `docs/forest_series.csv` | every series on one measure: 42 cohort-tissue series, housekeeping gap with donor or animal intervals, platform and processing (protocol P3) |
+| S22 | `docs/figures/forest_series.png`, `docs/forest_series.csv` | every series on one measure: 56 cohort-tissue series, housekeeping gap with donor or animal intervals, platform and processing (protocol P3) |
 
 ## Supplementary Table S1. Datasets
 
@@ -446,7 +446,7 @@ Source: `docs/PROVENANCE.md`, `docs/extension.md`.
 | Methylation-expression spread | — | R43 | `data/output/meth_expr_spread/` |
 | Accessibility | C11 | R23, R24, R27, atac_variance | `data/output/atac_variance/gaps`, `atac_cortex/gaps`, `atac_hippocampus/` |
 | Clocks read direction | C8, C9 | R38, R33, R29, R64 | `data/output/stochastic_component/`, `own_clocks/`, `shield_clocks/correlations`, `clock_weights/summary` |
-| Breast-cancer lead (1.43; 1.62/1.66; adjusted 1.44) | C12 | R46, R46b | `data/output/incident_cancer/effects.csv`, `per_person.csv` |
+| Breast cancer over 2 years, look-alike drift B (adjusted 1.14 on processed data, age-matched 1.49; 1.01 on rebuilt arrays) | C12 | R168, R166 | `data/output/incident_cancer/effects.csv`, `data/output/cancer_matched/odds_ratios.csv`, `data/output/incident_cancer_rsesame/effects.csv` |
 | B beside DunedinPACE/PhenoAge (1.44), SJLIFE (1.01) | C12 | R48, R48b | `data/output/sjlife_deaths/`, `data/output/incident_cancer/per_person.csv` (joint models fitted ad hoc from the per-person tables; not in a module) |
 
 ## Supplementary Table S4. Provenance of every comparison
@@ -509,7 +509,7 @@ type. Generated from `docs/provenance.csv` by `scripts/provenance_table.py`.
 | Cyclic OSKM | R32 R100 | C10 | mouse 6 tissues | Browder, GSE190665 | Mammal40 | rebuilt (R SeSAMe) | none |  | one study | none | n.a. | Mammal40 rebuilt without SeSAMe's species masks; sample QC weak |
 | One OSKM cycle | R62 | C10 | mouse pancreas / spleen / liver | Chondronasiou, GSE156557 | RRBS | deposited | none |  | one study | none | n.a. |  |
 | Transient reprogramming | R65 | C10 | human fibroblasts | Gill, GSE165179 | EPIC | rebuilt (methylprep) | epigenetic clock | same arrays | one study | same samples | same |  |
-| Breast cancer | R46 R84b R96 | C12 | human blood | EPIC-Italy, GSE51032 | 450k | rebuilt (R SeSAMe) | registry outcomes; cell fractions; clocks | same participants | one study | same samples | same | adjusted OR 1.76 -> 1.11 on rebuild |
+| Breast cancer | R46 R84b R96 R166 R168 | C12 | human blood | EPIC-Italy, GSE51032 | 450k | deposited and rebuilt (R SeSAMe) | registry outcomes; cell fractions; clocks | same participants | one study | same samples | same | failed-signal arrays left out: adjusted OR 1.14 deposited, 1.01 on rebuild |
 | SJLIFE deaths | R48 | C12 | human PBMC | SJLIFE, GSE314261 | EPIC | deposited | deaths; cell fractions | same participants | one study | same samples | same |  |
 | Health states | R39 | – | human blood / brain / GTEx | Lunnon, Jaffe, GSE41037, GTEx | 450k / 27k / EPIC | mixed | disease and smoking labels | same samples | one study per contrast | same samples | same | GSE41037 is 27k |
 | Methylation-expression spread | R43 | – | human 5 tissues | GTEx, GSE213478 | EPIC | deposited | expression | GTEx v10 RNA (same donors) | one study | same donors | same |  |

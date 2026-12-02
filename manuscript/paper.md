@@ -23,7 +23,7 @@ divide, the two available series disagree on whether these clocks track the shie
 
 ![Graphical abstract](../docs/figures/forest_series.png)
 
-**Graphical abstract.** The shield in 42 independent series: housekeeping promoters minus matched CpGs, in standard deviations of the
+**Graphical abstract.** The shield in 56 independent series: housekeeping promoters minus matched CpGs, in standard deviations of the
 drift rate; below zero, the promoters drift less (Box 1 shows how the measure is built).
 
 ## Background
@@ -149,7 +149,7 @@ matching, none reached any essential set's gap, in blood or cortex, on any of fo
 above zero (Fig. 2).
 
 **Cell composition does not make the gap.** Holding 11 of 12 reference-based blood-cell fractions left the blood
-housekeeping gap unchanged at −0.152 SD. Within single sorted cell types the gap was present in monocytes and small
+housekeeping gap unchanged at −0.15 SD. Within single sorted cell types the gap was present in monocytes and small
 in CD4+ T cells, so its size varies between cell types (Supplementary Note 6).
 
 **Probe design and preprocessing do not make it either.** Masking unreliable probes (the probe mask of Zhou et al. 2017) moved no essential-set gap by
@@ -314,7 +314,7 @@ agrees with every cross-sectional cohort (Supplementary Fig. S25).
 **Clocks that count cell divisions call people with a stronger shield older for their age in nearly every non-brain
 tissue.** With every CpG any mitotic clock reads left out of B and F, each of six mitotic clocks, epiTOC1, epiTOC2,
 epiTOC3, epiCMIT, RepliTali and HypoClock (Yang et al. 2016; Teschendorff 2020; Duran-Ferrer et al. 2020; Endicott
-et al. 2022), went with a stronger shield (Fig. 7; Supplementary Note 13). Of these, epiTOC2 did so in 33 of 34
+et al. 2022), went with a stronger shield (Fig. 7; Supplementary Note 13). Of these, epiTOC2 did so in 34 of 35
 tissue groups (median r −0.51), and so did HypoClock, which shares no CpG with the epiTOC clocks and whose score falls
 with division. In sorted neurons, which do not divide, the two available series disagreed on the mitotic clocks.
 
@@ -333,7 +333,7 @@ three others more weakly. epiTOC1 tracked the shield closely, and GrimAge and Du
 
 ![Figure 7](../docs/figures/clock_drift.png)
 
-**Figure 7. What clocks read of drift, tissue by tissue.** Each dot is one clock in one rebuilt tissue group (57
+**Figure 7. What clocks read of drift, tissue by tissue.** Each dot is one clock in one rebuilt tissue group (58
 groups): the correlation of the clock's acceleration (prediction minus the age trend in the group) with each person's
 shield share F (a) and drift at look-alike promoters B (b); clocks
 coloured by generation, bars at the median. How to read: a dot below zero in a means the clock calls people with a
@@ -429,8 +429,9 @@ unsettled, since the two sorted-neuron series disagree.
 **Further results.** Off the 0 % floor no relation of the shield to species lifespan is resolved, in line with
 Crofts et al. (2026), whose model ties the lifespan scaling of methylation rates to stem-cell dynamics and needs no change in maintenance efficiency. The shield persists through transient reprogramming and has no clear RNA counterpart. In
 EPIC-Italy, an association of drift at look-alike promoters with later breast cancer came largely from arrays whose
-raw signal had failed. Without them the adjusted estimate's interval included 1 on the authors' processed data and on rebuilt arrays,
-so drift B is not a marker of breast-cancer risk on this evidence.
+raw signal had failed. Without them the adjusted estimate's interval included 1 on the authors' processed data and on rebuilt arrays.
+Only the age-matched model on the processed data kept an interval above 1 (1.49, 1.04-2.69; Supplementary Note 16), and
+that estimate is not robust to how the arrays are processed, so drift B is not a marker of breast-cancer risk on this evidence.
 
 **Limits.** (i) Processing moves results of this size. Effects of 0.02 to 0.1 in a gap are near the ±0.05 SD
 preprocessing uncertainty. One cultured series (Endicott et al. 2022) shows a shield on deposited values and none
@@ -520,7 +521,7 @@ Promoter windows, annotation sources, genome builds and the SATSA quality rules 
 CRISPR screen reference sets, matched by Entrez
 ID; housekeeping genes from Eisenberg and Levanon (2013), matched by RefSeq accession, then symbol. Mouse genes were
 reached through MGI orthologs. For the 450k cohorts each tissue used about 109,000 autosomal promoter CpGs: every
-CpG in a promoter of a gene in the three sets (6,891 core-essential, 42,173 housekeeping and 4,945 non-essential in cortex; 6,884, 42,133 and 4,935 in blood) and a
+CpG in a promoter of a gene in the three sets, which overlap (6,891 core-essential, 42,173 housekeeping and 4,945 non-essential in cortex, 49,137 distinct; 6,884, 42,133 and 4,935 in blood) and a
 fixed random background of 60,000 promoter CpGs. Placebo, hotspot and composition analyses used all autosomal
 promoter CpGs. For DepMap essentiality we used the mean CRISPR gene effect (DepMap 24Q4 Public, CRISPRGeneEffect.csv) among broadly expressed genes, those at 1+ TPM in 50+ of 54 GTEx v8 tissues (gene median TPM).
 

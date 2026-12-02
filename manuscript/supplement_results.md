@@ -69,8 +69,9 @@ above zero (means +0.01 to +0.05 SD); none of 200 draws reached any essential se
 of four measures (Fig. 2). Measured from the placebo mean, the blood housekeeping gap is −0.143 SD against +0.019
 (95 % of placebos −0.001 to +0.036) and the cortex gap −0.053 against +0.013 (−0.001 to +0.028).
 
-Holding 11 of 12 reference-based blood-cell fractions (EpiDISH; Houseman projection) as covariates of every age
-slope left the blood housekeeping gap unchanged on relative entropy (−0.152 → −0.152 SD) and on the absolute age
+In a composition check on Hannum's blood, 11 of 12 reference-based blood-cell fractions (EpiDISH; Houseman projection)
+were added to the covariates of each CpG's age slope; the headline gap holds none. They left the blood housekeeping gap
+unchanged on relative entropy (−0.147 → −0.146 SD) and on the absolute age
 slope (−0.159 → −0.177). Only the dispersion gap shrank, by a third (−0.29 → −0.20), as expected when people differ
 in cell mix (Supplementary Fig. S5). In sorted CD14+ monocytes of 1,202 people (MESA; Reynolds et al. 2014), the housekeeping gap was −0.10 SD; in CD4+ T cells of
 214 people it was small (−0.015 SD, −0.024 to −0.006 over genes; no donor resampling interval computed; Supplementary Fig. S10). The shield is therefore present inside a single cell type, but its
@@ -400,7 +401,7 @@ donors whose arrays are not ordered by time along the chip; genes resampled).
 ## Supplementary Note 12. The shield within one person over time
 
 **Within the same people followed for up to 20 years, housekeeping CpGs change less in direction than look-alikes.**
-SATSA (E-MTAB-7309; Wang et al. 2018) drew blood from the same Swedish twins up to eight times. The deposited betas had cell counts and
+SATSA (E-MTAB-7309; Wang et al. 2018) drew blood from the same Swedish twins up to five times. The deposited betas had cell counts and
 batch regressed out, and on them the cross-sectional shield almost vanished (|mean change| +0.00 SD). We therefore rebuilt the
 series from its 1,072 raw arrays (444 people, 628 consecutive within-person pairs). Each person's change between two
 draws was split into the change everyone makes and the person's own departure from it (Methods). Housekeeping CpGs
@@ -449,7 +450,7 @@ no clock and no generation added the shield: given any clock and B, F had odds r
 1.04-2.42; Ying adaptation 1.85, 1.03-3.71), as expected by chance among this many exploratory tests; the
 pre-specified PhenoAge did not (1.12, 0.81-1.59).
 
-*Across tissues.* In 57 rebuilt tissue groups with ages from 28 studies (the series above, the TCGA tissues next to tumours and the
+*Across tissues.* In 58 rebuilt tissue groups with ages from 29 studies (the series above, the TCGA tissues next to tumours and the
 mammalian-array human tissues), we scored each person's drift at look-alike promoters (B) and shield share (F)
 against everyone else in the group, with every CpG any mitotic clock reads left out of both, and correlated them,
 within each group, with each clock's acceleration (its prediction minus the group's age trend). Six mitotic clocks were
@@ -457,18 +458,18 @@ scored: epiTOC1 (Yang et al. 2016), epiTOC2 (Teschendorff 2020) and its successo
 stem-cell divisions from promoter CpGs that gain methylation; epiCMIT (Duran-Ferrer et al. 2020); RepliTali (Endicott
 et al. 2022), a replicative-age model measured only on the EPIC array; and HypoClock (Teschendorff 2020; its CpGs from Zhou, Dinh et al. 2018), the mean
 methylation of 678 solo-WCGW CpGs in partially methylated domains, which falls with division and shares no CpG with
-the epiTOC clocks. Outside neural tissue every one went with a stronger shield: epiTOC1 in all 31 groups where it passed
-coverage (20 studies; median r −0.50, from −0.10 in normal kidney to −0.88 in prostate next to a tumour), epiTOC2 in
-33 of 34 (−0.51), epiTOC3 in 34 of 35 (−0.44), epiCMIT in 31 of 32 (−0.45), RepliTali in all 14 (−0.42; seven
-studies), and HypoClock, read in its own direction, in 24 of 27 (+0.31). Medians taken per study were similar (−0.42 to
-−0.50; RepliTali −0.33; HypoClock +0.29). In bulk brain regions and retina the links were weaker and mixed (−0.38 to
+the epiTOC clocks. Outside neural tissue every one went with a stronger shield: epiTOC1 in all 32 groups where it passed
+coverage (21 studies; median r −0.50, from −0.08 in Hertfordshire skeletal muscle to −0.88 in prostate next to a tumour), epiTOC2 in
+34 of 35 (−0.51), epiTOC3 in 35 of 36 (−0.44), epiCMIT in 31 of 33 (−0.45), RepliTali in 14 of 15 (−0.41; eight
+studies), and HypoClock, read in its own direction, in 24 of 28 (+0.30). Medians taken per study were similar (−0.42 to
+−0.50; RepliTali −0.27; HypoClock +0.22). In bulk brain regions and retina the links were weaker and mixed (−0.38 to
 +0.16 for the epiTOC clocks). Sorted cortical neurons, which do not divide, gave opposite answers in the two series available. In
 frontal-cortex NeuN+ nuclei (GSE112179) the epiTOC clocks reversed (+0.25 to +0.50) and so did HypoClock in the 82-donor
 group (−0.31); RepliTali did not (−0.21 and −0.43), and epiCMIT reversed in one group only (+0.26 and −0.02). In
 parietal NeuN+ nuclei of 84 older donors (GSE267937, aged 53 to 95, half with Parkinson's disease) none reversed:
 epiTOC1 −0.33 (−0.17 in the 38 controls), epiCMIT −0.44, RepliTali −0.40. Neurons therefore show no consistent link. Clocks of other kinds went the same way more weakly:
-Hannum (median −0.20 outside neural tissue, negative in 75 % of 51 groups) and PhenoAge (−0.21, 82 % of 57). Horvath's
-pan-tissue clock (−0.10, 65 % of 57) and DunedinPACE (−0.07, 76 % of 45) showed weaker links, and trait predictors used as
+Hannum (median −0.19 outside neural tissue, negative in 75 % of 52 groups) and PhenoAge (−0.21, 83 % of 58). Horvath's
+pan-tissue clock (−0.10, 66 % of 58) and DunedinPACE (−0.07, 76 % of 46) showed weaker links, and trait predictors used as
 negative controls (body-mass index, smoking and the like) sat at −0.01. These are within-group associations of
 age-adjusted scores; where a series has a pooled and a stratified group, both are shown. Three checks address whether a
 shared array effect, or drift in general, could move a clock and F together. All use one primary group per study
@@ -573,7 +574,7 @@ contrasts in which the shield goes with division are those of the section on cel
 *Tuning to lifespan.* Long-lived species drift less at unprotected CpGs, as found for epigenetic disorder and methylation rates
 (Bertucci-Richter and Parrott 2023; Crofts et al. 2024): the look-alikes' dispersion rate fell as
 about lifespan^−1.15 (weight and tissue held). But a relation of the gap itself to lifespan was not resolved off the 0 % floor (relative
-entropy +0.004 per log-unit, 95 % interval −0.036 to +0.044, p 0.84). A phylogenetic generalised least-squares fit, run on the binary-entropy and dispersion slopes, gave no lifespan relation
+entropy +0.004 per log-unit, 95 % interval −0.036 to +0.044, p 0.83). A phylogenetic generalised least-squares fit, run on the binary-entropy and dispersion slopes, gave no lifespan relation
 either. The shield's share of drift does not grow with lifespan on relative entropy either (+0.59, p 0.29). This agrees with Crofts et al. (2026),
 whose model of blood stem cells in 11 mammals suggests that stem-cell dynamics drive the lifespan scaling of methylation rates, with no change in maintenance efficiency needed.
 
