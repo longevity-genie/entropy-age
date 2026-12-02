@@ -223,8 +223,8 @@ core-essential gaps (SD) matched on island × young level, then with the tissue'
 other tissue's state, blood's second map (neutrophils, E030) and, in cortex, sorted neuron and glia accessibility.
 (a) State composition of set and background promoter CpGs in blood (E062). (b) Hannum blood and Jaffe cortex,
 relative-entropy slope. (c) Lunnon's tissues of the same donors, between-person dispersion (no age slope).
-(d) Share of the housekeeping relative-entropy gap removed by the own state, sorted accessibility and both. 95 %
-intervals resample the set's genes; all shares in Supplementary Note 8. Below zero, the set drifts less (Box 1).
+(d) Share of the housekeeping relative-entropy gap removed by the own state, sorted accessibility and both (dotted
+line: half the gap). Each matching has its own colour and marker. 95 % intervals resample the set's genes; all shares in Supplementary Note 8. Below zero, the set drifts less (Box 1).
 
 ### The shield follows promoter expression measured in the same samples
 
@@ -344,13 +344,11 @@ zero when it goes with a stronger shield. Column contents and per-clock counts a
 
 **Figure 8. Clocks of four generations in the same women (EPIC-Italy, arrays rebuilt without the design-flag
 mask, failed arrays left out).** a, correlation between clocks' accelerations (prediction minus the age trend), clocks
-ordered by clustering, generation in the side strip. b, each clock's acceleration against drift at look-alike
-promoters (B), the shield share (F) and the absolute gap (P). c, odds ratio per SD for breast cancer diagnosed over 2
-years after the draw: circles, the clock alone (coloured by generation); squares, the shield share F once that clock
-and B are in the model (filled for the pre-specified PhenoAge); 109 matched sets, 95 % intervals over matched sets, odds ratios on a log scale.
-d, per woman, how far the adult clocks disagree (SD of their standardised accelerations) against B and F. How to read:
-a red block in a is a group of clocks that call the same women old for their age; a blue cell in b means the clock
-calls women with a stronger shield old for their age.
+ordered by clustering, generation in the side strip. b, correlation of each clock's acceleration with drift at
+look-alike promoters (B), the shield share (F) and the absolute gap (P), clocks in the same order. How to read: a red
+block in a is a group of clocks that call the same women old for their age; a blue cell in b means the clock calls
+women with a stronger shield old for their age. The same clocks in the breast-cancer models, and how far they disagree
+in each woman, are in Supplementary Fig. S27.
 
 ### Further analyses
 

@@ -444,9 +444,9 @@ Vidal-Bralo, r −0.05 to −0.13), the mitotic clock epiTOC1 tracked it closely
 (r −0.63), while GrimAge and DunedinPACE were unrelated to it (|r| ≤ 0.09). How far the clocks disagreed in a woman
 went with her look-alike drift B when accelerations were adjusted for age alone (r 0.44) or also for chip, signal
 intensity, detection and cell mix (0.28), and was unrelated to it once her mean methylation level was held as well
-(r 0.07 with B, −0.03 with F; Fig. 8d); across 33 non-overlapping tissue groups the median was 0.16. For breast cancer over 2 years after the draw,
+(r 0.07 with B, −0.03 with F; Supplementary Fig. S27b); across 33 non-overlapping tissue groups the median was 0.16. For breast cancer over 2 years after the draw,
 no clock and no generation added the shield: given any clock and B, F had odds ratios of 0.77 to 0.83, none resolved
-(Fig. 8c). Of 45 clocks and scores, three had intervals above one on their own (epiTOC1 2.51, 1.41-6.02; Hannum 1.53,
+(Supplementary Fig. S27a). Of 45 clocks and scores, three had intervals above one on their own (epiTOC1 2.51, 1.41-6.02; Hannum 1.53,
 1.04-2.42; Ying adaptation 1.85, 1.03-3.71), as expected by chance among this many exploratory tests; the
 pre-specified PhenoAge did not (1.12, 0.81-1.59).
 
@@ -673,3 +673,14 @@ refute the first (Supplementary Table S4).
 signed shift S (core-essential and housekeeping sets) and of published clocks, for any cancer (358 cases), breast
 (174) and colorectal cancer (166). Blue circles: all cases, age and sex held. Orange squares: cases diagnosed over 2 years after
 the draw (274, 113 and 146 cases), with mean methylation, 11 blood-cell fractions and chip held. 95 % intervals; log scale. How to read: an odds ratio above 1 means people with a higher value of the measure (per SD) were more often later diagnosed with cancer; B is drift at comparable promoters, F the share of it that essential promoters avoid (more negative = stronger shield), S their signed shift (Box 1).
+
+![Supplementary Figure S27](../docs/figures/clock_panel_cancer.png)
+
+**Supplementary Figure S27. The published clocks beside the shield in the breast-cancer models of EPIC-Italy (arrays
+rebuilt without the design-flag mask, failed arrays left out).** a, odds ratio per SD for breast cancer diagnosed over
+2 years after the draw: circles, the clock alone (coloured by generation); squares, the shield share F once that clock
+and B are in the model (filled for the pre-specified PhenoAge); 109 matched sets, 95 % intervals over matched sets,
+odds ratios on a log scale; clocks in the order of Fig. 8. b, per woman, how far the adult clocks disagree (SD of
+their standardised accelerations) against look-alike drift B and the shield share F. How to read: an odds ratio above
+1 means women with a higher value (per SD) were more often later diagnosed with breast cancer; a more negative F is a
+stronger shield.

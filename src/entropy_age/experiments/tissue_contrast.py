@@ -330,6 +330,16 @@ def run(ctx: Context) -> list[Path]:
     return [_figure(ctx, point, boot_life, boot_same, contrasts)]
 
 
+def redraw(ctx: Context) -> list[Path]:
+    """Figure 1 again from the tables ``run`` wrote, with nothing recomputed."""
+    out = ctx.paths.output / "tissue_contrast"
+    point = pl.read_parquet(out / "point_estimates.parquet")
+    boot_life = pl.read_parquet(out / "bootstrap_lifespan.parquet")
+    boot_same = pl.read_parquet(out / "bootstrap_same_donors.parquet")
+    contrasts = pl.read_parquet(out / "tissue_differences.parquet")
+    return [_figure(ctx, point, boot_life, boot_same, contrasts)]
+
+
 def with_processing(contrasts: pl.DataFrame, paths) -> pl.DataFrame:
     """``contrasts`` with the processing of each side (RM43 item 1): blood minus cortex sets Hannum against Jaffe, a
     cross-study difference; when the two are processed differently (deposited against rebuilt) it is flagged
@@ -509,15 +519,40 @@ MEASURES = {
 
 
 def _figure(ctx: Context, point, boot_life, boot_same, contrasts) -> Path:
-    fig, axes = plots.panels(4, ncols=2, size=4.2)
+    """Figure 1 at the page width it prints at. Rows are grouped under each gene set; the difference panels (b, d)
+    share the rows of the panels beside them (a, c), so each row is labelled once."""
+    plots.print_style()
+    fig, axes = plots.plt.subplots(
+        2,
+        2,
+        figsize=(plots.PAGE, 5.4),
+        layout="constrained",
+        sharey="row",
+        gridspec_kw={"width_ratios": [1.3, 1], "height_ratios": [1, 1]},
+    )
     colors = {"blood": plots.PALETTE[1], "cortex": plots.PALETTE[0]}
 
     def ci(frame: pl.DataFrame) -> tuple[float, float]:
         v = frame["matched_diff_sd"].to_numpy()
         return float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))
 
-    ax, y, ticks, labels = axes[0], 0.0, [], []
+    def label_rows(ax, rows: list[tuple[float, str, bool]]) -> None:
+        ax.set_yticks([y for y, _, _ in rows], [text for _, text, _ in rows])
+        for tick, (_, _, header) in zip(ax.get_yticklabels(), rows, strict=True):
+            if header:
+                tick.set_fontweight("bold")
+                tick.set_color(plots.INK)
+        ax.set_ylim(rows[-1][0] + 0.7, rows[0][0] - 0.7)
+
+    def interval(ax, est: float, lo: float, hi: float, y: float, color: str, **kw) -> None:
+        ax.plot([lo, hi], [y, y], color=color, lw=1.0)
+        ax.scatter([est], [y], color=color, s=10, zorder=3, **kw)
+
+    # a: each set's gap in blood and in cortex, on four measures
+    ax, rows, where, y = axes[0, 0], [], {}, 0.0
     for group in SETS:
+        rows.append((y, SET_LABELS[group], True))
+        y += 1
         for metric in LIFESPAN_METRICS:
             for k, cohort in enumerate(("blood", "cortex")):
                 est = point.filter(
@@ -525,81 +560,63 @@ def _figure(ctx: Context, point, boot_life, boot_same, contrasts) -> Path:
                     & (pl.col("tissue") == cohort)
                     & (pl.col("group") == group)
                     & (pl.col("metric") == metric)
-                )
+                )["matched_diff_sd"][0]
                 lo, hi = ci(
                     boot_life.filter(
                         (pl.col("cohort") == cohort) & (pl.col("group") == group) & (pl.col("metric") == metric)
                     )
                 )
-                yy = y + (k - 0.5) * 0.3
-                ax.plot([lo, hi], [yy, yy], color=colors[cohort], lw=1.2)
-                ax.scatter(
-                    est["matched_diff_sd"],
-                    [yy],
-                    color=colors[cohort],
-                    s=18,
-                    label=cohort if (group, metric) == (SETS[0], LIFESPAN_METRICS[0]) else None,
-                )
-            ticks.append(y)
-            labels.append(f"{SET_LABELS[group]} · {MEASURES[metric]}")
+                first = (group, metric) == (SETS[0], LIFESPAN_METRICS[0])
+                interval(ax, est, lo, hi, y + (k - 0.5) * 0.36, colors[cohort], label=cohort if first else None)
+            rows.append((y, MEASURES[metric], False))
+            where[(group, metric)] = y
             y += 1
-        y += 0.5
-    ax.axvline(0, color=plots.MUTED, lw=0.8)
-    ax.set_yticks(ticks, labels, fontsize=7)
-    ax.invert_yaxis()
-    ax.legend(fontsize=7, loc="upper right")
-    ax.set(xlabel="Set minus matched CpGs (SD), 95 % bootstrap", title="Lifespan cohorts: blood vs cortex")
-    plots.label_panel(ax, "a")
+    ax.axvline(0, color=plots.MUTED, lw=0.6)
+    label_rows(ax, rows)
+    ax.legend(loc="lower right", handletextpad=0.1, borderaxespad=0.2)
+    ax.set(xlabel="Set minus matched CpGs (SD), 95 % bootstrap", title="Lifespan cohorts: blood and cortex")
+    plots.panel_letter(ax, "a")
 
-    def diff_panel(ax, frame: pl.DataFrame, title: str) -> None:
-        y, ticks, labels = 0.0, [], []
+    def differences(ax, frame: pl.DataFrame, key) -> None:
         for row in frame.iter_rows(named=True):
             color = plots.ACCENT if row["ci_high"] < 0 or row["ci_low"] > 0 else plots.MUTED
-            ax.plot([row["ci_low"], row["ci_high"]], [y, y], color=color, lw=1.2)
-            ax.scatter([row["difference"]], [y], color=color, s=18)
-            ticks.append(y)
-            labels.append(
-                f"{SET_LABELS[row['group']]} · {MEASURES[row['metric']]}"
-                + ("" if row["part"] == "lifespan" else f" · {row['comparison'].split(' - ')[1]}")
-            )
-            y += 1
-        ax.axvline(0, color=plots.MUTED, lw=0.8)
-        ax.set_yticks(ticks, labels, fontsize=6.5)
-        ax.invert_yaxis()
-        ax.set(xlabel="Blood − brain (SD), 95 % CI", title=title)
+            interval(ax, row["difference"], row["ci_low"], row["ci_high"], where[key(row)], color)
+        ax.axvline(0, color=plots.MUTED, lw=0.6)
 
-    diff_panel(axes[1], contrasts.filter(pl.col("part") == "lifespan"), "Blood minus cortex")
-    plots.label_panel(axes[1], "b")
+    # b: blood minus cortex, on a's rows
+    differences(axes[0, 1], contrasts.filter(pl.col("part") == "lifespan"), lambda r: (r["group"], r["metric"]))
+    axes[0, 1].set(xlabel="Blood minus cortex (SD), 95 % CI", title="Blood minus cortex")
+    plots.panel_letter(axes[0, 1], "b")
 
-    ax, y, ticks, labels = axes[2], 0.0, [], []
+    # c: same donors, between-person dispersion in blood and four brain regions
+    ax, rows, where, y = axes[1, 0], [], {}, 0.0
     tissues = ("whole blood", *LUNNON_BRAIN)
     for group in SETS:
-        for k, tissue in enumerate(tissues):
+        rows.append((y, SET_LABELS[group], True))
+        y += 1
+        for tissue in tissues:
             est = point.filter(
                 (pl.col("part") == "same donors") & (pl.col("tissue") == tissue) & (pl.col("group") == group)
-            )
+            )["matched_diff_sd"][0]
             lo, hi = ci(boot_same.filter((pl.col("tissue") == tissue) & (pl.col("group") == group)))
-            yy = y + (k - 2) * 0.17
-            color = plots.PALETTE[1] if tissue == "whole blood" else plots.PALETTE[(k + 1) % len(plots.PALETTE)]
-            ax.plot([lo, hi], [yy, yy], color=color, lw=1.2)
-            ax.scatter(est["matched_diff_sd"], [yy], color=color, s=14, label=tissue if group == SETS[0] else None)
-        ticks.append(y)
-        labels.append(SET_LABELS[group])
-        y += 1.4
-    ax.axvline(0, color=plots.MUTED, lw=0.8)
-    ax.set_yticks(ticks, labels)
-    ax.invert_yaxis()
-    ax.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncols=3, frameon=False)
+            color = plots.PALETTE[1] if tissue == "whole blood" else plots.PALETTE[0]
+            interval(ax, est, lo, hi, y, color)
+            rows.append((y, tissue, False))
+            where[(group, tissue)] = y
+            y += 1
+    ax.axvline(0, color=plots.MUTED, lw=0.6)
+    label_rows(ax, rows)
     ax.set(xlabel="Set minus matched CpGs, between-person dispersion (SD)", title="Same donors (Lunnon)")
-    plots.label_panel(ax, "c")
+    plots.panel_letter(ax, "c")
 
-    diff_panel(axes[3], contrasts.filter(pl.col("part") == "same donors"), "Blood minus each region")
-    plots.label_panel(axes[3], "d")
-    fig.suptitle(
-        "Essential promoters drift less than matched CpGs, more so in blood than in brain",
-        x=0.02, ha="left", fontsize=12, fontweight="bold",
+    # d: blood minus each brain region, on c's rows
+    differences(
+        axes[1, 1],
+        contrasts.filter(pl.col("part") == "same donors"),
+        lambda r: (r["group"], r["comparison"].split(" - ")[1]),
     )
-    fig.tight_layout()
+    axes[1, 1].set(xlabel="Blood minus the region (SD), 95 % CI", title="Blood minus each brain region")
+    plots.panel_letter(axes[1, 1], "d")
     return plots.save(fig, ctx.figure_path("tissue_contrast"))
 
 

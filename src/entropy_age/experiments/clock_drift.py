@@ -152,13 +152,19 @@ def run(ctx: Context) -> list[Path]:
     return [draw(table.filter(~pl.col("sensitivity")), ctx.figure_path("clock_drift"))]
 
 
+def redraw(ctx: Context) -> list[Path]:
+    """Figure 7 again from ``correlations``, with nothing recomputed."""
+    table = pl.read_parquet(ctx.paths.output / "clock_drift" / "correlations.parquet")
+    return [draw(table.filter(~pl.col("sensitivity")), ctx.figure_path("clock_drift"))]
+
+
 def draw(table: pl.DataFrame, path: Path) -> Path:
-    plots.apply_style()
-    fig, axes = plots.plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+    plots.print_style()  # Figure 7, at the page width it prints at
+    fig, axes = plots.plt.subplots(1, 2, figsize=(plots.PAGE, 2.8), sharey=True, layout="constrained")
     d = table.filter(pl.col("generation").is_in(GENS))
-    for ax, col, title in (
-        (axes[0], "r_F", "a  with the shield share F"),
-        (axes[1], "r_B", "b  with look-alike drift B"),
+    for ax, col, title, letter in (
+        (axes[0], "r_F", "With the shield share F", "a"),
+        (axes[1], "r_B", "With look-alike drift B", "b"),
     ):
         for i, g in enumerate(GENS):
             v = d.filter(pl.col("generation") == g)[col].drop_nans().to_numpy()
@@ -166,14 +172,16 @@ def draw(table: pl.DataFrame, path: Path) -> Path:
                 ax.scatter(
                     np.full(v.size, i) + np.random.default_rng(i).normal(0, 0.07, v.size),
                     v,
-                    s=10,
+                    s=5,
+                    lw=0,
                     alpha=0.5,
                     color=plots.PALETTE[i],
                 )
-                ax.plot([i - 0.25, i + 0.25], [np.median(v)] * 2, color=plots.INK, lw=2)
-        ax.axhline(0, color=plots.MUTED, lw=0.8, ls="--")
-        ax.set_xticks(range(len(GENS)), [g.replace(": ", "\n") for g in GENS], fontsize=7)
-        ax.set_title(title, loc="left", fontsize=9)
+                ax.plot([i - 0.25, i + 0.25], [np.median(v)] * 2, color=plots.INK, lw=1.5)
+        ax.axhline(0, color=plots.MUTED, lw=0.6, ls="--")
+        names = [g.replace(": ", "\n").replace(" and ", "\nand ").replace(" of ", " of\n") for g in GENS]
+        ax.set_xticks(range(len(GENS)), names)
+        ax.set_title(title)
+        plots.panel_letter(ax, letter)
     axes[0].set_ylabel("r, clock acceleration with the drift measure\n(each dot: one clock in one tissue group)")
-    fig.tight_layout()
     return plots.save(fig, path)

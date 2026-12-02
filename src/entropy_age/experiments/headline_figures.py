@@ -18,7 +18,7 @@ import polars as pl
 from entropy_age import plots
 from entropy_age.experiments.common import Context
 
-WIDTH = 7.0  # inches: the printed width of a two-column figure, so the font sizes below are the printed ones
+WIDTH = plots.PAGE  # inches: the printed width (170 mm), so the font sizes below are the printed ones
 BEFORE, AFTER = "island x level", "+ own expression decile"
 EXPRESSION = (  # label, folder, filter column, filter value
     ("Monocytes, 1,202 people (age)", "mesa_expression", "cell", "CD14+ monocytes"),
@@ -143,11 +143,7 @@ def division_rows(ctx: Context) -> list[dict]:
 
 
 def _style() -> None:
-    plots.apply_style()
-    plt.rcParams.update(
-        {"font.size": 7.5, "axes.labelsize": 7.5, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7}
-    )
-    plt.rcParams["savefig.dpi"] = 400
+    plots.print_style()
 
 
 def expression_figure(ctx: Context) -> Path | None:
@@ -155,7 +151,9 @@ def expression_figure(ctx: Context) -> Path | None:
     if not rows:
         return None
     _style()
-    fig, (left, right) = plt.subplots(1, 2, figsize=(WIDTH, 2.9), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig, (left, right) = plt.subplots(
+        1, 2, figsize=(WIDTH, 2.9), layout="constrained", gridspec_kw={"width_ratios": [1.3, 1]}
+    )
     for i, row in enumerate(rows):
         y = len(rows) - 1 - i
         for offset, key, color, name in (
@@ -178,16 +176,16 @@ def expression_figure(ctx: Context) -> Path | None:
             y,
             f"{100 * row['after']['share_removed']:.0f} % removed",
             va="center",
-            fontsize=6.5,
+            fontsize=7,
             color=plots.MUTED,
         )
     left.axvline(0, color=plots.MUTED, lw=0.6)
     left.set_yticks(range(len(rows)), [r["label"] for r in reversed(rows)])
     left.set_ylim(-0.6, len(rows) - 0.4)
-    left.set_xlim(right=0.05)
+    left.set_xlim(right=0.075)
     left.set_xlabel("Housekeeping minus matched CpGs (SD)")
     left.set_xticks([-0.10, -0.05, 0.0])
-    left.legend(title="CpGs matched on", title_fontsize=7, loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=2)
+    left.legend(title="CpGs matched on", loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=2)
     for (label, table), color in zip(gradients.items(), plots.PALETTE, strict=False):
         table = table.sort("bin")
         right.errorbar(
@@ -196,12 +194,12 @@ def expression_figure(ctx: Context) -> Path | None:
         )  # fmt: skip
     right.axhline(0, color=plots.MUTED, lw=0.6)
     right.set_xticks(range(1, 11))
-    right.set_xlabel("Expression decile in the same samples (1 = lowest)")
+    right.set_xlabel("Expression decile in the same samples\n(1 = lowest)")
     right.set_ylabel("Drift relative to matched CpGs (SD)")
-    right.legend(loc="lower left")
+    right.set_ylim(top=right.get_ylim()[1] + 0.2)  # room for the legend above the lines
+    right.legend(loc="upper right", borderaxespad=0.1, handlelength=1.5)
     for ax, letter in ((left, "a"), (right, "b")):
-        ax.text(-0.02, 1.16, letter, transform=ax.transAxes, fontsize=10, fontweight="bold", color=plots.INK)
-    fig.tight_layout()
+        plots.panel_letter(ax, letter)
     return plots.save(fig, ctx.paths.figures / "expression_shield.png")
 
 
@@ -210,14 +208,16 @@ def division_figure(ctx: Context) -> Path | None:
     if not rows:
         return None
     _style()
-    fig, ax = plt.subplots(figsize=(WIDTH * 0.72, 0.21 * len(rows) + 1.5))
-    y, ticks, labels, block = 0.0, [], [], None
+    fig, ax = plt.subplots(figsize=(WIDTH, 0.15 * len(rows) + 1.3), layout="constrained")
+    y, ticks, labels, block, headers = 0.0, [], [], None, []
     for row in rows:
         if row["block"] != block:
             block = row["block"]
-            y -= 0.9
-            ax.text(-0.335, y, block, fontsize=7.5, fontweight="bold", color=plots.INK, va="center", ha="left")
-            y -= 0.9
+            y -= 0.6 if block == rows[0]["block"] else 1.2
+            ticks.append(y)
+            labels.append(block)
+            headers.append(len(labels) - 1)
+            y -= 1.0
         color = plots.PALETTE[0] if row["divides"] else plots.ACCENT
         ax.errorbar(
             row["gap"],
@@ -233,13 +233,15 @@ def division_figure(ctx: Context) -> Path | None:
         y -= 1.0
     ax.axvline(0, color=plots.MUTED, lw=0.6)
     ax.set_yticks(ticks, labels)
+    for k in headers:
+        ax.get_yticklabels()[k].set_fontweight("bold")
+        ax.get_yticklabels()[k].set_color(plots.INK)
     ax.set_xlim(-0.34, 0.06)
-    ax.set_ylim(y, 0.2)
+    ax.set_ylim(y + 0.3, 0.2)
     ax.set_xlabel("Housekeeping minus matched CpGs (SD); below zero = shielded")
     ax.plot([], [], "o", ms=3.5, color=plots.PALETTE[0], label="cells divide")
     ax.plot([], [], "o", ms=3.5, color=plots.ACCENT, label="cells do not divide")
-    ax.legend(loc="upper right")
-    fig.tight_layout()
+    ax.legend(loc="lower left")
     return plots.save(fig, ctx.paths.figures / "division_shield.png")
 
 

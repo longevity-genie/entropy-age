@@ -293,8 +293,41 @@ def run(ctx: Context) -> list[Path]:
     return [_figure(ctx, gaps, composition)]
 
 
+def redraw(ctx: Context) -> list[Path]:
+    """Figure 4 again from ``matched_gaps`` and ``state_composition``, with nothing recomputed."""
+    out = ctx.paths.output / "chromatin_match"
+    gaps = pl.read_parquet(out / "matched_gaps.parquet")
+    return [_figure(ctx, gaps, pl.read_parquet(out / "state_composition.parquet"))]
+
+
+#: one marker per matching, so the matchings stay apart in greyscale and for red-green colour blindness
+KIND_MARKERS = dict(zip(KINDS, ("o", "s", "^", "D", "v", "P", "X"), strict=True))
+#: Roadmap 15-state model names as the legend spells them
+STATE_NAMES = {
+    "1_TssA": "active TSS",
+    "2_TssAFlnk": "flanking active TSS",
+    "3_TxFlnk": "transcription at 5', 3'",
+    "4_Tx": "strong transcription",
+    "5_TxWk": "weak transcription",
+    "6_EnhG": "genic enhancer",
+    "7_Enh": "enhancer",
+    "8_ZNF/Rpts": "ZNF genes and repeats",
+    "9_Het": "heterochromatin",
+    "10_TssBiv": "bivalent TSS",
+    "11_BivFlnk": "flanking bivalent TSS",
+    "12_EnhBiv": "bivalent enhancer",
+    "13_ReprPC": "Polycomb repressed",
+    "14_ReprPCWk": "weak Polycomb repressed",
+    "15_Quies": "quiescent",
+}
+
+
 def _figure(ctx: Context, gaps: pl.DataFrame, composition: pl.DataFrame) -> Path:
-    fig, axes = plots.panels(4, ncols=2, size=4.4)
+    """Figure 4 at the page width it prints at; matchings told apart by colour and marker."""
+    plots.print_style()
+    fig = plots.plt.figure(figsize=(plots.PAGE, 5.9), layout="constrained")
+    upper, lower = fig.subfigures(2, 1, height_ratios=[1, 1.5]).tolist()  # each row sets its own column widths
+    axes = [*upper.subplots(1, 2, width_ratios=[1.25, 1]), *lower.subplots(1, 2, width_ratios=[1.7, 1])]
 
     ax = axes[0]
     comp = composition.filter(pl.col("tissue") == "blood (Hannum)")
@@ -311,44 +344,45 @@ def _figure(ctx: Context, gaps: pl.DataFrame, composition: pl.DataFrame) -> Path
             share = np.array(
                 [comp.filter((pl.col("group") == g) & (pl.col("state") == state))["share"].sum() for g in groups]
             )
-        ax.bar(range(len(groups)), share, bottom=bottom, color=cmap(k), label=state)
+        ax.bar(range(len(groups)), share, bottom=bottom, color=cmap(k), label=STATE_NAMES.get(state, "other states"))
         bottom += share
-    ax.set_xticks(range(len(groups)), [SET_LABELS.get(g, g) for g in groups], rotation=20, ha="right")
+    ax.set_xticks(range(len(groups)), [SET_LABELS.get(g, g) for g in groups], rotation=25, ha="right")
     ax.set(ylabel="Share of promoter CpGs", title="Chromatin state in blood (E062)", ylim=(0, 1))
-    ax.legend(fontsize=6, loc="center left", bbox_to_anchor=(1.0, 0.5))
-    plots.label_panel(ax, "a")
+    ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5), handlelength=1, handletextpad=0.4, labelspacing=0.25)
+    plots.panel_letter(ax, "a")
 
+    handles = {}
     for i, metric in enumerate(("kl_slope", "dispersion")):
-        ax = axes[1 + i]
+        ax = axes[1 + i] if i == 0 else axes[2]
         sel = gaps.filter((pl.col("metric") == metric) & pl.col("group").is_in(["housekeeping", "core_essential"]))
         tissues = sel["tissue"].unique(maintain_order=True).to_list()
-        y, ticks, labels, seen = 0.0, [], [], set()
+        y, rows = 0.0, []
         for tissue in tissues:
+            rows.append((y, plots.cohort_label(tissue), True))
+            y += 1
             for group in ("housekeeping", "core_essential"):
                 sub = sel.filter((pl.col("tissue") == tissue) & (pl.col("group") == group))
+                step = 0.8 / max(sub.height, 1)
                 for j, r in enumerate(sub.iter_rows(named=True)):
                     kind = kind_of(r["matching"])
-                    ax.errorbar(
-                        r["gap_sd"],
-                        y + 0.18 * j,
-                        xerr=[[r["gap_sd"] - r["ci_low"]], [r["ci_high"] - r["gap_sd"]]],
-                        fmt="o",
-                        ms=3,
-                        color=KIND_COLOURS[kind],
-                        label=KIND_LABELS[kind] if kind not in seen else None,
+                    yy = y - 0.4 + step * (j + 0.5)
+                    ax.plot([r["ci_low"], r["ci_high"]], [yy, yy], color=KIND_COLOURS[kind], lw=0.9)
+                    handles[kind] = ax.scatter(
+                        [r["gap_sd"]], [yy], s=12, color=KIND_COLOURS[kind], marker=KIND_MARKERS[kind], zorder=3, lw=0
                     )
-                    seen.add(kind)
-                ticks.append(y + 0.25)
-                labels.append(f"{SET_LABELS[group]} · {tissue}")
+                rows.append((y, SET_LABELS[group], False))
                 y += 1
-        ax.axvline(0, color=plots.MUTED, lw=0.8)
-        ax.set_yticks(ticks, labels, fontsize=6)
-        ax.invert_yaxis()
-        if i == 0:
-            handles, names = ax.get_legend_handles_labels()
+        ax.axvline(0, color=plots.MUTED, lw=0.6)
+        ax.set_yticks([r[0] for r in rows], [r[1] for r in rows])
+        for tick, (_, _, header) in zip(ax.get_yticklabels(), rows, strict=True):
+            if header:
+                tick.set_fontweight("bold")
+                tick.set_color(plots.INK)
+        ax.set_ylim(rows[-1][0] + 0.6, -0.6)
         title = "Relative entropy" if metric == "kl_slope" else "Same donors: dispersion"
-        ax.set(xlabel="Set − matched (SD), 95 % CI", title=title)
-        plots.label_panel(ax, "bc"[i])
+        ax.set_title(title)
+        ax.set_xlabel("Set minus matched CpGs (SD), 95 % CI", loc="right")
+        plots.panel_letter(ax, "bc"[i])
 
     ax = axes[3]
     shown = {
@@ -361,29 +395,30 @@ def _figure(ctx: Context, gaps: pl.DataFrame, composition: pl.DataFrame) -> Path
     for j, (kind, match) in enumerate(shown.items()):
         sub = house.filter(match(pl.col("matching")))
         xs = np.array([ticks.index(t) for t in sub["tissue"]]) + (j - 1) * 0.27
-        ax.bar(xs, sub["share_removed"], width=0.27, color=KIND_COLOURS[kind], label=kind)
+        ax.bar(xs, sub["share_removed"], width=0.27, color=KIND_COLOURS[kind], hatch=("", "///", "...")[j], lw=0)
         ax.errorbar(
             xs,
             sub["share_removed"],
             yerr=[sub["share_removed"] - sub["share_ci_low"], sub["share_ci_high"] - sub["share_removed"]],
             fmt="none",
             ecolor="black",
-            lw=0.8,
+            lw=0.7,
         )
-    ax.set_xticks(range(len(ticks)), [t.replace(" (", "\n(") for t in ticks], fontsize=6, rotation=30, ha="right")
-    ax.axhline(0.5, color=plots.MUTED, lw=0.8, ls=":")
-    ax.axhline(0, color=plots.MUTED, lw=0.8)
-    ax.set(ylabel="Share of the housekeeping gap removed", title="Share of the gap removed")
-    ax.legend(fontsize=6)
-    plots.label_panel(ax, "d")
+        for x, v in zip(xs, sub["share_removed"], strict=True):
+            ax.text(x, 0.02, f"{100 * v:.0f} %", rotation=90, ha="center", va="bottom", color="white", fontsize=7)
+    ax.set_xticks(range(len(ticks)), [plots.cohort_label(t).replace(" (", "\n(") for t in ticks])
+    ax.axhline(0.5, color=plots.MUTED, lw=0.6, ls=":")
+    ax.axhline(0, color=plots.MUTED, lw=0.6)
+    ax.set(ylabel="Share of the housekeeping gap removed", title="Gap removed", ylim=(0, 1.05))
+    plots.panel_letter(ax, "d")
 
-    fig.suptitle(
-        "Chromatin state accounts for most of the gap in blood and less in cortex (450k promoters)",
-        x=0.02,
-        ha="left",
-        fontsize=11,
-        fontweight="bold",
+    lower.legend(
+        list(handles.values()),
+        [KIND_LABELS[k] for k in handles],
+        loc="outside lower center",
+        ncols=3,
+        title="CpGs matched on",
+        handletextpad=0.2,
+        columnspacing=1.2,
     )
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
-    fig.legend(handles, names, loc="lower center", ncol=3, fontsize=7, frameon=False)
     return plots.save(fig, ctx.figure_path("chromatin_match"))

@@ -171,23 +171,23 @@ def main() -> None:
         "species", "gap", descending=[True, False]
     )
     table.write_csv(ROOT / "docs" / "forest_series.csv")
-    plots.apply_style()
-    fig, ax = plots.plt.subplots(figsize=(7.2, 0.24 * table.height + 1.2))
+    plots.print_style()  # drawn at the page width it prints at (170 mm)
+    fig, ax = plots.plt.subplots(figsize=(plots.PAGE, 0.125 * table.height + 0.9), layout="constrained")
     y = np.arange(table.height)
     resolved = (table["ci_high"] < 0) | (table["ci_low"] > 0)
     colours = [plots.PALETTE[0] if s == "human" else plots.PALETTE[1] for s in table["species"]]
     for i, r in enumerate(table.iter_rows(named=True)):
         lo, hi = r["ci_low"], r["ci_high"]
         if lo is not None and np.isfinite(lo):
-            ax.plot([lo, hi], [i, i], color=colours[i], lw=1.2)
-        ax.scatter([r["gap"]], [i], color=colours[i], s=22 if resolved[i] else 10, zorder=3)
+            ax.plot([lo, hi], [i, i], color=colours[i], lw=0.9)
+        ax.scatter([r["gap"]], [i], color=colours[i], s=14 if resolved[i] else 5, zorder=3)
     ax.axvline(0, color=plots.MUTED, lw=0.8)
-    ax.set_yticks(y, [f"{s} · {p}" for s, p in zip(table["series"], table["platform"], strict=True)], fontsize=6.5)
-    ax.invert_yaxis()
+    ax.set_yticks(y, [f"{s} · {p}" for s, p in zip(table["series"], table["platform"], strict=True)])
+    ax.set_ylim(table.height - 0.5, -0.5)
     ax.set_xlabel(
-        "Housekeeping minus matched CpGs (SD of the relative-entropy slope), 95 % interval over donors/animals"
+        "Housekeeping minus matched CpGs (SD of the relative-entropy slope),\n95 % interval over donors/animals"
     )
-    ax.set_title("Every series, one measure (blue human, orange mouse; large dots: interval excludes 0)", fontsize=9)
+    ax.set_title("Every series, one measure (blue human, orange mouse; large dots: interval excludes 0)", loc="right")
     fig.savefig(ROOT / "docs" / "figures" / "forest_series.png")
     print(f"{table.height} rows; {int(resolved.sum())} resolved, {int((table['gap'] < 0).sum())} negative")
 

@@ -44,6 +44,65 @@ def apply_style() -> None:
     )
 
 
+#: printed widths in inches (Clinical Epigenetics: one column of 85 mm, the page of 170 mm)
+COLUMN = 85 / 25.4
+PAGE = 170 / 25.4
+
+
+def print_style() -> None:
+    """The house style for a figure drawn at the width it prints: every font size below is the printed size (7 pt
+    text, 7.5 pt panel titles, nothing under 6.5 pt), lines thin enough for that size, 300 dpi, and the PNG exactly
+    as wide as the figure (no tight trimming), so a figure made ``PAGE`` wide prints at 100 %."""
+    apply_style()
+    plt.rcParams.update(
+        {
+            "savefig.dpi": 300,
+            "savefig.bbox": "standard",
+            "font.size": 7,
+            "axes.titlesize": 7.5,
+            "axes.labelsize": 7,
+            "xtick.labelsize": 7,
+            "ytick.labelsize": 7,
+            "legend.fontsize": 7,
+            "legend.title_fontsize": 7,
+            "figure.titlesize": 8,
+            "axes.linewidth": 0.6,
+            "xtick.major.width": 0.6,
+            "ytick.major.width": 0.6,
+            "xtick.major.size": 2.5,
+            "ytick.major.size": 2.5,
+            "lines.linewidth": 1.0,
+            "lines.markersize": 4,
+        }
+    )
+
+
+def panel_letter(ax: plt.Axes, letter: str) -> None:
+    """A panel letter at printed size (9 pt bold) at the top left of the panel, left of its y tick labels, level
+    with its title."""
+    from matplotlib.transforms import Bbox
+
+    def corner(renderer):
+        boxes = [ax.get_window_extent(renderer)]
+        if ax.yaxis.get_visible() and (ylabels := ax.yaxis.get_tightbbox(renderer)) is not None:
+            boxes.append(ylabels)
+        return Bbox.union(boxes)
+
+    ax.annotate(  # out of the layout: it sits on the tick labels' and title's room, which the layout makes
+        letter,
+        xy=(0, 1),
+        xycoords=corner,
+        xytext=(0, plt.rcParams["axes.titlepad"]),
+        textcoords="offset points",
+        fontsize=9,
+        fontweight="bold",
+        color=INK,
+        ha="left",
+        va="baseline",
+        annotation_clip=False,
+    ).set_in_layout(False)
+
+
 def panels(n: int, *, ncols: int | None = None, size: float = 3.0) -> tuple[plt.Figure, np.ndarray]:
     ncols = ncols or n
     nrows = int(np.ceil(n / ncols))

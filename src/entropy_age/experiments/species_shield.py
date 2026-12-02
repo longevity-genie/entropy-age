@@ -21,6 +21,7 @@ Run as a job: ``entropy-age fetch mammals`` (about 4.5 GB), then ``entropy-age f
 from __future__ import annotations
 
 import gzip
+import re
 import sys
 from pathlib import Path
 
@@ -293,14 +294,29 @@ def run(ctx: Context) -> list[Path]:
     return [_figure(ctx, gaps, fits)]
 
 
+def redraw(ctx: Context) -> list[Path]:
+    """Figure 3 again from ``species_gaps`` and ``lifespan_fits``, with nothing recomputed."""
+    out = ctx.paths.output / "species_shield"
+    return [_figure(ctx, pl.read_parquet(out / "species_gaps.parquet"), pl.read_parquet(out / "lifespan_fits.parquet"))]
+
+
 METRIC_NAMES = {"kl_slope": "relative entropy", "entropy_slope": "binary entropy", "dispersion_slope": "dispersion"}
 #: species marked in panels a and b, each by its own marker rather than a text label per point
 MARKED = {"Human": "*", "Naked mole rat": "D", "Mouse": "s"}
 
 
+def _spaced(name: str) -> str:
+    """``CerebralCortex`` as ``cerebral cortex``, the way tissues are written in the text."""
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name).lower().replace("  ", " ")
+
+
 def _figure(ctx: Context, gaps: pl.DataFrame, fits: pl.DataFrame) -> Path:
-    """(a) the housekeeping gap per species within each tissue, (b) all groups, (c) the lifespan coefficients."""
-    fig, axes = plots.panels(3, ncols=3, size=4.2)
+    """(a) the housekeeping gap per species within each tissue, (b) all groups, (c) the lifespan coefficients; drawn
+    at the page width it prints at."""
+    plots.print_style()
+    fig, axes = plots.plt.subplots(
+        1, 3, figsize=(plots.PAGE, 2.7), layout="constrained", gridspec_kw={"width_ratios": [1.5, 0.85, 1.0]}
+    )
     sel = gaps.filter((pl.col("metric") == "kl_slope") & (pl.col("group") == "housekeeping"))
     counts = sel.group_by("tissue").len()
     major = counts.filter(pl.col("len") >= 4)["tissue"].to_list()
@@ -316,27 +332,30 @@ def _figure(ctx: Context, gaps: pl.DataFrame, fits: pl.DataFrame) -> Path:
     rng = np.random.default_rng(0)
     for k, r in enumerate(order.iter_rows(named=True)):
         v = sel.filter(pl.col("panel_tissue") == r["panel_tissue"])["gap_sd"].to_numpy()
-        ax.scatter(v, k + rng.uniform(-0.18, 0.18, v.size), s=10, color=plots.PALETTE[0], alpha=0.7)
-        ax.plot([r["median"]] * 2, [k - 0.3, k + 0.3], color="black", lw=1.6)
-    ax.axvline(0, color=plots.MUTED, lw=0.8)
+        ax.scatter(v, k + rng.uniform(-0.18, 0.18, v.size), s=5, color=plots.PALETTE[0], alpha=0.7, lw=0)
+        ax.plot([r["median"]] * 2, [k - 0.3, k + 0.3], color="black", lw=1.4)
+    ax.axvline(0, color=plots.MUTED, lw=0.6)
     ax.set_yticks(
         range(order.height),
-        [f"{t}  (n {n}, {100 * s:.0f} % < 0)" for t, n, s in order.select("panel_tissue", "n", "neg").iter_rows()],
-        fontsize=7,
+        [
+            f"{_spaced(t)} (n {n}, {100 * s:.0f} % < 0)"
+            for t, n, s in order.select("panel_tissue", "n", "neg").iter_rows()
+        ],
     )
-    ax.set(xlabel="Housekeeping gap (SD); each dot one species", title="Within each tissue")
-    plots.label_panel(ax, "a")
+    ax.set(xlabel="Housekeeping gap (SD); one dot per species", title="Within each tissue")
+    plots.panel_letter(ax, "a")
 
     ax = axes[1]
     v = sel["gap_sd"].to_numpy()
     ax.hist(v, bins=30, color=plots.PALETTE[0], alpha=0.8)
-    ax.axvline(0, color="black", lw=1)
+    ax.axvline(0, color="black", lw=0.8)
     ax.set(
         xlabel="Housekeeping gap (SD)",
         ylabel="Species-tissue groups",
-        title=f"All {v.size} groups: {100 * (v < 0).mean():.0f} % below zero",
+        title=f"All {v.size} groups",
     )
-    plots.label_panel(ax, "b")
+    ax.text(0.03, 0.97, f"{100 * (v < 0).mean():.0f} %\nbelow 0", transform=ax.transAxes, va="top", color=plots.INK)
+    plots.panel_letter(ax, "b")
 
     ax = axes[2]
     fsel = fits.filter(
@@ -344,15 +363,12 @@ def _figure(ctx: Context, gaps: pl.DataFrame, fits: pl.DataFrame) -> Path:
     )
     labels = []
     for k, r in enumerate(fsel.iter_rows(named=True)):
-        ax.errorbar(r["coef"], k, xerr=1.96 * r["se"], fmt="o", color=plots.PALETTE[SETS.index(r["group"])])
+        ax.errorbar(r["coef"], k, xerr=1.96 * r["se"], fmt="o", ms=3.5, color=plots.PALETTE[SETS.index(r["group"])])
         labels.append(SET_LABELS[r["group"]])
-    ax.axvline(0, color=plots.MUTED, lw=0.8)
-    ax.set_yticks(range(len(labels)), labels, fontsize=8)
-    ax.invert_yaxis()
-    ax.set(xlabel="Gap change per ln(max lifespan) (SD), 95 % CI", title="Longer-lived species")
-    plots.label_panel(ax, "c")
-    fig.suptitle(
-        "The housekeeping gap across 65 mammals (mammalian array)", x=0.02, ha="left", fontsize=11, fontweight="bold"
-    )
-    fig.tight_layout()
+    ax.axvline(0, color=plots.MUTED, lw=0.6)
+    ax.set_yticks(range(len(labels)), labels)
+    ax.set_ylim(len(labels) - 0.5, -0.5)
+    ax.set_title("Lifespan")
+    ax.set_xlabel("Gap change per ln(max lifespan)\n(SD, 95 % CI)", loc="right")
+    plots.panel_letter(ax, "c")
     return plots.save(fig, ctx.figure_path("species_shield"))

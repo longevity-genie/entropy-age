@@ -9,8 +9,11 @@ a. Correlation between the clocks' accelerations, clocks ordered by hierarchical
    1 - r), a strip giving each clock's generation.
 b. Each clock's acceleration against B (drift at housekeeping look-alike promoters), F (the shield share) and P (the
    absolute gap), in the same order.
-c. Odds ratio per SD of each clock alone (M0) and of F once that clock and B are in the model (M2), same chip first.
-d. Per-woman disagreement between the adult blood clocks against B and against F.
+
+A second figure, Supplementary Figure S27:
+
+a. Odds ratio per SD of each clock alone (M0) and of F once that clock and B are in the model (M2), same chip first.
+b. Per-woman disagreement between the adult blood clocks against B and against F.
 
 ``entropy-age figures clock_panel`` after ``figures clock_increment``.
 """
@@ -68,36 +71,39 @@ def run(ctx: Context) -> list[Path]:
     order = order_clocks(acc)
     clocks = [clocks[i] for i in order]
     acc = acc[:, order]
+    plots.print_style()
+    return [clocks_figure(ctx, clocks, acc, women), cancer_figure(ctx, clocks, women, models)]
+
+
+def clocks_figure(ctx: Context, clocks: list[str], acc: np.ndarray, women: pl.DataFrame) -> Path:
+    """Figure 8, at the page width it prints at: (a) the clocks against each other, (b) against drift."""
     r = np.corrcoef(acc, rowvar=False)
     n = len(clocks)
-
-    plots.apply_style()
-    fig = plots.plt.figure(figsize=(17, 0.3 * n + 3.0))
-    grid = fig.add_gridspec(1, 5, width_ratios=[0.25, n * 0.3, 2.4, 3.4, 3.4], wspace=0.12)
+    measures = [(B, "B drift"), (F, "F shield"), (P, "P gap")]
+    fig = plots.plt.figure(figsize=(plots.PAGE, 4.6), layout="constrained")
+    grid = fig.add_gridspec(1, 4, width_ratios=[0.35, n * 0.95, 3 * 2.2, 4.6])
     ax_gen = fig.add_subplot(grid[0])
     ax_r = fig.add_subplot(grid[1], sharey=ax_gen)
     ax_d = fig.add_subplot(grid[2], sharey=ax_gen)
-    ax_or = fig.add_subplot(grid[3], sharey=ax_gen)
-    ax_dis = fig.add_subplot(grid[4])
+    ax_key = fig.add_subplot(grid[3])
+    ax_key.axis("off")
 
     y = np.arange(n)
     ax_gen.barh(y, 1, color=[GEN_COLOURS[generation(c)] for c in clocks], height=1)
     ax_gen.set(yticks=y, yticklabels=clocks, xticks=[], ylim=(n - 0.5, -0.5))
-    ax_gen.tick_params(axis="y", labelsize=7)
-    ax_gen.set_title("a", loc="left", fontweight="bold")
+    ax_gen.spines[["left", "bottom"]].set_visible(False)
+    ax_gen.tick_params(axis="y", length=0)
 
     im = ax_r.imshow(r, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
-    ax_r.set_xticks(y, clocks, rotation=90, fontsize=6)
+    ax_r.set_xticks(y, clocks, rotation=90)
     ax_r.tick_params(axis="y", left=False, labelleft=False)
-    ax_r.set_title("Clocks against each other (r of accelerations)", fontsize=9)
-    cax = ax_r.inset_axes((0.1, -0.27, 0.6, 0.025))
-    fig.colorbar(im, cax=cax, orientation="horizontal", label="r of accelerations")
+    ax_r.set_title("Clocks against each other")
+    plots.panel_letter(ax_gen, "a")
 
-    measures = [(B, "B drift"), (F, "F shield"), (P, "P gap")]
     strip = np.array(
         [[np.corrcoef(women[f"acc {c}"].to_numpy(), women[m].to_numpy())[0, 1] for m, _ in measures] for c in clocks]
     )
-    ax_d.imshow(strip, cmap="RdBu_r", vmin=-0.6, vmax=0.6, aspect="auto")
+    im_d = ax_d.imshow(strip, cmap="RdBu_r", vmin=-0.6, vmax=0.6, aspect="auto")
     for i in range(n):
         for j in range(len(measures)):
             ax_d.text(
@@ -106,13 +112,38 @@ def run(ctx: Context) -> list[Path]:
                 f"{strip[i, j]:+.2f}".replace("+0.", "+.").replace("-0.", "−."),
                 ha="center",
                 va="center",
-                fontsize=5.5,
+                fontsize=7,
                 color="white" if abs(strip[i, j]) > 0.35 else plots.INK,
             )
-    ax_d.set_xticks(range(len(measures)), [name for _, name in measures], rotation=90, fontsize=7)
+    ax_d.set_xticks(range(len(measures)), [name for _, name in measures], rotation=90)
     ax_d.tick_params(axis="y", left=False, labelleft=False)
-    ax_d.set_title("b  with drift (r)", fontsize=9, loc="left")
+    ax_d.set_title("With drift")
+    plots.panel_letter(ax_d, "b")
 
+    cax = ax_key.inset_axes((0.06, 0.9, 0.85, 0.035))
+    fig.colorbar(im, cax=cax, orientation="horizontal", label="a: r of accelerations")
+    cax_d = ax_key.inset_axes((0.06, 0.7, 0.85, 0.035))
+    fig.colorbar(im_d, cax=cax_d, orientation="horizontal", label="b: r with drift", ticks=[-0.6, 0, 0.6])
+    handles = [plots.plt.Rectangle((0, 0), 1, 1, color=v) for k, v in GEN_COLOURS.items() if k != "other"]
+    ax_key.legend(
+        handles,
+        [k.replace(" and ", "\nand ") for k in GEN_COLOURS if k != "other"],
+        title="Clock generation",
+        loc="upper left",
+        bbox_to_anchor=(0.0, 0.5),
+        handlelength=1,
+        handletextpad=0.4,
+        labelspacing=0.5,
+    )
+    return plots.save(fig, ctx.figure_path("clock_panel"))
+
+
+def cancer_figure(ctx: Context, clocks: list[str], women: pl.DataFrame, models: pl.DataFrame) -> Path:
+    """Supplementary Figure S27, at the page width it prints at: (a) breast-cancer odds
+    ratios of each clock and of the shield given that clock, (b) clock disagreement against drift."""
+    fig, (ax_or, ax_dis) = plots.plt.subplots(
+        1, 2, figsize=(plots.PAGE, 3.9), layout="constrained", gridspec_kw={"width_ratios": [1.25, 1]}
+    )
     prim = models.filter(pl.col("design") == DESIGN)
     rows = {row["clock"]: row for row in prim.iter_rows(named=True)}
     for i, c in enumerate(clocks):
@@ -120,58 +151,42 @@ def run(ctx: Context) -> list[Path]:
         if row is None or row.get("clock_or") is None:
             continue
         colour = GEN_COLOURS[generation(c)]
-        ax_or.plot([row["clock_low"], row["clock_high"]], [i - 0.17] * 2, color=colour, lw=1)
-        ax_or.plot(row["clock_or"], i - 0.17, "o", color=colour, ms=3.5)
-        ax_or.plot([row["F_low"], row["F_high"]], [i + 0.17] * 2, color=plots.INK, lw=1)
+        ax_or.plot([row["clock_low"], row["clock_high"]], [i - 0.17] * 2, color=colour, lw=0.9)
+        ax_or.plot(row["clock_or"], i - 0.17, "o", color=colour, ms=3)
+        ax_or.plot([row["F_low"], row["F_high"]], [i + 0.17] * 2, color=plots.INK, lw=0.9)
         ax_or.plot(
-            row["F_or_given_B"], i + 0.17, "s", color=plots.INK, ms=3, mfc="white" if c != PRIMARY else plots.INK
+            row["F_or_given_B"], i + 0.17, "s", color=plots.INK, ms=2.6, mfc="white" if c != PRIMARY else plots.INK
         )
-    ax_or.axvline(1, color=plots.MUTED, lw=0.8, ls="--")
+    ax_or.axvline(1, color=plots.MUTED, lw=0.6, ls="--")
     ax_or.set_xscale("log")
     from matplotlib.ticker import FixedLocator, NullLocator, ScalarFormatter
 
     ax_or.xaxis.set_major_locator(FixedLocator([0.25, 0.5, 1, 2, 4]))
     ax_or.xaxis.set_major_formatter(ScalarFormatter())
     ax_or.xaxis.set_minor_locator(NullLocator())
-    ax_or.tick_params(axis="y", left=False, labelleft=False)
-    ax_or.set(xlabel="odds ratio per SD, breast cancer > 2 y after the draw")
-    ax_or.set_title(
-        "c  breast cancer: ● clock alone, ■ shield F\n    given the clock and drift B", fontsize=9, loc="left"
-    )
+    ax_or.set_yticks(range(len(clocks)), clocks)
+    ax_or.set_ylim(len(clocks) - 0.5, -0.5)
+    ax_or.set(xlabel="Odds ratio per SD (log scale), breast cancer > 2 y after the draw")
+    ax_or.set_title("Breast cancer")
+    plots.panel_letter(ax_or, "a")
 
-    controls = women
-    ax_dis.scatter(
-        controls[B].to_numpy(),
-        controls["disagreement"].to_numpy(),
-        s=5,
-        alpha=0.45,
-        color=plots.PALETTE[1],
-        label=f"B drift, r {np.corrcoef(controls[B].to_numpy(), controls['disagreement'].to_numpy())[0, 1]:+.2f}",
-    )
-    ax_dis.scatter(
-        controls[F].to_numpy(),
-        controls["disagreement"].to_numpy(),
-        s=5,
-        alpha=0.45,
-        color=plots.PALETTE[0],
-        label=f"F shield, r {np.corrcoef(controls[F].to_numpy(), controls['disagreement'].to_numpy())[0, 1]:+.2f}",
-    )
-    ax_dis.set(xlabel="drift measure (SD)", ylabel="disagreement between clocks (SD)")
-    ax_dis.set_title("d  disagreement between clocks\n    against drift", fontsize=9, loc="left")
-    ax_dis.legend(fontsize=7, frameon=False)
+    for measure, name, colour in ((B, "B drift", plots.PALETTE[1]), (F, "F shield", plots.PALETTE[0])):
+        x, d = women[measure].to_numpy(), women["disagreement"].to_numpy()
+        ax_dis.scatter(x, d, s=3, alpha=0.45, lw=0, color=colour, label=f"{name}, r {np.corrcoef(x, d)[0, 1]:+.2f}")
+    ax_dis.set(xlabel="Drift measure (SD)", ylabel="Disagreement between clocks (SD)")
+    ax_dis.set_title("Disagreement between clocks")
+    ax_dis.legend(loc="upper right", markerscale=2.5, handletextpad=0.2)
+    plots.panel_letter(ax_dis, "b")
+    from matplotlib.lines import Line2D
 
     shown = {k: v for k, v in GEN_COLOURS.items() if k != "other"}
-    handles = [plots.plt.Rectangle((0, 0), 1, 1, color=v) for v in shown.values()]
-    fig.legend(
-        handles,
-        list(shown),
-        loc="lower left",
-        ncol=4,
-        fontsize=8,
-        frameon=False,
-        bbox_to_anchor=(0.55, 0.06),
-        title="clock generation",
-        title_fontsize=8,
-    )
-    fig.subplots_adjust(bottom=0.22, top=0.92, left=0.08, right=0.98)
-    return [plots.save(fig, ctx.figure_path("clock_panel"))]
+    handles = [Line2D([], [], marker="o", ls="-", lw=0.9, ms=3, color=v) for v in shown.values()] + [
+        Line2D([], [], marker="s", ls="-", lw=0.9, ms=2.6, color=plots.INK, mfc="white"),
+        Line2D([], [], marker="s", ls="-", lw=0.9, ms=2.6, color=plots.INK),
+    ]
+    names = [f"clock alone, {k}" for k in shown] + [
+        "shield F given the clock and B",
+        "shield F given PhenoAge (pre-specified) and B",
+    ]
+    fig.legend(handles, names, loc="outside lower center", ncols=2, handletextpad=0.4)
+    return plots.save(fig, ctx.figure_path("clock_panel_cancer"))

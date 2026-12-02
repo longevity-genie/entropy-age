@@ -35,7 +35,7 @@ from entropy_age.experiments.tissue_contrast import (
 
 N_PLACEBO = {"paper": 200, "quick": 20}
 LABELS = {
-    "entropy_slope": "entropy",
+    "entropy_slope": "binary entropy",
     "kl_slope": "relative entropy",
     "abs_slope": "|mean change|",
     "dispersion_slope": "dispersion",
@@ -109,22 +109,44 @@ def run(ctx: Context) -> list[Path]:
     return [_figure(ctx, summary)]
 
 
+def redraw(ctx: Context) -> list[Path]:
+    """Figure 2 again from ``summary``, with nothing recomputed."""
+    return [_figure(ctx, pl.read_parquet(ctx.paths.output / "placebo_sets" / "summary.parquet"))]
+
+
 def _figure(ctx: Context, summary: pl.DataFrame) -> Path:
+    """Figure 2 at the page width it prints at: one panel per tissue on shared rows, grouped under each gene set as
+    in Figure 1."""
+    plots.print_style()
     tissues = summary["tissue"].unique(maintain_order=True).to_list()
-    fig, axes = plots.panels(len(tissues), ncols=len(tissues), size=4.4)
-    for ax, tissue, letter in zip(axes, tissues, "ab", strict=False):
+    fig, axes = plots.plt.subplots(
+        1, len(tissues), figsize=(plots.PAGE, 3.1), layout="constrained", sharey=True, squeeze=False
+    )
+    rows, where, y = [], {}, 0.0
+    for group in SETS:
+        rows.append((y, group.replace("_", " ").replace("non essential", "non-essential"), True))
+        y += 1
+        for metric in LIFESPAN_METRICS:
+            rows.append((y, LABELS[metric], False))
+            where[(group, metric)] = y
+            y += 1
+    for ax, tissue, letter in zip(axes[0], tissues, "ab", strict=False):
         t = summary.filter(pl.col("tissue") == tissue)
-        y = np.arange(t.height)
-        ax.hlines(y, t["placebo_low"], t["placebo_high"], color=plots.MUTED, lw=3, label="placebo sets, 95 %")
-        ax.scatter(t["placebo_mean"], y, color=plots.MUTED, s=12, zorder=3)
-        ax.scatter(t["real"], y, color=plots.PALETTE[0], s=22, zorder=4, label="real set")
-        labels = [f"{g.replace('_', ' ')} · {LABELS[m]}" for g, m in zip(t["group"], t["metric"], strict=True)]
-        ax.set_yticks(y, labels if letter == "a" else [""] * len(labels), fontsize=6)
-        ax.axvline(0, color=plots.MUTED, lw=0.8)
-        ax.invert_yaxis()
-        ax.set(xlabel="set minus look-alikes (SD)", title=tissue)
-        if letter == "a":
-            ax.legend(fontsize=7, loc="lower left")
-        plots.label_panel(ax, letter)
-    fig.suptitle("Placebo gene sets through the same matching", x=0.02, y=1.03, ha="left", fontsize=11)
+        ys = [where[(g, m)] for g, m in zip(t["group"], t["metric"], strict=True)]
+        ax.hlines(
+            ys, t["placebo_low"], t["placebo_high"], color=plots.MUTED, lw=2.5, alpha=0.6, label="placebo sets, 95 %"
+        )
+        ax.scatter(t["placebo_mean"], ys, color=plots.MUTED, s=8, zorder=3, label="placebo mean")
+        ax.scatter(t["real"], ys, color=plots.PALETTE[0], s=12, zorder=4, label="real set")
+        ax.axvline(0, color=plots.MUTED, lw=0.6)
+        ax.set(xlabel="Set minus look-alikes (SD)", title=tissue)
+        plots.panel_letter(ax, letter)
+    ax = axes[0, 0]
+    ax.set_yticks([r[0] for r in rows], [r[1] for r in rows])
+    for tick, (_, _, header) in zip(ax.get_yticklabels(), rows, strict=True):
+        if header:
+            tick.set_fontweight("bold")
+            tick.set_color(plots.INK)
+    ax.set_ylim(rows[-1][0] + 0.7, -0.7)
+    fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncols=3, handletextpad=0.2)
     return plots.save(fig, ctx.figure_path("placebo_sets"))
