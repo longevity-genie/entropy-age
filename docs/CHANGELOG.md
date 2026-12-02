@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-02: paper: manuscript-improve run with manuscript-skills 0.75.0 for Clinical Epigenetics: no Results paragraph now makes three claims with their own numbers (14 did), detail moved to Supplementary Notes 5-16 behind pointers, Results 4,177 to 3,847 words; reference, reporting, figure and referee corrections applied, structured Abstract and Declarations headings; number corrections, declarations and the division-claim wording held for the authors.
+
 - 2026-12-02: paper: data availability names the public atlas dataset on Hugging Face.
 
 - 2026-12-02: atlas export ready for public release (desk #94, option 1): human ages in 5-year bins capped at 90, binned age ranges, no per-person clock predictions (with exact-age group statistics they gave exact ages back), input pins kept out of the public manifest, derived tables CC BY 4.0 (Codex reviews 21 and 22).
