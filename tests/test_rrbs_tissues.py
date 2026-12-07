@@ -68,3 +68,20 @@ def test_intervals_are_scaled_by_the_full_samples_spread():
     assert row["gap_sd"] == pytest.approx(-0.2)
     assert row["ci_low"] < row["gap_sd"] < row["ci_high"]
     assert row["ci_low"] == pytest.approx(-0.295, abs=0.01)
+
+
+def test_scaled_intervals_keep_the_point_estimates_row_order():
+    """R193: tracked tables changed row order between runs of one seed, from the join inside."""
+    keys = ["metric", "group"]
+    point = pl.DataFrame(
+        [{"metric": f"m{m}", "group": g, "matched_diff": float(m), "sd": 2.0} for m in range(600) for g in "abc"]
+    )
+    rng = np.random.default_rng(5)
+    boot = pl.concat([point.select(*keys, pl.col("matched_diff") + d) for d in (-1.0, 0.0, 1.0)])
+    boot = boot[rng.permutation(boot.height)]
+    out = scaled_intervals(point, boot, keys)
+    assert out.select(keys).equals(point.select(keys))
+    assert out["gap_sd"].to_list() == (point["matched_diff"] / 2).to_list()
+    # three resamples per key at -1, 0, +1 around the point: the nearest-rank 2.5 % and 97.5 % are the outer two
+    assert out["ci_low"].to_list() == ((point["matched_diff"] - 1) / 2).to_list()
+    assert out["ci_high"].to_list() == ((point["matched_diff"] + 1) / 2).to_list()

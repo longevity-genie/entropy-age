@@ -286,7 +286,7 @@ def scaled_intervals(point: pl.DataFrame, boot: pl.DataFrame, keys: list[str]) -
         pl.col("matched_diff").quantile(0.975).alias("diff_high"),
     )
     return (
-        point.join(q, on=keys)
+        point.join(q, on=keys, maintain_order="left")  # point's row order: a plain join's changes from run to run
         .with_columns(
             gap_sd=pl.col("matched_diff") / pl.col("sd"),
             ci_low=pl.col("diff_low") / pl.col("sd"),
