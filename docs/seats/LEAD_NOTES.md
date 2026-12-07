@@ -3,7 +3,38 @@
 The state the lead's last holder left. State, not rules: the rules are the priming, `LEAD.md` beside
 this file, and the kit's role `classes/lead/LEAD.md`.
 
-Not yet seated.
+## Where it stands, 2026-12-07 (seated on haumea, kit 0.1.255)
+
+**Plan's order.** The paper first: RM37, submission to Clinical Epigenetics, blocked on desk #48. Then the roadmap
+read against what landed: RM40 to RM43 still say `urgent` in words of 2026-11-18/19, and most of their sub-items
+landed since (R93 to R192, the changelog). Checked so far: RM43 items 2 to 9 done; item 1 (the processing guard
+that refuses a cross-cohort contrast of rebuilt against deposited betas) has no trace in the code or the changelog
+and is the one open piece there. RM42, RM41 (item 9 a, c, d; SJLIFE's rebuild) and RM40 (item 7's fetch order) are
+not yet read item by item: do that before building anything from them. The work of 24 Nov to 2 Dec ran under
+`docs/AGING_CELL_PLAN.md` and `docs/ANALYSIS_PROTOCOL.md` (items P1 to P10), not under roadmap numbers.
+
+**Open decisions (desk, all with defaults applied, none blocking work):** #48 authors, fee, AI statement;
+#132 title (default applied, 73007a6); #133 one paper or two (default: one); #26 code reuse; #28 CALERIE;
+#40 second breast cohort.
+
+**Unreleased on `main`:** everything under "Unreleased" in the changelog; no tag was ever cut for it.
+
+**Found at seating, unsettled:**
+- Eight tracked outputs were rewritten on 2026-12-02 22:12, one minute after 73007a6, and never committed:
+  `data/output/{jena_rrbs,mouse_atlas_rrbs,reprocessed_jaffe,series_neurons}/gaps.csv`,
+  `reprocessed_jaffe/per_cpg_agreement.csv`, `mouse_tissues_rsesame/{tissues,set_sizes}.csv`,
+  `docs/figures/reprocessed_jaffe.png`. In `reprocessed_jaffe/gaps.csv` only the `kl_slope` rows moved (raw
+  slopes by about 10 %, the SD-scaled gap in the third decimal, e.g. −0.1011 to −0.1021). The committed copies
+  date from 14 to 23 Nov. Which code change moved them is unknown; I did not rerun anything. Settle by one
+  rerun of `figures reprocessed_jaffe`, then commit or restore, and check the paper's Jaffe numbers.
+- About 40 untracked files from earlier runs (`*_rsesame.png` figures, per-person CSVs, `docs/figures/captioned/`,
+  the 2 Dec manuscript-skills outputs in `manuscript/`). Per-person tables must not be committed without a look
+  (the atlas privacy pass of 2 Dec). Not sorted.
+- `uv run ruff check`: 44 errors, 43 long lines, in `scripts/atlas_export.py`, `atlas_validate.py`,
+  `tcga_tumour_cpgs.py`, `clocks_biolearn.py`, `box1_schematic.py` (src and tests are clean). 601 tests pass.
+- `docs/seats/LEAD_STATE.md` (the kept post in `#entropy-age > state`) is of 2026-11-18 and no longer true.
+
+**For the maintainer by hand:** answer desk #48 before submission; nothing else.
 
 ## 2026-11-11
 

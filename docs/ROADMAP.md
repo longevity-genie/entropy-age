@@ -4,13 +4,16 @@ Open work only, in order. Each item is a section `## RMn — name` with a line s
 owner. A done item leaves this file; `docs/CHANGELOG.md` says what landed.
 The order and the rule for each item are argued in `docs/RESEARCH_PLAN.md`.
 
-## RM37 — Manuscript round v0.2: the authors' comments and the referees' concerns
+## RM37 — Manuscript: submission to Clinical Epigenetics
 
-**State:** waits until 2026-11-23 (on 2026-11-18 the v0.1 Doc had no comments and desk #48 no answer; a v0.2 release before he has read v0.1 would cross his reading) · **Owner:** lead
+**State:** blocked: desk #48 (authors, affiliation, funding, who pays the fee and the AI-use statement are the authors'; submission waits for them) · **Owner:** lead
 
-Round v0.1 (RM36, done 2026-11-16) is on Drive. v0.2 narrows the claims the simulated referees questioned (the 0 %
-floor, faster loss resting on a pooled fit, placebo sets not matched on expression, the cancer cohort's design),
-adds R77 (held loci protected in blood), R78 (no sex difference), R79 (no universal hotspots), R80 (the blood shield is mostly the floor) and R82 (in blood, mostly expression), and fills the authors' decisions as they come.
+Where it stands (2026-12-07): rounds v0.1 to v0.3 and the manuscript-improve run of 2026-12-02 landed
+(`manuscript/paper.md`, `supplement.md`, `supplement_results.md`; figures at print size). The title is "Active
+promoters drift less with age across human tissues and mammals" under desk #132's default; the paper keeps both
+halves under desk #133's default. Both questions stay open on the desk and block nothing. Left before submission:
+the answers to #48, and a last check of every quoted number against `data/output/` once the uncommitted tables of
+2026-12-02 are settled (`docs/seats/LEAD_NOTES.md`).
 
 ## RM42 — A provenance table for every comparison: same samples or not, platform, chromatin source
 
@@ -42,7 +45,8 @@ labels; claims C1, C2, C12). Reruns, in order:
 1. **Processing guard (M1):** a sesame-mode run that mixes rebuilt and deposited cohorts in one contrast writes the
    processing of each side into its tables and refuses a cross-cohort difference unless both match.
 2. **Blood minus cortex (H2):** both cohorts on the shared age range (21-85), EpiDISH fractions held in Hannum as
-   neuron fraction is in Jaffe; reported side by side.
+   neuron fraction is in Jaffe; reported side by side. Done: `figures tissues_matched`, R102 (−0.07, the interval touching zero
+   with rebuilt cortex).
 3. **Chromatin references (M2, M3):** Lunnon entorhinal cortex with E071, superior temporal gyrus with E072, cerebellum
    out of chromatin matching, BA9 accessibility for frontal cortex only; blood rerun with E030 alone and with CpGs
    whose state agrees between E062 and E030 (R74, R72, R58 too). Done: R104 (brain maps), R121 (blood: no conclusion
