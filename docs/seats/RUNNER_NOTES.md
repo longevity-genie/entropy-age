@@ -22,3 +22,12 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
   had stopped at 2026-11-11 while the log runs to 2026-11-24).
 - `docs/RUNS.md` still lists R43, done 2026-11-12 (job 6436659): the lead told, in the repository's channel.
 - No `uv sync` or `pytest` run this session: nothing was submitted. Do both before the first `sbatch`.
+- R193 submitted 23:13 CET at a0fb4bd (pytest 601 passed): jobs 6760999 (mouse, sesame), 6761000 (jena_rrbs,
+  mouse_atlas_rrbs, series_neurons), 6761001 (reprocessed_jaffe); script and logs in the account's log folder,
+  `entropy_r193.sbatch`, `entropy-r193-<name>-<job>.out`. One-shot watchers armed for each (background tasks of
+  the session; re-arm after a reset). Each log ends with `git diff --stat` and a KEPT-COPY line per changed table.
+- R194: fetch runs as a background task of the session (`fetch_r194.sh`, `fetch_r194.log` beside the job logs);
+  after a reset, run the script again, it resumes. Rebuild not yet submitted.
+- The eight changed tables carried one timestamp, 2026-12-02 22:12: said to the lead, not interpreted.
+- Jobs r159 to r174 ran after 2026-11-24 (sacct); `RUN_LOG.md` has entries only to R158 plus three later. To
+  check with the lead: where those runs are logged.
