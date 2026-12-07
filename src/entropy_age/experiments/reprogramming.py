@@ -64,6 +64,7 @@ def read_mice(matrix: Path) -> pl.DataFrame:
     return frame.join(
         chars.select("sample", "group", pl.col("Sex").alias("sex"), pl.col("age").cast(pl.Float64, strict=False)),
         on="sample",
+        maintain_order="left",
     )
 
 

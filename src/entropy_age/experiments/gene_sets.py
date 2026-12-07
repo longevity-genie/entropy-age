@@ -52,7 +52,10 @@ N_PERMUTATIONS = 1000
 
 def _with_strata(metrics: pl.DataFrame, probes: pl.DataFrame) -> pl.DataFrame:
     metrics = metrics.join(
-        probes.select(pl.col("cpg").alias("feature"), "symbol", "cpg_island"), on="feature", how="left"
+        probes.select(pl.col("cpg").alias("feature"), "symbol", "cpg_island"),
+        on="feature",
+        how="left",
+        maintain_order="left",
     )
     decile = baseline_strata(metrics["baseline"].to_numpy(), 10)
     return metrics.with_columns(stratum=pl.format("{}|{}", pl.col("cpg_island").fill_null(False), pl.Series(decile)))
@@ -147,7 +150,9 @@ def run(ctx: Context) -> list[Path]:
     )
     gene_membership = membership.select(pl.col("gene").alias("feature"), "group").unique(maintain_order=True)
     write_table(
-        membership.group_by("group").agg(pl.len().alias("cpgs"), pl.col("gene").n_unique().alias("genes")),
+        membership.group_by("group", maintain_order=True).agg(
+            pl.len().alias("cpgs"), pl.col("gene").n_unique().alias("genes")
+        ),
         out / "set_sizes",
     )
 
@@ -183,7 +188,9 @@ def run(ctx: Context) -> list[Path]:
     )
     write_table(contrasts, out / "contrasts")
 
-    adjusted = per_variant["batch-adjusted"].join(membership.select("feature", "group"), on="feature", how="left")
+    adjusted = per_variant["batch-adjusted"].join(
+        membership.select("feature", "group"), on="feature", how="left", maintain_order="left"
+    )
     adjusted = adjusted.with_columns(pl.col("group").fill_null("other CpGs"))
     order = [*SETS, "other CpGs"]
     labels = [SET_LABELS.get(g, g) for g in order]

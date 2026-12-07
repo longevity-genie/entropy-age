@@ -98,7 +98,11 @@ def _promoter_genes(annotation: AnnotationLayout) -> pl.DataFrame:
     """``cpg`` -> ``ensembl`` for promoter CpGs of protein-coding genes."""
     links = pl.read_parquet(annotation.links_450k).filter(pl.col("region").is_in(PROMOTER))
     hgnc = pl.read_parquet(annotation.hgnc).filter(pl.col("protein_coding") & pl.col("ensembl").is_not_null())
-    return links.join(hgnc.select("symbol", "ensembl"), on="symbol").select("cpg", "ensembl").unique()
+    return (
+        links.join(hgnc.select("symbol", "ensembl"), on="symbol", maintain_order="left")
+        .select("cpg", "ensembl")
+        .unique()
+    )
 
 
 def run(ctx: Context) -> list[Path]:
@@ -118,7 +122,11 @@ def run(ctx: Context) -> list[Path]:
     for rna_tissue, tissue in GTEX_RNA.items():
         m = meth_samples.filter(pl.col("tissue") == tissue).unique("donor", keep="first")
         r = rna_samples.filter(pl.col("tissue") == rna_tissue).unique("donor", keep="first")
-        both = m.join(r.select("donor", pl.col("sample").alias("rna_sample"), "rin", "ischemic_minutes"), on="donor")
+        both = m.join(
+            r.select("donor", pl.col("sample").alias("rna_sample"), "rin", "ischemic_minutes"),
+            on="donor",
+            maintain_order="left",
+        )
         both = both.drop_nulls(["age", "rin", "ischemic_minutes"]).sort("donor")
         if both.height < MIN_DONORS:
             print(f"meth_expr_spread: {tissue}: {both.height} donors with both; left out", file=sys.stderr)

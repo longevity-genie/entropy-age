@@ -86,7 +86,12 @@ def run(ctx: Context) -> list[Path]:
         for label, s in groups_of(table, spec, usable, set()).items():
             wide = (
                 s.select("sample", "age")
-                .join(scores.pivot(on="clock", index="sample", values="prediction"), on="sample", how="inner")
+                .join(
+                    scores.pivot(on="clock", index="sample", values="prediction"),
+                    on="sample",
+                    how="inner",
+                    maintain_order="left",
+                )
                 .drop_nulls("age")
             )
             if wide.height < MIN_ARRAYS:

@@ -141,7 +141,11 @@ def probe_windows(paths, features: list[str]) -> pl.DataFrame:
         .filter(pl.col("cpg").is_in(features))
     )
     index = pl.read_parquet(paths.interim / INDEX)
-    return manifest.join(index, on=["chr", "pos"]).select("cpg", pl.col("index").alias("start")).sort("start")
+    return (
+        manifest.join(index, on=["chr", "pos"], maintain_order="left")
+        .select("cpg", pl.col("index").alias("start"))
+        .sort("start")
+    )
 
 
 def _count_one(job: tuple[str, np.ndarray, str]) -> str:

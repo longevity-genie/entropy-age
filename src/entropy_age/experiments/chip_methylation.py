@@ -64,6 +64,7 @@ def read_patients(matrix: Path) -> pl.DataFrame:
             *(pl.col(k).str.to_uppercase().eq("TRUE").alias(v) for k, v in flag.items()),
         ),
         on="accession",
+        maintain_order="left",
     )
     return out.with_columns(disease=pl.when(pl.col("ch")).then(pl.lit("CH")).otherwise(pl.lit(CONTROL)))
 

@@ -52,7 +52,7 @@ def enrichment(hot: np.ndarray, member: np.ndarray, strata: np.ndarray) -> tuple
 
 def classes(features: list[str], probes: pl.DataFrame, membership: pl.DataFrame, states: np.ndarray) -> dict:
     """Region class name -> boolean mask over ``features``."""
-    f = pl.DataFrame({"cpg": features}).join(probes, on="cpg", how="left")
+    f = pl.DataFrame({"cpg": features}).join(probes, on="cpg", how="left", maintain_order="left")
     out = {}
     for rel in f["island_relation"].drop_nulls().unique().sort().to_list():
         out[f"island relation: {rel}"] = (f["island_relation"] == rel).fill_null(False).to_numpy()
@@ -81,7 +81,9 @@ def run(ctx: Context) -> list[Path]:
         p = loader(ctx.paths, features)
         p = dataclasses.replace(p, x=p.x.astype(np.float32))
         metrics = _lifespan_metrics(p)
-        frame = pl.DataFrame({"cpg": p.features}).join(probes.select("cpg", "chr", "pos"), on="cpg", how="left")
+        frame = pl.DataFrame({"cpg": p.features}).join(
+            probes.select("cpg", "chr", "pos"), on="cpg", how="left", maintain_order="left"
+        )
         seg = read_segmentation(layout.segmentation(own_epigenome(p.label, OWN_STATE[p.label])))
         states = cpg_states(frame, seg).fill_null("none").to_numpy().astype(str)
         masks = classes(p.features, probes, membership, states)
@@ -119,7 +121,9 @@ def _figure(ctx: Context, table: pl.DataFrame) -> Path:
     names = t["class"].unique(maintain_order=True).to_list()
     fig, axes = plots.panels(len(tissues), ncols=len(tissues), size=max(4.4, 0.17 * len(names)))
     for ax, tissue, letter in zip(axes, tissues, "ab", strict=False):
-        d = pl.DataFrame({"class": names}).join(t.filter(pl.col("tissue") == tissue), on="class", how="left")
+        d = pl.DataFrame({"class": names}).join(
+            t.filter(pl.col("tissue") == tissue), on="class", how="left", maintain_order="left"
+        )
         y = np.arange(len(names))
         r = d["ratio"].fill_null(np.nan).to_numpy()
         colors = [plots.PALETTE[0] if v >= 1 else plots.PALETTE[1] for v in r]

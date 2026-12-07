@@ -184,7 +184,9 @@ def run(ctx: Context) -> list[Path]:
             ).with_columns(tissue=pl.lit(tissue))
         )
         boots[tissue] = boot.join(
-            point.select("metric", "group", pl.col("sd").alias("sd_full")), on=["metric", "group"]
+            point.select("metric", "group", pl.col("sd").alias("sd_full")),
+            on=["metric", "group"],
+            maintain_order="left",
         )
     gaps = pl.concat(gaps)
     # a coordinate check: both tissues are RRBS of one strain, so most promoter CpGs should be shared; an off-by-one

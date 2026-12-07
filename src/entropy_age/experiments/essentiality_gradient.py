@@ -68,7 +68,7 @@ def gtex_expression(path: Path, hgnc: pl.DataFrame, tissues: list[str]) -> pl.Da
         }
     )
     ids = hgnc.select("ensembl", "entrez").drop_nulls()
-    return out.join(ids, on="ensembl").drop("ensembl").unique(subset="entrez", keep="first")
+    return out.join(ids, on="ensembl", maintain_order="left").drop("ensembl").unique(subset="entrez", keep="first")
 
 
 def cpg_entrez(links: pl.DataFrame, hgnc: pl.DataFrame) -> pl.DataFrame:
@@ -78,7 +78,12 @@ def cpg_entrez(links: pl.DataFrame, hgnc: pl.DataFrame) -> pl.DataFrame:
     lookup = pl.concat([current, old.filter(~pl.col("symbol").is_in(current["symbol"].implode()))]).unique(
         subset="symbol", keep="first"
     )
-    pairs = links.filter(pl.col("promoter")).select("cpg", "symbol").unique().join(lookup, on="symbol")
+    pairs = (
+        links.filter(pl.col("promoter"))
+        .select("cpg", "symbol")
+        .unique()
+        .join(lookup, on="symbol", maintain_order="left")
+    )
     single = pairs.group_by("cpg").agg(pl.col("entrez").n_unique().alias("n"), pl.col("entrez").first())
     return single.filter(pl.col("n") == 1).select("cpg", "entrez")
 
@@ -113,8 +118,8 @@ def run(ctx: Context) -> list[Path]:
     hgnc = pl.read_parquet(lay.hgnc)
     genes = (
         cpg_entrez(pl.read_parquet(lay.links_450k), hgnc)
-        .join(depmap_effects(paths.input / DEPMAP), on="entrez")
-        .join(gtex_expression(paths.input / GTEX, hgnc, list(TISSUE_TPM.values())), on="entrez")
+        .join(depmap_effects(paths.input / DEPMAP), on="entrez", maintain_order="left")
+        .join(gtex_expression(paths.input / GTEX, hgnc, list(TISSUE_TPM.values())), on="entrez", maintain_order="left")
         .filter(pl.col("breadth") >= BROAD)
     )
     features = sorted(set(genes["cpg"].to_list()) & set(probes["cpg"].to_list()))
@@ -187,7 +192,7 @@ def _figure(ctx: Context, table: pl.DataFrame, deciles: pl.DataFrame) -> Path:
     keys = table.select("tissue", "metric").unique(maintain_order=True)
     y = np.arange(keys.height)
     for i, step in enumerate(STEPS):
-        t = keys.join(table.filter(pl.col("held") == step), on=["tissue", "metric"], how="left")
+        t = keys.join(table.filter(pl.col("held") == step), on=["tissue", "metric"], how="left", maintain_order="left")
         ax.errorbar(
             t["per_unit_effect"],
             y + 0.2 * (i - 1),

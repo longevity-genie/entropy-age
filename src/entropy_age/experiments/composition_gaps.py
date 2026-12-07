@@ -92,7 +92,9 @@ def _figure(ctx: Context, table: pl.DataFrame) -> Path:
     keys = table.filter(pl.col("covariates") == table["covariates"][0]).select("metric", "group")
     y = np.arange(keys.height)
     for i, cov in enumerate(table["covariates"].unique(maintain_order=True)):
-        t = keys.join(table.filter(pl.col("covariates") == cov), on=["metric", "group"], how="left")
+        t = keys.join(
+            table.filter(pl.col("covariates") == cov), on=["metric", "group"], how="left", maintain_order="left"
+        )
         ax.barh(y + 0.38 * i, t["matched_diff_sd"], height=0.36, color=plots.PALETTE[i], label=cov)
     labels = [
         f"{LABELS.get(m, m)} · {g.replace('_', ' ').replace('non essential', 'non-essential')}"

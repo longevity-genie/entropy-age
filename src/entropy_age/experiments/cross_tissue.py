@@ -99,7 +99,7 @@ def run(ctx: Context) -> list[Path]:
     probes = pl.read_parquet(AnnotationLayout(paths).probes_450k).filter(pl.col("cpg").is_in(features))
     island_of = dict(probes.select("cpg", "cpg_island").iter_rows())
     qc = reprocessed.read_qc(paths, GSE).filter(pl.col("passed"))
-    people = read_people(matrix).join(qc.select("sample", "chip"), on="sample")
+    people = read_people(matrix).join(qc.select("sample", "chip"), on="sample", maintain_order="left")
     betas = reprocessed.by_accession(paths, GSE, {s: s for s in people["sample"].to_list()})
     people = people.filter(pl.col("sample").is_in(betas.columns))
     rng = ctx.rng(320_000)

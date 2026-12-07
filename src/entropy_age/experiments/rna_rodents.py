@@ -197,7 +197,11 @@ def analyse_species(species, samples, genes, counts, hgnc, gene_sets, n_boot, wo
     membership = (
         gene_set_ensembl(gene_sets, hgnc)
         .filter(pl.col("group").is_in(SETS))
-        .join(mapping.select(pl.col("ensembl").alias("feature"), pl.col("symbol").alias("rodent")), on="feature")
+        .join(
+            mapping.select(pl.col("ensembl").alias("feature"), pl.col("symbol").alias("rodent")),
+            on="feature",
+            maintain_order="left",
+        )
         .select(pl.col("rodent").alias("feature"), "group", "gene")
     )
     members = set(membership["feature"].to_list())

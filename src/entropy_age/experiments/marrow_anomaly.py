@@ -82,7 +82,7 @@ def _human(ctx: Context):
         & (pl.col("intervention").is_null() | pl.col("intervention").is_in(["WT", "Control", ""]))
     )
     sex = _characteristics(matrix).select("sample", pl.col("female").cast(pl.String).fill_null("?"))
-    samples = samples.join(sex, on="sample", how="left")
+    samples = samples.join(sex, on="sample", how="left", maintain_order="left")
     header = pl.read_csv(betas_path, n_rows=0).columns
     samples = samples.filter(pl.col("barcode").is_in(header))
     lay = MouseAnnotationLayout(ctx.paths)
@@ -194,7 +194,7 @@ def run(ctx: Context) -> list[Path]:
     null = pl.DataFrame(null_rows)
     observed = table.filter(pl.col("tissue").is_in(ODD)).select("tissue", "metric", "group", observed="gap_sd")
     share = (
-        null.join(observed, on=["metric", "group"])
+        null.join(observed, on=["metric", "group"], maintain_order="left")
         .group_by("tissue_right", "metric", "group")
         .agg(
             draws=pl.len(),

@@ -128,7 +128,7 @@ def run(ctx: Context) -> list[Path]:
                         {"sample": samples["sample"].to_numpy()[older], **score_against(x[older], reference, sets)}
                     )
                 )
-            scores = pl.concat(frames).join(samples, on="sample")
+            scores = pl.concat(frames).join(samples, on="sample", maintain_order="left")
             design = np.column_stack([np.ones(scores.height), scores["age_months"].to_numpy() / 10, covariates(scores)])
             design = design[:, np.r_[True, True, design[:, 2:].std(axis=0) > 0]]
             for group in sets:

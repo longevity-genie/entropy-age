@@ -116,7 +116,7 @@ def _run(ctx: Context, gse: str, name: str, select) -> list[Path]:
     out = ctx.out_dir(name)
     features, probes, membership = _features(paths, ctx.rng(140_000))
     qc = reprocessed.read_qc(paths, gse).filter(pl.col("passed"))
-    cultures = select(_characteristics(matrix)).join(qc.select("sample", "chip"), on="sample")
+    cultures = select(_characteristics(matrix)).join(qc.select("sample", "chip"), on="sample", maintain_order="left")
     betas = reprocessed.by_accession(paths, gse, {s: s for s in cultures["sample"].to_list()})
     x, feats = complete_matrix(betas, features, cultures["sample"].to_list())
     doublings = cultures["doublings"].to_numpy()

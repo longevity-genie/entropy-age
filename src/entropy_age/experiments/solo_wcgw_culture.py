@@ -226,7 +226,12 @@ def _astrocytes(paths, gse: str, select, label: str) -> pl.DataFrame:
     chars = _characteristics(matrix)
     c = select(chars)
     if "days" in chars.columns:  # days in culture, as recorded, by GSM
-        c = c.join(chars.select("sample", pl.col("days").cast(pl.Float64, strict=False)), on="sample", how="left")
+        c = c.join(
+            chars.select("sample", pl.col("days").cast(pl.Float64, strict=False)),
+            on="sample",
+            how="left",
+            maintain_order="left",
+        )
     if "days" not in c.columns or c["days"].null_count():
         c = c.with_columns(days=pl.lit(None, dtype=pl.Float64))
     return c.select(
@@ -309,7 +314,7 @@ def cultures(paths) -> pl.DataFrame:
             continue
         qc = reprocessed.read_qc(paths, gse).filter(pl.col("passed")).select("sample", "chip")
         frame = frame.with_columns(pl.col("doublings").cast(pl.Float64), pl.col("days").cast(pl.Float64))
-        joined = frame.join(qc, on="sample", how="inner")
+        joined = frame.join(qc, on="sample", how="inner", maintain_order="left")
         print(f"solo_wcgw_culture: {gse}: {frame.height} arrays selected, {joined.height} pass QC", file=sys.stderr)
         frames.append(joined)
     out = pl.concat(frames, how="vertical_relaxed")
@@ -337,7 +342,7 @@ def cpg_sets(paths) -> tuple[pl.DataFrame, list[str]]:
     hypo = pl.read_csv(hypo_path)["cpg"].to_list() if hypo_path.exists() else []
     table = (
         probes.select("cpg", "island_relation", "promoter")
-        .join(hk.rename({"gene": "hk_gene"}), on="cpg", how="left")
+        .join(hk.rename({"gene": "hk_gene"}), on="cpg", how="left", maintain_order="left")
         .with_columns(
             island=pl.col("island_relation").map_elements(island_class, return_dtype=pl.String),
             hk=pl.col("hk_gene").is_not_null(),
@@ -436,7 +441,7 @@ def prepare(paths, samples: pl.DataFrame, table: pl.DataFrame) -> list[dict]:
                 reference_samples=pl.lit(",".join(ref["sample"].to_list())),
                 cpgs=pl.lit(len(feats)),
             )
-            aligned = pl.DataFrame({"cpg": feats}).join(table, on="cpg", how="left")
+            aligned = pl.DataFrame({"cpg": feats}).join(table, on="cpg", how="left", maintain_order="left")
             meta = meta.with_columns(
                 hk_cpgs=pl.lit(int(aligned["hk"].sum())), pmd_cpgs=pl.lit(int(aligned["pmd"].sum()))
             )
@@ -808,7 +813,7 @@ def replication_annotation(paths, probes: pl.DataFrame) -> pl.DataFrame:
         chrom=pl.lit("chr") + pl.col("chr"),
         bin=((pl.col("pos") - 1) // 100_000) * 100_000,
     )
-    return out.join(bins, on=["chrom", "bin"], how="left").select(
+    return out.join(bins, on=["chrom", "bin"], how="left", maintain_order="left").select(
         "cpg", "timing", pl.col("domain").fill_null("unknown")
     )
 
@@ -825,7 +830,7 @@ def cpg_universe(paths) -> pl.DataFrame:
     sequences = _assay_block(annotation.input / MANIFEST_450K).select(
         pl.col("Name").alias("cpg"), pl.col("Forward_Sequence").fill_null("").alias("sequence")
     )
-    probes = probes.join(sequences, on="cpg", how="inner").with_columns(
+    probes = probes.join(sequences, on="cpg", how="inner", maintain_order="left").with_columns(
         context=pl.col("sequence").map_elements(flank_context, return_dtype=pl.String)
     )
     probes = probes.filter(pl.col("context").is_in(CONTEXTS))
@@ -838,8 +843,8 @@ def cpg_universe(paths) -> pl.DataFrame:
     hypo = pl.read_csv(hypo_path)["cpg"] if hypo_path.exists() else pl.Series("cpg", [], dtype=pl.String)
     table = (
         probes.select("cpg", "chr", "pos", "island_relation", "promoter", "context")
-        .join(hk.rename({"gene": "hk_gene"}), on="cpg", how="left")
-        .join(ne.rename({"gene": "non_essential_gene"}), on="cpg", how="left")
+        .join(hk.rename({"gene": "hk_gene"}), on="cpg", how="left", maintain_order="left")
+        .join(ne.rename({"gene": "non_essential_gene"}), on="cpg", how="left", maintain_order="left")
         .with_columns(
             island=pl.col("island_relation").str.strip_prefix("N_").str.strip_prefix("S_"),
             hk=pl.col("hk_gene").is_not_null(),
@@ -847,7 +852,7 @@ def cpg_universe(paths) -> pl.DataFrame:
             pmd=pl.col("cpg").is_in(hypo.implode()),
         )
     )
-    table = table.join(replication_annotation(paths, table), on="cpg", how="left")
+    table = table.join(replication_annotation(paths, table), on="cpg", how="left", maintain_order="left")
     solo = table.filter(pl.col("context") == "solo_wcgw")["timing"].to_numpy()
     tertiles = np.nanquantile(solo, [1 / 3, 2 / 3])
     inner = np.nanquantile(solo, np.linspace(0, 1, TIMING_STRATA + 1)[1:-1])
@@ -1489,7 +1494,7 @@ def run_chip(ctx: Context) -> list[Path]:
     n_boot = N_BOOT[str(ctx.scale.name)]
     samples = cultures(paths)
     samples = samples.filter(DIVIDING[CHIP_SELECTION](samples) & ~pl.col("arrested"))
-    samples = samples.join(sturm_batches(paths), on="sample", how="left")
+    samples = samples.join(sturm_batches(paths), on="sample", how="left", maintain_order="left")
     if samples["plate"].null_count() or samples["extraction"].null_count():
         raise ValueError("a Sturm array has no plate or extraction batch in the series matrix")
     units = prepare(paths, samples, cpg_universe(paths))

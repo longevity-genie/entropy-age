@@ -69,7 +69,9 @@ def agreement(a: pl.DataFrame, b: pl.DataFrame) -> list[dict]:
     """Per kind: Spearman correlation of the two tissue orders over the shared tissues."""
     rows = []
     for kind in KINDS:
-        j = a.filter(pl.col("kind") == kind).join(b.filter(pl.col("kind") == kind), on="tissue", suffix="_b")
+        j = a.filter(pl.col("kind") == kind).join(
+            b.filter(pl.col("kind") == kind), on="tissue", suffix="_b", maintain_order="left"
+        )
         if j.height < 4:
             continue
         rho, p = spearmanr(j["pace"], j["pace_b"])
@@ -109,7 +111,7 @@ def _figure(ctx: Context, aligned: dict[str, pl.DataFrame], table: pl.DataFrame)
             j = (
                 aligned[a]
                 .filter(pl.col("kind") == kind)
-                .join(aligned[b].filter(pl.col("kind") == kind), on="tissue", suffix="_b")
+                .join(aligned[b].filter(pl.col("kind") == kind), on="tissue", suffix="_b", maintain_order="left")
             )
             ax.scatter(j["pace"], j["pace_b"], s=14, color=plots.PALETTE[i])
             ax.locator_params(nbins=4)

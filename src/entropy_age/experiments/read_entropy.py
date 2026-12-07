@@ -762,7 +762,9 @@ def _source(ctx: Context, tag: str, folder: Path, windows: pl.DataFrame, probes,
     feature_all = windows["cpg"].to_numpy()
     island = (
         pl.DataFrame({"feature": feature_all})
-        .join(probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left")["cpg_island"]
+        .join(
+            probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left", maintain_order="left"
+        )["cpg_island"]
         .fill_null(False)
         .to_numpy()
     )

@@ -59,7 +59,9 @@ def read_donors(matrix: Path) -> pl.DataFrame:
                 accessions = cells
     frame = pl.DataFrame({"sample": accessions, "donor": [t.removeprefix("ATAC_") for t in titles]})
     return frame.join(
-        chars.select("sample", pl.col("age").cast(pl.Float64), pl.col("gender").alias("sex")), on="sample"
+        chars.select("sample", pl.col("age").cast(pl.Float64), pl.col("gender").alias("sex")),
+        on="sample",
+        maintain_order="left",
     ).select("donor", "age", "sex")
 
 
@@ -126,12 +128,12 @@ def run(ctx: Context) -> list[Path]:
         .select(pl.col("CpG_chrm").alias("chr"), pl.col("CpG_beg").alias("pos"), pl.col("Probe_ID").alias("cpg"))
     )
     probes = pl.read_parquet(ann.probes_450k).select("cpg", "cpg_island", "promoter")
-    inside = peak_cpgs(peaks, manifest).join(probes, on="cpg")
+    inside = peak_cpgs(peaks, manifest).join(probes, on="cpg", maintain_order="left")
     promoter_peaks = inside.filter(pl.col("promoter"))
     gene_sets = pl.read_parquet(ann.gene_sets)
     cpg_sets = link_membership(pl.read_parquet(ann.links_450k), gene_sets).filter(pl.col("group").is_in(SETS))
     membership = (
-        promoter_peaks.join(cpg_sets.rename({"feature": "cpg"}), on="cpg")
+        promoter_peaks.join(cpg_sets.rename({"feature": "cpg"}), on="cpg", maintain_order="left")
         .select(pl.col("peak").cast(pl.String).alias("feature"), "group", "gene")
         .unique()
     )

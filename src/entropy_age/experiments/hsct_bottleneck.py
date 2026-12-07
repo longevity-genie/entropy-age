@@ -123,7 +123,7 @@ def read_batches(folder: Path, wanted: set[str]) -> tuple[list[str], list[str], 
         print(f"hsct_bottleneck: {name}: {f.height} CpGs, {len(header) - 1} samples", file=sys.stderr, flush=True)
     joined = frames[0]
     for f in frames[1:]:
-        joined = joined.join(f, on="cpg", how="inner")
+        joined = joined.join(f, on="cpg", how="inner", maintain_order="left")
     joined = joined.sort("cpg")
     samples = [c for c in joined.columns if c != "cpg"]
     return joined["cpg"].to_list(), samples, joined.select(samples).to_numpy().T.astype(float)
@@ -139,7 +139,11 @@ def run(ctx: Context) -> list[Path]:
     features, probes, membership = _features(ctx.paths, ctx.rng(140_000))
     cpgs, ids, x = read_batches(folder, set(features))
     meta = pl.read_csv(folder / "comRand.csv").rename({"randID": "sample", "YrsAfterReceivingTX": "years"})
-    samples = parse_ids(ids).join(meta, on="sample", how="left").with_columns(pl.col("years").fill_null(0.0))
+    samples = (
+        parse_ids(ids)
+        .join(meta, on="sample", how="left", maintain_order="left")
+        .with_columns(pl.col("years").fill_null(0.0))
+    )
     sets = {g: v for g, v in _sets(cpgs, membership).items() if g in GROUPS}
     strata = np.char.add(_islands(cpgs, probes).astype(str), baseline_strata(x.mean(axis=0), 10).astype(str))
     comp = comparisons(samples)

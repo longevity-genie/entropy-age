@@ -266,7 +266,7 @@ def rescale(boot: pl.DataFrame, point: pl.DataFrame, keys: list[str]) -> pl.Data
     sd = point.select(*keys, "sd").unique()
     if sd.group_by(keys).len()["len"].max() != 1:
         raise ValueError("rescale: conflicting sd for one key")
-    out = boot.join(sd, on=keys, how="left")
+    out = boot.join(sd, on=keys, how="left", maintain_order="left")
     if out["sd"].null_count():
         raise ValueError("rescale: a resample has no full-sample sd")
     return out.with_columns(matched_diff_sd=pl.col("matched_diff") / pl.col("sd")).drop("sd")

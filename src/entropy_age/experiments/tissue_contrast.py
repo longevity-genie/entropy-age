@@ -166,7 +166,9 @@ def _adjusted(p: Prepared, members: set[str], k: int, age_free: bool) -> tuple[P
 
 # ----------------------------------------------------------------------------- metrics
 def _with_strata(metrics: pl.DataFrame, probes: pl.DataFrame) -> pl.DataFrame:
-    metrics = metrics.join(probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left")
+    metrics = metrics.join(
+        probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left", maintain_order="left"
+    )
     decile = baseline_strata(metrics["baseline"].to_numpy(), 10)
     return metrics.with_columns(stratum=pl.format("{}|{}", pl.col("cpg_island").fill_null(False), pl.Series(decile)))
 
@@ -318,7 +320,9 @@ def run(ctx: Context) -> list[Path]:
     ]
     write_table(pl.DataFrame(summary), out / "cohorts")
     write_table(
-        membership.group_by("group").agg(pl.len().alias("cpgs"), pl.col("gene").n_unique().alias("genes")),
+        membership.group_by("group", maintain_order=True).agg(
+            pl.len().alias("cpgs"), pl.col("gene").n_unique().alias("genes")
+        ),
         out / "set_sizes",
     )
     point, boot_life, boot_same, contrasts = _analyse(lifespan, lunnon, probes, membership, n_boot, workers)

@@ -370,7 +370,12 @@ def run(ctx: Context) -> list[Path]:
         for g in SETS
     ]
     write_table(
-        table.join(pl.DataFrame(sizes).pivot(on="group", index="tissue", values="genes"), on="tissue", how="left"),
+        table.join(
+            pl.DataFrame(sizes).pivot(on="group", index="tissue", values="genes"),
+            on="tissue",
+            how="left",
+            maintain_order="left",
+        ),
         out / "tissues",
     )
     write_table(

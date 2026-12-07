@@ -48,11 +48,11 @@ def expression_class(features: list[str], links: pl.DataFrame, genes: pl.DataFra
     genes is in ``genes`` (``symbol``, ``decile``)."""
     best = (
         links.filter(pl.col("promoter"))
-        .join(genes.select("symbol", "decile"), on="symbol")
+        .join(genes.select("symbol", "decile"), on="symbol", maintain_order="left")
         .group_by("cpg")
         .agg(pl.col("decile").max())
     )
-    joined = pl.DataFrame({"cpg": features}).join(best, on="cpg", how="left")
+    joined = pl.DataFrame({"cpg": features}).join(best, on="cpg", how="left", maintain_order="left")
     return joined["decile"].cast(pl.String).fill_null(NO_EXPRESSION).to_numpy().astype(str)
 
 

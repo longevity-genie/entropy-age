@@ -57,7 +57,7 @@ def gradients(scores: pl.DataFrame, keys: list[str]) -> pl.DataFrame:
 
 def stage_effects(grad: pl.DataFrame, donors: pl.DataFrame, keys: list[str]) -> list[dict]:
     """Per score: the gradient's mean (does disorder rise along the order at all?) and its slope on Braak stage."""
-    t = grad.join(donors, on="donor")
+    t = grad.join(donors, on="donor", maintain_order="left")
     out = []
     for (comp,), g in t.group_by("components", maintain_order=True):
         design = np.column_stack(
@@ -120,7 +120,7 @@ def run(ctx: Context) -> list[Path]:
         pl.col("sex").first(),
     )
     grad = gradients(scores, keys)
-    write_table(scores.join(donors, on="donor"), out / "region_scores")
+    write_table(scores.join(donors, on="donor", maintain_order="left"), out / "region_scores")
     write_table(grad, out / "gradients")
     write_table(pl.DataFrame(stage_effects(grad, donors, keys)), out / "effects")
     return []

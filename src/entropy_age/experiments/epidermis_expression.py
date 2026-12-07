@@ -113,7 +113,9 @@ def keratinocyte_state(feats: list[str], probes: pl.DataFrame, paths) -> np.ndar
     path = ChromatinLayout(paths).segmentation(KERATINOCYTES)
     if not path.exists():
         return None
-    frame = pl.DataFrame({"cpg": feats}).join(probes.select("cpg", "chr", "pos"), on="cpg", how="left")
+    frame = pl.DataFrame({"cpg": feats}).join(
+        probes.select("cpg", "chr", "pos"), on="cpg", how="left", maintain_order="left"
+    )
     return cpg_states(frame, read_segmentation(path)).fill_null(NO_STATE).to_numpy().astype(str)
 
 

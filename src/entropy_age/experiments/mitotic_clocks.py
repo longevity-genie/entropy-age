@@ -62,7 +62,7 @@ def cpgs(coef: dict[str, pl.DataFrame]) -> set[str]:
 
 def _matrix(betas: pl.DataFrame, wanted: list[str], samples: list[str]) -> tuple[np.ndarray, np.ndarray]:
     """CpGs x arrays for ``wanted`` (rows in that order), NaN where not measured, and the measured mask."""
-    m = pl.DataFrame({"cpg": wanted}).join(betas.select("cpg", *samples), on="cpg", how="left")
+    m = pl.DataFrame({"cpg": wanted}).join(betas.select("cpg", *samples), on="cpg", how="left", maintain_order="left")
     if m.height != len(wanted):
         raise ValueError("duplicate CpG rows in the betas")
     x = m.select(samples).to_numpy().astype(float)

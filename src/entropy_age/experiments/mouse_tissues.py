@@ -127,7 +127,9 @@ def _tissues(paths, features: list[str]) -> dict[str, MouseTissue]:
 def _strata(metrics: pl.DataFrame, probes: pl.DataFrame, baseline: np.ndarray) -> pl.DataFrame:
     """Replace ``baseline`` by the young-control mean and add the island x decile stratum."""
     metrics = metrics.with_columns(baseline=pl.Series(baseline))
-    metrics = metrics.join(probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left")
+    metrics = metrics.join(
+        probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left", maintain_order="left"
+    )
     decile = baseline_strata(baseline, 10)
     return metrics.with_columns(stratum=pl.format("{}|{}", pl.col("cpg_island").fill_null(False), pl.Series(decile)))
 
@@ -286,7 +288,9 @@ def run(ctx: Context) -> list[Path]:
         out / "tissues",
     )
     write_table(
-        membership.group_by("group").agg(pl.len().alias("cpgs"), pl.col("gene").n_unique().alias("genes")),
+        membership.group_by("group", maintain_order=True).agg(
+            pl.len().alias("cpgs"), pl.col("gene").n_unique().alias("genes")
+        ),
         out / "set_sizes",
     )
     write_table(pl.DataFrame([chip_overlap(t) for t in tissues.values()]), out / "chip_overlap")
@@ -309,7 +313,7 @@ def run(ctx: Context) -> list[Path]:
     # A resample can make a within-chip contrast identifiable in a tissue where the full sample has none: such rows
     # measure nothing the point estimate has and are left out (2026-11-18, R92's first run).
     keys = ["tissue", "measure", "metric"]
-    boot = boot.join(point.select(keys).unique(), on=keys, how="semi")
+    boot = boot.join(point.select(keys).unique(), on=keys, how="semi", maintain_order="left")
     boot = rescale(boot, point, keys)
     boot.write_parquet(out / "bootstrap.parquet")
 

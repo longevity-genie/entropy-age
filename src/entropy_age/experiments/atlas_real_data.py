@@ -28,7 +28,7 @@ def _atlas(matrix, ages: np.ndarray, *, t0: float, covariates: np.ndarray | None
     """Relaxation fits (no covariate support, so read them as unadjusted) and drift metrics (partial slopes)."""
     relax = fit_relaxation(matrix.values, ages, matrix.features, t0=t0)
     drift = drift_metrics(matrix.values, ages, matrix.features, covariates=covariates)
-    return relax.join(drift, on="feature")
+    return relax.join(drift, on="feature", maintain_order="left")
 
 
 def _within_stratum_percentile(values: np.ndarray, baseline: np.ndarray, n_bins: int = 10) -> np.ndarray:

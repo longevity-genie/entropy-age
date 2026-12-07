@@ -67,7 +67,7 @@ def read_qc(paths: ProjectPaths, gse: str, sesame_dir: str | None = None) -> pl.
             )
         )
     if "platform" in qc.columns and set(qc["platform"].unique().to_list()) <= set(MULTI_SPECIES):
-        qc = qc.join(species_detection(paths, gse), on="sample", how="left")
+        qc = qc.join(species_detection(paths, gse), on="sample", how="left", maintain_order="left")
         passed = pl.col("frac_dt_species") >= MIN_DETECTED
     else:
         if "frac_dt" not in qc.columns:  # never let every array pass for want of a detection column
@@ -136,7 +136,9 @@ def matrix(frame: pl.DataFrame, features: list[str], samples: list[str]) -> np.n
     """``frame`` (``cpg`` plus sample columns) as samples by ``features``, NaN where a CpG is absent."""
     import numpy as np
 
-    aligned = pl.DataFrame({"cpg": features}).join(frame.select("cpg", *samples), on="cpg", how="left")
+    aligned = pl.DataFrame({"cpg": features}).join(
+        frame.select("cpg", *samples), on="cpg", how="left", maintain_order="left"
+    )
     return aligned.select(samples).to_numpy().T.astype(float) if samples else np.empty((0, len(features)))
 
 

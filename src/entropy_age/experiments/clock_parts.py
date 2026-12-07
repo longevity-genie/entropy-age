@@ -65,7 +65,7 @@ def run(ctx: Context) -> list[Path]:
             sub = betas.select("cpg", *s["sample"].to_list())
             for clock in CLOCKS:
                 w = weights.filter(pl.col("clock") == clock).select("cpg", "weight")
-                m = w.join(sub, on="cpg", how="left")
+                m = w.join(sub, on="cpg", how="left", maintain_order="left")
                 x = m.select(s["sample"].to_list()).to_numpy().astype(float)  # CpGs x arrays
                 present = ~np.isnan(x)
                 row_mean = np.where(present.any(axis=1), np.nanmean(np.where(present, x, np.nan), axis=1), np.nan)

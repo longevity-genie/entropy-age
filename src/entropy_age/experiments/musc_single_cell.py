@@ -199,8 +199,8 @@ def load_promoters(ctx: Context) -> Promoters:
         )
     )
     per_gene = (
-        cpgs.join(sites, on=["chr", "pos"])
-        .join(links, on="cpg")
+        cpgs.join(sites, on=["chr", "pos"], maintain_order="left")
+        .join(links, on="cpg", maintain_order="left")
         .with_columns(island=pl.col("cpg").replace_strict(on_island, return_dtype=pl.Boolean))
         .group_by("cell", "entrez")
         .agg(pl.col("meth").sum(), pl.col("total").sum(), pl.col("island").mean())

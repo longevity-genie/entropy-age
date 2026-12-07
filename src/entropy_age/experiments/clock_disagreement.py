@@ -252,7 +252,7 @@ def quality_terms(
     intensity = "unknown"
     chip = np.zeros((n, 0))
     if qc is not None:
-        q = pl.DataFrame({"sample": samples}).join(qc, on="sample", how="left", validate="1:1")
+        q = pl.DataFrame({"sample": samples}).join(qc, on="sample", how="left", validate="1:1", maintain_order="left")
         if q["sample"].to_list() != samples:
             raise ValueError("clock_disagreement: QC rows out of order")
         if "mean_intensity" in q.columns:
@@ -402,7 +402,7 @@ def aligned(samples: list[str], long: pl.DataFrame, clocks: list[str], value: st
     for c in clocks:
         if c not in wide.columns:
             wide = wide.with_columns(pl.lit(None, dtype=pl.Float64).alias(c))
-    frame = pl.DataFrame({"sample": samples}).join(wide, on="sample", how="left", validate="1:1")
+    frame = pl.DataFrame({"sample": samples}).join(wide, on="sample", how="left", validate="1:1", maintain_order="left")
     if frame["sample"].to_list() != samples:
         raise ValueError("clock_disagreement: clock rows out of order")
     return frame.select(clocks).to_numpy().astype(float)
@@ -506,7 +506,9 @@ def epic_italy(ctx: Context) -> tuple[pl.DataFrame | None, list[dict], list[pl.D
     qc_terms = qc.select("sample", *(c for c in ("chip", "mean_intensity", "frac_dt") if c in qc.columns))
     joined = [c for c in ("mean_intensity", "frac_dt") if c in qc_terms.columns]
     if joined:
-        people = people.join(qc_terms.select("sample", *joined), on="sample", how="left", validate="1:1")
+        people = people.join(
+            qc_terms.select("sample", *joined), on="sample", how="left", validate="1:1", maintain_order="left"
+        )
     rows, frames = [], []
     for label, part, independent in (
         ("blood, everyone", people, True),

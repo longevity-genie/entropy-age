@@ -59,7 +59,7 @@ def pair_agreement(paces: pl.DataFrame, unit: str) -> pl.DataFrame:
         gb = paces.filter(pl.col("tissue") == b).select(
             "species", *(pl.col(f"{p}_{unit}").alias(f"{p}_b") for p in PACES)
         )
-        j = ga.join(gb, on="species")
+        j = ga.join(gb, on="species", maintain_order="left")
         if j.height < MIN_SPECIES:
             continue
         row = {"tissue_a": a, "tissue_b": b, "unit": unit, "species": j.height}
@@ -95,7 +95,7 @@ def run(ctx: Context) -> list[Path]:
         )
         .filter((pl.col("n") >= MIN_ANIMALS) & (pl.col("span") >= MIN_AGE_SPAN * pl.col("max_lifespan")))
     )
-    keep = samples.join(groups.select("species", "tissue"), on=["species", "tissue"])
+    keep = samples.join(groups.select("species", "tissue"), on=["species", "tissue"], maintain_order="left")
     lay = MouseAnnotationLayout(ctx.paths)
     probes = probes_without_suffix(
         pl.read_parquet(lay.probes).filter(pl.col("promoter") & ~pl.col("chr").is_in(["X", "Y", "MT"]))

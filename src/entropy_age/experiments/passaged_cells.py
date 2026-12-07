@@ -388,7 +388,9 @@ def _run(
     arrest = arrest_contrast(scores)
     write_table(arrest, out / "mmc_arrest")
     write_table(
-        membership.group_by("group").agg(pl.len().alias("cpgs"), pl.col("gene").n_unique().alias("genes")),
+        membership.group_by("group", maintain_order=True).agg(
+            pl.len().alias("cpgs"), pl.col("gene").n_unique().alias("genes")
+        ),
         out / "set_sizes",
     )
     return [_figure(ctx, scores, coupling, arrest, name, TITLES[cohort])]

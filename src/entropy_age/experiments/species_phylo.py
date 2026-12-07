@@ -54,7 +54,9 @@ def organisms(matrix: Path) -> pl.DataFrame:
                 names = cells
             if accessions and names:
                 break
-    per_sample = read_samples(matrix).join(pl.DataFrame({"sample": accessions, "organism": names}), on="sample")
+    per_sample = read_samples(matrix).join(
+        pl.DataFrame({"sample": accessions, "organism": names}), on="sample", maintain_order="left"
+    )
     out = per_sample.select("species", "organism").unique()
     clash = out.group_by("species").len().filter(pl.col("len") > 1)
     if clash.height:
@@ -131,7 +133,7 @@ def run(ctx: Context) -> list[Path]:
     }
     gaps = (
         pl.read_csv(gaps_path)
-        .join(names, on="species", how="left")
+        .join(names, on="species", how="left", maintain_order="left")
         .drop_nulls(["adult_weight"])
         .filter(pl.col("adult_weight") > 0)
     )

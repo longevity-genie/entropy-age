@@ -319,11 +319,12 @@ def one_to_one_orthologs(orthologs: pl.DataFrame) -> pl.DataFrame:
         (pl.col("organism") == "mouse").sum().alias("n_mouse"), (pl.col("organism") == "human").sum().alias("n_human")
     )
     single = counts.filter((pl.col("n_mouse") == 1) & (pl.col("n_human") == 1)).select("class_key")
-    mouse = orthologs.filter(pl.col("organism") == "mouse").join(single, on="class_key")
-    human = orthologs.filter(pl.col("organism") == "human").join(single, on="class_key")
+    mouse = orthologs.filter(pl.col("organism") == "mouse").join(single, on="class_key", maintain_order="left")
+    human = orthologs.filter(pl.col("organism") == "human").join(single, on="class_key", maintain_order="left")
     out = mouse.select("class_key", pl.col("symbol").alias("mouse_symbol")).join(
         human.select("class_key", pl.col("entrez").alias("human_entrez"), pl.col("symbol").alias("human_symbol")),
         on="class_key",
+        maintain_order="left",
     )
     dup = out.group_by("mouse_symbol").len().filter(pl.col("len") > 1)["mouse_symbol"]
     return out.filter(~pl.col("mouse_symbol").is_in(dup.implode())).drop("class_key").sort("mouse_symbol")
@@ -345,10 +346,14 @@ def pool_gaps(gaps: pl.DataFrame, boot: pl.DataFrame | None, keys: list[str]) ->
             "cell_types_below_zero": int((est["gap_sd"] < 0).sum()),
         }
         if boot is not None and boot.height:
-            mine = boot.join(sel.select(keys).unique(), on=keys)
+            mine = boot.join(sel.select(keys).unique(), on=keys, maintain_order="left")
             if mine.height:
                 b = (
-                    mine.join(est.select(*keys, "tissue", "cell_type", "sd"), on=[*keys, "tissue", "cell_type"])
+                    mine.join(
+                        est.select(*keys, "tissue", "cell_type", "sd"),
+                        on=[*keys, "tissue", "cell_type"],
+                        maintain_order="left",
+                    )
                     .with_columns(g=pl.col("matched_diff") / pl.col("sd"))
                     .filter(pl.col("g").is_finite())
                     .group_by("boot")
@@ -622,7 +627,7 @@ def eligible(obs: pl.DataFrame) -> pl.DataFrame:
         .agg(pl.len().alias("mice"))
     )
     cells = obs.group_by("tissue", "cell_type", "age_group").agg(pl.len().alias("cells"))
-    both = cells.join(mice, on=["tissue", "cell_type", "age_group"], how="left").fill_null(0)
+    both = cells.join(mice, on=["tissue", "cell_type", "age_group"], how="left", maintain_order="left").fill_null(0)
     ok = both.filter((pl.col("cells") >= MIN_CELLS) & (pl.col("mice") >= MIN_MICE))
     return (
         ok.group_by("tissue", "cell_type")
@@ -676,7 +681,9 @@ def _load(ctx: Context) -> Loaded:
     genes = symbols[gene_index]
     set_genes = gene_set_ensembl(gene_sets, hgnc).filter(pl.col("group").is_in(SETS))
     membership = set_genes.join(
-        mapping.select(pl.col("ensembl").alias("feature"), pl.col("symbol").alias("mouse")), on="feature"
+        mapping.select(pl.col("ensembl").alias("feature"), pl.col("symbol").alias("mouse")),
+        on="feature",
+        maintain_order="left",
     )
     sets = {s: np.isin(genes, membership.filter(pl.col("group") == s)["mouse"].to_list()) for s in SETS}
     return Loaded(path, obs, symbols, hgnc, set_genes, ensembl, protein, gene_index, genes, sets)
@@ -753,7 +760,7 @@ def _intervals(point: pl.DataFrame, boot: pl.DataFrame) -> pl.DataFrame:
         pl.col("matched_diff").quantile(0.975).alias("mouse_high"),
     )
     return (
-        point.join(q, on=keys, how="left")
+        point.join(q, on=keys, how="left", maintain_order="left")
         .with_columns(
             gap_sd=pl.col("matched_diff") / pl.col("sd"),
             mouse_ci_low=pl.col("mouse_low") / pl.col("sd"),
@@ -970,7 +977,9 @@ def _mgi_sets(ctx: Context, data: Loaded) -> tuple[np.ndarray, dict[str, tuple[n
     report = MouseAnnotationLayout(ctx.paths).input / ORTHOLOG_FILE
     pairs = one_to_one_orthologs(read_orthologs(report))
     hgnc = data.hgnc.filter(pl.col("entrez").is_not_null() & pl.col("ensembl").is_not_null())
-    by_entrez = pairs.join(hgnc.select(pl.col("entrez").alias("human_entrez"), "ensembl"), on="human_entrez")
+    by_entrez = pairs.join(
+        hgnc.select(pl.col("entrez").alias("human_entrez"), "ensembl"), on="human_entrez", maintain_order="left"
+    )
     mgi = {m: e for m, e in by_entrez.select("mouse_symbol", "ensembl").iter_rows() if e in data.protein}
     symbols = [str(g) for g in data.symbols]
     index = np.array([i for i, g in enumerate(symbols) if g in mgi and not g.startswith("ERCC-")])
@@ -1177,11 +1186,13 @@ def run_sensitivity(ctx: Context) -> list[Path]:
         pl.col("complete_resamples").alias("id_complete_resamples"),
         pl.col("resamples").alias("id_resamples"),
     )
-    pooled = pooled.join(id_pooled, on=keys, how="left")
+    pooled = pooled.join(id_pooled, on=keys, how="left", maintain_order="left")
     # leave one mouse out: the pooled gap over the main estimable cell types with each mouse left out
     lomo = (
         boot.filter(pl.col("kind") == "lomo")
-        .join(point.select(*keys, "tissue", "cell_type", "sd"), on=[*keys, "tissue", "cell_type"])
+        .join(
+            point.select(*keys, "tissue", "cell_type", "sd"), on=[*keys, "tissue", "cell_type"], maintain_order="left"
+        )
         .with_columns(g=pl.col("matched_diff") / pl.col("sd"))
         .filter(pl.col("g").is_finite())
         .group_by("set", pl.col("boot").alias("mouse_left_out"))
@@ -1191,7 +1202,9 @@ def run_sensitivity(ctx: Context) -> list[Path]:
     # planted effects: recovered pooled gap with its mouse-weight interval
     pp = (
         boot.filter(pl.col("kind") == "planted_point")
-        .join(point.select(*keys, "tissue", "cell_type", "sd"), on=[*keys, "tissue", "cell_type"])
+        .join(
+            point.select(*keys, "tissue", "cell_type", "sd"), on=[*keys, "tissue", "cell_type"], maintain_order="left"
+        )
         .with_columns(gap_sd=pl.col("matched_diff") / pl.col("sd"))
     )
     pb = boot.filter(pl.col("kind") == "planted").select(

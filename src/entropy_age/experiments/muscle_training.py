@@ -103,7 +103,9 @@ def run(ctx: Context) -> list[Path]:
             print(f"muscle_training: no rebuild of {gse}; skipped", file=sys.stderr)
             continue
         qc = reprocessed.read_qc(ctx.paths, gse).filter(pl.col("passed"))
-        table = design(*read_titles(matrix), spec["pattern"]).join(qc.select("sample", "chip"), on="sample")
+        table = design(*read_titles(matrix), spec["pattern"]).join(
+            qc.select("sample", "chip"), on="sample", maintain_order="left"
+        )
         keep = [spec["reference"], *spec["conditions"]]
         table = (
             table.filter(pl.col("condition").is_in(keep)).unique(["person", "condition"], keep="first").sort("sample")

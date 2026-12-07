@@ -74,7 +74,7 @@ def run(ctx: Context) -> list[Path]:
         )
         .filter((pl.col("n") >= MIN_ANIMALS) & ((pl.col("hi") - pl.col("lo")) >= MIN_AGE_SPAN * pl.col("max_lifespan")))
     )
-    keep = samples.join(groups.select("species", "tissue"), on=["species", "tissue"]).filter(
+    keep = samples.join(groups.select("species", "tissue"), on=["species", "tissue"], maintain_order="left").filter(
         pl.col("barcode").is_in(header)
     )
     frame = (

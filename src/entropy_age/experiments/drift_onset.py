@@ -133,7 +133,7 @@ def run(ctx: Context) -> list[Path]:
     out = ctx.out_dir("drift_onset")
     samples = (
         read_samples(matrix)
-        .join(read_traits(matrix), on="sample")
+        .join(read_traits(matrix), on="sample", maintain_order="left")
         .filter(
             pl.col("age").is_not_null()
             & pl.col("maturity").is_not_null()
@@ -153,7 +153,7 @@ def run(ctx: Context) -> list[Path]:
         )
         .filter((pl.col("n") >= MIN_ANIMALS) & (pl.col("before") >= MIN_SIDE) & (pl.col("after") >= MIN_SIDE))
     )
-    keep = samples.join(groups.select("species", "tissue"), on=["species", "tissue"])
+    keep = samples.join(groups.select("species", "tissue"), on=["species", "tissue"], maintain_order="left")
     print(f"drift_onset: {groups.height} species-tissue groups, {keep.height} animals", file=sys.stderr, flush=True)
     lay = MouseAnnotationLayout(ctx.paths)
     probes = probes_without_suffix(

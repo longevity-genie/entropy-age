@@ -279,7 +279,9 @@ def fibre_measures(fs: FibreSet, rows: np.ndarray, probes: pl.DataFrame, members
     strata = baseline_strata(fs.baseline, 10)
     island = (
         pl.DataFrame({"feature": fs.features})
-        .join(probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left")["cpg_island"]
+        .join(
+            probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left", maintain_order="left"
+        )["cpg_island"]
         .fill_null(False)
     )
     cov = dummies(fs.sex[rows])

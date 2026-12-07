@@ -67,7 +67,7 @@ def membership(paths, features: list[str], cpgs: pl.DataFrame) -> pl.DataFrame:
     links = cpg_genes(cpgs.filter(pl.col("cpg").is_in(features)), prom)
     sets = pl.read_parquet(MouseAnnotationLayout(paths).gene_sets).filter(pl.col("gene_set").is_in(SETS))
     return (
-        links.join(sets.select(pl.col("gene_set").alias("group"), "entrez"), on="entrez")
+        links.join(sets.select(pl.col("gene_set").alias("group"), "entrez"), on="entrez", maintain_order="left")
         .select("feature", "group", pl.col("entrez").cast(pl.String).alias("gene"))
         .unique(subset=["feature", "group"])
     )
@@ -184,7 +184,7 @@ def run(ctx: Context) -> list[Path]:
         reference = fit_reference(x[ref], isl, ~member, components=k)
         scores = pl.DataFrame(
             {"sample": samples["sample"].to_numpy()[scored], **score_against(x[scored], reference, sets)}
-        ).join(samples, on="sample")
+        ).join(samples, on="sample", maintain_order="left")
         all_scores.append(scores.with_columns(components=pl.lit(k)))
         for name, (strain, treat, control, adjust) in COMPARISONS.items():
             sel = scores.filter(_select(scores, strain, treat) | _select(scores, strain, control))

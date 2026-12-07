@@ -96,7 +96,9 @@ def run(ctx: Context) -> list[Path]:
     for p in [*cohorts.values(), *lunnon.values()]:
         shared &= set(p.features)
     features = sorted(shared)
-    frame = pl.DataFrame({"cpg": features}).join(probes.select("cpg", "chr", "pos"), on="cpg", how="left")
+    frame = pl.DataFrame({"cpg": features}).join(
+        probes.select("cpg", "chr", "pos"), on="cpg", how="left", maintain_order="left"
+    )
     layout = ChromatinLayout(ctx.paths)
     state = {
         e: cpg_states(frame, read_segmentation(layout.segmentation(e))).fill_null("none").to_numpy().astype(str)

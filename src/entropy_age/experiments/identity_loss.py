@@ -357,7 +357,7 @@ def _samples(ctx: Context, folder: Path) -> pl.DataFrame:
         pl.col("Estimated purity (Table S10)").cast(pl.Float64, strict=False).alias("purity"),
         pl.col("CpG coverage (fragments)").cast(pl.Float64, strict=False).alias("coverage"),
     )
-    s = read_samples(folder).sort("age", "sample").join(s1, on="title", how="left")
+    s = read_samples(folder).sort("age", "sample").join(s1, on="title", how="left", maintain_order="left")
     return s.with_columns(
         pl.col("group").replace_strict(TYPE_OF, default=None).alias("type"),
         pl.col("patient").fill_null(pl.col("sample")),
@@ -416,7 +416,9 @@ def _entropy(ctx: Context, samples: pl.DataFrame) -> pl.DataFrame:
     feat = windows["cpg"].to_numpy()[keep]
     island = (
         pl.DataFrame({"feature": feat})
-        .join(probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left")["cpg_island"]
+        .join(
+            probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left", maintain_order="left"
+        )["cpg_island"]
         .fill_null(False)
         .to_numpy()
     )
@@ -849,7 +851,12 @@ def run(ctx: Context) -> list[Path]:
     regions = markers.select("start", "end").unique().sort("start")
     samples = _samples(ctx, folder)
     counts = _load_marker_counts(ctx, samples, regions)
-    region_types = regions.join(markers, on=["start", "end"]).group_by("start", "end").agg("type").sort("start")
+    region_types = (
+        regions.join(markers, on=["start", "end"], maintain_order="left")
+        .group_by("start", "end")
+        .agg("type")
+        .sort("start")
+    )
     types_of_region = region_types["type"].to_list()
     own = np.array([[t in ts for ts in types_of_region] for t in samples["type"].to_list()])  # samples x regions
     other = ~own  # every other type's markers
@@ -871,7 +878,7 @@ def run(ctx: Context) -> list[Path]:
         [np.nanmean(beta[i, own[i]]) if own[i].any() else np.nan for i in range(len(own))]
     )
     frame = samples.drop("pat").with_columns(**{k: pl.Series(v) for k, v in measures.items()})
-    frame = frame.join(_entropy(ctx, samples), on="sample", how="left")
+    frame = frame.join(_entropy(ctx, samples), on="sample", how="left", maintain_order="left")
 
     label = frame["type"].fill_null(frame["group"].str.replace(r"\|", "-")).to_numpy()
     loso, split, hit = _classifier(beta, label, frame["age"].to_numpy())
@@ -898,7 +905,7 @@ def run(ctx: Context) -> list[Path]:
     # held-out markers (selection without the scored donor, or on younger donors only)
     held, selection = _heldout_fidelity(ctx, samples)
     write_table(selection, out / "heldout_markers")
-    typed = typed.join(held, on="sample", how="left")
+    typed = typed.join(held, on="sample", how="left", maintain_order="left")
     write_table(
         typed.select("sample", "title", "group", "type", "age", "patient", "purity", *held.columns[1:]),
         out / "heldout_samples",
@@ -946,6 +953,7 @@ def run(ctx: Context) -> list[Path]:
             ),
             on="type",
             how="left",
+            maintain_order="left",
         )
         .with_columns(pl.col("ages_list").list.eval(pl.element().cast(pl.Int64).cast(pl.String)).list.join(", "))
         .rename({"ages_list": "ages"})

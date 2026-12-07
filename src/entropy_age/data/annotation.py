@@ -211,7 +211,7 @@ def link_membership(links: pl.DataFrame, gene_sets: pl.DataFrame, *, promoter_on
     matched = []
     for key in ("refseq", "symbol"):
         genes = gene_sets.filter(pl.col(key).is_not_null()).select("gene_set", pl.col(key).alias("key"))
-        hits = base.select("cpg", "symbol", pl.col(key).alias("key")).join(genes, on="key")
+        hits = base.select("cpg", "symbol", pl.col(key).alias("key")).join(genes, on="key", maintain_order="left")
         matched.append(
             hits.select(
                 pl.col("cpg").alias("feature"), pl.col("gene_set").alias("group"), pl.col("symbol").alias("gene")
@@ -280,7 +280,9 @@ def gene_set_ensembl(gene_sets: pl.DataFrame, hgnc: pl.DataFrame) -> pl.DataFram
     def unique_key(column: str) -> pl.DataFrame:
         long = ids.select("symbol", "ensembl", pl.col(column).alias("key")).explode("key").drop_nulls("key")
         counts = long.group_by("key").agg(pl.len().alias("k"))
-        return long.join(counts.filter(pl.col("k") == 1), on="key").select("key", "symbol", "ensembl")
+        return long.join(counts.filter(pl.col("k") == 1), on="key", maintain_order="left").select(
+            "key", "symbol", "ensembl"
+        )
 
     lookups = [
         ("entrez", "entrez", ids.select(pl.col("entrez").alias("key"), "symbol", "ensembl").drop_nulls("key")),
@@ -292,7 +294,7 @@ def gene_set_ensembl(gene_sets: pl.DataFrame, hgnc: pl.DataFrame) -> pl.DataFram
     for how, column, table in lookups:
         hits = (
             rest.filter(pl.col(column).is_not_null())
-            .join(table, left_on=column, right_on="key", how="inner", suffix="_hgnc")
+            .join(table, left_on=column, right_on="key", how="inner", suffix="_hgnc", maintain_order="left")
             .unique(subset="row", keep="first", maintain_order=True)
         )
         found.append(
@@ -318,7 +320,7 @@ def probe_membership(probes: pl.DataFrame, gene_sets: pl.DataFrame) -> pl.DataFr
         hits = (
             probes.filter(pl.col(probe_key).is_not_null())
             .select("cpg", "symbol", pl.col(probe_key).alias("key"))
-            .join(genes, on="key")
+            .join(genes, on="key", maintain_order="left")
         )
         matched.append(
             hits.select(
@@ -341,7 +343,7 @@ def symbol_ensembl(symbols: list[str], hgnc: pl.DataFrame) -> pl.DataFrame:
     def unique_key(column: str) -> pl.DataFrame:
         long = ids.select("ensembl", pl.col(column).alias("key")).explode("key").drop_nulls("key")
         counts = long.group_by("key").agg(pl.len().alias("k"))
-        return long.join(counts.filter(pl.col("k") == 1), on="key").select("key", "ensembl")
+        return long.join(counts.filter(pl.col("k") == 1), on="key", maintain_order="left").select("key", "ensembl")
 
     lookups = [
         ("symbol", ids.select(pl.col("symbol").alias("key"), "ensembl")),
@@ -355,7 +357,9 @@ def symbol_ensembl(symbols: list[str], hgnc: pl.DataFrame) -> pl.DataFrame:
     )
     found = []
     for how, table in lookups:
-        hits = rest.join(table, on="key", how="inner").unique(subset="symbol", keep="first", maintain_order=True)
+        hits = rest.join(table, on="key", how="inner", maintain_order="left").unique(
+            subset="symbol", keep="first", maintain_order=True
+        )
         found.append(hits.select("symbol", "ensembl", pl.lit(how).alias("matched_by")))
         rest = rest.filter(~pl.col("symbol").is_in(hits["symbol"].implode()))
     out = pl.concat(found)

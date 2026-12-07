@@ -89,7 +89,7 @@ def run(ctx: Context) -> list[Path]:
         )
         .filter((pl.col("n") >= MIN_ANIMALS) & ((pl.col("hi") - pl.col("lo")) >= MIN_AGE_SPAN * pl.col("max_lifespan")))
     )
-    keep = samples.join(groups.select("species", "tissue"), on=["species", "tissue"]).filter(
+    keep = samples.join(groups.select("species", "tissue"), on=["species", "tissue"], maintain_order="left").filter(
         pl.col("barcode").is_in(header)
     )
     frame = (
@@ -187,7 +187,10 @@ def run(ctx: Context) -> list[Path]:
     # what the universal hotspots are, against a level-matched background
     rows = []
     ann = pl.DataFrame({"cpg": features}).join(
-        probes.select("cpg", "promoter", "cpg_island").unique("cpg"), on="cpg", how="left"
+        probes.select("cpg", "promoter", "cpg_island").unique("cpg"),
+        on="cpg",
+        how="left",
+        maintain_order="left",
     )
     members = mouse_membership(probes.filter(pl.col("cpg").is_in(features)), pl.read_parquet(lay.gene_sets))
     masks = {

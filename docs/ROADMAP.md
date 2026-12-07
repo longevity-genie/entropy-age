@@ -42,17 +42,15 @@ their reruns are R93 to R192 in the changelog) · **Owner:** lead
 3. Kept on deposited betas, each labelled so in the paper (his decision of 2026-11-18): Hannum, Lunnon, MESA,
    GSE68194, GSE41037, GTEx, the mammal superseries.
 
-## RM44 — Row order of tracked tables: joins that do not keep it
+## RM44 — Row order of tracked tables: `unique` and `group_by` without an order
 
 **State:** unattended · **Owner:** lead
 
-R193 found two tables whose row order changed between runs of one code and seed (`reprocessed_jaffe/paired_gaps`,
-the RRBS `gaps` tables through `scaled_intervals`): a polars join returns rows in no fixed order unless told to
-(`maintain_order`). Both are fixed with tests. `src/entropy_age` holds about 200 more plain joins; the audit reads
-each one that feeds a table written by `write_table` or a loop that draws random numbers per row (there the order
-changes the values, not only the diff), fixes it at the join, and adds a test where the order reaches a tracked
-file. No rerun is needed for an order-only fix; a join whose order reaches a random draw is listed with the
-figures it touches.
+Done 2026-12-08: all 214 inner, left and semi joins keep their left side's row order. Left: the `unique(...)` and
+`group_by(...)` calls that set no `maintain_order` (about 190 and 280 lines match), and 3 full joins and 1 right
+join. Not a blanket change: `group_by().agg()` followed by a sort or a join on its keys needs nothing, and
+`maintain_order` on a large `group_by` costs time. Read each one whose result is iterated, written by
+`write_table`, or picks a row with `keep="first"`; fix those, with a test where the order reaches a tracked file.
 
 ## RM40 — Replacement data: what the searches did not find
 

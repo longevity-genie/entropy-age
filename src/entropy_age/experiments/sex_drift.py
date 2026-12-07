@@ -123,7 +123,7 @@ def run(ctx: Context) -> list[Path]:
         boot = pl.DataFrame(boot)
         # every resample on the full sample's sd for its tissue, sex, metric and group (audit 2026-11-18)
         sds = point.select("tissue", "sex", "metric", "group", pl.col("sd").alias("sd_point"))
-        boot = boot.join(sds, on=["tissue", "sex", "metric", "group"], how="left").with_columns(
+        boot = boot.join(sds, on=["tissue", "sex", "metric", "group"], how="left", maintain_order="left").with_columns(
             value=pl.col("raw") / pl.col("sd_point")
         )
         boot.write_parquet(out / "bootstrap.parquet")
@@ -133,7 +133,7 @@ def run(ctx: Context) -> list[Path]:
             hi=pl.col("difference").quantile(0.975),
             p_boot=2 * pl.min_horizontal((pl.col("difference") <= 0).mean(), (pl.col("difference") >= 0).mean()),
         )
-        diff = diff.join(ci, on=keys, how="left")
+        diff = diff.join(ci, on=keys, how="left", maintain_order="left")
     write_table(point, out / "by_sex")
     write_table(diff.sort(keys), out / "women_minus_men")
     return [_figure(ctx, diff)]
@@ -142,7 +142,7 @@ def run(ctx: Context) -> list[Path]:
 def _women_minus_men(frame: pl.DataFrame, keys: list[str]) -> pl.DataFrame:
     w = frame.filter(pl.col("sex") == "F").select(*keys, women=pl.col("value"))
     m = frame.filter(pl.col("sex") == "M").select(*keys, men=pl.col("value"))
-    return w.join(m, on=keys).with_columns(difference=pl.col("women") - pl.col("men"))
+    return w.join(m, on=keys, maintain_order="left").with_columns(difference=pl.col("women") - pl.col("men"))
 
 
 def _figure(ctx: Context, diff: pl.DataFrame) -> Path:

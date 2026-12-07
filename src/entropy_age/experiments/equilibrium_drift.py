@@ -150,7 +150,7 @@ def _with_intervals(point: pl.DataFrame, boot: pl.DataFrame) -> pl.DataFrame:
     look = boot.filter(pl.col("group") == LOOKALIKE).select(
         "boot", "island", *(pl.col(k).alias(f"{k}_la") for k in ("k_gain", "k_loss", "z"))
     )
-    b = boot.join(look, on=["boot", "island"])
+    b = boot.join(look, on=["boot", "island"], maintain_order="left")
     b = b.with_columns(**{f"{k}_vs": pl.col(k) - pl.col(f"{k}_la") for k in ("k_gain", "k_loss", "z")})
     agg = []
     for k in ("k_gain", "k_loss", "z"):
@@ -164,17 +164,21 @@ def _with_intervals(point: pl.DataFrame, boot: pl.DataFrame) -> pl.DataFrame:
     pla = point.filter(pl.col("group") == LOOKALIKE).select(
         "island", *(pl.col(k).alias(f"{k}_la") for k in ("k_gain", "k_loss", "z"))
     )
-    out = point.join(pla, on="island").with_columns(
+    out = point.join(pla, on="island", maintain_order="left").with_columns(
         **{f"{k}_vs": pl.col(k) - pl.col(f"{k}_la") for k in ("k_gain", "k_loss", "z")}
     )
-    return out.drop([f"{k}_la" for k in ("k_gain", "k_loss", "z")]).join(ci, on=["group", "island"])
+    return out.drop([f"{k}_la" for k in ("k_gain", "k_loss", "z")]).join(
+        ci, on=["group", "island"], maintain_order="left"
+    )
 
 
 def _per_cpg(p: Prepared, x: np.ndarray, probes: pl.DataFrame, membership: pl.DataFrame, perms: int, seed: int, state):
     fit = bounded_relaxation(x, p.ages)
     young, _ = _split(p.ages)
     frame = pl.DataFrame({"feature": p.features, "baseline": x[young].mean(axis=0), "state": state, **fit})
-    island = frame.join(probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left")
+    island = frame.join(
+        probes.select(pl.col("cpg").alias("feature"), "cpg_island"), on="feature", how="left", maintain_order="left"
+    )
     frame = island.with_columns(
         stratum=pl.format(
             "{}|{}",
@@ -183,7 +187,7 @@ def _per_cpg(p: Prepared, x: np.ndarray, probes: pl.DataFrame, membership: pl.Da
         )
     )
     share = (
-        frame.join(membership, on="feature", how="left")
+        frame.join(membership, on="feature", how="left", maintain_order="left")
         .with_columns(pl.col("group").fill_null(LOOKALIKE))
         .group_by("group")
         .agg(pl.col("identified").mean().alias("share_identified"), pl.len().alias("cpgs"))
@@ -238,7 +242,9 @@ def run(ctx: Context) -> list[Path]:
 
 def _states(ctx: Context, features: list[str], probes: pl.DataFrame, epigenome: str) -> np.ndarray:
     """Each CpG's 15-state chromatin segmentation in the tissue's own reference epigenome."""
-    frame = pl.DataFrame({"cpg": features}).join(probes.select("cpg", "chr", "pos"), on="cpg", how="left")
+    frame = pl.DataFrame({"cpg": features}).join(
+        probes.select("cpg", "chr", "pos"), on="cpg", how="left", maintain_order="left"
+    )
     seg = read_segmentation(ChromatinLayout(ctx.paths).segmentation(epigenome))
     return cpg_states(frame, seg).fill_null("none").to_numpy().astype(str)
 
@@ -253,7 +259,10 @@ def _figure(ctx: Context, table: pl.DataFrame) -> Path:
             ax = axes[k]
             for j, isl in enumerate((True, False)):
                 t = pl.DataFrame({"group": groups}).join(
-                    table.filter((pl.col("tissue") == tissue) & (pl.col("island") == isl)), on="group", how="left"
+                    table.filter((pl.col("tissue") == tissue) & (pl.col("island") == isl)),
+                    on="group",
+                    how="left",
+                    maintain_order="left",
                 )
                 y = np.arange(len(groups)) + 0.2 * (j - 0.5)
                 v = t[rate].to_numpy()

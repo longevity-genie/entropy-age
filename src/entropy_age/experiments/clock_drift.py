@@ -101,7 +101,10 @@ def run(ctx: Context) -> list[Path]:
                 coverage += [{"series": name, "group": label, **r} for r in cover.to_dicts()]
                 if extra.height:
                     scores = base.join(
-                        extra.pivot(on="clock", index="sample", values="prediction"), on="sample", how="left"
+                        extra.pivot(on="clock", index="sample", values="prediction"),
+                        on="sample",
+                        how="left",
+                        maintain_order="left",
                     )
             sub = betas.select("cpg", *samples)
             x = sub.select(samples).to_numpy().T.astype(float)
@@ -116,7 +119,7 @@ def run(ctx: Context) -> list[Path]:
             per = loo_scores(x[:, ok], _islands(kept, probes), sets)
             b, f = per[f"B_{GROUP}"], per[f"F_{GROUP}"]
             age = s["age"].to_numpy().astype(float)
-            clk = s.select("sample").join(scores, on="sample", how="left", validate="1:1")
+            clk = s.select("sample").join(scores, on="sample", how="left", validate="1:1", maintain_order="left")
             if clk["sample"].to_list() != samples:
                 raise ValueError(f"clock_drift: {name} / {label}: clock scores out of the arrays' order")
             for clock in [c for c in clk.columns if c != "sample"]:

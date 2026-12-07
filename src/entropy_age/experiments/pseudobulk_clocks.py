@@ -334,8 +334,8 @@ def to_cpgs(cov: pl.DataFrame, keys: pl.DataFrame) -> pl.DataFrame:
     """Strand rows of a coverage table (``key``, ``meth``, ``total``; the key built from each row's own position)
     pooled onto the CpGs in ``keys`` (``key`` of the top-strand C): a row at a CpG's top C carries its key, a row
     at its bottom C (one base on) the key plus one."""
-    top = cov.join(keys, on="key", how="inner")
-    bottom = cov.with_columns(pl.col("key") - 1).join(keys, on="key", how="inner")
+    top = cov.join(keys, on="key", how="inner", maintain_order="left")
+    bottom = cov.with_columns(pl.col("key") - 1).join(keys, on="key", how="inner", maintain_order="left")
     return pl.concat([top, bottom]).group_by("key").agg(pl.col("meth").sum(), pl.col("total").sum())
 
 
@@ -459,7 +459,9 @@ def run_methylation(ctx: Context) -> list[Path]:
     bulk_parts, ref_parts = [], []
     for s, p in samples.select("sample", "path").iter_rows():
         frame = read_bulk(p, min(SCAGE_MIN_COV, MIN_BULK_READS))
-        bulk_parts.append(frame.join(clock_keys, on="key").with_columns(pl.lit(s).alias("sample")))
+        bulk_parts.append(
+            frame.join(clock_keys, on="key", maintain_order="left").with_columns(pl.lit(s).alias("sample"))
+        )
         if s in bl6_ids:
             ref_parts.append(frame.filter(pl.col("beta").is_not_null()).with_columns(pl.lit(s).alias("sample")))
     bulk = pl.concat(bulk_parts)
@@ -468,7 +470,7 @@ def run_methylation(ctx: Context) -> list[Path]:
     bl6 = samples.filter(pl.col("strain") == "C57BL/6J")
     need = int(np.ceil(SCAGE_MIN_SHARE * bl6.height))
     ref_keys = ref_long.group_by("key").len().filter(pl.col("len") >= need).select("key").sort("key")
-    ref_long = ref_long.join(ref_keys, on="key")
+    ref_long = ref_long.join(ref_keys, on="key", maintain_order="left")
     ref_beta = _matrix(ref_long, bl6["sample"].to_list(), "sample", ref_keys["key"].to_numpy(), "beta")
     del ref_long
     intercept, slope, r = scage_reference(ref_beta, bl6["age_months"].to_numpy().astype(float))
@@ -548,7 +550,7 @@ def run_methylation(ctx: Context) -> list[Path]:
     # scAge per cell
     ref_sorted = ref_keys["key"].to_numpy()
     cell_rows = []
-    sc = cells.join(ref_keys, on="key")
+    sc = cells.join(ref_keys, on="key", maintain_order="left")
     for (cell, mouse), part in sc.group_by("cell", "mouse"):
         state = np.full(ref_sorted.size, np.nan)
         j = np.searchsorted(ref_sorted, part["key"].to_numpy())
@@ -638,7 +640,7 @@ def run_methylation(ctx: Context) -> list[Path]:
         t = mice_table.filter(pl.col("clock") == clock).sort("mouse")
         for s in SHIELD_SETS:
             g = gaps.filter(pl.col("set") == s).sort("mouse")
-            joined = t.join(g.select("mouse", "heterogeneity_gap_sd"), on="mouse")
+            joined = t.join(g.select("mouse", "heterogeneity_gap_sd"), on="mouse", maintain_order="left")
             valid = joined.filter(pl.col("valid"))
             res = within_group_link(
                 valid["acceleration"].to_numpy(),
@@ -861,7 +863,7 @@ def _link(accel: pl.DataFrame, gaps: pl.DataFrame, s: str, rng: np.random.Genera
         pl.col("acceleration_z").drop_nans().mean(), pl.col("age_months").first(), pl.len().alias("units")
     )
     g_m = gaps.group_by("mouse").agg(pl.col(f"noise_gap_{s}_z").drop_nans().mean().alias("gap_z"))
-    joined = a_m.join(g_m, on="mouse").drop_nulls().drop_nans().sort("mouse")
+    joined = a_m.join(g_m, on="mouse", maintain_order="left").drop_nulls().drop_nans().sort("mouse")
     if joined.height < 4:
         return {"mice": joined.height}
     a, g = joined["acceleration_z"].to_numpy(), joined["gap_z"].to_numpy()
@@ -979,7 +981,7 @@ def run_expression(ctx: Context) -> list[Path]:
         point = float(which["old_minus_young_months"].mean()) if which.height else float("nan")
         # a resample counts only with every unit present and, for valid units, every one still above the rule
         per_boot = (
-            boot.join(keys, on=["tissue", "cell_type"])
+            boot.join(keys, on=["tissue", "cell_type"], maintain_order="left")
             .group_by("boot")
             .agg(
                 pl.col("old_minus_young_months").mean(),
@@ -1005,11 +1007,13 @@ def run_expression(ctx: Context) -> list[Path]:
     write_table(pl.DataFrame(pooled), out / "tage_pooled")
 
     gaps = per_mouse.join(
-        units.filter(pl.col("level") == "cell type").select("tissue", "cell_type"), on=["tissue", "cell_type"]
+        units.filter(pl.col("level") == "cell type").select("tissue", "cell_type"),
+        on=["tissue", "cell_type"],
+        maintain_order="left",
     )
     links = []
     for (level, label), which in _subsets(units):
-        accel = per_mouse.join(which.select("tissue", "cell_type"), on=["tissue", "cell_type"])
+        accel = per_mouse.join(which.select("tissue", "cell_type"), on=["tissue", "cell_type"], maintain_order="left")
         for s in SHIELD_SETS:
             links.append({"level": level, "units": label, "set": s, **_link(accel, gaps, s, rng)})
     write_table(pl.DataFrame(links, infer_schema_length=None), out / "tage_links")

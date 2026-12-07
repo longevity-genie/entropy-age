@@ -88,13 +88,14 @@ def build_mm285_probes(paths: ProjectPaths) -> Path:
         pl.col("column_1").alias("chr"), pl.col("column_2").alias("start"), pl.col("column_3").alias("end")
     )
     cgi = cgi.with_columns(pl.col("chr").str.strip_prefix("chr")).sort("chr", "start")
-    probes = probes.sort("chr", "pos").join_asof(
-        cgi.rename({"start": "pos"}), on="pos", by="chr", strategy="backward"
-    ).with_columns(cpg_island=pl.col("end").is_not_null() & (pl.col("pos") < pl.col("end"))).drop("end")
-    entrez = (
-        pl.read_parquet(lay.probes).select("symbol", "entrez").drop_nulls().unique(subset="symbol", keep="first")
+    probes = (
+        probes.sort("chr", "pos")
+        .join_asof(cgi.rename({"start": "pos"}), on="pos", by="chr", strategy="backward")
+        .with_columns(cpg_island=pl.col("end").is_not_null() & (pl.col("pos") < pl.col("end")))
+        .drop("end")
     )
-    probes = probes.join(entrez, on="symbol", how="left").select(
+    entrez = pl.read_parquet(lay.probes).select("symbol", "entrez").drop_nulls().unique(subset="symbol", keep="first")
+    probes = probes.join(entrez, on="symbol", how="left", maintain_order="left").select(
         "cpg", "symbol", "entrez", "chr", "promoter", "cpg_island"
     )
     probes.write_parquet(lay.probes_mm285)
@@ -157,12 +158,14 @@ def mouse_gene_sets(human: pl.DataFrame, orthologs: pl.DataFrame) -> pl.DataFram
     """
     people = orthologs.filter(pl.col("organism") == "human")
     mice = orthologs.filter(pl.col("organism") == "mouse").select("class_key", "symbol", "entrez")
-    by_entrez = human.filter(pl.col("entrez").is_not_null()).join(people.select("class_key", "entrez"), on="entrez")
-    by_symbol = human.join(people.select("class_key", "symbol"), on="symbol")
+    by_entrez = human.filter(pl.col("entrez").is_not_null()).join(
+        people.select("class_key", "entrez"), on="entrez", maintain_order="left"
+    )
+    by_symbol = human.join(people.select("class_key", "symbol"), on="symbol", maintain_order="left")
     classes = pl.concat([by_entrez.select("gene_set", "class_key"), by_symbol.select("gene_set", "class_key")])
     return (
         classes.unique()
-        .join(mice, on="class_key")
+        .join(mice, on="class_key", maintain_order="left")
         .select("gene_set", "symbol", "entrez")
         .unique()
         .sort("gene_set", "symbol")
@@ -174,7 +177,7 @@ def mouse_membership(probes: pl.DataFrame, gene_sets: pl.DataFrame, *, promoter_
     base = probes.filter(pl.col("promoter")) if promoter_only else probes
     return (
         base.filter(pl.col("entrez").is_not_null())
-        .join(gene_sets.select("gene_set", "entrez"), on="entrez")
+        .join(gene_sets.select("gene_set", "entrez"), on="entrez", maintain_order="left")
         .select(pl.col("cpg").alias("feature"), pl.col("gene_set").alias("group"), pl.col("symbol").alias("gene"))
         .unique(subset=["feature", "group"], keep="first", maintain_order=True)
     )

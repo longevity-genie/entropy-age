@@ -412,7 +412,7 @@ def tables(
             raise ValueError("level_match_reference: cohorts must share the CpG order")
         mean, sd = reference_stats(raw, ref_rows)
         t = m.with_columns(baseline=pl.Series(mean), young_sd=pl.Series(sd))
-        t = t.join(annotation, on="feature", how="left")
+        t = t.join(annotation, on="feature", how="left", maintain_order="left")
         if t["probe_type"].null_count():
             raise ValueError("level_match_reference: a CpG has no probe design")
         out[name] = t.with_columns(pl.col("cpg_island").fill_null(False))
@@ -535,7 +535,7 @@ def _with_delta(frame: pl.DataFrame) -> pl.DataFrame:
     on = [k for k in KEYS if k != "reference"] + (["boot"] if "boot" in frame.columns else [])
     base = frame.filter(pl.col("reference") == SAME).select(*on, pl.col("gap_sd").alias("same_sd"))
     delta = pl.when(pl.col("scope") == "all CpGs").then(pl.col("gap_sd") - pl.col("same_sd"))
-    return frame.join(base, on=on, how="left").with_columns(delta_sd=delta.otherwise(None))
+    return frame.join(base, on=on, how="left", maintain_order="left").with_columns(delta_sd=delta.otherwise(None))
 
 
 def summarise(point: pl.DataFrame, boot: pl.DataFrame, spread: pl.DataFrame) -> pl.DataFrame:
@@ -543,10 +543,10 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame, spread: pl.DataFrame) -> 
     same-donor reference; intervals only when at least half the resamples are finite."""
     scaled = pl.col("matched_diff") / pl.col("sd")
     on = ["tissue", "metric"]
-    point = _with_delta(point.join(spread, on=on, how="left").with_columns(gap_sd=scaled))
+    point = _with_delta(point.join(spread, on=on, how="left", maintain_order="left").with_columns(gap_sd=scaled))
     if not boot.height:
         return point.sort(KEYS)
-    b = _with_delta(boot.join(spread, on=on, how="left").with_columns(gap_sd=scaled))
+    b = _with_delta(boot.join(spread, on=on, how="left", maintain_order="left").with_columns(gap_sd=scaled))
     ci = b.group_by(KEYS).agg(
         n_boot=pl.len(),
         n_valid=pl.col("gap_sd").is_finite().sum(),
@@ -566,7 +566,7 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame, spread: pl.DataFrame) -> 
             for c in ("gap_lo", "gap_hi", "delta_lo", "delta_hi")
         ]
     )
-    return point.join(ci, on=KEYS, how="left").sort(KEYS)
+    return point.join(ci, on=KEYS, how="left", maintain_order="left").sort(KEYS)
 
 
 #: how each cohort's betas were made: the depositors' processing, or the one SeSAMe pipeline from raw IDATs
@@ -585,7 +585,9 @@ def summarise_subsamples(draws: pl.DataFrame, spread: pl.DataFrame) -> pl.DataFr
     units) and of the set-minus-matched young SD (``sd_diff``, beta units), the SD of each over draws (its precision)
     and the number of finite draws behind each; null where fewer than ``MIN_VALID_SHARE`` of the draws are finite."""
     on = ["tissue", "metric"]
-    d = draws.join(spread, on=on, how="left").with_columns(gap_sd=pl.col("matched_diff") / pl.col("sd"))
+    d = draws.join(spread, on=on, how="left", maintain_order="left").with_columns(
+        gap_sd=pl.col("matched_diff") / pl.col("sd")
+    )
     aggs = {"n_draws": pl.len(), "reference_size": pl.lit(SUBSAMPLE_SIZE)}
     for name, col in (("gap", "gap_sd"), ("sd_diff", "sd_diff")):
         finite = pl.col(col).filter(pl.col(col).is_finite())

@@ -203,7 +203,7 @@ def paired_turnover(scores: pl.DataFrame) -> pl.DataFrame:
         blood = sel.filter(pl.col("tissue") == "whole blood")
         for region in LUNNON_BRAIN:
             other = sel.filter(pl.col("tissue") == region)
-            both = blood.join(other, on="donor", suffix="_r")
+            both = blood.join(other, on="donor", suffix="_r", maintain_order="left")
             if both.height == 0:
                 continue
             for group in SETS:
@@ -336,7 +336,7 @@ def _figure(ctx: Context, life: pl.DataFrame, fits: pl.DataFrame, same: pl.DataF
     blood = sel.filter(pl.col("tissue") == "whole blood").select("donor", pl.col(f"F_{group}").alias("blood"))
     for j, region in enumerate(LUNNON_BRAIN):
         other = sel.filter(pl.col("tissue") == region).select("donor", pl.col(f"F_{group}").alias("region"))
-        both = blood.join(other, on="donor")
+        both = blood.join(other, on="donor", maintain_order="left")
         diff = (both["blood"] - both["region"]).to_numpy()
         ax.scatter(j + np.random.default_rng(j).uniform(-0.15, 0.15, diff.size), diff, s=8, color=plots.PALETTE[3])
         ax.hlines(np.median(diff), j - 0.3, j + 0.3, color="black", lw=1.5)

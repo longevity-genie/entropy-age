@@ -81,7 +81,9 @@ def read_samples(matrix: Path) -> pl.DataFrame:
         ),
         (pl.col("experiment") if "experiment" in chars.columns else pl.lit(None, dtype=pl.String)).alias("experiment"),
     )
-    return meta.join(frame, on="sample").with_columns(barcode=pl.col("title").str.extract(r"(\d+_R\d+C\d+)\s*$"))
+    return meta.join(frame, on="sample", maintain_order="left").with_columns(
+        barcode=pl.col("title").str.extract(r"(\d+_R\d+C\d+)\s*$")
+    )
 
 
 MIN_RESIDUAL_DF = 10  # animals minus chips minus 2, below which a within-chip age slope is not fitted
@@ -198,7 +200,7 @@ def run(ctx: Context) -> list[Path]:
         )
         .filter((pl.col("n") >= MIN_ANIMALS) & ((pl.col("hi") - pl.col("lo")) >= MIN_AGE_SPAN * pl.col("max_lifespan")))
     )
-    keep = samples.join(groups.select("species", "tissue"), on=["species", "tissue"]).filter(
+    keep = samples.join(groups.select("species", "tissue"), on=["species", "tissue"], maintain_order="left").filter(
         pl.col("barcode").is_in(header)
     )
     print(f"species: {groups.height} species-tissue groups, {keep.height} samples", file=sys.stderr, flush=True)

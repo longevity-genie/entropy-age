@@ -229,7 +229,9 @@ def state_composition(states: np.ndarray, sets: dict) -> list[dict]:
 def _states(features: list[str], probes: pl.DataFrame, paths) -> dict[str, np.ndarray]:
     if "pos" not in probes.columns:
         raise ValueError("the 450k probe table has no positions: rerun `entropy-age fetch annotation`")
-    frame = pl.DataFrame({"cpg": features}).join(probes.select("cpg", "chr", "pos"), on="cpg", how="left")
+    frame = pl.DataFrame({"cpg": features}).join(
+        probes.select("cpg", "chr", "pos"), on="cpg", how="left", maintain_order="left"
+    )
     layout = ChromatinLayout(paths)
     out = {}
     for epigenome in EPIGENOMES:

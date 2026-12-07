@@ -135,7 +135,7 @@ def promoters(refseq: Path, link: Path) -> pl.DataFrame:
     up = pl.when(pl.col("strand") == "+").then(UPSTREAM).otherwise(DOWNSTREAM)
     down = pl.when(pl.col("strand") == "+").then(DOWNSTREAM).otherwise(UPSTREAM)
     return (
-        genes.join(links.drop_nulls("entrez"), on="name", how="inner")
+        genes.join(links.drop_nulls("entrez"), on="name", how="inner", maintain_order="left")
         .with_columns(chr=pl.col("chrom").str.strip_prefix("chr"), tss=tss)
         .filter(pl.col("chr").is_in(list(_CHROMOSOMES.values())))
         .select("chr", (pl.col("tss") - up).clip(0).alias("start"), (pl.col("tss") + down + 1).alias("end"), "entrez")
@@ -192,7 +192,7 @@ def read_overlap(path: Path, keep: pl.DataFrame | None = None) -> pl.DataFrame:
         (pl.col("percent") / 100).cast(pl.Float32).alias("beta"),
         pl.col("coverage").cast(pl.Int32),
     )
-    return out if keep is None else out.join(keep, on="cpg", how="semi")
+    return out if keep is None else out.join(keep, on="cpg", how="semi", maintain_order="left")
 
 
 def prepare_rrbs(paths: ProjectPaths) -> RrbsLayout:
@@ -211,7 +211,11 @@ def prepare_rrbs(paths: ProjectPaths) -> RrbsLayout:
     long = pl.concat(long)
     counts = long.group_by("cpg").len()
     kept = counts.filter(pl.col("len") >= MIN_PRESENT * samples.height).select("cpg")
-    wide = long.join(kept, on="cpg", how="semi").pivot(on="sample", index="cpg", values="beta").sort("cpg")
+    wide = (
+        long.join(kept, on="cpg", how="semi", maintain_order="left")
+        .pivot(on="sample", index="cpg", values="beta")
+        .sort("cpg")
+    )
     chrom = wide["cpg"].str.split(":").list.get(0)
     pos = wide["cpg"].str.split(":").list.get(1).cast(pl.Int64)
     cpgs = pl.DataFrame({"cpg": wide["cpg"], "chr": chrom, "pos": pos}).with_columns(
@@ -356,7 +360,11 @@ def prepare_thompson(paths: ProjectPaths) -> ThompsonLayout:
             long.append(table.filter(pl.Series(keep)).select("cpg", "beta").with_columns(sample=pl.lit(row["sample"])))
         long = pl.concat(long)
         kept = long.group_by("cpg").len().filter(pl.col("len") >= MIN_PRESENT * sel.height).select("cpg")
-        wide = long.join(kept, on="cpg", how="semi").pivot(on="sample", index="cpg", values="beta").sort("cpg")
+        wide = (
+            long.join(kept, on="cpg", how="semi", maintain_order="left")
+            .pivot(on="sample", index="cpg", values="beta")
+            .sort("cpg")
+        )
         chrom = wide["cpg"].str.split(":").list.get(0)
         pos = wide["cpg"].str.split(":").list.get(1).cast(pl.Int64)
         cpgs = pl.DataFrame({"cpg": wide["cpg"], "chr": chrom, "pos": pos}).with_columns(

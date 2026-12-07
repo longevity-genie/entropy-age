@@ -183,7 +183,7 @@ def run(ctx: Context) -> list[Path]:
         .select(pl.col("CpG_chrm").alias("chr"), pl.col("CpG_beg").alias("pos"), pl.col("Probe_ID").alias("cpg"))
     )
     probes = pl.read_parquet(ann.probes_450k).select("cpg", "cpg_island", "promoter")
-    promoter = peak_cpgs(peaks, manifest).join(probes, on="cpg").filter(pl.col("promoter"))
+    promoter = peak_cpgs(peaks, manifest).join(probes, on="cpg", maintain_order="left").filter(pl.col("promoter"))
     keep = np.sort(promoter["peak"].unique().to_numpy())
     cache = ctx.paths.interim / "atac_cortex"
     if not (cache / "counts.npy").exists():
@@ -197,7 +197,7 @@ def run(ctx: Context) -> list[Path]:
         pl.col("group").is_in(SETS)
     )
     membership = (
-        promoter.join(cpg_sets.rename({"feature": "cpg"}), on="cpg")
+        promoter.join(cpg_sets.rename({"feature": "cpg"}), on="cpg", maintain_order="left")
         .select(pl.col("peak").cast(pl.String).alias("feature"), "group", "gene")
         .unique()
     )
@@ -210,7 +210,7 @@ def run(ctx: Context) -> list[Path]:
         sel = (
             groups.with_row_index("row")
             .filter((pl.col("cell_type") == cell_type) & (pl.col("nuclei") >= MIN_NUCLEI))
-            .join(demo, on="sample")
+            .join(demo, on="sample", maintain_order="left")
             .drop_nulls(["age", "sex", "pmi", "bank"])
         )
         if sel.height < 30:

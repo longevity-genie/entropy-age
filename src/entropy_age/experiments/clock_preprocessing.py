@@ -151,12 +151,16 @@ def compare(
         on=["sample", "clock"],
         how="inner",
         validate="1:1",
+        maintain_order="left",
     )
     if arrays is not None:
         pair = pair.filter(pl.col("sample").is_in(sorted(arrays)))
     if ages is not None:
         pair = pair.join(
-            ages.select("sample", pl.col("age").cast(pl.Float64)).unique("sample"), on="sample", how="left"
+            ages.select("sample", pl.col("age").cast(pl.Float64)).unique("sample"),
+            on="sample",
+            how="left",
+            maintain_order="left",
         )
     rows = []
 
@@ -424,6 +428,7 @@ def forced_rows(ctx: Context, common: dict[tuple[str, str], dict]) -> list[dict]
                     unmasked.filter(pl.col("clock") == clock).select("sample", pl.col("prediction").alias("u")),
                     on="sample",
                     validate="1:1",
+                    maintain_order="left",
                 )
                 .filter(pl.col("m").is_finite() & pl.col("u").is_finite())
             )
@@ -460,7 +465,7 @@ def forced_rows(ctx: Context, common: dict[tuple[str, str], dict]) -> list[dict]
                     "sd_diff": float(np.std(d, ddof=1)),
                 }
                 if meta is not None:
-                    held = pair.join(meta, on="sample", how="left").drop_nulls(["age", "female"])
+                    held = pair.join(meta, on="sample", how="left", maintain_order="left").drop_nulls(["age", "female"])
                     if held.height >= MIN_ARRAYS + 3:
                         x = np.column_stack([np.ones(held.height), held["age"].to_numpy(), held["female"].to_numpy()])
                         rm = held["m"].to_numpy() - x @ np.linalg.lstsq(x, held["m"].to_numpy(), rcond=None)[0]

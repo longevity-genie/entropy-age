@@ -731,7 +731,10 @@ def run(ctx: Context) -> list[Path]:
     full = pl.DataFrame(full_rows) if full_rows else None
     if full is not None:
         table = table.join(
-            full.drop("accession", "resamples", "draws_per_resample"), on=["series", "group", "clock"], how="left"
+            full.drop("accession", "resamples", "draws_per_resample"),
+            on=["series", "group", "clock"],
+            how="left",
+            maintain_order="left",
         )
         write_table(full, out / "donor_resampling", csv_max_rows=10_000)
     write_table(table, out / "associations", csv_max_rows=10_000)

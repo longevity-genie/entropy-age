@@ -124,7 +124,7 @@ def agreement(rebuilt: pl.DataFrame, qc: pl.DataFrame, deposited: pl.DataFrame) 
     dep = deposited.select(
         pl.col(deposited.columns[0]).alias("probe"), *(pl.col(b).alias(f"dep::{a}") for a, b in pairs)
     )
-    j = rebuilt.select("probe", *(a for a, _ in pairs)).join(dep, on="probe")
+    j = rebuilt.select("probe", *(a for a, _ in pairs)).join(dep, on="probe", maintain_order="left")
     a = j.select(a for a, _ in pairs).to_numpy().astype(float)
     b = j.select(f"dep::{a}" for a, _ in pairs).to_numpy().astype(float)
     ok = ~(np.isnan(a).any(axis=1) | np.isnan(b).any(axis=1))
@@ -156,7 +156,7 @@ def run(ctx: Context) -> list[Path]:
         betas = reprocessed.read_betas(ctx.paths, gse)
         samples = betas.columns[1:]
         q = qc.filter(pl.col("sample").is_in(samples)).with_columns(pl.col("sample").cast(pl.String))
-        q = pl.DataFrame({"sample": samples}).join(q, on="sample", how="left")
+        q = pl.DataFrame({"sample": samples}).join(q, on="sample", how="left", maintain_order="left")
         x = betas.drop("probe").to_numpy().T.astype(float)
         dist_rows += [{"series": gse, **r} for r in distributions(x, samples)]
         x = x[:, ~np.isnan(x).any(axis=0)]
@@ -170,7 +170,9 @@ def run(ctx: Context) -> list[Path]:
         batch_rows.append({"series": gse, "samples": len(samples), "probes_in_pca": x.shape[1], **shares})
         matrix = ctx.paths.input / "geo" / gse / f"{gse}_series_matrix.txt.gz"
         if matrix.exists():
-            design = pl.DataFrame({"sample": samples}).join(_characteristics(matrix), on="sample", how="left")
+            design = pl.DataFrame({"sample": samples}).join(
+                _characteristics(matrix), on="sample", how="left", maintain_order="left"
+            )
             conf_rows += [{"series": gse, **r} for r in confounding(design.drop("sample"), chips)]
         if gse in DEPOSITED:
             dep_path = ctx.paths.interim / "cohorts" / f"{DEPOSITED[gse]}_betas.parquet"

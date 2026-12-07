@@ -64,7 +64,12 @@ def half_methylated(metrics: pl.DataFrame, candidates: set[str]) -> set[str]:
 
 
 def strata(metrics: pl.DataFrame, probes: pl.DataFrame) -> pl.DataFrame:
-    m = metrics.join(probes.select(pl.col("cpg").alias("feature"), "island_relation"), on="feature", how="left")
+    m = metrics.join(
+        probes.select(pl.col("cpg").alias("feature"), "island_relation"),
+        on="feature",
+        how="left",
+        maintain_order="left",
+    )
     b = baseline_strata(m["baseline"].to_numpy(), BINS)
     return m.with_columns(stratum=pl.format("{}|{}", pl.col("island_relation").fill_null("OpenSea"), pl.Series(b)))
 
@@ -117,7 +122,7 @@ def run(ctx: Context) -> list[Path]:
     island = probes.filter(pl.col("island_relation").is_in(ISLAND_OR_SHORE))
     imp_cands = set(
         links.filter(pl.col("symbol").is_in(list(imprinted)))
-        .join(island.filter(pl.col("chr") != "X").select("cpg"), on="cpg")["cpg"]
+        .join(island.filter(pl.col("chr") != "X").select("cpg"), on="cpg", maintain_order="left")["cpg"]
         .to_list()
     )
     x_cands = set(probes.filter((pl.col("chr") == "X") & (pl.col("island_relation") == "Island"))["cpg"].to_list())
@@ -178,7 +183,7 @@ def run(ctx: Context) -> list[Path]:
         ci = boot.group_by("tissue", "metric", "group").agg(
             lo=pl.col("matched_diff_sd").quantile(0.025), hi=pl.col("matched_diff_sd").quantile(0.975)
         )
-        point = point.join(ci, on=["tissue", "metric", "group"], how="left")
+        point = point.join(ci, on=["tissue", "metric", "group"], how="left", maintain_order="left")
         boot.write_parquet(out / "bootstrap.parquet")
     write_table(point, out / "gaps")
     return [_figure(ctx, point)]

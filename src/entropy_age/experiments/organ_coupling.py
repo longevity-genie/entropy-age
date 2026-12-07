@@ -48,7 +48,11 @@ MIN_SHARED = 20
 
 def coupling(a: pl.DataFrame, b: pl.DataFrame, measure: str) -> dict | None:
     """Pearson r of two tissues' residual ``measure`` over shared donors, Fisher 95 % interval, p, n."""
-    j = a.select("donor", measure).join(b.select("donor", measure), on="donor", suffix="_b").drop_nulls()
+    j = (
+        a.select("donor", measure)
+        .join(b.select("donor", measure), on="donor", suffix="_b", maintain_order="left")
+        .drop_nulls()
+    )
     n = j.height
     if n < MIN_SHARED:
         return None

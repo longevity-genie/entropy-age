@@ -94,8 +94,8 @@ def read_samples(source: GtexRnaSource) -> pl.DataFrame:
         null_values=["", "NA"],
     )
     return (
-        samples.join(attributes, left_on="sample_id", right_on="SAMPID", how="left")
-        .join(subjects, left_on="donor_id", right_on="SUBJID", how="left")
+        samples.join(attributes, left_on="sample_id", right_on="SAMPID", how="left", maintain_order="left")
+        .join(subjects, left_on="donor_id", right_on="SUBJID", how="left", maintain_order="left")
         .select(
             pl.col("sample_id").alias("sample"),
             pl.col("donor_id").alias("donor"),

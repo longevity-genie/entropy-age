@@ -51,7 +51,9 @@ PERMUTATIONS = 1000
 def strata(metrics: pl.DataFrame, probes: pl.DataFrame, *, by_type: bool) -> pl.DataFrame:
     """``metrics`` with ``stratum``: island status x baseline decile, and the probe design when ``by_type``."""
     cols = ["cpg_island", "probe_type"] if by_type else ["cpg_island"]
-    out = metrics.join(probes.select(pl.col("cpg").alias("feature"), *cols), on="feature", how="left")
+    out = metrics.join(
+        probes.select(pl.col("cpg").alias("feature"), *cols), on="feature", how="left", maintain_order="left"
+    )
     if by_type and out["probe_type"].null_count():
         raise ValueError("probe_robustness: CpGs without a probe type; re-run `entropy-age fetch annotation`")
     decile = pl.Series(baseline_strata(out["baseline"].to_numpy(), 10))

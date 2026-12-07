@@ -92,7 +92,7 @@ def build(paths: ProjectPaths, *, overwrite: bool = False) -> Path:
     frame = frame.rename({frame.columns[0]: "cpg"})
     barcodes = [b for b in sample_of if f"{b} Methylated Signal" in frame.columns]
     probes = pl.read_parquet(AnnotationLayout(paths).probes_450k).select("cpg", "probe_type")
-    frame = frame.join(probes, on="cpg", how="inner")
+    frame = frame.join(probes, on="cpg", how="inner", maintain_order="left")
 
     def block(suffix: str) -> np.ndarray:
         return frame.select([f"{b} {suffix}" for b in barcodes]).to_numpy().astype(float)

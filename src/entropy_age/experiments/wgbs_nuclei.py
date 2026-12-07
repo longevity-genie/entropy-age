@@ -84,7 +84,7 @@ def library_betas(path: Path, probes: pl.DataFrame) -> pl.DataFrame:
     reads = pl.read_csv(path, separator=" ", schema_overrides={"chromosome": pl.String, "CpG_position": pl.Int64})
     return (
         reads.filter(pl.col("Total_counts") >= MIN_COVERAGE)
-        .join(probes, on=["chromosome", "CpG_position"])
+        .join(probes, on=["chromosome", "CpG_position"], maintain_order="left")
         .select("cpg", (pl.col("M_counts") / pl.col("Total_counts")).alias("beta"))
     )
 

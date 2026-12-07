@@ -87,7 +87,11 @@ def run(ctx: Context) -> list[Path]:
     for p in (_hannum(ctx.paths, features), _jaffe(ctx.paths, features)):
         have = set(p.features)
         prom = links.filter(pl.col("promoter") & pl.col("cpg").is_in(list(have))).select("cpg", "symbol").drop_nulls()
-        expr = with_deciles(expression(path, TISSUE_TPM[p.label]).join(prom.select("symbol").unique(), on="symbol"))
+        expr = with_deciles(
+            expression(path, TISSUE_TPM[p.label]).join(
+                prom.select("symbol").unique(), on="symbol", maintain_order="left"
+            )
+        )
         taken = set(membership["gene"].to_list())
         pool = expr.filter(~pl.col("symbol").is_in(list(taken)))
         metrics = _with_strata(_lifespan_metrics(p), probes)

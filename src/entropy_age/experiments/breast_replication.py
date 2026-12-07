@@ -60,7 +60,11 @@ def run(ctx: Context) -> list[Path]:
     chars = _characteristics(ctx.paths.input / "geo" / GSE / f"{GSE}_series_matrix.txt.gz")
     people = (
         qc.select("sample", "chip")
-        .join(chars.select("sample", "subject status", pl.col("age").cast(pl.Float64, strict=False)), on="sample")
+        .join(
+            chars.select("sample", "subject status", pl.col("age").cast(pl.Float64, strict=False)),
+            on="sample",
+            maintain_order="left",
+        )
         .drop_nulls("age")
         .sort("sample")
     )

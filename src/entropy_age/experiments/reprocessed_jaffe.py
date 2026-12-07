@@ -191,7 +191,9 @@ def _figure(ctx: Context, table: pl.DataFrame) -> Path:
     keys = table.filter(pl.col("source") == SOURCES[0]).select("metric", "group")
     y = np.arange(keys.height)
     for i, source in enumerate(SOURCES):
-        t = keys.join(table.filter(pl.col("source") == source), on=["metric", "group"], how="left")
+        t = keys.join(
+            table.filter(pl.col("source") == source), on=["metric", "group"], how="left", maintain_order="left"
+        )
         ax.barh(y + 0.38 * i, t["matched_diff_sd"], height=0.36, color=plots.PALETTE[i], label=source)
     ax.set_yticks(y + 0.19, [f"{LABELS.get(m, m)} · {g.replace('_', ' ')}" for m, g in keys.iter_rows()])
     ax.axvline(0, color=plots.MUTED, lw=0.8)

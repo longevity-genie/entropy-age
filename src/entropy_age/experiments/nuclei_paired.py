@@ -165,7 +165,11 @@ def run_gasparoni(ctx: Context) -> list[Path]:
     island_of = dict(probes.select("cpg", "cpg_island").iter_rows())
     qc = reprocessed.read_qc(ctx.paths, GASPARONI).filter(pl.col("passed"))
     chars = _characteristics(ctx.paths.input / "geo" / GASPARONI / f"{GASPARONI}_series_matrix.txt.gz")
-    s = qc.select("sample").join(chars, on="sample").with_columns(age=pl.col("age").cast(pl.Float64, strict=False))
+    s = (
+        qc.select("sample")
+        .join(chars, on="sample", maintain_order="left")
+        .with_columns(age=pl.col("age").cast(pl.Float64, strict=False))
+    )
     s = s.filter(pl.col("cell type").is_in(["Neuron", "Glia"])).drop_nulls("age")
     both = sorted(
         s.group_by("donor_id").agg(pl.col("cell type").n_unique().alias("k")).filter(pl.col("k") == 2)["donor_id"]

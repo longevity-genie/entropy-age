@@ -173,9 +173,13 @@ def _figure(ctx: Context, r2: pl.DataFrame, terms: pl.DataFrame) -> Path:
     keys = sub.select("cohort", "block").unique(maintain_order=True)
     y = np.arange(keys.height)
     for i, measure in enumerate(MEASURES):
-        t = keys.join(sub.filter(pl.col("measure") == measure), on=["cohort", "block"], how="left")
+        t = keys.join(
+            sub.filter(pl.col("measure") == measure), on=["cohort", "block"], how="left", maintain_order="left"
+        )
         ax.barh(y + 0.27 * i, 100 * t["partial_r2"], height=0.25, color=plots.PALETTE[i], label=measure)
-    chance = keys.join(sub.filter(pl.col("measure") == "B"), on=["cohort", "block"], how="left")["chance_r2"]
+    chance = keys.join(sub.filter(pl.col("measure") == "B"), on=["cohort", "block"], how="left", maintain_order="left")[
+        "chance_r2"
+    ]
     ax.scatter(100 * chance, y + 0.27, marker="|", s=300, color="k", zorder=4, label="chance")
     ax.set_yticks(y + 0.27, [f"{c} · {b}" for c, b in keys.iter_rows()])
     ax.invert_yaxis()
@@ -187,7 +191,9 @@ def _figure(ctx: Context, r2: pl.DataFrame, terms: pl.DataFrame) -> Path:
     keys = sub.select("cohort", "term").unique(maintain_order=True)
     y = np.arange(keys.height)
     for i, measure in enumerate(MEASURES):
-        t = keys.join(sub.filter(pl.col("measure") == measure), on=["cohort", "term"], how="left")
+        t = keys.join(
+            sub.filter(pl.col("measure") == measure), on=["cohort", "term"], how="left", maintain_order="left"
+        )
         ax.errorbar(
             t["sd_effect"],
             y + 0.2 * (i - 1),

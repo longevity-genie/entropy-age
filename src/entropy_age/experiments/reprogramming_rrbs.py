@@ -121,7 +121,11 @@ def run(ctx: Context) -> list[Path]:
             )
         long = pl.concat(long)
         kept = long.group_by("cpg").len().filter(pl.col("len") == sel.height).select("cpg")
-        wide = long.join(kept, on="cpg", how="semi").pivot(on="sample", index="cpg", values="beta").sort("cpg")
+        wide = (
+            long.join(kept, on="cpg", how="semi", maintain_order="left")
+            .pivot(on="sample", index="cpg", values="beta")
+            .sort("cpg")
+        )
         features = wide["cpg"].to_list()
         chrom = wide["cpg"].str.split(":").list.get(0)
         pos = wide["cpg"].str.split(":").list.get(1).cast(pl.Int64)

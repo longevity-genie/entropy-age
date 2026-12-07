@@ -163,7 +163,7 @@ def run(ctx: Context) -> list[Path]:
         scores = pl.DataFrame(
             {"sample": samples["sample"].to_numpy()[scored], **score_against(x[scored], reference, sets)}
         )
-        scores = scores.join(samples, on="sample").with_columns(components=pl.lit(k))
+        scores = scores.join(samples, on="sample", maintain_order="left").with_columns(components=pl.lit(k))
         all_scores.append(scores)
         hfd = (scores["diet"] == "HFD").to_numpy().astype(float)
         a = scores["age_months"].to_numpy()

@@ -143,7 +143,10 @@ def run(ctx: Context) -> list[Path]:
     features = sorted(set(clock_cpgs) | set(background_cpgs))
 
     frame = pl.DataFrame({"cpg": features}).join(
-        probes.select("cpg", "chr", "pos", "island_relation"), on="cpg", how="left"
+        probes.select("cpg", "chr", "pos", "island_relation"),
+        on="cpg",
+        how="left",
+        maintain_order="left",
     )
     layout = ChromatinLayout(ctx.paths)
     states = {
@@ -224,7 +227,7 @@ def run(ctx: Context) -> list[Path]:
     write_table(offsets, out / "tissue_offsets")
 
     mean_offset = offsets.group_by("clock").agg(pl.col("offset_sd").mean().alias("offset_sd"))
-    joined = composition.join(mean_offset, on="clock")
+    joined = composition.join(mean_offset, on="clock", maintain_order="left")
     rho = stats.spearmanr(joined["state_switch"], joined["offset_sd"].abs())
     summary = pl.DataFrame(
         [

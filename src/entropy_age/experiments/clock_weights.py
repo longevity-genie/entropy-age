@@ -138,7 +138,7 @@ def run(ctx: Context) -> list[Path]:
         )
         st = cpg_stats(frame.drop("cpg").to_numpy().T.astype(float), s["age"].to_numpy().astype(float))
         stats_frame = pl.DataFrame({"cpg": frame["cpg"], **st})
-        t = clocks.join(stats_frame, on="cpg")
+        t = clocks.join(stats_frame, on="cpg", maintain_order="left")
         per_cpg.append(t.with_columns(tissue=pl.lit(tissue)))
         for (clock, kind), g in t.group_by("clock", "kind", maintain_order=True):
             r = clock_summary(g, N_BOOT[str(ctx.scale.name)], rng)
@@ -156,7 +156,10 @@ def _figure(ctx: Context, table: pl.DataFrame) -> Path:
     ax = axes[0]
     clocks = table["clock"].unique(maintain_order=True).to_list()
     blood = pl.DataFrame({"clock": clocks}).join(
-        table.filter(pl.col("tissue") == "blood (Hannum)"), on="clock", how="left"
+        table.filter(pl.col("tissue") == "blood (Hannum)"),
+        on="clock",
+        how="left",
+        maintain_order="left",
     )
     y = np.arange(len(clocks))
     ax.barh(y - 0.2, blood["share_cpgs"], height=0.38, color=plots.MUTED, label="share of the clock's CpGs")
@@ -168,7 +171,9 @@ def _figure(ctx: Context, table: pl.DataFrame) -> Path:
     plots.label_panel(ax, "a")
     ax = axes[1]
     for i, tissue in enumerate(TISSUES):
-        t = pl.DataFrame({"clock": clocks}).join(table.filter(pl.col("tissue") == tissue), on="clock", how="left")
+        t = pl.DataFrame({"clock": clocks}).join(
+            table.filter(pl.col("tissue") == tissue), on="clock", how="left", maintain_order="left"
+        )
         y = np.arange(len(clocks)) + 0.2 * (i - 0.5)
         ax.errorbar(
             t["weight_beyond_slope"],

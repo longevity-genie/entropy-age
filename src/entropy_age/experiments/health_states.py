@@ -201,7 +201,7 @@ def _gtex_hardy(paths, features) -> list[Contrast]:
         return []
     s = (
         pl.read_parquet(cohort_layout("gtex", paths).samples)
-        .join(hardy, on="donor")
+        .join(hardy, on="donor", maintain_order="left")
         .filter(pl.col("hardy").is_in([1.0, 2.0, 4.0]))
     )
     out = []

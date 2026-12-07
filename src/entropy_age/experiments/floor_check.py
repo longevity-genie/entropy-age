@@ -77,6 +77,6 @@ def run(ctx: Context) -> list[Path]:
             .group_by(keys)
             .agg(lo=pl.col("matched_diff_sd").quantile(0.025), hi=pl.col("matched_diff_sd").quantile(0.975))
         )
-        point = point.join(ci, on=keys, how="left")
+        point = point.join(ci, on=keys, how="left", maintain_order="left")
     write_table(point.sort(keys), out / "gaps_by_band")
     return []

@@ -127,7 +127,7 @@ def run(ctx: Context) -> list[Path]:
     chars = _characteristics(ctx.paths.input / "geo" / GSE / f"{GSE}_series_matrix.txt.gz")
     samples = (
         qc.select("sample", "chip")
-        .join(chars.select("sample", "cell type", pl.col("condition").alias("arm")), on="sample")
+        .join(chars.select("sample", "cell type", pl.col("condition").alias("arm")), on="sample", maintain_order="left")
         .filter((pl.col("cell type") == "Fibroblast") & pl.col("arm").is_in([CONTROL, *ARMS]))
     )
     complete = (

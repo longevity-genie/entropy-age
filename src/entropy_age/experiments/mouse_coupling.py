@@ -33,7 +33,9 @@ N_PERM = {"paper": 1000, "quick": 100}
 
 
 def pair_r(a: pl.DataFrame, b: pl.DataFrame, key: str) -> tuple[float, int]:
-    j = a.select("donor", pl.col(key).alias("a")).join(b.select("donor", pl.col(key).alias("b")), on="donor")
+    j = a.select("donor", pl.col(key).alias("a")).join(
+        b.select("donor", pl.col(key).alias("b")), on="donor", maintain_order="left"
+    )
     if j.height < MIN_SHARED:
         return float("nan"), j.height
     return float(np.corrcoef(j["a"], j["b"])[0, 1]), j.height

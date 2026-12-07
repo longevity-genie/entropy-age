@@ -106,12 +106,12 @@ def run(ctx: Context) -> list[Path]:
     )
     membership = (
         cpg_sets.select(pl.col("feature").alias("cpg"), "group")
-        .join(links, on="cpg")
+        .join(links, on="cpg", maintain_order="left")
         .select(pl.col("gene").alias("feature"), "group", "gene")
         .unique()
     )
     gene_info = (
-        links.join(island, on="cpg")
+        links.join(island, on="cpg", maintain_order="left")
         .group_by("gene")
         .agg(pl.col("cpg_island").any(), pl.len().alias("cpgs"))
         .sort("gene")
@@ -134,7 +134,7 @@ def run(ctx: Context) -> list[Path]:
                 for (s,), g in cells.group_by("subclass")
             }
             sums = subclass_peak_sums(m["indptr"][:], m["indices"][:], m["data"][:], by_group, kind.size)
-        peak_gene = peak_cpgs(peaks, manifest).join(links, on="cpg")
+        peak_gene = peak_cpgs(peaks, manifest).join(links, on="cpg", maintain_order="left")
         for subclass, s in sums.items():
             peak_counts = s[peak_rows]
             rows.append(
@@ -153,7 +153,9 @@ def run(ctx: Context) -> list[Path]:
         sel = [r for r in rows if r["subclass"] == subclass and r["nuclei"] >= MIN_NUCLEI]
         if len(sel) < MIN_DONORS:
             continue
-        info = pl.DataFrame([{k: r[k] for k in ("donor", "nuclei", "total")} for r in sel]).join(donors, on="donor")
+        info = pl.DataFrame([{k: r[k] for k in ("donor", "nuclei", "total")} for r in sel]).join(
+            donors, on="donor", maintain_order="left"
+        )
         x = np.vstack([r["counts"] for r in sel])
         y = np.log2(x / info["total"].to_numpy()[:, None] * 1e6 + 1.0)
         expressed = (x > 0).mean(axis=0) >= 0.9

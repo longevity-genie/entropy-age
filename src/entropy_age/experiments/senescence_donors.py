@@ -101,7 +101,9 @@ def run(ctx: Context) -> list[Path]:
     island_of = dict(probes.select("cpg", "cpg_island").iter_rows())
     qc = reprocessed.read_qc(paths, GSE).filter(pl.col("passed"))
     chars = _characteristics(matrix).select("sample", pl.col("treatment").alias("arm"), "donor")
-    samples = chars.join(qc.select("sample", pl.col("chip").cast(pl.String)), on="sample").sort("donor", "arm")
+    samples = chars.join(qc.select("sample", pl.col("chip").cast(pl.String)), on="sample", maintain_order="left").sort(
+        "donor", "arm"
+    )
     betas = reprocessed.by_accession(paths, GSE, {s: s for s in samples["sample"].to_list()})
     x, feats = complete_matrix(betas, features, samples["sample"].to_list())
     arm, donor, chip = (samples[c].to_numpy() for c in ("arm", "donor", "chip"))

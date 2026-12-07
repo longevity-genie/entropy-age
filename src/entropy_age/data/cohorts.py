@@ -364,7 +364,7 @@ def _fibres(matrix: Path, supplementary: Path) -> tuple[pl.DataFrame, pl.DataFra
         pl.col("type").alias("fibre"),
         pl.col("time").replace_strict({"pre": "pre", "4w": "4 weeks", "12w": "12 weeks"}).alias("timepoint"),
         pl.col("rep").cast(pl.Int64).fill_null(1).alias("replicate"),
-    ).join(sex, on="donor", how="left")
+    ).join(sex, on="donor", how="left", maintain_order="left")
     probe = pl.col("cpg").str.replace(r"_[A-Z]{2}\d+$", "")
     collapsed = (
         betas.select(probe, *samples["sample"].to_list())

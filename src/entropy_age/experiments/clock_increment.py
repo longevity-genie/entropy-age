@@ -62,10 +62,23 @@ ADULT_BLOOD = (
 #: causal/damage components; 3rd on the pace of ageing; plus mitotic and stochastic clocks; any other kept model
 #: (traits, gestational, cortical) is "other"
 GENERATION = {
-    **dict.fromkeys(("Horvathv1", "Horvathv2", "Hannum", "Lin", "VidalBralo", "Weidner", "Garagnani", "Bocklandt"),
-                    "1st: chronological"),
-    **dict.fromkeys(("PhenoAge", "HRSInCHPhenoAge", "Zhang_10", "GrimAgeV1", "GrimAgeV2", "YingCausAge", "YingDamAge",
-                     "YingAdaptAge"), "2nd: phenotypic and mortality"),
+    **dict.fromkeys(
+        ("Horvathv1", "Horvathv2", "Hannum", "Lin", "VidalBralo", "Weidner", "Garagnani", "Bocklandt"),
+        "1st: chronological",
+    ),
+    **dict.fromkeys(
+        (
+            "PhenoAge",
+            "HRSInCHPhenoAge",
+            "Zhang_10",
+            "GrimAgeV1",
+            "GrimAgeV2",
+            "YingCausAge",
+            "YingDamAge",
+            "YingAdaptAge",
+        ),
+        "2nd: phenotypic and mortality",
+    ),
     **dict.fromkeys(("DunedinPACE", "DunedinPoAm38"), "3rd: pace of ageing"),
     **dict.fromkeys(
         ("EpiTOC1", "epiTOC2", "epiTOC3", "HypoClock", "RepliTali", "epiCMIT", "StocH", "StocZ", "StocP"),
@@ -154,7 +167,7 @@ def run(ctx: Context) -> list[Path]:
     panel = pl.read_csv(clocks_path).pivot(on="clock", index="sample", values="prediction")
     clocks = [c for c in panel.columns if c != "sample"]
     panel = panel.rename({c: f"clock {c}" for c in clocks})
-    women = people.filter(pl.col("female")).join(panel, on="sample", how="inner", validate="1:1")
+    women = people.filter(pl.col("female")).join(panel, on="sample", how="inner", validate="1:1", maintain_order="left")
     women = women.with_columns(pl.Series(P, women[F].to_numpy() * women[B].to_numpy()))  # F = P / B
     finite = np.all(np.isfinite(women.select([f"clock {c}" for c in clocks]).to_numpy()), axis=1)
     women = women.filter(pl.Series(finite))

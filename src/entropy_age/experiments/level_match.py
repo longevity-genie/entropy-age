@@ -108,7 +108,7 @@ def cpg_table(
         x = p.x[reference].astype(float)
         m = m.with_columns(baseline=pl.Series(x.mean(axis=0)), young_sd=pl.Series(x.std(axis=0, ddof=1)))
     annotation = probes.select(pl.col("cpg").alias("feature"), "cpg_island", "probe_type")
-    m = m.join(annotation, on="feature", how="left")
+    m = m.join(annotation, on="feature", how="left", maintain_order="left")
     if m["probe_type"].null_count():
         raise ValueError("level_match: a CpG has no probe design")
     return m.with_columns(pl.col("cpg_island").fill_null(False))
@@ -348,7 +348,9 @@ def _with_delta(frame: pl.DataFrame) -> pl.DataFrame:
         .rename({"gap_sd": "coarse_sd"})
     )
     on = [k for k in KEYS if k != "matching"] + (["boot"] if "boot" in frame.columns else [])
-    return frame.join(base, on=on, how="left").with_columns(delta_sd=pl.col("gap_sd") - pl.col("coarse_sd"))
+    return frame.join(base, on=on, how="left", maintain_order="left").with_columns(
+        delta_sd=pl.col("gap_sd") - pl.col("coarse_sd")
+    )
 
 
 def _finite_quantile(col: str, q: float) -> pl.Expr:
@@ -360,10 +362,10 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame, spread: pl.DataFrame) -> 
     coarse matching, and the residual level; intervals only from finite resamples and only when at least half are."""
     scaled = pl.col("matched_diff") / pl.col("sd")
     on = ["tissue", "reference", "metric"]
-    point = _with_delta(point.join(spread, on=on, how="left").with_columns(gap_sd=scaled))
+    point = _with_delta(point.join(spread, on=on, how="left", maintain_order="left").with_columns(gap_sd=scaled))
     if not boot.height:
         return point.sort(KEYS)
-    b = _with_delta(boot.join(spread, on=on, how="left").with_columns(gap_sd=scaled))
+    b = _with_delta(boot.join(spread, on=on, how="left", maintain_order="left").with_columns(gap_sd=scaled))
     ci = b.group_by(KEYS).agg(
         n_boot=pl.len(),
         n_valid=pl.col("gap_sd").is_finite().sum(),
@@ -378,7 +380,7 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame, spread: pl.DataFrame) -> 
     ci = ci.with_columns(
         [pl.when(thin).then(None).otherwise(pl.col(c)).alias(c) for c in ci.columns if c.endswith(("_lo", "_hi"))]
     )
-    return point.join(ci, on=KEYS, how="left").sort(KEYS)
+    return point.join(ci, on=KEYS, how="left", maintain_order="left").sort(KEYS)
 
 
 def run(ctx: Context) -> list[Path]:

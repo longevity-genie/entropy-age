@@ -76,8 +76,12 @@ def division_rows(ctx: Context) -> list[dict]:
     if paired is not None:
         r = _housekeeping(paired, "glia", "other glia (NeuN-/SOX10-)").row(0, named=True)
         add(
-            "Human cortex, sorted nuclei", "Other glia (NeuN-/SOX10-)",
-            r["gap_glia"], r["gap_glia_low"], r["gap_glia_high"], True,
+            "Human cortex, sorted nuclei",
+            "Other glia (NeuN-/SOX10-)",
+            r["gap_glia"],
+            r["gap_glia_low"],
+            r["gap_glia_high"],
+            True,
         )
         add(
             "Human cortex, sorted nuclei",

@@ -81,7 +81,7 @@ def run(ctx: Context) -> list[Path]:
         data[name] = x
         relax = fit_relaxation(x, ages, features, t0=0.0)
         drift = drift_metrics(x, ages, features)
-        metrics = relax.join(drift, on="feature").with_columns(
+        metrics = relax.join(drift, on="feature", maintain_order="left").with_columns(
             pl.col("window_change").abs(), cell_type=pl.lit(name), constrained=pl.Series(constrained)
         )
         metric_frames.append(metrics)

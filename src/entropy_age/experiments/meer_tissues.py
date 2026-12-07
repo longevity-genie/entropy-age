@@ -67,7 +67,11 @@ def _tissue_matrix(files: dict[str, Path], samples: list[str], prom: pl.DataFram
         )
     long = pl.concat(long)
     kept = long.group_by("cpg").len().filter(pl.col("len") >= MIN_PRESENT * len(samples)).select("cpg")
-    return long.join(kept, on="cpg", how="semi").pivot(on="sample", index="cpg", values="beta").sort("cpg")
+    return (
+        long.join(kept, on="cpg", how="semi", maintain_order="left")
+        .pivot(on="sample", index="cpg", values="beta")
+        .sort("cpg")
+    )
 
 
 def run(ctx: Context) -> list[Path]:
@@ -138,7 +142,7 @@ def _figure(ctx: Context, gaps: pl.DataFrame) -> Path:
     for ax, metric, letter in zip(axes, ("kl_slope", "dispersion_slope"), "ab", strict=True):
         for i, group in enumerate(groups):
             t = gaps.filter((pl.col("metric") == metric) & (pl.col("group") == group))
-            t = pl.DataFrame({"tissue": tissues}).join(t, on="tissue", how="left")
+            t = pl.DataFrame({"tissue": tissues}).join(t, on="tissue", how="left", maintain_order="left")
             y = np.arange(len(tissues)) + 0.25 * (i - 1)
             ax.errorbar(
                 t["gap_sd"],

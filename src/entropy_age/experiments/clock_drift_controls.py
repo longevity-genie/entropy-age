@@ -509,7 +509,7 @@ def array_ids(qc: pl.DataFrame) -> pl.DataFrame:
 def matched_arrays(series_qc: pl.DataFrame, clock_qc: pl.DataFrame) -> tuple[set[str], list[str]]:
     """Sample ids in both QC tables whose physical arrays agree, and a reason per shared sample id whose arrays
     differ or are unknown in either table."""
-    j = array_ids(series_qc).join(array_ids(clock_qc), on="sample", how="inner", suffix="_clock")
+    j = array_ids(series_qc).join(array_ids(clock_qc), on="sample", how="inner", suffix="_clock", maintain_order="left")
     agree = pl.col("array").is_not_null() & (pl.col("array") == pl.col("array_clock")).fill_null(False)
     same = j.filter(agree)
     other = j.filter(~agree)
@@ -580,7 +580,11 @@ def export_check(
         parts.append(NO_IDENTITY)
     if manifest is not None and current is not None:
         j = array_ids(current).join(
-            manifest.select(pl.col("sample").cast(pl.String), "array"), on="sample", how="inner", suffix="_export"
+            manifest.select(pl.col("sample").cast(pl.String), "array"),
+            on="sample",
+            how="inner",
+            suffix="_export",
+            maintain_order="left",
         )
         bad = j.filter(~(pl.col("array") == pl.col("array_export")).fill_null(False))["sample"].to_list()
         unlisted = clock_samples - set(manifest["sample"].cast(pl.String).to_list())
@@ -922,14 +926,17 @@ def group_clock_scores(samples: list[str], sc: SeriesScores, mitotic: dict) -> p
     """One row per array of ``samples`` (in order) with every clock's score, null where it has none."""
     frame = pl.DataFrame({"sample": samples})
     if sc.base is not None:
-        frame = frame.join(sc.base, on="sample", how="left", validate="1:1")
+        frame = frame.join(sc.base, on="sample", how="left", validate="1:1", maintain_order="left")
     if sc.mb is not None:
         in_mb = [v for v in samples if v in sc.mb.columns]
         if in_mb:
             extra, _ = mitotic_clocks.score(sc.mb, in_mb, mitotic)
             if extra.height:
                 frame = frame.join(
-                    extra.pivot(on="clock", index="sample", values="prediction"), on="sample", how="left"
+                    extra.pivot(on="clock", index="sample", values="prediction"),
+                    on="sample",
+                    how="left",
+                    maintain_order="left",
                 )
     if frame["sample"].to_list() != samples:
         raise ValueError("clock scores out of the arrays' order")
@@ -1136,8 +1143,9 @@ def run(ctx: Context) -> list[Path]:
         placebo_band(placebo.filter(pl.col("scheme") == "gene"), suffix="_gb"),
         on=["series", "group", "clock"],
         how="left",
+        maintain_order="left",
     )
-    table = pl.DataFrame(rows).join(band, on=["series", "group", "clock"], how="left")
+    table = pl.DataFrame(rows).join(band, on=["series", "group", "clock"], how="left", maintain_order="left")
     table = flag_primary(table, registry)
     registry = flag_primary(registry, registry)
     clocks = sorted(set(table["clock"].to_list()) | set(MITOTIC))
@@ -1163,7 +1171,9 @@ def flag_primary(table: pl.DataFrame, registry: pl.DataFrame | None = None) -> p
     donors, built before any prediction is read; review 5, finding 5), so a group that emits no clock row keeps its
     place and a smaller group never stands in for it. Without a registry, from ``table`` itself."""
     primary = primary_groups(table if registry is None else registry).with_columns(primary=pl.lit(True))
-    return table.join(primary, on=["series", "group"], how="left").with_columns(pl.col("primary").fill_null(False))
+    return table.join(primary, on=["series", "group"], how="left", maintain_order="left").with_columns(
+        pl.col("primary").fill_null(False)
+    )
 
 
 def missing_estimates(
@@ -1173,7 +1183,7 @@ def missing_estimates(
     ``reasons``, keyed by series, group and clock, or by series, group and ``*`` for the whole group)."""
     have = set(table.select("series", "group", "clock").iter_rows()) if table.height else set()
     rows = []
-    prim = registry.join(primary_groups(registry), on=["series", "group"], how="semi")
+    prim = registry.join(primary_groups(registry), on=["series", "group"], how="semi", maintain_order="left")
     for acc, series, group, brain in prim.select("accession", "series", "group", "brain").iter_rows():
         for clock in clocks:
             if (series, group, clock) in have:

@@ -158,7 +158,7 @@ def run(ctx: Context) -> list[Path]:
         ):
             scores = pl.DataFrame(
                 {"sample": samples["sample"].to_numpy()[scored], **score_against(x[scored], reference, sets)}
-            ).join(samples, on="sample")
+            ).join(samples, on="sample", maintain_order="left")
             for name, (strain, treat, control, adjust) in COMPARISONS.items():
                 sel = scores.filter(_select(scores, strain, treat) | _select(scores, strain, control))
                 if name == "CR, C57BL/6":
@@ -193,7 +193,9 @@ def _figure(ctx: Context, aging: pl.DataFrame, effects: pl.DataFrame) -> Path:
     labels = sub.filter(pl.col("matching") == "island x level").select("comparison", "group")
     y = np.arange(labels.height)
     for i, matching in enumerate(("island x level", "+ openness")):
-        t = labels.join(sub.filter(pl.col("matching") == matching), on=["comparison", "group"], how="left")
+        t = labels.join(
+            sub.filter(pl.col("matching") == matching), on=["comparison", "group"], how="left", maintain_order="left"
+        )
         ax.errorbar(
             t["effect"],
             y + 0.18 * (i - 0.5),
@@ -215,7 +217,9 @@ def _figure(ctx: Context, aging: pl.DataFrame, effects: pl.DataFrame) -> Path:
     keys = a.filter(pl.col("matching") == "island x level").select("metric", "group")
     y = np.arange(keys.height)
     for i, matching in enumerate(("island x level", "+ openness")):
-        t = keys.join(a.filter(pl.col("matching") == matching), on=["metric", "group"], how="left")
+        t = keys.join(
+            a.filter(pl.col("matching") == matching), on=["metric", "group"], how="left", maintain_order="left"
+        )
         ax.barh(y + 0.38 * i, t["gap_sd"], height=0.36, color=plots.PALETTE[i])
     ax.set_yticks(y + 0.19, [f"{m.replace('_slope', '')} · {g.replace('_', ' ')}" for m, g in keys.iter_rows()])
     ax.axvline(0, color=plots.MUTED, lw=0.8)

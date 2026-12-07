@@ -83,7 +83,7 @@ def run(ctx: Context) -> list[Path]:
     sexes = _characteristics(matrix).select("sample", pl.col("female").map_elements(sex_of, return_dtype=pl.String))
     samples = (
         read_samples(matrix)
-        .join(sexes.rename({"female": "sex"}), on="sample", how="left")
+        .join(sexes.rename({"female": "sex"}), on="sample", how="left", maintain_order="left")
         .filter(
             pl.col("age").is_not_null()
             & pl.col("max_lifespan").is_not_null()
@@ -105,7 +105,7 @@ def run(ctx: Context) -> list[Path]:
         .filter((pl.col("n") >= MIN_PER_SEX) & (pl.col("span") >= MIN_AGE_SPAN * pl.col("max_lifespan")))
     )
     both = per_sex.group_by("species", "tissue").len().filter(pl.col("len") == 2).select("species", "tissue")
-    keep = samples.join(both, on=["species", "tissue"])
+    keep = samples.join(both, on=["species", "tissue"], maintain_order="left")
     print(f"species_sex: {both.height} species-tissue groups with both sexes, {keep.height} animals", file=sys.stderr)
     lay = MouseAnnotationLayout(ctx.paths)
     probes = probes_without_suffix(

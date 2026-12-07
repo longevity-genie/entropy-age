@@ -321,7 +321,9 @@ def stochasticity(
     matrix = FeatureMatrix.from_frame(frame, feature_col=feature_col, samples=table[sample_col].to_list())
     ages = table[age_col].to_numpy()
     metrics = fit_relaxation(matrix.values, ages, matrix.features).join(
-        drift_metrics(matrix.values, ages, matrix.features), on="feature"
+        drift_metrics(matrix.values, ages, matrix.features),
+        on="feature",
+        maintain_order="left",
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     metrics.write_parquet(out)

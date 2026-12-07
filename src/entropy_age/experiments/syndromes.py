@@ -75,6 +75,7 @@ def read_people(matrix: Path) -> pl.DataFrame:
             (pl.col(age).cast(pl.Float64, strict=False) if age else pl.lit(None, dtype=pl.Float64)).alias("age"),
         ),
         on="sample",
+        maintain_order="left",
     )
 
 

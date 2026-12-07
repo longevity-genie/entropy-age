@@ -561,7 +561,7 @@ def references(paths, betas: Betas, pairs_out: dict | None = None) -> tuple[dict
     )
     muscle = frame.filter(pl.col("tissue") == "Muscle")
     fat = frame.filter(pl.col("tissue") == "SC_Fat")
-    pairs = muscle.join(fat, on="donor", suffix="_fat")
+    pairs = muscle.join(fat, on="donor", suffix="_fat", maintain_order="left")
     xm = betas.matrix("GSE48472", pairs["sample"].to_list())
     xf = betas.matrix("GSE48472", pairs["sample_fat"].to_list())
     out["muscle minus fat (GSE48472)"] = _profile(xm - xf)
@@ -646,7 +646,7 @@ def run(ctx: Context) -> list[Path]:
     per_gene = gene_table.with_columns(w=1 / pl.len().over("symbol"))
     gene_weight = (
         pl.DataFrame({"cpg": cpgs})
-        .join(per_gene.select("cpg", "w"), on="cpg", how="left")["w"]
+        .join(per_gene.select("cpg", "w"), on="cpg", how="left", maintain_order="left")["w"]
         .fill_null(0.0)
         .to_numpy()
     )

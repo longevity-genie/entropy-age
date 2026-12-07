@@ -460,7 +460,9 @@ def compare_groups(
 def paired_comparison(a: pl.DataFrame, b: pl.DataFrame, *, metric: str, names: tuple[str, str] = ("a", "b")) -> dict:
     """Same features measured in two cell types: Wilcoxon signed-rank on the per-feature difference."""
     joined = a.select("feature", pl.col(metric).alias("x")).join(
-        b.select("feature", pl.col(metric).alias("y")), on="feature"
+        b.select("feature", pl.col(metric).alias("y")),
+        on="feature",
+        maintain_order="left",
     )
     joined = joined.filter(pl.col("x").is_finite() & pl.col("y").is_finite())
     diff = (joined["x"] - joined["y"]).to_numpy()
