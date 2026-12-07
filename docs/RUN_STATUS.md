@@ -1,9 +1,11 @@
 # Run status
 
 Owned by the runner seat (`docs/seats/RUNNER.md`): what runs now, what is next, what waits on whom. Times
-are the scheduler's clock.
+are the scheduler's clock (CET).
 
-Nothing runs and nothing is planned. R32, R29, R28, R27, R25, R24, R23, R22, R20, R19, R18 and R16-R11 finished 2026-11-11; R9 (BXD liver), R8 and R7 (interventions) finished 2026-11-11; R6 (clocks from protected CpGs), R5 (published clocks) and R4 (sorted
-brain chromatin) finished 2026-11-11; R3 (the chromatin-matched gap) and R2 (the per-person score)
-finished 2026-11-11, R1 (GSE179847) 2026-11-10
-(`docs/RUN_LOG.md`).
+**As of 2026-12-07 17:15 CET: nothing runs and nothing is queued** (no job of ours in the scheduler's queue).
+
+- **Next:** nothing. `docs/RUNS.md` holds one entry, R43, and it already ran on 2026-11-12 (job 6436659, logged in
+  `docs/RUN_LOG.md`); the entry is left over, and the lead is asked to remove it or say what should be rerun.
+- **Waits on the lead:** a new entry in `docs/RUNS.md`.
+- **Last logged runs:** 2026-11-24 (R143 to R158), all in `docs/RUN_LOG.md`.

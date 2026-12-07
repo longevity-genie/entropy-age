@@ -15,3 +15,10 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
   `scontrol update JobId=N Comment=...` when the estimate moves (the account's rigger, for every seat on the account).
   `what` names no person and no private data: every login reads it.
 - R1 done (GSE179847). R2 (the per-person score, RM6) running as job 6428234, comment set.
+
+## 2026-12-07
+
+- Seated on the cluster machine; queue empty of our jobs, no watcher armed. `RUN_STATUS.md` brought up to date (it
+  had stopped at 2026-11-11 while the log runs to 2026-11-24).
+- `docs/RUNS.md` still lists R43, done 2026-11-12 (job 6436659): the lead told, in the repository's channel.
+- No `uv sync` or `pytest` run this session: nothing was submitted. Do both before the first `sbatch`.
