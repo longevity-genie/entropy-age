@@ -47,7 +47,7 @@ their reruns are R93 to R192 in the changelog) · **Owner:** lead
 **State:** unattended · **Owner:** lead
 
 Done 2026-12-08: all 214 inner, left and semi joins keep their left side's row order. Left: the `unique(...)` and
-`group_by(...)` calls that set no `maintain_order` (about 190 and 280 lines match), and 3 full joins and 1 right
+`group_by(...)` calls that set no `maintain_order` (262 and 121 lines match, counted 2026-12-08), and 3 full joins and 1 right
 join. Not a blanket change: `group_by().agg()` followed by a sort or a join on its keys needs nothing, and
 `maintain_order` on a large `group_by` costs time. Read each one whose result is iterated, written by
 `write_table`, or picks a row with `keep="first"`; fix those, with a test where the order reaches a tracked file.
