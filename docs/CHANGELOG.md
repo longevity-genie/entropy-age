@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-07: roadmap RM40 to RM43 rewritten to what is left, read against the changelog, the run log and the rebuilds on disk. RM43 (the methods review of 2026-11-18) leaves the plan: all nine items landed, item 1 on 2026-11-18 in d5ca59f, where a blood-minus-cortex table is flagged `mixed_processing` with a warning (the item had said refused: Hannum has no raw IDATs, so a refusal would end the contrast). RM42 keeps the artifact's table and icons, RM41 the SJLIFE rebuild and two cross-array wordings, RM40 three unmet data needs, looked for again on 2026-12-14.
+
 - 2026-12-07: plan read against what landed: RM37 is now the submission to Clinical Epigenetics, blocked on desk #48 (its date of 2026-11-23 had passed); RM43 item 2 marked done (R102); `docs/RUNS.md` loses R43, which ran on 2026-11-12 (job 6436659, `docs/RUN_LOG.md`).
 
 - 2026-12-02: paper: title narrowed to "Active promoters drift less with age across human tissues and mammals" (was "Promoters of essential genes drift less with age, in step with their expression and with cell division"); the division claim in the Abstract, Background, Discussion and Conclusions now says the shield accrues with division in culture, that division clocks follow methylome-wide deviation and that the two sorted-neuron series disagree (desk #132 default, PR-1, PR-6); Background names what the matched measure adds beyond reanalysis (PR-13); Results and Discussion say cell composition could contribute to the clock-shield link, since the clock analyses (clock_drift, clock_drift_controls, clock_increment) hold no cell fractions, and Supplementary Note 13 says so in detail (PR-2). No number changed; prose-edit guard 0.77.1 passes in edit and summary mode.
