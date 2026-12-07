@@ -19,6 +19,15 @@ The work of 24 Nov to 2 Dec ran under
 
 **Unreleased on `main`:** everything under "Unreleased" in the changelog; no tag was ever cut for it.
 
+**Waiting to land:** branch `build/rm44` (worktree `.worktrees/rm44`, 2 commits: every inner, left and semi join
+keeps its row order; 610 tests pass). Land it as a fast-forward once job 6760999 (R193 `mouse`) has ended, so the
+code under a running job does not change; then remove the worktree and the branch.
+
+**R193 so far (2026-12-08):** Jaffe, the two RRBS figures and the neuron table are read and committed (159ab87,
+9d576ba); the paper's text did not need a change. `mouse` (rebuilt mouse tissues, about 700 fewer CpGs per tissue
+in the uncommitted copy) is the one left: read its tables against the paper's mouse numbers. R194: the SJLIFE
+rebuild runs (job 6761959), `figures sjlife` on it is queued behind it (6762031, code 3fbc86e).
+
 **Found at seating, unsettled:**
 - Eight tracked outputs were rewritten on 2026-12-02 22:12, one minute after 73007a6, and never committed:
   `data/output/{jena_rrbs,mouse_atlas_rrbs,reprocessed_jaffe,series_neurons}/gaps.csv`,
