@@ -3,19 +3,14 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): what runs now, what is next, what waits on whom. Times
 are the scheduler's clock (CET).
 
-**As of 2026-12-07 23:20 CET.**
+**As of 2026-12-08 00:45 CET.** 16 cores in use, the whole share.
 
-- **Running, R193** (five figures at `--scale paper --seed 42`, commit a0fb4bd, tests passed before submission;
-  16 cores in all, the whole share). Nothing regenerated is committed: the lead reads the differences first.
-  - job 6760999, `figures mouse` with `ENTROPY_AGE_BETAS=sesame` (the brief's "mouse_tissues": the figure's
-    registered name is `mouse`, its folder `mouse_tissues_rsesame`); 4 cores, 16 GB; last run 2 h 38 min (R107).
-  - job 6761000, `jena_rrbs`, `mouse_atlas_rrbs`, `series_neurons` in turn; 8 cores, 48 GB; last runs 46, 18 and
-    20 min.
-  - job 6761001, `reprocessed_jaffe`; 4 cores, 16 GB; last run 34 min.
-- **Running, R194 step 2** (the fetch, in the seat's session, no cores of the share): GEO holds
-  `GSE314261_RAW.tar`, 74,741,227,520 bytes, 5,013 `_Grn`/`_Red` IDAT pairs by its file list. Fetched at 15 MB/s
-  into `data/input/geo/GSE314261/`, resumable; renamed from `.part` only after the byte count and a whole `tar -t`.
-  About 1 h 25 min if NCBI does not refuse.
-- **Next:** R194's rebuild (SeSAMe, EPIC) once R193 frees cores and the archive is checked, then
-  `figures sjlife` on the rebuild.
-- **Waits on the lead:** reading R193's differences.
+- **Running, R193, last of five:** job 6760999, `figures mouse` with `ENTROPY_AGE_BETAS=sesame`, 4 cores, since
+  23:13 at a0fb4bd; last run 2 h 38 min (R107). The other four figures finished and the lead read them
+  (159ab87, 9d576ba); see `docs/RUN_LOG.md`.
+- **Running, R194 rebuild:** job 6761959, 12 cores, 96 GB: unpack of `GSE314261_RAW.tar` (fetched and checked:
+  74,741,227,520 bytes, 10,026 members), then SeSAMe EPIC in chunks of 64 arrays into
+  `data/interim/sesame/GSE314261/`. Its time is unknown until the first chunks are written.
+- **Waits on the lead:** R194's figure step. `figures sjlife` reads only the deposited table and ignores
+  `ENTROPY_AGE_BETAS`, so it is not run until the code reads the rebuild (asked in the repository's channel).
+- **Next:** nothing further in `docs/RUNS.md`.
