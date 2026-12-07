@@ -43,7 +43,8 @@ grammar (`unattended`, `urgent`, `building`, `after <R-id>` or `after job <slurm
   `Rscript scripts/sesame_preprocess.R IDAT_DIR OUT_PREFIX EPIC WORKERS` in `/data/uq2347/envs/sesame`, output
   under `data/interim/sesame/GSE314261/` as the other series; then
   `ENTROPY_AGE_BETAS=sesame uv run entropy-age figures sjlife --scale paper --seed 42` (deposited run R48: 4 cores,
-  96 GB, 9 min). Size the rebuild's time from the first chunk's measured rate.
+  96 GB, 9 min). The figure reads the rebuild from the commit of 2026-12-08 that says so in the changelog; before
+  it, it read only the deposited table. Size the rebuild's time from the first chunk's measured rate.
 - Back: arrays with IDAT pairs, arrays passing detection (90 % of probes), the rebuild's wall time, and the tables
   `figures sjlife` wrote under its `_rsesame` folder.
 - Must not: overwrite the deposited table or `data/output/sjlife/`; commit anything over about 5 MB.

@@ -13,7 +13,12 @@ Deaths more than 2 years after the draw are tested separately. No control has di
 Each is also fitted with mean methylation of the loaded CpGs and 11 blood-cell fractions held and the measure
 centred within its array chip (as in ``incident_cancer``).
 
-``entropy-age figures sjlife`` (as a Slurm job; the 28 GB processed table).
+``entropy-age figures sjlife`` (as a Slurm job; the 28 GB processed table). With ``ENTROPY_AGE_BETAS=sesame`` the
+betas are the R SeSAMe rebuild from raw IDATs (roadmap RM41; output ``sjlife_deaths_rsesame``): arrays by GSM, those
+failing detection left out and counted, a person whose first draw failed left out rather than moved to a later
+draw (as the deposited run treats a first draw absent from the table). pOOBAH masks single values in a rebuild, so
+there a CpG may miss up to ``MAX_MISSING`` of the people and its missing values take the CpG's median, where the
+deposited run asks for complete CpGs. Without a rebuild on disk the run refuses and runs nothing.
 """
 
 from __future__ import annotations
@@ -27,9 +32,10 @@ import polars as pl
 from scipy import stats
 
 from entropy_age import plots
+from entropy_age.data import reprocessed
 from entropy_age.data.clocks import ClockLayout, read_clock
 from entropy_age.data.cohorts import _characteristics
-from entropy_age.experiments.common import Context, dummies, write_table
+from entropy_age.experiments.common import Context, dummies, max_missing, write_table
 from entropy_age.experiments.incident_cancer import _group_means, logit
 from entropy_age.experiments.per_person import _islands, _sets, score_against
 from entropy_age.experiments.shield_clocks import linear_score
@@ -49,6 +55,7 @@ EXPOSURES = (
     "treatment_alkylating_classic_5",
 )
 LAG = 2.0
+MAX_MISSING = 0.05  # rebuilt betas only: the share of people a CpG may miss (pOOBAH masks single values)
 
 
 def read_people(matrix: Path) -> pl.DataFrame:
@@ -112,6 +119,43 @@ def stream_rows(table: Path, wanted: set[str], columns: list[str]) -> tuple[list
     return names, np.array(rows).T
 
 
+def rebuilt_rows(paths, wanted: set[str], samples: list[str]) -> tuple[list[str], np.ndarray, list[str]]:
+    """The rebuilt betas of ``wanted`` CpGs for the arrays of ``samples`` (GSMs) that pass detection: the CpGs found
+    (sorted), people x CpGs, and the samples kept, in the order of ``samples``. Read chunk by chunk, each cut to
+    ``wanted`` before it is joined, since the whole rebuild (5,000 arrays x 866,000 probes) does not fit in memory.
+    Raises when the series was not rebuilt."""
+    if not reprocessed.available(paths, GSE):
+        where = reprocessed.series_dir(paths, GSE)
+        raise FileNotFoundError(f"{GSE} has no R SeSAMe rebuild in {where}; run scripts/sesame_preprocess.R")
+    passed = set(reprocessed.read_qc(paths, GSE).filter(pl.col("passed"))["sample"].to_list())
+    ask, frame = set(samples) & passed, None
+    for chunk in sorted(reprocessed.series_dir(paths, GSE).glob(f"{GSE}.betas.chunk*.parquet")):
+        seen = set(frame.columns) if frame is not None else set()
+        cols = [c for c in pl.read_parquet_schema(chunk).names()[1:] if c in ask and c not in seen]
+        if not cols:
+            continue
+        part = pl.scan_parquet(chunk).filter(pl.col("probe").is_in(sorted(wanted))).select("probe", *cols).collect()
+        frame = part if frame is None else frame.join(part, on="probe", how="full", coalesce=True)
+    kept = [c for c in samples if frame is not None and c in frame.columns]
+    if not kept:
+        return [], np.empty((0, 0)), []
+    frame = frame.sort("probe")
+    return frame["probe"].to_list(), frame.select(kept).to_numpy().T.astype(float), kept
+
+
+def fill_missing(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """``x`` (people x CpGs) with each missing value replaced by its CpG's median, and the mask of CpGs that have a
+    measured value at all (the others stay NaN; the caller drops them)."""
+    measured = np.isfinite(x).any(axis=0)
+    out = x.copy()
+    medians = np.nanmedian(x[:, measured], axis=0) if measured.any() else np.empty(0)
+    block = out[:, measured]
+    gaps = np.isnan(block)
+    block[gaps] = np.broadcast_to(medians, block.shape)[gaps]
+    out[:, measured] = block
+    return out, measured
+
+
 def reference_scores(x: np.ndarray, island: np.ndarray, sets: dict) -> dict[str, np.ndarray]:
     """Everyone's scores against one reference fitted on everyone (for cohorts of thousands)."""
     member = np.any([s for s, _ in sets.values()], axis=0)
@@ -168,7 +212,12 @@ def death_rows(people: pl.DataFrame, measures: dict[str, np.ndarray], extra: np.
 def run(ctx: Context) -> list[Path]:
     matrix = matrix_path(ctx.paths, GSE)
     table = ctx.paths.input / "geo" / GSE / TABLE
-    if not (matrix.exists() and table.exists()):
+    rebuilt = reprocessed.in_use()
+    if rebuilt and not reprocessed.available(ctx.paths, GSE):
+        where = reprocessed.series_dir(ctx.paths, GSE)
+        print(f"sjlife: ENTROPY_AGE_BETAS=sesame but {GSE} has no rebuild in {where}. Nothing run.", file=sys.stderr)
+        return []
+    if not matrix.exists() or not (rebuilt or table.exists()):
         print(f"sjlife: {matrix.name} or {TABLE} missing. Nothing run.", file=sys.stderr)
         return []
     plots.apply_style()
@@ -183,22 +232,46 @@ def run(ctx: Context) -> list[Path]:
     reference = next(iter(rdata.read_rda(str(ctx.paths.input / EPIDISH)).values()))
     ref_cpgs = [str(c) for c in reference.coords["dim_0"].values]
     wanted = sorted(set(features) | set(clock_cpgs) | set(ref_cpgs))
-    header = stream_header(table)
-    people = people.filter(pl.col("barcode").is_in(header))
-    cpgs, x_all = stream_rows(table, set(wanted), people["barcode"].to_list())
+    first = people.height
+    if rebuilt:
+        cpgs, x_all, kept = rebuilt_rows(ctx.paths, set(wanted), people["sample"].to_list())
+        people = people.filter(pl.col("sample").is_in(kept))
+        limit = max_missing(MAX_MISSING)
+    else:
+        header = stream_header(table)
+        people = people.filter(pl.col("barcode").is_in(header))
+        cpgs, x_all = stream_rows(table, set(wanted), people["barcode"].to_list())
+        limit = 0.0
+    if not people.height:
+        print(f"sjlife: none of {first} first draws has betas. Nothing run.", file=sys.stderr)
+        return []
     print(
-        f"sjlife: {people.height} people, {people['age_at_death'].is_not_null().sum()} deaths, {len(cpgs)} CpGs",
+        f"sjlife: {'rebuilt' if rebuilt else 'deposited'} betas; {people.height} of {first} first draws have them, "
+        f"{people['age_at_death'].is_not_null().sum()} deaths, {len(cpgs)} CpGs",
         file=sys.stderr,
         flush=True,
     )
+    missing = np.isnan(x_all).mean(axis=0)
+    mean_beta = np.nanmean(x_all, axis=1)
+    if rebuilt:  # single values masked by pOOBAH take the CpG's median; a CpG no array measured is dropped
+        x_all, measured = fill_missing(x_all)
+        cpgs = [c for c, m in zip(cpgs, measured, strict=True) if m]
+        x_all, missing = x_all[:, measured], missing[measured]
+        print(
+            f"sjlife: {int((~measured).sum())} CpGs measured in no array dropped; "
+            f"{int(((missing > 0) & (missing <= limit)).sum())} CpGs median-filled, {int((missing > limit).sum())} "
+            f"over the {limit:.0%} limit kept out of the scores",
+            file=sys.stderr,
+        )
     col = {c: j for j, c in enumerate(cpgs)}
     feats = [f for f in features if f in col]
     x = x_all[:, [col[f] for f in feats]]
-    ok = np.isnan(x).mean(axis=0) == 0
+    ok = missing[[col[f] for f in feats]] <= limit
     kept = [f for f, k in zip(feats, ok, strict=True) if k]
     scores = reference_scores(x[:, ok], _islands(kept, probes), _sets(kept, membership))
     measures = {f"{m} {g}": scores[f"{m}_{g}"] for g in GROUPS for m in ("F", "B", "S") if f"{m}_{g}" in scores}
     age = people["age"].to_numpy()
+    dropped = []
     for name, weights in clocks.items():
         present = [c for c in clock_cpgs if c in col]
         score, used = linear_score(x_all[:, [col[c] for c in present]], present, weights)
@@ -206,11 +279,16 @@ def run(ctx: Context) -> list[Path]:
             design = np.column_stack([np.ones(age.size), age])
             coef, *_ = np.linalg.lstsq(design, score, rcond=None)
             measures[name] = score - design @ coef
+        else:
+            dropped.append(name)
+    if dropped:
+        why = "no CpG, or a missing value"
+        print(f"sjlife: {len(dropped)} clocks not scored ({why}): {', '.join(dropped)}", file=sys.stderr)
     keep_ref = [i for i, c in enumerate(ref_cpgs) if c in col]
     xr = x_all[:, [col[ref_cpgs[i]] for i in keep_ref]]
     xr = np.where(np.isnan(xr), np.nanmean(xr, axis=0), xr)
     fractions = deconvolve(xr, reference.values[keep_ref])
-    extra = np.column_stack([np.nanmean(x_all, axis=1), fractions[:, :-1]])
+    extra = np.column_stack([mean_beta, fractions[:, :-1]])
     print(f"sjlife: {len(keep_ref)} reference CpGs; neutrophils {fractions[:, -2].mean():.2f}", file=sys.stderr)
     result = pl.DataFrame(death_rows(people, measures, extra))
     write_table(result, out / "effects")

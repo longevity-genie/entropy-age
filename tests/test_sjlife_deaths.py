@@ -54,3 +54,96 @@ def test_streaming_reader_picks_rows_and_columns(tmp_path):
     names, x = stream_rows(path, {"cg3", "cg2"}, ["b3", "b2"])
     assert names == ["cg2", "cg3"] and x.shape == (2, 2)
     assert x[0].tolist() == [0.6, 0.9] and np.isnan(x[1, 0]) and x[1, 1] == 0.8
+
+
+# ----------------------------------------------------------------------------- rebuilt betas (RM41, R194)
+def _rebuild(tmp_path, monkeypatch, chunks: list[pl.DataFrame], detection: dict[str, float]):
+    """A rebuild folder as scripts/sesame_preprocess.R leaves it: beta chunks and the QC table."""
+    from entropy_age.experiments.sjlife_deaths import GSE
+    from entropy_age.paths import ProjectPaths
+
+    monkeypatch.delenv("ENTROPY_AGE_SESAME_DIR", raising=False)
+    paths = ProjectPaths(tmp_path)
+    folder = paths.interim / "sesame" / GSE
+    folder.mkdir(parents=True)
+    for i, chunk in enumerate(chunks, start=1):
+        chunk.write_parquet(folder / f"{GSE}.betas.chunk{i:03d}.parquet")
+    pl.DataFrame(
+        {
+            "sample": list(detection),
+            "frac_dt": list(detection.values()),
+            "chip": ["1"] * len(detection),
+            "platform": ["EPIC"] * len(detection),
+        }
+    ).write_csv(folder / f"{GSE}.qc.csv")
+    return paths
+
+
+def test_rebuilt_rows_follow_the_asked_samples_and_leave_out_failed_arrays(tmp_path, monkeypatch):
+    from entropy_age.experiments.sjlife_deaths import rebuilt_rows
+
+    rng = np.random.default_rng(8)
+    probes = [f"cg{i:02d}" for i in range(12)]
+    values = {f"GSM{j}": rng.uniform(size=12) for j in range(1, 6)}
+    values["GSM2"][3] = np.nan  # one value masked by detection
+    one = pl.DataFrame({"probe": probes[::-1], "GSM1": values["GSM1"][::-1], "GSM2": values["GSM2"][::-1]})
+    two = pl.DataFrame({"probe": probes, **{g: values[g] for g in ("GSM3", "GSM4", "GSM5")}})
+    detection = {"GSM1": 0.99, "GSM2": 0.95, "GSM3": 0.80, "GSM4": 0.97, "GSM5": 0.96}
+    paths = _rebuild(tmp_path, monkeypatch, [one, two], detection)
+
+    wanted = {"cg03", "cg07", "cg01", "cg99"}  # cg99 is on no array
+    asked = ["GSM4", "GSM3", "GSM9", "GSM2", "GSM1"]  # GSM3 fails detection, GSM9 was never rebuilt, GSM5 not asked
+    cpgs, x, kept = rebuilt_rows(paths, wanted, asked)
+
+    assert kept == ["GSM4", "GSM2", "GSM1"]
+    assert cpgs == ["cg01", "cg03", "cg07"]
+    expected = np.array([[values[g][int(c[2:])] for c in cpgs] for g in kept])
+    assert np.array_equal(x, expected, equal_nan=True)
+    assert np.isnan(x[1, 1]) and np.isnan(x).sum() == 1
+
+
+def test_rebuilt_rows_with_no_passing_array_asked_is_empty(tmp_path, monkeypatch):
+    from entropy_age.experiments.sjlife_deaths import rebuilt_rows
+
+    chunk = pl.DataFrame({"probe": ["cg01", "cg02"], "GSM1": [0.1, 0.2]})
+    paths = _rebuild(tmp_path, monkeypatch, [chunk], {"GSM1": 0.5})
+    assert rebuilt_rows(paths, {"cg01"}, ["GSM1", "GSM2"])[2] == []
+
+
+def test_rebuilt_rows_refuse_a_series_that_was_not_rebuilt(tmp_path, monkeypatch):
+    import pytest
+
+    from entropy_age.experiments.sjlife_deaths import rebuilt_rows
+    from entropy_age.paths import ProjectPaths
+
+    monkeypatch.delenv("ENTROPY_AGE_SESAME_DIR", raising=False)
+    with pytest.raises(FileNotFoundError, match="no R SeSAMe rebuild"):
+        rebuilt_rows(ProjectPaths(tmp_path), {"cg01"}, ["GSM1"])
+
+
+def test_fill_missing_takes_each_cpgs_median_and_flags_a_cpg_never_measured():
+    from entropy_age.experiments.sjlife_deaths import fill_missing
+
+    x = np.array(
+        [[0.1, np.nan, np.nan, 0.5], [0.3, np.nan, 0.8, 0.5], [np.nan, np.nan, 0.2, 0.5], [0.9, np.nan, 0.4, 0.5]]
+    )
+    filled, measured = fill_missing(x)
+    assert measured.tolist() == [True, False, True, True]
+    assert np.isnan(filled[:, 1]).all() and np.isfinite(filled[:, measured]).all()
+    assert filled[2, 0] == np.nanmedian(x[:, 0]) and filled[0, 2] == np.nanmedian(x[:, 2])
+    assert np.array_equal(filled[~np.isnan(x)], x[~np.isnan(x)])
+    assert np.isnan(x[2, 0])  # the input is left as it was
+
+
+def test_the_run_refuses_rebuilt_betas_when_there_is_no_rebuild(tmp_path, monkeypatch, capsys):
+    from entropy_age.experiments import sjlife_deaths
+    from entropy_age.experiments.common import Context
+    from entropy_age.paths import ProjectPaths
+
+    monkeypatch.setenv("ENTROPY_AGE_BETAS", "sesame")
+    monkeypatch.delenv("ENTROPY_AGE_SESAME_DIR", raising=False)
+    paths = ProjectPaths(tmp_path)
+    ctx = Context(paths=paths, scale="quick", seed=42)
+    assert sjlife_deaths.run(ctx) == []
+    assert "has no rebuild" in capsys.readouterr().err
+    assert not (paths.output / "sjlife_deaths_rsesame").exists()
