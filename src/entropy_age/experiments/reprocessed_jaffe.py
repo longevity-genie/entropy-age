@@ -109,6 +109,12 @@ def run(ctx: Context) -> list[Path]:
     return [_figure(ctx, table)]
 
 
+def with_intervals(point: pl.DataFrame, ci: pl.DataFrame, keys: list[str]) -> pl.DataFrame:
+    """``point`` with the interval columns of ``ci``, in ``point``'s row order: a plain join returns its rows in
+    whatever order its hash table gives, and the tracked table then changed order from run to run (R193)."""
+    return point.join(ci, on=keys, maintain_order="left")
+
+
 def _paired(ctx: Context, out: Path, s: pl.DataFrame, features, probes, membership) -> None:
     """Three sources on identical donors and one complete CpG universe; a paired donor bootstrap."""
     ses = reprocessed.read_betas(ctx.paths, SESAME[0]).rename({"probe": "cpg"})
@@ -153,7 +159,8 @@ def _paired(ctx: Context, out: Path, s: pl.DataFrame, features, probes, membersh
         lo=pl.col("matched_diff_sd").quantile(0.025), hi=pl.col("matched_diff_sd").quantile(0.975)
     )
     write_table(
-        point.join(ci, on=keys).with_columns(donors=pl.lit(len(donors)), cpgs=pl.lit(len(common))), out / "paired_gaps"
+        with_intervals(point, ci, keys).with_columns(donors=pl.lit(len(donors)), cpgs=pl.lit(len(common))),
+        out / "paired_gaps",
     )
     wide = boot.pivot(on="source", index=["b", "metric", "group"], values="matched_diff_sd")
     rows = []
