@@ -6,7 +6,7 @@ this file, and the kit's role `classes/lead/LEAD.md`.
 ## Where it stands, 2026-12-07 (seated on haumea, kit 0.1.255)
 
 **Plan's order.** The paper first: RM37, submission to Clinical Epigenetics, blocked on desk #48. Then, in order: R193's result (the
-runner; settles the eight uncommitted tables, below), RM41 item 2 (two wordings in the paper, an hour), RM42 (the
+runner; settles the eight uncommitted tables, below), RM42 (the
 artifact rebuilt from `manuscript/`, with the provenance table and marks), RM41 item 1 (SJLIFE rebuild, a runner
 job). RM40 to RM43 were rewritten on 2026-12-07 to what is left; RM43 is done and gone (its item 1 landed in
 d5ca59f as a flag, which I first misread as missing).

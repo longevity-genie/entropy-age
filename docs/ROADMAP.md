@@ -25,7 +25,7 @@ paragraph, cross-study and cross-platform pairings named in Results, the chromat
 (same or different chip; second modality from the same samples or not; same cell or tissue type or not). The
 artifact was last published before the December manuscript rounds; it is rebuilt from `manuscript/` first.
 
-## RM41 — One preprocessing from raw IDATs: SJLIFE, and the two cross-array wordings
+## RM41 — One preprocessing from raw IDATs: SJLIFE left
 
 **State:** unattended (left of antonkulaga's ask of 2026-11-18; 77 series folders are in `data/interim/sesame/`,
 their reruns are R93 to R192 in the changelog) · **Owner:** lead
@@ -34,10 +34,10 @@ their reruns are R93 to R192 in the changelog) · **Owner:** lead
    with IDATs not rebuilt. R48 and R60 read its deposited table. Finish the fetch (paced: NCBI refused the cluster
    after about 4 GB in one burst), rebuild with `scripts/sesame_preprocess.R`, rerun `figures sjlife`; a run for
    the runner.
-2. **Cross-array statements, item 9 of the ask:** (a) Tet3 against Tet1 done (R120) and (b) mouse turnover done
-   (R92, R100). Still to check in `manuscript/paper.md`: (c) the species array beside human 450k blood is said to
-   be different arrays and CpG sets wherever the two are set side by side; (d) GTEx (EPIC) gap sizes beside the
-   450k cohorts' are on the probes both arrays carry, or said not to be.
+2. **GTEx on the 450k probes (item 9 d of the ask), optional:** the supplement now says gap sizes are not
+   compared across array types and that this estimate was not run (2026-12-07; no sentence of the paper sets a
+   GTEx size against a 450k cohort's). Run it only if a referee or a new claim needs sizes compared: `figures gtex`
+   restricted to the probes both arrays carry, about 60 GB, a runner job.
 3. Kept on deposited betas, each labelled so in the paper (his decision of 2026-11-18): Hannum, Lunnon, MESA,
    GSE68194, GSE41037, GTEx, the mammal superseries.
 

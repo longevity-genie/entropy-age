@@ -324,10 +324,11 @@ items still open).
   aging controls; Lunnon blood against brain) it is reported as unidentifiable; batch correction does not create the
   missing comparison.
 - **Platforms and studies.** Effects are estimated within one study and platform and reported side by side, with two
-  pooled exceptions named in Methods (SATSA, the transplant series). Comparisons across arrays are to be redone on
-  the CpGs both measure (GTEx EPIC against 450k cohorts; the Tet3 and Tet1 arrays share only 150 CpG positions, so
-  those two models are compared on the genes both arrays cover, R120); RRBS and array estimates are not
-  ranked against each other.
+  pooled exceptions named in Methods (SATSA, the transplant series). The size of the gap is not compared
+  across array types: each series is scored on the CpGs its own array measures, so GTEx (EPIC), the 450k cohorts
+  and the mammalian array give separate estimates on different CpG sets, and no GTEx estimate restricted to the
+  450k probes was run. The Tet3 and Tet1 arrays share only 150 CpG positions, so those two models are compared on
+  the genes both arrays cover (R120); RRBS and array estimates are not ranked against each other.
 - **Second tracks.** For each analysis Supplementary Table S4 says whether chromatin, expression or outcome comes
   from the same samples, the same study or another study, and from the same cell or tissue type.
 - **Published clocks.** Scoring with each clock's own inputs, reference and missing-data rule is not yet done (RM41). The share of each clock's weight that is measured is audited per array, and a clock is scored in a tissue group only when at least 90 % of its weight is measured in 90 % of arrays (Supplementary Fig. S23); results that use published clocks are reported as indices computed on our matrices with each clock's published

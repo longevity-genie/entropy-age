@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-07: supplement, "Platforms and studies": the sentence that cross-array comparisons "are to be redone" on shared CpGs is replaced by what holds: gap sizes are not compared across array types, each series is scored on its own array's CpGs, and no GTEx estimate on the 450k probes was run (RM41 item 9 c and d; no number changes).
+
 - 2026-12-07: roadmap RM40 to RM43 rewritten to what is left, read against the changelog, the run log and the rebuilds on disk. RM43 (the methods review of 2026-11-18) leaves the plan: all nine items landed, item 1 on 2026-11-18 in d5ca59f, where a blood-minus-cortex table is flagged `mixed_processing` with a warning (the item had said refused: Hannum has no raw IDATs, so a refusal would end the contrast). RM42 keeps the artifact's table and icons, RM41 the SJLIFE rebuild and two cross-array wordings, RM40 three unmet data needs, looked for again on 2026-12-14.
 
 - 2026-12-07: plan read against what landed: RM37 is now the submission to Clinical Epigenetics, blocked on desk #48 (its date of 2026-11-23 had passed); RM43 item 2 marked done (R102); `docs/RUNS.md` loses R43, which ran on 2026-11-12 (job 6436659, `docs/RUN_LOG.md`).
