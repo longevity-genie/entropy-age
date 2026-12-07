@@ -30,3 +30,21 @@ grammar (`unattended`, `urgent`, `building`, `after <R-id>` or `after job <slurm
 - Must not: commit any regenerated table or figure (the lead reads the differences first), or `git checkout` the
   changed files.
 
+## R194 — SJLIFE (GSE314261) rebuilt from raw IDATs, then `figures sjlife` on the rebuild
+
+**State:** after R193 · **Owner:** runner
+
+- Serves RM41 item 1 (antonkulaga, 2026-11-18: every series with raw IDATs is rebuilt; this is the last listed).
+- First, without downloading: list what GEO holds for GSE314261 (the supplementary file list; `GSE314261_RAW.tar`'s
+  size and whether it carries `*_Grn.idat.gz` / `*_Red.idat.gz` pairs). No IDATs there: stop and say so; nothing
+  else runs.
+- Then: fetch into `data/input/geo/GSE314261/` paced (NCBI answered 403 for an hour after about 4 GB in one burst
+  on 2026-11-09; resume with ranges, and check the byte count and the archive before unpacking); rebuild with
+  `Rscript scripts/sesame_preprocess.R IDAT_DIR OUT_PREFIX EPIC WORKERS` in `/data/uq2347/envs/sesame`, output
+  under `data/interim/sesame/GSE314261/` as the other series; then
+  `ENTROPY_AGE_BETAS=sesame uv run entropy-age figures sjlife --scale paper --seed 42` (deposited run R48: 4 cores,
+  96 GB, 9 min). Size the rebuild's time from the first chunk's measured rate.
+- Back: arrays with IDAT pairs, arrays passing detection (90 % of probes), the rebuild's wall time, and the tables
+  `figures sjlife` wrote under its `_rsesame` folder.
+- Must not: overwrite the deposited table or `data/output/sjlife/`; commit anything over about 5 MB.
+

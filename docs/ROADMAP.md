@@ -30,10 +30,11 @@ artifact was last published before the December manuscript rounds; it is rebuilt
 **State:** unattended (left of antonkulaga's ask of 2026-11-18; 77 series folders are in `data/interim/sesame/`,
 their reruns are R93 to R192 in the changelog) · **Owner:** lead
 
-1. **SJLIFE GSE314261** (5,013 EPIC arrays; 27 GB of the 70 GB are in `data/input/geo/`) is the one listed series
-   with IDATs not rebuilt. R48 and R60 read its deposited table. Finish the fetch (paced: NCBI refused the cluster
-   after about 4 GB in one burst), rebuild with `scripts/sesame_preprocess.R`, rerun `figures sjlife`; a run for
-   the runner.
+1. **SJLIFE GSE314261** (5,013 EPIC arrays, about 70 GB of raw files as listed on 2026-11-18) is the one listed
+   series with IDATs not rebuilt: `data/input/geo/GSE314261/` holds only the series matrix and the 27 GB deposited
+   table, which R48 and R60 read. Run R194 (`docs/RUNS.md`): check GEO's raw file list first, fetch paced (NCBI
+   refused the cluster after about 4 GB in one burst), rebuild with `scripts/sesame_preprocess.R`, rerun
+   `figures sjlife`.
 2. **GTEx on the 450k probes (item 9 d of the ask), optional:** the supplement now says gap sizes are not
    compared across array types and that this estimate was not run (2026-12-07; no sentence of the paper sets a
    GTEx size against a 450k cohort's). Run it only if a referee or a new claim needs sizes compared: `figures gtex`
