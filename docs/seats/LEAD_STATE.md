@@ -1,17 +1,19 @@
-**Where entropy-age stands (2026-11-18 13:40 CET).** Testing whether essential gene promoters are protected from age-related methylation noise, and why. Two outside audits today narrowed several claims; the protected gap holds in cortex, while in blood it is mostly the 0 % floor and gene expression.
+**Where entropy-age stands (2026-12-08 09:40 CET).** The paper, "Active promoters drift less with age across human tissues and mammals", is written for Clinical Epigenetics and waits on three decisions before submission (desk #48: authors, fee, AI statement). Its claims, from the abstract in `manuscript/paper.md`:
 
-| Finding | Number | Backing | Mark |
-|---|---|---|---|
-| Cortex: essential promoters drift less, beyond expression | −0.05 to −0.07 SD vs about −0.01 for expression-matched placebos | 213 donors, 1 cohort | holds |
-| Blood: protection is mostly the 0 % floor and high expression | housekeeping −0.29 → −0.08 SD off the floor | 656 donors | narrowed |
-| Culture: protection's change per 10 doublings | −0.14 (−0.33 to +0.06), −0.06 (−0.21 to +0.10) | 7 and 5 lines | no change detected, selection not excluded |
-| Breast cancer: drift at unprotected promoters predicts it 2+ years ahead | OR 1.7 (1.3 to 2.2), matched case-control | 167 sets, 1 cohort | lead, needs a 2nd cohort |
-| Mouse turnover ordering | renewing − post-mitotic −0.19 SD | 11 tissues | chip-confounded in 4 tissues, rerun pending |
+| Finding | Backing | Mark |
+|---|---|---|
+| Essential and housekeeping promoters drift less than CpGs matched on island status and starting level | most human tissues, most mouse organs, 88 % of species-tissue groups of 65 mammals; 56 independent series | holds |
+| Not made by matching, cell mix, probes or preprocessing | placebo gene sets, composition held, arrays rebuilt from raw IDATs | holds |
+| The shield follows how strongly a promoter is used | three systems with expression in the same samples | holds |
+| In culture it accrues with cell division | cultures kept from dividing show neither drift nor shield | holds |
+| Mitotic clocks call people with less housekeeping drift older | six clocks, nearly every non-brain tissue | holds; sorted neurons disagree between two series |
+| Death in childhood-cancer survivors (SJLIFE): drift adds nothing beside DunedinPACE | 277 deaths; 1.01 deposited, 1.08 (0.98-1.19) on rebuilt arrays | null, checked 2026-12-08 |
 
 **Next, in order**
 
-1. Raw-IDAT rebuild with R SeSAMe: Jaffe cortex paired pilot, then the two culture studies on the same lines (lead; running, then a cluster slot).
-2. Corrected CR permutation p and chip-aware mouse contrast: done (R91 withdrew the CR finding; R92 the mouse turnover ordering).
-3. The 8 open ideas, RM39: five runs queued (lead; cluster slots).
-4. Clock-scorer audit for the clock-based claims (lead; after 1).
-5. Manuscript v0.2 with all of the above (lead; waits for Anton's comments, from 2026-11-23).
+1. Submission (RM37): blocked on desk #48.
+2. Results page (RM42): blocked on desk #154, the page belongs to another account's organisation.
+3. Row order of tables (RM44): code done; three figures rerun to size the effect and the cost (runner, R196).
+4. Dated checks: RM13 and RM14 on 2026-12-13; RM19, RM4, RM40 on 2026-12-14.
+
+Open for Anton: `#entropy-age > human decisions` (#48 blocks; #132, #133, #40, #154 have defaults applied).
