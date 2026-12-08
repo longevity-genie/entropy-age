@@ -35,7 +35,10 @@ def main() -> None:
     # b: relative entropy from the young level against age; its slope is the drift rate
     ax = axes[1]
     ages = np.linspace(20, 80, 80)
-    for label, rate, colour in (("CpG in an essential promoter", 0.6, plots.PALETTE[0]), ("matched CpG", 1.0, plots.PALETTE[1])):
+    for label, rate, colour in (
+        ("CpG in an essential promoter", 0.6, plots.PALETTE[0]),
+        ("matched CpG", 1.0, plots.PALETTE[1]),
+    ):
         level = np.clip(young + rate * 0.0012 * (ages - 20) + rng.normal(0, 0.004, ages.size), 0.001, 0.999)
         kl = relative_entropy(level, np.full(ages.size, young))
         ax.scatter(ages, kl, s=3, lw=0, color=colour, alpha=0.5)
@@ -43,8 +46,9 @@ def main() -> None:
         # relative entropy cannot fall below zero: the fit is drawn from where it is positive
         fit = np.polyval(coef, ages)
         ax.plot(ages[fit >= 0], fit[fit >= 0], color=colour, lw=1.6, label=label)
-    ax.set(xlabel="Age (years)", ylabel="Relative entropy from young level (bits)",
-           title="b  Drift rate = slope on age")
+    ax.set(
+        xlabel="Age (years)", ylabel="Relative entropy from young level (bits)", title="b  Drift rate = slope on age"
+    )
     ax.legend(frameon=False, loc="upper left")
 
     # c: the gap: set drift rates minus matched drift rates, in SD over all CpGs
@@ -56,8 +60,12 @@ def main() -> None:
     ax.hist(gene_set, bins=bins, density=True, color=plots.PALETTE[0], alpha=0.55, label="gene-set CpGs")
     ax.axvline(matched.mean(), color=plots.PALETTE[1], lw=1.2)
     ax.axvline(gene_set.mean(), color=plots.PALETTE[0], lw=1.2)
-    ax.annotate("", xy=(gene_set.mean(), 0.64), xytext=(matched.mean(), 0.64),
-                arrowprops={"arrowstyle": "->", "color": "black", "lw": 1})
+    ax.annotate(
+        "",
+        xy=(gene_set.mean(), 0.64),
+        xytext=(matched.mean(), 0.64),
+        arrowprops={"arrowstyle": "->", "color": "black", "lw": 1},
+    )
     ax.text(gene_set.mean() - 0.3, 0.64, "gap < 0:\ndrifts less", ha="right", va="center")
     ax.set(xlabel="Drift rate (SD over all CpGs)", ylabel="Density", title="c  Gap = set minus matched", ylim=(0, 0.72))
     ax.legend(frameon=False, loc="upper right", bbox_to_anchor=(1.0, 0.8))

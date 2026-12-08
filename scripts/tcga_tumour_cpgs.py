@@ -28,9 +28,15 @@ def mean_beta(kind: str) -> pl.DataFrame:
 
 
 normal, tumour = mean_beta("normal"), mean_beta("tumour")
-both = normal.join(tumour, on="cpg").drop_nulls(["normal", "tumour"]).with_columns(delta=pl.col("tumour") - pl.col("normal"))
+both = (
+    normal.join(tumour, on="cpg")
+    .drop_nulls(["normal", "tumour"])
+    .with_columns(delta=pl.col("tumour") - pl.col("normal"))
+)
 OUT.mkdir(parents=True, exist_ok=True)
 for cut in (0.1, 0.2):
     sel = both.filter(pl.col("delta").abs() >= cut).select("cpg", "normal", "tumour", "delta").sort("cpg")
     sel.select("cpg").write_csv(OUT / f"luad_tumour_cpgs_d{int(cut * 100)}.csv")  # ids only: keeps the list small
-    print(f"|delta| >= {cut}: {sel.height} CpGs ({(sel['delta'] > 0).sum()} gain, {(sel['delta'] < 0).sum()} loss) of {both.height}")
+    print(
+        f"|delta| >= {cut}: {sel.height} CpGs ({(sel['delta'] > 0).sum()} gain, {(sel['delta'] < 0).sum()} loss) of {both.height}"
+    )

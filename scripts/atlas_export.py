@@ -116,8 +116,17 @@ AGE_CAP = 90
 LICENCE_DERIVED = "CC BY 4.0"
 #: per-person clock rows: off in the public release, since a person's predictions with the per-group age statistics
 #: of the clock tables give the exact ages back, and several clock models restrict commercial use
-CLOCK_COLUMNS = ["clock", "clock_source", "generation", "valid", "output", "measured_weight_share", "prediction",
-                 "acceleration", "clock_track"]
+CLOCK_COLUMNS = [
+    "clock",
+    "clock_source",
+    "generation",
+    "valid",
+    "output",
+    "measured_weight_share",
+    "prediction",
+    "acceleration",
+    "clock_track",
+]
 
 
 def bin_age(e: pl.Expr) -> pl.Expr:
@@ -154,7 +163,9 @@ def git_last(path: Path) -> tuple[str, str]:
     try:
         r = subprocess.run(
             ["git", "-C", str(ROOT), "log", "-1", "--format=%H %cI", "--", str(path.relative_to(ROOT))],
-            capture_output=True, text=True, check=True,
+            capture_output=True,
+            text=True,
+            check=True,
         )
         commit, date = r.stdout.split()
         return commit, date
@@ -238,7 +249,9 @@ def series_rows(paths: ProjectPaths) -> pl.DataFrame:
             row["arrays_failed_detection"] = int((~qc["passed"] & ~qc["low_intensity"]).sum())
             row["arrays_low_intensity"] = int(qc["low_intensity"].sum())
             if "prep" in qc.columns:
-                row["preprocessing_track"] = "SeSAMe " + ", ".join(sorted(qc["prep"].cast(pl.String).unique().to_list()))
+                row["preprocessing_track"] = "SeSAMe " + ", ".join(
+                    sorted(qc["prep"].cast(pl.String).unique().to_list())
+                )
             if "platform" in qc.columns:
                 row["platform"] = ", ".join(sorted({PLATFORM.get(p, p) for p in qc["platform"].unique().to_list()}))
             chosen = selection(paths, name, spec)
@@ -394,9 +407,24 @@ def gap_rows() -> pl.DataFrame:
 def clock_tables(out: Path) -> None:
     acc_of = {name: spec["accession"] for name, spec in specs().items()}
     for name, csv, module, key in (
-        ("clock_atlas", OUT / "clock_atlas" / "clocks.csv", "entropy_age.experiments.clock_atlas", ["series", "group", "clock"]),
-        ("clock_drift", OUT / "clock_drift" / "correlations.csv", "entropy_age.experiments.clock_drift", ["series", "group", "clock"]),
-        ("clock_drift_classes", OUT / "clock_drift_classes" / "summary.csv", "entropy_age.experiments.clock_drift_classes", ["clock"]),
+        (
+            "clock_atlas",
+            OUT / "clock_atlas" / "clocks.csv",
+            "entropy_age.experiments.clock_atlas",
+            ["series", "group", "clock"],
+        ),
+        (
+            "clock_drift",
+            OUT / "clock_drift" / "correlations.csv",
+            "entropy_age.experiments.clock_drift",
+            ["series", "group", "clock"],
+        ),
+        (
+            "clock_drift_classes",
+            OUT / "clock_drift_classes" / "summary.csv",
+            "entropy_age.experiments.clock_drift_classes",
+            ["clock"],
+        ),
     ):
         t = pl.read_csv(csv, infer_schema_length=None)
         if "series" in t.columns:
@@ -470,14 +498,23 @@ def people(out: Path) -> None:
                 continue
             samples = s["sample"].to_list()
             scored = long.filter(pl.col("sample").is_in(samples)).select(
-                "sample", "clock", "output", "prediction", "measured_weight_share", pl.lit("biolearn panel").alias("clock_source")
+                "sample",
+                "clock",
+                "output",
+                "prediction",
+                "measured_weight_share",
+                pl.lit("biolearn panel").alias("clock_source"),
             )
             if mb is not None:
                 extra, _ = mitotic_clocks.score(mb, samples, mitotic)
                 if extra.height:
                     scored = pl.concat(
-                        [scored, extra.select("sample", "clock", pl.col("prediction").cast(pl.Float64)).with_columns(
-                            pl.lit("mitotic_clocks").alias("clock_source"))],
+                        [
+                            scored,
+                            extra.select("sample", "clock", pl.col("prediction").cast(pl.Float64)).with_columns(
+                                pl.lit("mitotic_clocks").alias("clock_source")
+                            ),
+                        ],
                         how="diagonal_relaxed",
                     )
             sub = betas.select("cpg", *samples)
@@ -488,7 +525,9 @@ def people(out: Path) -> None:
             if GROUP not in sets:
                 skipped.append((f"{name} / {label}", "no housekeeping CpGs measured"))
                 continue
-            print(f"atlas_export: {name} / {label}: {len(samples)} arrays, {len(kept)} CpGs", file=sys.stderr, flush=True)
+            print(
+                f"atlas_export: {name} / {label}: {len(samples)} arrays, {len(kept)} CpGs", file=sys.stderr, flush=True
+            )
             per = loo_scores(x[:, ok], _islands(kept, probes), sets)
             age = s["age"].to_numpy().astype(float)
             person = pl.DataFrame(
@@ -505,7 +544,7 @@ def people(out: Path) -> None:
             # where at least MIN_ARRAYS arrays carry a score and the scores vary (clock_drift's rule)
             accs = []
             age_of = dict(zip(samples, age, strict=True))
-            for (clock,), c in scored.group_by("clock", maintain_order=True):
+            for _, c in scored.group_by("clock", maintain_order=True):
                 c = c.filter(pl.col("prediction").is_finite())
                 acc = np.full(c.height, np.nan)
                 v = c["prediction"].to_numpy()
@@ -514,8 +553,7 @@ def people(out: Path) -> None:
                 accs.append(c.with_columns(pl.Series("acceleration", acc)))
             scored = pl.concat(accs, how="diagonal_relaxed") if accs else scored
             frames.append(
-                person.join(scored, on="sample", how="left")
-                .with_columns(
+                person.join(scored, on="sample", how="left").with_columns(
                     pl.col("sample").replace_strict(ids, default=None).alias("sample_id"),
                     pl.lit(name).alias("series"),
                     pl.lit(gse).alias("accession"),
@@ -524,13 +562,32 @@ def people(out: Path) -> None:
                     pl.lit(len(samples)).alias("group_arrays"),
                     pl.lit(len(kept)).alias("drift_cpgs"),
                     pl.col("clock").replace_strict(GENERATION, default="other").alias("generation"),
-                    pl.col("clock").map_elements(lambda k, g=label: valid(k, g), return_dtype=pl.Boolean).alias("valid"),
+                    pl.col("clock")
+                    .map_elements(lambda k, g=label: valid(k, g), return_dtype=pl.Boolean)
+                    .alias("valid"),
                 )
             )
     table = pl.concat(frames, how="diagonal_relaxed").select(
-        "series", "accession", "group", "sensitivity", "group_arrays", "drift_cpgs", "sample_id", "age", "sex",
-        "B", "F", "P", "clock", "clock_source", "generation", "valid", "output", "measured_weight_share",
-        "prediction", "acceleration",
+        "series",
+        "accession",
+        "group",
+        "sensitivity",
+        "group_arrays",
+        "drift_cpgs",
+        "sample_id",
+        "age",
+        "sex",
+        "B",
+        "F",
+        "P",
+        "clock",
+        "clock_source",
+        "generation",
+        "valid",
+        "output",
+        "measured_weight_share",
+        "prediction",
+        "acceleration",
     )
     check_public(table, "people")
     table.write_parquet(core_path(out))  # the heavy result, kept beside the export; enrich() builds people.parquet
@@ -560,9 +617,26 @@ def core_path(out: Path) -> Path:
 
 
 CORE = [
-    "series", "accession", "group", "sensitivity", "group_arrays", "drift_cpgs", "sample_id", "age", "sex",
-    "B", "F", "P", "clock", "clock_source", "generation", "valid", "output", "measured_weight_share",
-    "prediction", "acceleration",
+    "series",
+    "accession",
+    "group",
+    "sensitivity",
+    "group_arrays",
+    "drift_cpgs",
+    "sample_id",
+    "age",
+    "sex",
+    "B",
+    "F",
+    "P",
+    "clock",
+    "clock_source",
+    "generation",
+    "valid",
+    "output",
+    "measured_weight_share",
+    "prediction",
+    "acceleration",
 ]
 
 
@@ -590,7 +664,11 @@ def enrich(out: Path, precision: str) -> None:
         donor_of = {r[0]: donor_key(acc, r[1]) for r in table.select("sample", "donor").iter_rows()}
         rebuilt = reprocessed.available(paths, acc)
         qc = reprocessed.read_qc(paths, acc) if rebuilt else None
-        prep = dict(qc.select("sample", pl.col("prep").cast(pl.String)).iter_rows()) if qc is not None and "prep" in qc.columns else {}
+        prep = (
+            dict(qc.select("sample", pl.col("prep").cast(pl.String)).iter_rows())
+            if qc is not None and "prep" in qc.columns
+            else {}
+        )
         passed = dict(qc.select("sample", "passed").iter_rows()) if qc is not None else {}
         low = dict(qc.select("sample", "low_intensity").iter_rows()) if qc is not None else {}
         clock_prep, available = {}, None
@@ -623,11 +701,14 @@ def enrich(out: Path, precision: str) -> None:
         inverse = {v: k for k, v in ids.items()}
         parts.append(
             mine.with_columns(
-                pl.col("sample_id").replace_strict({k: donor_of.get(v) for k, v in inverse.items()}, default=None)
+                pl.col("sample_id")
+                .replace_strict({k: donor_of.get(v) for k, v in inverse.items()}, default=None)
                 .alias("donor_key"),
-                pl.col("sample_id").replace_strict({k: prep.get(v) for k, v in inverse.items()}, default=None)
+                pl.col("sample_id")
+                .replace_strict({k: prep.get(v) for k, v in inverse.items()}, default=None)
                 .alias("drift_prep"),
-                pl.col("sample_id").replace_strict({k: clock_prep.get(v) for k, v in inverse.items()}, default=None)
+                pl.col("sample_id")
+                .replace_strict({k: clock_prep.get(v) for k, v in inverse.items()}, default=None)
                 .alias("clock_prep"),
                 pl.lit("included").alias("status"),
                 pl.lit(None, pl.String).alias("status_reason"),
@@ -679,9 +760,13 @@ def enrich(out: Path, precision: str) -> None:
     # coarsening applies to human ages (years); mouse ages (days) stay exact
     human = pl.col("series").is_in([n for n, s in specs().items() if species_of(s) == "human"])
     if precision == "year":
-        t = t.with_columns(pl.when(human).then(pl.col("age").floor().clip(upper_bound=AGE_CAP)).otherwise(pl.col("age")))
+        t = t.with_columns(
+            pl.when(human).then(pl.col("age").floor().clip(upper_bound=AGE_CAP)).otherwise(pl.col("age"))
+        )
     elif precision == "5y":
-        t = t.with_columns(pl.when(human).then((pl.col("age") // 5 * 5).clip(upper_bound=AGE_CAP)).otherwise(pl.col("age")))
+        t = t.with_columns(
+            pl.when(human).then((pl.col("age") // 5 * 5).clip(upper_bound=AGE_CAP)).otherwise(pl.col("age"))
+        )
     t = t.with_columns(
         pl.when(human).then(pl.lit(precision)).otherwise(pl.lit("exact")).alias("age_precision"),
         pl.col("sample_id").alias("record_id"),
@@ -709,7 +794,9 @@ def enrich(out: Path, precision: str) -> None:
     t = t.drop([c for c in CLOCK_COLUMNS if c in t.columns]).unique(
         subset=["series", "group", "record_id"], keep="first", maintain_order=True
     )
-    t = t.with_columns(row_id(["series", "group", "sample_id"]).alias("row_id"), pl.lit(LICENCE_DERIVED).alias("licence_derived"))
+    t = t.with_columns(
+        row_id(["series", "group", "sample_id"]).alias("row_id"), pl.lit(LICENCE_DERIVED).alias("licence_derived")
+    )
     write(t, out, "people")
     (out / "people_dunedin.parquet").unlink(missing_ok=True)
 
@@ -784,7 +871,9 @@ def uncommitted() -> list[dict]:
     try:
         r = subprocess.run(
             ["git", "-C", str(ROOT), "status", "--porcelain", "--", "scripts", "src", "config"],
-            capture_output=True, text=True, check=True,
+            capture_output=True,
+            text=True,
+            check=True,
         )
     except (OSError, subprocess.CalledProcessError):
         return [{"path": "unknown (no git)"}]

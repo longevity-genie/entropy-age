@@ -69,8 +69,9 @@ def main(src: str, dst: str, meta_path: str | None = None) -> None:
     meta = None
     if meta_path:
         meta = pd.read_csv(meta_path).set_index("sample").reindex(betas.columns)
-        meta = pd.DataFrame({"age": meta["age"].astype(float), "sex": np.where(meta["female"].astype(bool), 0, 1)},
-                            index=betas.columns)  # biolearn: sex 0 is female
+        meta = pd.DataFrame(
+            {"age": meta["age"].astype(float), "sex": np.where(meta["female"].astype(bool), 0, 1)}, index=betas.columns
+        )  # biolearn: sex 0 is female
     gallery = ModelGallery()
     data = GeoData(pd.DataFrame(index=betas.columns), dnam=betas)
     rows, summary = [], []
@@ -105,8 +106,14 @@ def main(src: str, dst: str, meta_path: str | None = None) -> None:
         measured = present.loc[kept_rows].mul(weight[kept_rows], axis=0).sum(axis=0) / weight.sum()
         array_share = float((measured >= MIN_WEIGHT_SHARE).mean())
         if array_share < MIN_ARRAY_SHARE:
-            summary.append({"clock": name, "status": "coverage", "arrays_covered": array_share,
-                            "median_weight_share": float(measured.median())})
+            summary.append(
+                {
+                    "clock": name,
+                    "status": "coverage",
+                    "arrays_covered": array_share,
+                    "median_weight_share": float(measured.median()),
+                }
+            )
             continue
         try:
             if grim:
@@ -120,12 +127,25 @@ def main(src: str, dst: str, meta_path: str | None = None) -> None:
             continue
         values = pred.iloc[:, 0] if isinstance(pred, pd.DataFrame) else pred
         for sample in betas.columns:
-            rows.append({"sample": sample, "clock": name, "output": entry.get("output", ""),
-                         "prediction": float(values.loc[sample]),
-                         "measured_weight_share": float(measured.loc[sample]),
-                         **({"array": arrays.get(str(sample)), "export_id": export_id} if export_id else {})})
-        summary.append({"clock": name, "status": "kept", "arrays_covered": array_share,
-                        "median_weight_share": float(measured.median()), "output": entry.get("output", "")})
+            rows.append(
+                {
+                    "sample": sample,
+                    "clock": name,
+                    "output": entry.get("output", ""),
+                    "prediction": float(values.loc[sample]),
+                    "measured_weight_share": float(measured.loc[sample]),
+                    **({"array": arrays.get(str(sample)), "export_id": export_id} if export_id else {}),
+                }
+            )
+        summary.append(
+            {
+                "clock": name,
+                "status": "kept",
+                "arrays_covered": array_share,
+                "median_weight_share": float(measured.median()),
+                "output": entry.get("output", ""),
+            }
+        )
     pd.DataFrame(rows).to_csv(dst, index=False)
     pd.DataFrame(summary).to_csv(dst.removesuffix(".tmp").replace(".csv", "_panel.csv"), index=False)
     kept = [s["clock"] for s in summary if s["status"] == "kept"]

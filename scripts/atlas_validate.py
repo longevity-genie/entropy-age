@@ -41,7 +41,9 @@ def main() -> None:
     m = json.loads((out / "manifest.json").read_text())
     for f in m["files"]:
         p = out / f["file"]
-        good = p.exists() and p.stat().st_size == f["bytes"] and hashlib.sha256(p.read_bytes()).hexdigest() == f["sha256"]
+        good = (
+            p.exists() and p.stat().st_size == f["bytes"] and hashlib.sha256(p.read_bytes()).hexdigest() == f["sha256"]
+        )
         if good and "rows" in f:
             good = pl.scan_parquet(p).select(pl.len()).collect().item() == f["rows"]
         check(f"manifest matches {f['file']}", good)
@@ -59,7 +61,9 @@ def main() -> None:
 
     # ids, licences, publication guard
     for name, frame in t.items():
-        check(f"{name}: row_id unique", frame["row_id"].n_unique() == frame.height and frame["row_id"].null_count() == 0)
+        check(
+            f"{name}: row_id unique", frame["row_id"].n_unique() == frame.height and frame["row_id"].null_count() == 0
+        )
         check(f"{name}: licence on every row", frame["licence_access"].null_count() == 0)
         for col in ("producing_module", "producing_commit", "export_commit"):
             check(f"{name}: {col} on every row", col in frame.columns and frame[col].null_count() == 0)
@@ -70,11 +74,18 @@ def main() -> None:
             check(f"{name}: public strings and ids only", False, str(e))
     people = t["people"]
     check("people: no per-person clock columns", not set(ax.CLOCK_COLUMNS) & set(people.columns))
-    check("people: CC BY on every row", people.filter(pl.col("licence_derived").ne_missing(ax.LICENCE_DERIVED)).height == 0)
+    check(
+        "people: CC BY on every row",
+        people.filter(pl.col("licence_derived").ne_missing(ax.LICENCE_DERIVED)).height == 0,
+    )
     manifest_doc = json.loads((out / "manifest.json").read_text())
     check("manifest: no input pins in the release", not isinstance(manifest_doc.get("inputs"), list))
     listed = {f["file"] for f in manifest_doc["files"]}
-    check("manifest: lists exactly the expected files", listed == {f"{n}.parquet" for n in TABLES} | {"README.md"}, str(sorted(listed)))
+    check(
+        "manifest: lists exactly the expected files",
+        listed == {f"{n}.parquet" for n in TABLES} | {"README.md"},
+        str(sorted(listed)),
+    )
     check("no per-person clock file in the release", not (out / "people_dunedin.parquet").exists())
     check(
         "people: one row per series, group and array",
@@ -101,19 +112,31 @@ def main() -> None:
     check("people: human ages within 0-120 years", human.filter(~pl.col("age").is_between(0, 120)).height == 0)
     coarse = human.filter(pl.col("age_precision") != "exact")
     check(f"people: coarsened human ages at most {ax.AGE_CAP}", coarse.filter(pl.col("age") > ax.AGE_CAP).height == 0)
-    check("people: 5y human ages on bin bounds", coarse.filter((pl.col("age_precision") == "5y") & (pl.col("age") % 5 != 0)).height == 0)
+    check(
+        "people: 5y human ages on bin bounds",
+        coarse.filter((pl.col("age_precision") == "5y") & (pl.col("age") % 5 != 0)).height == 0,
+    )
     check("people: every human age in a 5-year bin", human.filter(pl.col("age_precision").ne_missing("5y")).height == 0)
     hseries = series.filter(pl.col("species") == "human")["series"].to_list()
-    check("people: human series carry ages in years", ages.filter(pl.col("series").is_in(hseries) & pl.col("unit").ne_missing("years")).height == 0)
+    check(
+        "people: human series carry ages in years",
+        ages.filter(pl.col("series").is_in(hseries) & pl.col("unit").ne_missing("years")).height == 0,
+    )
     hs = series.filter(pl.col("species") == "human")
     hnames = hs["series"].to_list()
     for label, frame in (("series", hs), ("clock_atlas", t["clock_atlas"].filter(pl.col("series").is_in(hnames)))):
         for c in ("age_min", "age_max"):
             vals = frame[c].drop_nulls()
-            check(f"{label}: human {c} on 5-year bin bounds at most {ax.AGE_CAP}", ((vals % 5 == 0) & (vals <= ax.AGE_CAP)).all())
+            check(
+                f"{label}: human {c} on 5-year bin bounds at most {ax.AGE_CAP}",
+                ((vals % 5 == 0) & (vals <= ax.AGE_CAP)).all(),
+            )
     for c in ("group_age_min", "group_age_max"):
         vals = hs[c].explode().drop_nulls()
-        check(f"series: human {c} on 5-year bin bounds at most {ax.AGE_CAP}", ((vals % 5 == 0) & (vals <= ax.AGE_CAP)).all())
+        check(
+            f"series: human {c} on 5-year bin bounds at most {ax.AGE_CAP}",
+            ((vals % 5 == 0) & (vals <= ax.AGE_CAP)).all(),
+        )
     days = ages.filter(pl.col("unit") == "days")
     check("people: mouse ages within 0-1500 days", days.filter(~pl.col("age").is_between(0, 1500)).height == 0)
     if people["age_precision"].unique().to_list() == ["exact"]:
@@ -124,15 +147,22 @@ def main() -> None:
 
     # counts: people against QC tables and against the other tables
     inc = people.filter(pl.col("status") == "included")
-    sizes = inc.group_by("series", "group").agg(pl.col("record_id").n_unique().alias("n"), pl.col("group_arrays").first())
-    check("people: included arrays per group equal group_arrays", sizes.filter(pl.col("n") != pl.col("group_arrays")).height == 0)
+    sizes = inc.group_by("series", "group").agg(
+        pl.col("record_id").n_unique().alias("n"), pl.col("group_arrays").first()
+    )
+    check(
+        "people: included arrays per group equal group_arrays",
+        sizes.filter(pl.col("n") != pl.col("group_arrays")).height == 0,
+    )
     cd = t["clock_drift"].select("series", "group", pl.col("arrays").alias("cd_arrays")).unique()
     both = sizes.join(cd, on=["series", "group"], how="full", coalesce=True)
     diff = both.filter(pl.col("n").is_null() | pl.col("cd_arrays").is_null() | (pl.col("n") != pl.col("cd_arrays")))
     check(
         "people groups and arrays equal clock_drift.parquet's",
         diff.height == 0,
-        "; ".join(f"{r['series']} / {r['group']}: people {r['n']}, clock_drift {r['cd_arrays']}" for r in diff.to_dicts()),
+        "; ".join(
+            f"{r['series']} / {r['group']}: people {r['n']}, clock_drift {r['cd_arrays']}" for r in diff.to_dicts()
+        ),
     )
     paths = ax.ProjectPaths.default()
     status = people.select("series", "record_id", "status", "status_reason").unique()
@@ -150,7 +180,9 @@ def main() -> None:
         check(f"{name}: QC counts match the QC table; no failed array included", ok and flagged_ok)
 
     if a_privacy:
-        inc1 = people.filter(pl.col("status") == "included").select("series", "group", "sex", "age", "record_id").unique()
+        inc1 = (
+            people.filter(pl.col("status") == "included").select("series", "group", "sex", "age", "record_id").unique()
+        )
         for label, expr in (("exact", pl.col("age")), ("year", pl.col("age").floor()), ("5y", pl.col("age") // 5 * 5)):
             k = inc1.with_columns(expr.alias("a")).group_by("series", "group", "sex", "a").agg(pl.len().alias("k"))
             uniq = int(k.filter(pl.col("k") == 1)["k"].sum())

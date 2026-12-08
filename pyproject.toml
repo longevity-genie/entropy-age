@@ -39,5 +39,9 @@ target-version = "py313"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]
 
+[tool.ruff.lint.per-file-ignores]
+# one-off scripts carry long prose strings (field descriptions, messages) the formatter cannot wrap
+"scripts/*" = ["E501"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
