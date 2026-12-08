@@ -25,9 +25,8 @@ rebuilt betas at b21b565 (tables identical to the committed ones; `joint.csv` ne
 betas; the supplement gives the rebuild beside the 1.01 (1.08, 0.98-1.19), a hand edit Anton has not read yet.
 RM41 left the roadmap (changelog, 2026-12-08).
 
-**RM44:** four batches landed (3c61b42, 4efda72, b461939, 82089be); the reading is done. R196 (runner, brief of
-7310752) reruns jena_rrbs, reprocessed_jaffe and mouse on rebuilt arrays: read what moves and the wall times
-against R193, take `maintain_order` back where it costs and a sort follows, then close RM44.
+**RM44 is closed (2026-12-08):** four batches, three reruns (R196): no number moved, three tables changed row
+order only, no measurable cost. A figure not rerun since may still reorder its table on its next run.
 
 **Kit:** this clone's pin is v0.1.178 (`.claude/settings.json`) while the session runs v0.1.255, so `watchdog.sh`
 runs the old copy, which has no `wait-quota` and exits 0 on it. Until the tooling seat moves the pin (asked in

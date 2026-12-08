@@ -25,18 +25,6 @@ paragraph, cross-study and cross-platform pairings named in Results, the chromat
 (same or different chip; second modality from the same samples or not; same cell or tissue type or not). The
 artifact was last published before the December manuscript rounds; it is rebuilt from `manuscript/` first.
 
-## RM44 — Row order of tracked tables: the cost and the first reruns
-
-**State:** unattended · **Owner:** lead
-
-Done 2026-12-08, four batches: every join, `group_by` and `unique` in `src/entropy_age` whose order could reach a
-loop, a column order or a written table keeps it, and `reprocessed.read_betas` returns probes in a fixed order.
-Left: (1) time one long RRBS figure against its last run (`figures jena_rrbs`, R193: 46 min), since ordered
-grouping is slower on long frames, and take the flag back where it costs and a sort follows; (2) no figure was
-rerun after the batches: rerun two figures on rebuilt arrays (one small, one with a bootstrap) and read what
-moves against the committed tables, row order or Monte Carlo digits, so the size of the effect is known before
-the next result is compared with an old one.
-
 ## RM40 — Replacement data: what the searches did not find
 
 **State:** waits until 2026-12-14 (search again, with RM19 and RM4) · **Owner:** lead
