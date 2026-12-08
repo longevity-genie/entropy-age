@@ -38,3 +38,8 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
   rebuilds was for series of under 200 arrays. Size the next large rebuild from this.
 - One array failed to read in chunk 1 (GSM9386853, "error reading from connection"), under the 12-worker job that
   later ran out of memory: check its IDATs and retry it alone once the rebuild ends; chunk 1 is skipped on resume.
+- 01:50: the second rebuild job (6762178) also died of memory, in chunk 20 at 127.5 GB; the flat 103.9 GB over
+  chunks 6 to 9 did not hold, so the "13 GB per worker" line above is wrong as a sizing rule: use grows over the
+  chunks of one R process. Item stopped (same failure twice); figure job 6762179 cancelled; the lead asked for a
+  clean stop after N chunks. The role's text sends a twice-failed item to the desk: sent to the lead instead,
+  since the fix is in the lead's script and holds no choice for the maintainers. Said to the person in session.
