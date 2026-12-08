@@ -1,0 +1,25 @@
+part,comparison,group,metric,difference,ci_low,ci_high,p_bootstrap,processing,mixed_processing
+lifespan,blood - cortex,core_essential,entropy_slope,-0.13418266512990912,-0.22896083992922422,-0.0400358454215535,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,core_essential,dispersion_slope,-0.07744981938955253,-0.1607330981300443,0.014018023516821023,0.09,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,core_essential,abs_slope,-0.019423155363380587,-0.07209715412914411,0.034936759631935876,0.43,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,core_essential,kl_slope,-0.01550489914828207,-0.08299344452299705,0.05105741263858097,0.67,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - frontal cortex,core_essential,dispersion,-0.030502188935689015,-0.0499632482221414,-0.014370955807250011,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - superior temporal gyrus,core_essential,dispersion,-0.03474740336008274,-0.05179992926279489,-0.018510048928482185,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - entorhinal cortex,core_essential,dispersion,-0.01966986174988552,-0.03790798198872104,-0.0021308537202963393,0.04,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - cerebellum,core_essential,dispersion,-0.026361556647072036,-0.042792291802911865,-0.010729433085524364,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,housekeeping,entropy_slope,-0.19874508893188522,-0.3151970640889327,-0.06934545991334752,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,housekeeping,dispersion_slope,-0.16642820246624762,-0.27156066890728275,-0.055393852651411286,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,housekeeping,abs_slope,-0.04083869202985531,-0.12845289072580063,0.044270742847178295,0.3,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,housekeeping,kl_slope,-0.0654804580111755,-0.14651897364644403,0.004422078443832335,0.08,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - frontal cortex,housekeeping,dispersion,-0.09169211022911941,-0.11082911505040546,-0.0691336616967567,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - superior temporal gyrus,housekeeping,dispersion,-0.09578488213040542,-0.11597736060181983,-0.07708792046558373,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - entorhinal cortex,housekeeping,dispersion,-0.07238340800140189,-0.09265589223448087,-0.0492019787979022,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - cerebellum,housekeeping,dispersion,-0.08749919655825084,-0.10958443860210942,-0.0687195332635895,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,non_essential,entropy_slope,0.2645212217926616,0.12731550962528246,0.4043835916928614,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,non_essential,dispersion_slope,0.24506063190348437,0.1332385460642245,0.35315489801456557,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,non_essential,abs_slope,0.04235032202842938,-0.11431588832123664,0.19988708599510352,0.67,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+lifespan,blood - cortex,non_essential,kl_slope,0.09472564231905765,-0.0008870586262538403,0.2118823713308653,0.06,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - frontal cortex,non_essential,dispersion,0.14884943732882244,0.11565958977955502,0.17731868684135135,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - superior temporal gyrus,non_essential,dispersion,0.12469343705662492,0.09701882417795864,0.16112826235777125,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - entorhinal cortex,non_essential,dispersion,0.18648096350853752,0.15358778718597665,0.2144386522802234,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true
+same donors,blood - cerebellum,non_essential,dispersion,0.0879751233295903,0.05436070557739715,0.11929917949601103,0.005,"Hannum deposited, Jaffe rebuilt, Lunnon deposited",true

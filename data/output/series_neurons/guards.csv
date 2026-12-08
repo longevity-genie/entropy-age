@@ -1,0 +1,3 @@
+group,arrays_selected,arrays_passing_detection,donors_kept,arrays_dropped_repeat_donor,platforms,cpgs_complete,chips,chips_unknown,age_variance_on_chip,age_identifiable_with_chip
+"neurons, every donor",100,99,82,17,EPIC,88190,13,0,0.37647284423442207,true
+"neurons, controls",33,33,28,5,EPIC,88992,10,0,0.8214234636983253,true
