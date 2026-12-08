@@ -3,6 +3,35 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R194 — SJLIFE (GSE314261) rebuilt from IDATs with SeSAMe, and `figures sjlife` on the rebuild (RM41), 2026-12-07/08
+
+- **Input:** `GSE314261_RAW.tar` from GEO, 74,741,227,520 bytes, 10,026 members (5,013 Grn and 5,013 Red IDATs),
+  fetched paced at 15 MB/s with resume; byte count and `tar -tf` checked before the rename.
+- **Rebuild:** `scripts/sesame_preprocess.R`, platform EPIC, prep QCDPB, chunks of 64 arrays (79 chunks), 8 workers.
+  - Job 6761959 (12 workers, 96 GB): out of memory in chunk 3, after 15 min.
+  - Job 6762178 (8 workers, 128 GB): out of memory in chunk 20, after 55 min. One R process's memory grows over
+    the chunks.
+  - Job 6762807 (8 workers, 128 GB, commit 5baa4ec, a fresh R process every 6 chunks by `MAX_CHUNKS`): ended well,
+    3 h 03 min, peak 56.6 GB, about 18 min per 6 chunks. 5,006 arrays rebuilt; 7 failed with "error reading from
+    connection" (GSM9386853, GSM9388091, GSM9388099, GSM9388435, GSM9391524, GSM9391532, GSM9391548; chunks 1, 20,
+    26, 74), their IDAT files of the usual size.
+  - Retry on the lead's word, job 6764483 (chunks 1, 20, 26, 74 only; 12 min 41 s, peak 50.2 GB): all seven read.
+    The first-pass files of those chunks are kept in `data/interim/sesame/GSE314261_first_pass_chunks/`.
+  - Result: 5,013 of 5,013 arrays rebuilt; 5,007 with detection (frac_dt) of 0.9 or more, 6 under it (0.770 to
+    0.890). Wall time of all four jobs: 4 h 26 min.
+- **Figure:** `ENTROPY_AGE_BETAS=sesame entropy-age figures sjlife --scale paper --seed 42`, 4 cores.
+  - Job 6762808 (code at 4efda72, on the 5,006 arrays): 3 min 57 s, peak 37.5 GB. 4,505 of 4,518 first draws with
+    betas, 277 deaths, 103,072 CpGs; 8,916 CpGs measured in no array dropped; 10,117 median-filled; 1,478 over the
+    5 % limit kept out of the scores; no clock reported as not scored. Kept in `data/interim/r194_first_result/`.
+  - Job 6764615 (same code, on all 5,013 arrays): 2 min 33 s, peak 37.6 GB. 4,512 of 4,518 first draws (the 6
+    without betas are the arrays under 0.9 detection), 277 deaths, 3,894 alive; 10,120 CpGs median-filled; the
+    other counts as before.
+  - Between the two: the same 44 rows; the largest change of an odds ratio is 0.0057; no row's 95 % interval
+    changed side of 1.
+- **Outputs:** `data/output/sjlife_deaths_rsesame/` (`effects.csv`, `effects.parquet`, `per_person.parquet`) and
+  `docs/figures/sjlife_deaths_rsesame.png`, untracked, not committed by the runner; the deposited run's
+  `data/output/sjlife_deaths/` unchanged. What the result means is the lead's.
+
 ## R193 — five figures rerun on current code, to settle tables left changed and uncommitted (RM37), 2026-12-07/08
 
 - Each `figures NAME --scale paper --seed 42`; tests passed (601) at a0fb4bd before submission; the regenerated

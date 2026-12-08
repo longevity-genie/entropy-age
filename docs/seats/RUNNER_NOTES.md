@@ -61,3 +61,6 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
   **no watcher armed for it** (the session's usage limit was reached). Still owed: send the lead the second set
   of tables with what moved against `data/interim/r194_first_result/`, the detection count over 5,013, then the
   R194 entry of `RUN_LOG.md` and `RUN_STATUS.md`.
+- 06:50: figure rerun 6764615 done; second result and the comparison sent to the lead, with the question on
+  where r159 to r174 are logged. R194 logged. No job running, no watcher armed. Kept until the lead says:
+  `data/interim/r194_first_result/`, `data/interim/sesame/GSE314261_first_pass_chunks/`.
