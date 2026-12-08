@@ -160,7 +160,7 @@ def _with_intervals(point: pl.DataFrame, boot: pl.DataFrame) -> pl.DataFrame:
             pl.col(f"{k}_vs").quantile(0.025).alias(f"{k}_vs_low"),
             pl.col(f"{k}_vs").quantile(0.975).alias(f"{k}_vs_high"),
         ]
-    ci = b.group_by("group", "island").agg(agg)
+    ci = b.group_by("group", "island", maintain_order=True).agg(agg)
     pla = point.filter(pl.col("group") == LOOKALIKE).select(
         "island", *(pl.col(k).alias(f"{k}_la") for k in ("k_gain", "k_loss", "z"))
     )
@@ -189,7 +189,7 @@ def _per_cpg(p: Prepared, x: np.ndarray, probes: pl.DataFrame, membership: pl.Da
     share = (
         frame.join(membership, on="feature", how="left", maintain_order="left")
         .with_columns(pl.col("group").fill_null(LOOKALIKE))
-        .group_by("group")
+        .group_by("group", maintain_order=True)
         .agg(pl.col("identified").mean().alias("share_identified"), pl.len().alias("cpgs"))
     )
     ok = frame.filter(pl.col("identified"))

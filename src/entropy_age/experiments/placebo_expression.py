@@ -45,7 +45,7 @@ def expression(path: Path, column: str) -> pl.DataFrame:
         frame.select(
             pl.col("Description").alias("symbol"), (pl.col(column).cast(pl.Float64) + 1).log(2).alias("log_tpm")
         )
-        .group_by("symbol")
+        .group_by("symbol", maintain_order=True)
         .agg(pl.col("log_tpm").max())
     )
 
@@ -58,7 +58,7 @@ def with_deciles(genes: pl.DataFrame, n: int = DECILES) -> pl.DataFrame:
 
 def matched_draw(real: pl.DataFrame, pool: pl.DataFrame, rng) -> tuple[list[str], int]:
     """Genes from ``pool`` with the decile counts of ``real``; returns them and the shortfall where a decile ran out."""
-    need = dict(real.group_by("decile").len().iter_rows())
+    need = dict(real.group_by("decile", maintain_order=True).len().iter_rows())
     picked, short = [], 0
     for d, k in sorted(need.items()):
         cand = np.array(sorted(pool.filter(pl.col("decile") == d)["symbol"].to_list()))

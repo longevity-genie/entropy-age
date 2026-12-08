@@ -120,7 +120,7 @@ def run(ctx: Context) -> list[Path]:
                 t.filter(pl.Series(in_intervals(chrom, pos, prom))).select("cpg", "beta").with_columns(sample=pl.lit(s))
             )
         long = pl.concat(long)
-        kept = long.group_by("cpg").len().filter(pl.col("len") == sel.height).select("cpg")
+        kept = long.group_by("cpg", maintain_order=True).len().filter(pl.col("len") == sel.height).select("cpg")
         wide = (
             long.join(kept, on="cpg", how="semi", maintain_order="left")
             .pivot(on="sample", index="cpg", values="beta")

@@ -138,7 +138,7 @@ def run(ctx: Context) -> list[Path]:
         .unique()
     )
     info = (
-        promoter_peaks.group_by("peak")
+        promoter_peaks.group_by("peak", maintain_order=True)
         .agg(pl.col("cpg_island").any())
         .with_columns(feature=pl.col("peak").cast(pl.String))
     )

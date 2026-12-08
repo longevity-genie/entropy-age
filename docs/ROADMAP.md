@@ -45,12 +45,14 @@ their reruns are R93 to R192 in the changelog) · **Owner:** lead
 
 **State:** unattended · **Owner:** lead
 
-Done 2026-12-08: every inner, left and semi join, every `group_by` a loop iterates and every frame-level `unique`
-keeps its order (250 calls). Left, to read one by one, not to change in bulk: about 105 `group_by(...).agg(...)`
-whose result is not iterated directly (needs nothing when a sort or a keyed join follows; `maintain_order` costs
-time on a large frame), 83 `unique()` on a single column or expression (most feed `is_in`, a set or a sort),
-the full joins and 1 right join. Fix those whose order reaches a table written by `write_table` or a random
-draw, with a test where it reaches a tracked file.
+Done 2026-12-08: every inner, left and semi join, every frame-level `unique`, and every `group_by` not sorted
+in its own chain keeps its order (332 calls, three batches). Left: (1) 83 `unique()` on a single column or
+expression (most feed `is_in`, a set or a sort; those that feed a loop or a column order need
+`maintain_order=True`), the full joins and 1 right join, read one by one; (2) time `figures jena_rrbs` or another
+long RRBS figure once against its last run (R193: 46 min), since ordered grouping is slower on long frames, and
+take the flag back where it costs and a sort follows; (3) no figure was rerun after the three batches: the next
+rerun of a figure may differ from its committed table in row order or Monte Carlo digits, and is read with that
+in mind.
 
 ## RM40 — Replacement data: what the searches did not find
 

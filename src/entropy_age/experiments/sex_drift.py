@@ -74,7 +74,7 @@ def measures(p: Prepared, rows: np.ndarray, probes, membership, members: set[str
 
 def _sexes(cohort: str, ctx: Context, p: Prepared) -> np.ndarray:
     s = pl.read_parquet(cohort_layout(cohort, ctx.paths).samples)
-    first = s.group_by("donor").agg(pl.col("sex").first())
+    first = s.group_by("donor", maintain_order=True).agg(pl.col("sex").first())
     lookup = dict(zip(first["donor"].to_list(), first["sex"].to_list(), strict=True))
     return sex_codes([lookup.get(d) for d in p.donors])
 
@@ -128,7 +128,7 @@ def run(ctx: Context) -> list[Path]:
         )
         boot.write_parquet(out / "bootstrap.parquet")
         bd = _women_minus_men(boot, [*keys, "b"])
-        ci = bd.group_by(keys).agg(
+        ci = bd.group_by(keys, maintain_order=True).agg(
             lo=pl.col("difference").quantile(0.025),
             hi=pl.col("difference").quantile(0.975),
             p_boot=2 * pl.min_horizontal((pl.col("difference") <= 0).mean(), (pl.col("difference") >= 0).mean()),

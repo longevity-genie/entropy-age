@@ -51,7 +51,7 @@ def run(ctx: Context) -> list[Path]:
     if boot:
         ci = (
             rescale(pl.concat(boot), point, KEYS)
-            .group_by(KEYS)
+            .group_by(KEYS, maintain_order=True)
             .agg(lo=pl.col("matched_diff_sd").quantile(0.025), hi=pl.col("matched_diff_sd").quantile(0.975))
         )
         point = point.join(ci, on=KEYS, how="left", maintain_order="left")

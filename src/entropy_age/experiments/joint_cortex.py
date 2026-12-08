@@ -49,7 +49,7 @@ def expression_class(features: list[str], links: pl.DataFrame, genes: pl.DataFra
     best = (
         links.filter(pl.col("promoter"))
         .join(genes.select("symbol", "decile"), on="symbol", maintain_order="left")
-        .group_by("cpg")
+        .group_by("cpg", maintain_order=True)
         .agg(pl.col("decile").max())
     )
     joined = pl.DataFrame({"cpg": features}).join(best, on="cpg", how="left", maintain_order="left")

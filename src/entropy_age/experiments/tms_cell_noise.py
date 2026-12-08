@@ -315,7 +315,7 @@ def plant_noise(
 
 def one_to_one_orthologs(orthologs: pl.DataFrame) -> pl.DataFrame:
     """``mouse_symbol, human_entrez, human_symbol`` for MGI homology classes with one mouse and one human gene."""
-    counts = orthologs.group_by("class_key").agg(
+    counts = orthologs.group_by("class_key", maintain_order=True).agg(
         (pl.col("organism") == "mouse").sum().alias("n_mouse"), (pl.col("organism") == "human").sum().alias("n_human")
     )
     single = counts.filter((pl.col("n_mouse") == 1) & (pl.col("n_human") == 1)).select("class_key")
@@ -326,7 +326,7 @@ def one_to_one_orthologs(orthologs: pl.DataFrame) -> pl.DataFrame:
         on="class_key",
         maintain_order="left",
     )
-    dup = out.group_by("mouse_symbol").len().filter(pl.col("len") > 1)["mouse_symbol"]
+    dup = out.group_by("mouse_symbol", maintain_order=True).len().filter(pl.col("len") > 1)["mouse_symbol"]
     return out.filter(~pl.col("mouse_symbol").is_in(dup.implode())).drop("class_key").sort("mouse_symbol")
 
 
@@ -356,7 +356,7 @@ def pool_gaps(gaps: pl.DataFrame, boot: pl.DataFrame | None, keys: list[str]) ->
                     )
                     .with_columns(g=pl.col("matched_diff") / pl.col("sd"))
                     .filter(pl.col("g").is_finite())
-                    .group_by("boot")
+                    .group_by("boot", maintain_order=True)
                     .agg(pl.col("g").mean(), pl.len().alias("n"))
                     .filter(pl.col("n") == est.height)
                 )
@@ -620,13 +620,13 @@ def _pseudobulk(task, raw, cells, keep, sets, background, stratum) -> list[dict]
 # ----------------------------------------------------------------------------- run
 def eligible(obs: pl.DataFrame) -> pl.DataFrame:
     """Tissue x cell types with ``MIN_CELLS`` cells per age group from ``MIN_MICE`` mice of ``MIN_CELLS_PER_MOUSE``."""
-    per_mouse = obs.group_by("tissue", "cell_type", "age_group", "mouse").len()
+    per_mouse = obs.group_by("tissue", "cell_type", "age_group", "mouse", maintain_order=True).len()
     mice = (
         per_mouse.filter(pl.col("len") >= MIN_CELLS_PER_MOUSE)
-        .group_by("tissue", "cell_type", "age_group")
+        .group_by("tissue", "cell_type", "age_group", maintain_order=True)
         .agg(pl.len().alias("mice"))
     )
-    cells = obs.group_by("tissue", "cell_type", "age_group").agg(pl.len().alias("cells"))
+    cells = obs.group_by("tissue", "cell_type", "age_group", maintain_order=True).agg(pl.len().alias("cells"))
     both = cells.join(mice, on=["tissue", "cell_type", "age_group"], how="left", maintain_order="left").fill_null(0)
     ok = both.filter((pl.col("cells") >= MIN_CELLS) & (pl.col("mice") >= MIN_MICE))
     return (
@@ -755,7 +755,7 @@ def run(ctx: Context) -> list[Path]:
 
 def _intervals(point: pl.DataFrame, boot: pl.DataFrame) -> pl.DataFrame:
     keys = ["tissue", "cell_type", "version", "set"]
-    q = boot.group_by(keys).agg(
+    q = boot.group_by(keys, maintain_order=True).agg(
         pl.col("matched_diff").quantile(0.025).alias("mouse_low"),
         pl.col("matched_diff").quantile(0.975).alias("mouse_high"),
     )

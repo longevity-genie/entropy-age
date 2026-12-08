@@ -131,7 +131,12 @@ def run(ctx: Context) -> list[Path]:
                 shares.append(
                     {"arm": ARMS[a], "group": group, "left_out": d, **squared_share(b, se, scale, in_set, strata)}
                 )
-    layout = samples.group_by("chip", "arm").len().pivot(on="arm", index="chip", values="len").fill_null(0)
+    layout = (
+        samples.group_by("chip", "arm", maintain_order=True)
+        .len()
+        .pivot(on="arm", index="chip", values="len")
+        .fill_null(0)
+    )
     write_table(pl.DataFrame(gaps), out / "matched_gaps")
     write_table(pl.DataFrame(shares), out / "squared_share")
     write_table(layout.sort("chip"), out / "chip_by_arm")

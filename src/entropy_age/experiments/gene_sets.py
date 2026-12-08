@@ -64,7 +64,7 @@ def _with_strata(metrics: pl.DataFrame, probes: pl.DataFrame) -> pl.DataFrame:
 def _gene_metrics(cpg: pl.DataFrame) -> pl.DataFrame:
     genes = (
         cpg.filter(pl.col("symbol").is_not_null() & (pl.col("symbol") != ""))
-        .group_by("symbol")
+        .group_by("symbol", maintain_order=True)
         .agg(*[pl.col(m).median() for m in METRICS], pl.col("baseline").mean(), pl.col("cpg_island").any())
         .rename({"symbol": "feature"})
     )
@@ -202,7 +202,7 @@ def run(ctx: Context) -> list[Path]:
 
     fig, axes = plots.panels(6, ncols=3, size=3.5)
 
-    composition = adjusted.group_by("group").agg(pl.col("cpg_island").mean().alias("cgi"))
+    composition = adjusted.group_by("group", maintain_order=True).agg(pl.col("cpg_island").mean().alias("cgi"))
     cgi = dict(zip(composition["group"].to_list(), composition["cgi"].to_list(), strict=True))
     plots.sweep_box(
         axes[0],

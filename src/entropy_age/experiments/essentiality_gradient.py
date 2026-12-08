@@ -90,7 +90,9 @@ def cpg_entrez(links: pl.DataFrame, hgnc: pl.DataFrame) -> pl.DataFrame:
         .unique()
         .join(lookup, on="symbol", maintain_order="left")
     )
-    single = pairs.group_by("cpg").agg(pl.col("entrez").n_unique().alias("n"), pl.col("entrez").first())
+    single = pairs.group_by("cpg", maintain_order=True).agg(
+        pl.col("entrez").n_unique().alias("n"), pl.col("entrez").first()
+    )
     return single.filter(pl.col("n") == 1).select("cpg", "entrez")
 
 

@@ -147,7 +147,7 @@ def run(ctx: Context) -> list[Path]:
                 }
             )
         print(f"atac_hippocampus: {donor} done", file=sys.stderr, flush=True)
-    donors = meta.group_by("donor").agg(pl.col("age").first(), pl.col("sex").first())
+    donors = meta.group_by("donor", maintain_order=True).agg(pl.col("age").first(), pl.col("sex").first())
     results = []
     for subclass in sorted({r["subclass"] for r in rows}):
         sel = [r for r in rows if r["subclass"] == subclass and r["nuclei"] >= MIN_NUCLEI]

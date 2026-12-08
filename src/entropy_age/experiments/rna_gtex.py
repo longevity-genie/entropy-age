@@ -208,7 +208,7 @@ def prepare_tissue(
 def _load(ctx: Context, source: GtexRnaSource, members: set[str], protein_coding: set[str]):
     samples = read_samples(source)
     genes = read_genes(source)
-    donors = samples.group_by("tissue").agg(pl.col("donor").n_unique().alias("donors"))
+    donors = samples.group_by("tissue", maintain_order=True).agg(pl.col("donor").n_unique().alias("donors"))
     tissues, table = {}, []
     for tissue, n in donors.sort("tissue").iter_rows():
         row = {"tissue": tissue, "turnover": TURNOVER.get(tissue), "donors": n}
@@ -284,7 +284,9 @@ def class_contrasts(boot: pl.DataFrame, point: pl.DataFrame, turnover: dict[str,
             .sort("boot")
         )
         full = point.filter(*(pl.col(k) == v for k, v in zip(keys, key, strict=True)))
-        full_class = dict(full.group_by("turnover").agg(pl.col("matched_diff_sd").mean()).iter_rows())
+        full_class = dict(
+            full.group_by("turnover", maintain_order=True).agg(pl.col("matched_diff_sd").mean()).iter_rows()
+        )
         for first, second in contrasts:
             if first not in wide.columns or second not in wide.columns:
                 continue

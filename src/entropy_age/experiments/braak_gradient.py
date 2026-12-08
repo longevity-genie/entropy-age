@@ -114,7 +114,7 @@ def run(ctx: Context) -> list[Path]:
         print(f"braak_gradient: {region}: {t.height} donors", file=sys.stderr, flush=True)
     scores = pl.concat(parts, how="diagonal")
     keys = [c for c in scores.columns if c.split("_")[0] in MEASURES]
-    donors = s.group_by("donor").agg(
+    donors = s.group_by("donor", maintain_order=True).agg(
         pl.col("braak_stage").first().replace_strict(BRAAK).cast(pl.Float64).alias("braak"),
         pl.col("age").mean(),
         pl.col("sex").first(),

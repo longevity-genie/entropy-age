@@ -264,7 +264,7 @@ def rescale(boot: pl.DataFrame, point: pl.DataFrame, keys: list[str]) -> pl.Data
     one divisor for the point estimate and all its resamples keeps them on one scale.
     """
     sd = point.select(*keys, "sd").unique()
-    if sd.group_by(keys).len()["len"].max() != 1:
+    if sd.group_by(keys, maintain_order=True).len()["len"].max() != 1:
         raise ValueError("rescale: conflicting sd for one key")
     out = boot.join(sd, on=keys, how="left", maintain_order="left")
     if out["sd"].null_count():
@@ -281,7 +281,7 @@ def scaled_intervals(point: pl.DataFrame, boot: pl.DataFrame, keys: list[str]) -
     point estimate outside its own interval. The interval is therefore taken on ``matched_diff`` and divided
     by the full sample's ``sd``.
     """
-    q = boot.group_by(keys).agg(
+    q = boot.group_by(keys, maintain_order=True).agg(
         pl.col("matched_diff").quantile(0.025).alias("diff_low"),
         pl.col("matched_diff").quantile(0.975).alias("diff_high"),
     )

@@ -58,7 +58,7 @@ def organisms(matrix: Path) -> pl.DataFrame:
         pl.DataFrame({"sample": accessions, "organism": names}), on="sample", maintain_order="left"
     )
     out = per_sample.select("species", "organism").unique()
-    clash = out.group_by("species").len().filter(pl.col("len") > 1)
+    clash = out.group_by("species", maintain_order=True).len().filter(pl.col("len") > 1)
     if clash.height:
         raise ValueError(f"species_phylo: species with several organisms: {clash['species'].to_list()}")
     return out

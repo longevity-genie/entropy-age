@@ -74,7 +74,7 @@ def run(ctx: Context) -> list[Path]:
     if boot:
         ci = (
             rescale(pl.concat(boot), point, keys)  # every resample on the full sample's sd (RM9; audit 2026-11-18)
-            .group_by(keys)
+            .group_by(keys, maintain_order=True)
             .agg(lo=pl.col("matched_diff_sd").quantile(0.025), hi=pl.col("matched_diff_sd").quantile(0.975))
         )
         point = point.join(ci, on=keys, how="left", maintain_order="left")

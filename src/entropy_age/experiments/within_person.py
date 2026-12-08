@@ -126,7 +126,7 @@ def person_slopes(people: pl.DataFrame, measures: dict[str, np.ndarray], rng: np
     person = people["person"].to_numpy()
     age = people["age"].to_numpy()
     epic = people["epic"].to_numpy()
-    repeated = people.group_by("person").len().filter(pl.col("len") >= 2)["person"]
+    repeated = people.group_by("person", maintain_order=True).len().filter(pl.col("len") >= 2)["person"]
     rep = np.isin(person, repeated.to_numpy())
     first = pl.DataFrame({"p": person, "a": age}).with_columns(m=pl.col("a").min().over("p"))["m"].to_numpy() == age
     ids = np.unique(person[rep])

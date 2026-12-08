@@ -161,9 +161,11 @@ def summarise_gtex(boot: pl.DataFrame, point: pl.DataFrame) -> pl.DataFrame:
 
     for key, sel in boot.group_by(*keys, maintain_order=True):
         full = point.filter(*(pl.col(k) == v for k, v in zip(keys, key, strict=True)))
-        classes = sel.group_by("boot", "turnover").agg(pl.col("matched_diff_sd").mean())
+        classes = sel.group_by("boot", "turnover", maintain_order=True).agg(pl.col("matched_diff_sd").mean())
         wide = classes.pivot(on="turnover", index="boot", values="matched_diff_sd").sort("boot")
-        full_class = dict(full.group_by("turnover").agg(pl.col("matched_diff_sd").mean()).iter_rows())
+        full_class = dict(
+            full.group_by("turnover", maintain_order=True).agg(pl.col("matched_diff_sd").mean()).iter_rows()
+        )
         for faster in ("renewing", "slow"):
             if faster in wide.columns and "post-mitotic" in wide.columns:
                 diff = (wide[faster] - wide["post-mitotic"]).drop_nulls().to_numpy()
@@ -260,7 +262,11 @@ def _fibre_sets(paths, features: list[str]) -> dict[str, FibreSet]:
     out = {}
     for timepoint in TIMEPOINTS:
         s = first.filter(pl.col("timepoint") == timepoint)
-        complete = s.group_by("donor").agg(pl.col("fibre").n_unique().alias("k")).filter(pl.col("k") == len(FIBRES))
+        complete = (
+            s.group_by("donor", maintain_order=True)
+            .agg(pl.col("fibre").n_unique().alias("k"))
+            .filter(pl.col("k") == len(FIBRES))
+        )
         donors = sorted(complete["donor"].to_list())
         if len(donors) < 4:
             continue

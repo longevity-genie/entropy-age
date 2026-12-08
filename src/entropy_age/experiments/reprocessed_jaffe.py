@@ -155,7 +155,7 @@ def _paired(ctx: Context, out: Path, s: pl.DataFrame, features, probes, membersh
             t = _matched_sd(_with_strata(_lifespan_metrics(q), probes), membership, LIFESPAN_METRICS, 0, b)
             boot.append(t.select("metric", "group", "matched_diff").with_columns(source=pl.lit(source), b=pl.lit(b)))
     boot = rescale(pl.concat(boot), point, keys)
-    ci = boot.group_by(keys).agg(
+    ci = boot.group_by(keys, maintain_order=True).agg(
         lo=pl.col("matched_diff_sd").quantile(0.025), hi=pl.col("matched_diff_sd").quantile(0.975)
     )
     write_table(

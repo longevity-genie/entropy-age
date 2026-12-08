@@ -201,7 +201,7 @@ def run(ctx: Context) -> list[Path]:
         .select(pl.col("peak").cast(pl.String).alias("feature"), "group", "gene")
         .unique()
     )
-    island = promoter.group_by("peak").agg(pl.col("cpg_island").any())
+    island = promoter.group_by("peak", maintain_order=True).agg(pl.col("cpg_island").any())
     island = dict(zip(island["peak"].to_list(), island["cpg_island"].to_list(), strict=True))
     width = (peaks["end"] - peaks["start"]).to_numpy()[keep]
     demo = read_demographics(demographics)

@@ -150,7 +150,9 @@ def run(ctx: Context) -> list[Path]:
     isl = np.array([bool(island[f]) for f in features])
     members = membership(ctx.paths, features, cpgs)
     write_table(
-        members.group_by("group").agg(pl.len().alias("cpgs"), pl.col("gene").n_unique().alias("genes")),
+        members.group_by("group", maintain_order=True).agg(
+            pl.len().alias("cpgs"), pl.col("gene").n_unique().alias("genes")
+        ),
         out / "set_sizes",
     )
     x = m.values

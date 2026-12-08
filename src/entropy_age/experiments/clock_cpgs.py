@@ -226,7 +226,7 @@ def run(ctx: Context) -> list[Path]:
     offsets = pl.DataFrame(offsets)
     write_table(offsets, out / "tissue_offsets")
 
-    mean_offset = offsets.group_by("clock").agg(pl.col("offset_sd").mean().alias("offset_sd"))
+    mean_offset = offsets.group_by("clock", maintain_order=True).agg(pl.col("offset_sd").mean().alias("offset_sd"))
     joined = composition.join(mean_offset, on="clock", maintain_order="left")
     rho = stats.spearmanr(joined["state_switch"], joined["offset_sd"].abs())
     summary = pl.DataFrame(

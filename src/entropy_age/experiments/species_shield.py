@@ -191,7 +191,7 @@ def run(ctx: Context) -> list[Path]:
     id_col = header[0]
     groups = (
         samples.filter(pl.col("barcode").is_in(header))
-        .group_by("species", "tissue")
+        .group_by("species", "tissue", maintain_order=True)
         .agg(
             pl.len().alias("n"),
             pl.col("age").min().alias("lo"),
@@ -320,7 +320,7 @@ def _figure(ctx: Context, gaps: pl.DataFrame, fits: pl.DataFrame) -> Path:
         1, 3, figsize=(plots.PAGE, 2.7), layout="constrained", gridspec_kw={"width_ratios": [1.5, 0.85, 1.0]}
     )
     sel = gaps.filter((pl.col("metric") == "kl_slope") & (pl.col("group") == "housekeeping"))
-    counts = sel.group_by("tissue").len()
+    counts = sel.group_by("tissue", maintain_order=True).len()
     major = counts.filter(pl.col("len") >= 4)["tissue"].to_list()
     sel = sel.with_columns(
         panel_tissue=pl.when(pl.col("tissue").is_in(major)).then(pl.col("tissue")).otherwise(pl.lit("other tissues"))

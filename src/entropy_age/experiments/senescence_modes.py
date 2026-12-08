@@ -131,7 +131,7 @@ def run(ctx: Context) -> list[Path]:
         .filter((pl.col("cell type") == "Fibroblast") & pl.col("arm").is_in([CONTROL, *ARMS]))
     )
     complete = (
-        samples.group_by("chip")
+        samples.group_by("chip", maintain_order=True)
         .agg(*((pl.col("arm") == a).sum().alias(a) for a in (CONTROL, *ARMS)))
         .filter(pl.all_horizontal(pl.col(a) >= 1 for a in (CONTROL, *ARMS)))
     )
@@ -154,7 +154,7 @@ def run(ctx: Context) -> list[Path]:
             rows.append({"sample": s, "chip": c, "arm": a, **{k: float(v[i]) for k, v in scores.items()}})
     per_sample = pl.DataFrame(rows)
     columns = [c for c in per_sample.columns if c not in ("sample", "chip", "arm")]
-    per_chip = per_sample.group_by("chip", "arm").agg(pl.col(columns).mean())
+    per_chip = per_sample.group_by("chip", "arm", maintain_order=True).agg(pl.col(columns).mean())
     effects = []
     for column in columns:
         measure, group = column.split("_", 1)

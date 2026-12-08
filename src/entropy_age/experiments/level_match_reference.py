@@ -547,7 +547,7 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame, spread: pl.DataFrame) -> 
     if not boot.height:
         return point.sort(KEYS)
     b = _with_delta(boot.join(spread, on=on, how="left", maintain_order="left").with_columns(gap_sd=scaled))
-    ci = b.group_by(KEYS).agg(
+    ci = b.group_by(KEYS, maintain_order=True).agg(
         n_boot=pl.len(),
         n_valid=pl.col("gap_sd").is_finite().sum(),
         n_valid_delta=pl.col("delta_sd").is_finite().sum(),
@@ -598,7 +598,7 @@ def summarise_subsamples(draws: pl.DataFrame, spread: pl.DataFrame) -> pl.DataFr
             f"{name}_lo": _finite_quantile(col, 0.025),
             f"{name}_hi": _finite_quantile(col, 0.975),
         }
-    out = d.group_by(KEYS).agg(**aggs)
+    out = d.group_by(KEYS, maintain_order=True).agg(**aggs)
     gated = []
     for name in ("gap", "sd_diff"):
         thin = pl.col(f"{name}_valid") < MIN_VALID_SHARE * pl.col("n_draws")

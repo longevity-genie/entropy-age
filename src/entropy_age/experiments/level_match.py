@@ -366,7 +366,7 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame, spread: pl.DataFrame) -> 
     if not boot.height:
         return point.sort(KEYS)
     b = _with_delta(boot.join(spread, on=on, how="left", maintain_order="left").with_columns(gap_sd=scaled))
-    ci = b.group_by(KEYS).agg(
+    ci = b.group_by(KEYS, maintain_order=True).agg(
         n_boot=pl.len(),
         n_valid=pl.col("gap_sd").is_finite().sum(),
         gap_lo=_finite_quantile("gap_sd", 0.025),

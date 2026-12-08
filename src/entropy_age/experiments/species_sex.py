@@ -96,7 +96,7 @@ def run(ctx: Context) -> list[Path]:
     id_col = header[0]
     samples = samples.filter(pl.col("barcode").is_in(header))
     per_sex = (
-        samples.group_by("species", "tissue", "sex")
+        samples.group_by("species", "tissue", "sex", maintain_order=True)
         .agg(
             pl.len().alias("n"),
             (pl.col("age").max() - pl.col("age").min()).alias("span"),
@@ -104,7 +104,12 @@ def run(ctx: Context) -> list[Path]:
         )
         .filter((pl.col("n") >= MIN_PER_SEX) & (pl.col("span") >= MIN_AGE_SPAN * pl.col("max_lifespan")))
     )
-    both = per_sex.group_by("species", "tissue").len().filter(pl.col("len") == 2).select("species", "tissue")
+    both = (
+        per_sex.group_by("species", "tissue", maintain_order=True)
+        .len()
+        .filter(pl.col("len") == 2)
+        .select("species", "tissue")
+    )
     keep = samples.join(both, on=["species", "tissue"], maintain_order="left")
     print(f"species_sex: {both.height} species-tissue groups with both sexes, {keep.height} animals", file=sys.stderr)
     lay = MouseAnnotationLayout(ctx.paths)

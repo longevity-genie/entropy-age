@@ -279,7 +279,7 @@ def gene_set_ensembl(gene_sets: pl.DataFrame, hgnc: pl.DataFrame) -> pl.DataFram
 
     def unique_key(column: str) -> pl.DataFrame:
         long = ids.select("symbol", "ensembl", pl.col(column).alias("key")).explode("key").drop_nulls("key")
-        counts = long.group_by("key").agg(pl.len().alias("k"))
+        counts = long.group_by("key", maintain_order=True).agg(pl.len().alias("k"))
         return long.join(counts.filter(pl.col("k") == 1), on="key", maintain_order="left").select(
             "key", "symbol", "ensembl"
         )
@@ -342,7 +342,7 @@ def symbol_ensembl(symbols: list[str], hgnc: pl.DataFrame) -> pl.DataFrame:
 
     def unique_key(column: str) -> pl.DataFrame:
         long = ids.select("ensembl", pl.col(column).alias("key")).explode("key").drop_nulls("key")
-        counts = long.group_by("key").agg(pl.len().alias("k"))
+        counts = long.group_by("key", maintain_order=True).agg(pl.len().alias("k"))
         return long.join(counts.filter(pl.col("k") == 1), on="key", maintain_order="left").select("key", "ensembl")
 
     lookups = [
@@ -363,5 +363,5 @@ def symbol_ensembl(symbols: list[str], hgnc: pl.DataFrame) -> pl.DataFrame:
         found.append(hits.select("symbol", "ensembl", pl.lit(how).alias("matched_by")))
         rest = rest.filter(~pl.col("symbol").is_in(hits["symbol"].implode()))
     out = pl.concat(found)
-    shared = out.group_by("ensembl").agg(pl.len().alias("k")).filter(pl.col("k") > 1)
+    shared = out.group_by("ensembl", maintain_order=True).agg(pl.len().alias("k")).filter(pl.col("k") > 1)
     return out.filter(~pl.col("ensembl").is_in(shared["ensembl"].implode()))

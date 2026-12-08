@@ -50,7 +50,7 @@ def control_cultures(samples: pl.DataFrame) -> pl.DataFrame:
         & pl.col("donor").str.starts_with("HC")
         & pl.col("doublings").is_not_null()
     )
-    sizes = keep.group_by("donor").len().filter(pl.col("len") >= MIN_PER_LINE)["donor"].to_list()
+    sizes = keep.group_by("donor", maintain_order=True).len().filter(pl.col("len") >= MIN_PER_LINE)["donor"].to_list()
     return keep.filter(pl.col("donor").is_in(sizes)).sort("donor", "doublings")
 
 

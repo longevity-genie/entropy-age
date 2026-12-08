@@ -180,7 +180,7 @@ def run(ctx: Context) -> list[Path]:
     boot = pl.concat(boot) if boot else pl.DataFrame()
     if boot.height:
         boot = rescale(boot, point, ["tissue", "metric", "group"])  # the full sample's sd (audit 2026-11-18)
-        ci = boot.group_by("tissue", "metric", "group").agg(
+        ci = boot.group_by("tissue", "metric", "group", maintain_order=True).agg(
             lo=pl.col("matched_diff_sd").quantile(0.025), hi=pl.col("matched_diff_sd").quantile(0.975)
         )
         point = point.join(ci, on=["tissue", "metric", "group"], how="left", maintain_order="left")
@@ -193,7 +193,7 @@ def _sex(cohort: str, ctx: Context, p: Prepared) -> np.ndarray:
     """``F``/``M`` per sample of ``p``, read from the cohort's samples table by donor."""
     s = pl.read_parquet(cohort_layout(cohort, ctx.paths).samples)
     col = "sex"
-    first = s.group_by("donor").agg(pl.col(col).first())
+    first = s.group_by("donor", maintain_order=True).agg(pl.col(col).first())
     lookup = dict(zip(first["donor"].to_list(), first[col].to_list(), strict=True))
     raw = [str(lookup.get(d, "")).strip().upper()[:1] for d in p.donors]
     return np.array(raw)

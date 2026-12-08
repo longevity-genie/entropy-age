@@ -87,7 +87,7 @@ def run(ctx: Context) -> list[Path]:
     id_col = header[0]
     samples = samples.filter(pl.col("barcode").is_in(header))
     groups = (
-        samples.group_by("species", "tissue")
+        samples.group_by("species", "tissue", maintain_order=True)
         .agg(
             pl.len().alias("n"),
             (pl.col("age").max() - pl.col("age").min()).alias("span"),

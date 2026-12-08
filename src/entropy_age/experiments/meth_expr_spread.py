@@ -156,7 +156,7 @@ def run(ctx: Context) -> list[Path]:
         scale = np.sqrt(np.clip(level * (1 - level), 1e-4, None))
         cpg_res = residuals(beta, np.column_stack([np.ones(age.size), age, sex])) / scale
         col = {c: i for i, c in enumerate(cpgs)}
-        by_gene = links.filter(pl.col("cpg").is_in(cpgs)).group_by("ensembl").agg("cpg")
+        by_gene = links.filter(pl.col("cpg").is_in(cpgs)).group_by("ensembl", maintain_order=True).agg("cpg")
         gene_idx = {g: i for i, g in enumerate(genes)}
         shared = [g for g in by_gene["ensembl"].to_list() if g in gene_idx]
         cpg_lists = dict(by_gene.iter_rows())

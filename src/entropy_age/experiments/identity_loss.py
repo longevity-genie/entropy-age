@@ -948,7 +948,7 @@ def run(ctx: Context) -> list[Path]:
         markers.group_by("type")
         .agg(pl.len().alias("markers"))
         .join(
-            frame.group_by("type").agg(
+            frame.group_by("type", maintain_order=True).agg(
                 pl.len().alias("samples"),
                 pl.col("age").sort().alias("ages_list"),
                 pl.col("fidelity_own").mean(),

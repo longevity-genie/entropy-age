@@ -75,7 +75,11 @@ def run(ctx: Context) -> list[Path]:
     features, probes, _ = _features(ctx.paths, ctx.rng(140_000))
     classes = site_classes(_lifespan_metrics(_hannum(ctx.paths, features)))
     island = dict(probes.select("cpg", "cpg_island").iter_rows())
-    print(f"syndrome_concordance: {classes.group_by('cls').len().to_dicts()}", file=sys.stderr, flush=True)
+    print(
+        f"syndrome_concordance: {classes.group_by('cls', maintain_order=True).len().to_dicts()}",
+        file=sys.stderr,
+        flush=True,
+    )
     rng = ctx.rng(390_006)
     rows = []
     for gse, arms in SERIES.items():

@@ -209,7 +209,7 @@ def prepare_rrbs(paths: ProjectPaths) -> RrbsLayout:
         table = table.filter(pl.Series(in_intervals(chrom, pos, prom)))
         long.append(table.select("cpg", "beta").with_columns(sample=pl.lit(row["sample"])))
     long = pl.concat(long)
-    counts = long.group_by("cpg").len()
+    counts = long.group_by("cpg", maintain_order=True).len()
     kept = counts.filter(pl.col("len") >= MIN_PRESENT * samples.height).select("cpg")
     wide = (
         long.join(kept, on="cpg", how="semi", maintain_order="left")
@@ -359,7 +359,12 @@ def prepare_thompson(paths: ProjectPaths) -> ThompsonLayout:
             keep = in_intervals(parts.list.get(0).to_numpy(), parts.list.get(1).cast(pl.Int64).to_numpy() - 1, prom)
             long.append(table.filter(pl.Series(keep)).select("cpg", "beta").with_columns(sample=pl.lit(row["sample"])))
         long = pl.concat(long)
-        kept = long.group_by("cpg").len().filter(pl.col("len") >= MIN_PRESENT * sel.height).select("cpg")
+        kept = (
+            long.group_by("cpg", maintain_order=True)
+            .len()
+            .filter(pl.col("len") >= MIN_PRESENT * sel.height)
+            .select("cpg")
+        )
         wide = (
             long.join(kept, on="cpg", how="semi", maintain_order="left")
             .pivot(on="sample", index="cpg", values="beta")

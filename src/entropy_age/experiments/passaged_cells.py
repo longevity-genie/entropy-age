@@ -69,7 +69,7 @@ def _replicate_groups(unit: pl.DataFrame) -> tuple[list[np.ndarray], float | Non
     the flasks split from one culture and measured on the same day, whatever arm each then joined.
     """
     key = "culture" if "culture" in unit.columns else "arm"
-    groups = unit.group_by("days", key).agg(pl.col("row")).filter(pl.col("row").list.len() >= 2)
+    groups = unit.group_by("days", key, maintain_order=True).agg(pl.col("row")).filter(pl.col("row").list.len() >= 2)
     if groups.height == 0:
         return [], None
     day = groups["days"].min()

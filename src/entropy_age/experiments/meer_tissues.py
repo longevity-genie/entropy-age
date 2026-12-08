@@ -66,7 +66,12 @@ def _tissue_matrix(files: dict[str, Path], samples: list[str], prom: pl.DataFram
             t.filter(pl.Series(in_intervals(chrom, pos, prom))).select("cpg", "beta").with_columns(sample=pl.lit(s))
         )
     long = pl.concat(long)
-    kept = long.group_by("cpg").len().filter(pl.col("len") >= MIN_PRESENT * len(samples)).select("cpg")
+    kept = (
+        long.group_by("cpg", maintain_order=True)
+        .len()
+        .filter(pl.col("len") >= MIN_PRESENT * len(samples))
+        .select("cpg")
+    )
     return (
         long.join(kept, on="cpg", how="semi", maintain_order="left")
         .pivot(on="sample", index="cpg", values="beta")

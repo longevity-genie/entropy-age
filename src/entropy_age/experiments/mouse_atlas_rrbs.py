@@ -127,7 +127,7 @@ def run(ctx: Context) -> list[Path]:
         island = cpgs["cpg_island"].to_numpy()
         strata = np.char.add(island.astype(str), baseline_strata_of(x[young]))
         cov = np.column_stack([dummies(samples["sex"].to_numpy()), dummies(samples["lane"].to_numpy())])
-        lanes = samples.group_by("lane").agg(pl.col("age_months").n_unique().alias("ages"))
+        lanes = samples.group_by("lane", maintain_order=True).agg(pl.col("age_months").n_unique().alias("ages"))
         sizes.append(
             {
                 "tissue": tissue,

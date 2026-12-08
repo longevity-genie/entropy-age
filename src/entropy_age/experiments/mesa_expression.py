@@ -138,7 +138,7 @@ def gradient(values: np.ndarray, base: np.ndarray, bins: np.ndarray, genes: list
     resid = stratum_residual(values[idx], base[idx]) / values.std()
     frame = (
         pl.DataFrame({"gene": [genes[i] for i in idx], "bin": bins[idx].astype(int), "resid": resid})
-        .group_by("gene")
+        .group_by("gene", maintain_order=True)
         .agg(pl.col("bin").first(), pl.col("resid").mean())
     )
     rho, p = stats.spearmanr(frame["bin"].to_numpy(), frame["resid"].to_numpy())

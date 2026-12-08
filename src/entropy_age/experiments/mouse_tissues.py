@@ -323,7 +323,9 @@ def run(ctx: Context) -> list[Path]:
 
 
 def _mean_by_class(frame: pl.DataFrame, value: str) -> pl.DataFrame:
-    return frame.group_by("boot", "measure", "metric", "group", "turnover").agg(pl.col(value).mean())
+    return frame.group_by("boot", "measure", "metric", "group", "turnover", maintain_order=True).agg(
+        pl.col(value).mean()
+    )
 
 
 def summarise(point: pl.DataFrame, boot: pl.DataFrame) -> pl.DataFrame:
@@ -364,7 +366,7 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame) -> pl.DataFrame:
     treated = treated.with_columns(arm=pl.col("measure").str.strip_prefix("dispersion "))
     for (group, turnover), sel in treated.group_by("group", "turnover", maintain_order=True):
         wide = (
-            sel.group_by("boot", "arm")
+            sel.group_by("boot", "arm", maintain_order=True)
             .agg(pl.col("matched_diff_sd").mean())
             .pivot(on="arm", index="boot", values="matched_diff_sd")
         )

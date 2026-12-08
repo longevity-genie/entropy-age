@@ -336,7 +336,9 @@ def to_cpgs(cov: pl.DataFrame, keys: pl.DataFrame) -> pl.DataFrame:
     at its bottom C (one base on) the key plus one."""
     top = cov.join(keys, on="key", how="inner", maintain_order="left")
     bottom = cov.with_columns(pl.col("key") - 1).join(keys, on="key", how="inner", maintain_order="left")
-    return pl.concat([top, bottom]).group_by("key").agg(pl.col("meth").sum(), pl.col("total").sum())
+    return (
+        pl.concat([top, bottom]).group_by("key", maintain_order=True).agg(pl.col("meth").sum(), pl.col("total").sum())
+    )
 
 
 def read_musc_cells(folder: Path, keys: pl.DataFrame) -> pl.DataFrame:
@@ -517,7 +519,7 @@ def run_methylation(ctx: Context) -> list[Path]:
 
     # pseudobulk per mouse
     mice = sorted(cells["mouse"].unique().to_list())
-    pb = cells.group_by("mouse", "key").agg(pl.col("meth").sum(), pl.col("total").sum())
+    pb = cells.group_by("mouse", "key", maintain_order=True).agg(pl.col("meth").sum(), pl.col("total").sum())
     pb = pb.with_columns(beta=pl.col("meth") / pl.col("total"))
     mouse_age = np.array([MUSC_AGE[m[0]] for m in mice])
     rows = []
@@ -749,7 +751,9 @@ def analyse_expression(task: ExprTask) -> tuple[list[dict], list[dict], list[dic
     coding = raw_all[:, task.gene_index].tocsr() if task.noise else None
     del raw_all
     mouse = cells["mouse"].to_numpy()
-    per_mouse = cells.group_by("mouse").agg(pl.len().alias("n"), pl.col("age").first(), pl.col("sex").first())
+    per_mouse = cells.group_by("mouse", maintain_order=True).agg(
+        pl.len().alias("n"), pl.col("age").first(), pl.col("sex").first()
+    )
     per_mouse = per_mouse.filter(pl.col("n") >= tms.MIN_CELLS_PER_MOUSE).sort("mouse")
     mice = per_mouse["mouse"].to_numpy()
     age = per_mouse["age"].replace_strict(TMS_AGE, return_dtype=pl.Float64).to_numpy()
@@ -852,17 +856,21 @@ def _noise_gaps(coding, mouse: np.ndarray, mice: np.ndarray, task: ExprTask):
 
 def eligible_tissues(obs: pl.DataFrame) -> list[str]:
     """Tissues with ``MIN_MICE`` young and old mice of ``MIN_CELLS_PER_MOUSE`` cells each (all cell types)."""
-    per = obs.group_by("tissue", "age_group", "mouse").len().filter(pl.col("len") >= tms.MIN_CELLS_PER_MOUSE)
-    mice = per.group_by("tissue", "age_group").len().filter(pl.col("len") >= tms.MIN_MICE)
-    return sorted(mice.group_by("tissue").len().filter(pl.col("len") == 2)["tissue"].to_list())
+    per = (
+        obs.group_by("tissue", "age_group", "mouse", maintain_order=True)
+        .len()
+        .filter(pl.col("len") >= tms.MIN_CELLS_PER_MOUSE)
+    )
+    mice = per.group_by("tissue", "age_group", maintain_order=True).len().filter(pl.col("len") >= tms.MIN_MICE)
+    return sorted(mice.group_by("tissue", maintain_order=True).len().filter(pl.col("len") == 2)["tissue"].to_list())
 
 
 def _link(accel: pl.DataFrame, gaps: pl.DataFrame, s: str, rng: np.random.Generator) -> dict:
     """Spearman over mice of mean acceleration z (rows of ``accel``) and mean noise-gap z (rows of ``gaps``)."""
-    a_m = accel.group_by("mouse").agg(
+    a_m = accel.group_by("mouse", maintain_order=True).agg(
         pl.col("acceleration_z").drop_nans().mean(), pl.col("age_months").first(), pl.len().alias("units")
     )
-    g_m = gaps.group_by("mouse").agg(pl.col(f"noise_gap_{s}_z").drop_nans().mean().alias("gap_z"))
+    g_m = gaps.group_by("mouse", maintain_order=True).agg(pl.col(f"noise_gap_{s}_z").drop_nans().mean().alias("gap_z"))
     joined = a_m.join(g_m, on="mouse", maintain_order="left").drop_nulls().drop_nans().sort("mouse")
     if joined.height < 4:
         return {"mice": joined.height}
@@ -982,7 +990,7 @@ def run_expression(ctx: Context) -> list[Path]:
         # a resample counts only with every unit present and, for valid units, every one still above the rule
         per_boot = (
             boot.join(keys, on=["tissue", "cell_type"], maintain_order="left")
-            .group_by("boot")
+            .group_by("boot", maintain_order=True)
             .agg(
                 pl.col("old_minus_young_months").mean(),
                 pl.len().alias("k"),

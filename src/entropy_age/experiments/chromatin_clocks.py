@@ -168,7 +168,7 @@ def _figure(ctx: Context, accuracy: pl.DataFrame, offsets: pl.DataFrame) -> Path
         for j, name in enumerate(POOLS):
             agg = (
                 sel.filter(pl.col("pool") == name)
-                .group_by("tested_on")
+                .group_by("tested_on", maintain_order=True)
                 .agg(pl.col("pearson_r").mean(), pl.col("pearson_r").std().alias("sd"))
             )
             agg = {r["tested_on"]: r for r in agg.iter_rows(named=True)}
@@ -191,7 +191,7 @@ def _figure(ctx: Context, accuracy: pl.DataFrame, offsets: pl.DataFrame) -> Path
         for j, name in enumerate(POOLS):
             agg = (
                 sel.filter(pl.col("pool") == name)
-                .group_by("region")
+                .group_by("region", maintain_order=True)
                 .agg(pl.col("brain_minus_blood").mean(), pl.col("brain_minus_blood").std().alias("sd"))
             )
             agg = {r["region"]: r for r in agg.iter_rows(named=True)}

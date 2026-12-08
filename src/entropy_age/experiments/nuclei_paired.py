@@ -172,7 +172,9 @@ def run_gasparoni(ctx: Context) -> list[Path]:
     )
     s = s.filter(pl.col("cell type").is_in(["Neuron", "Glia"])).drop_nulls("age")
     both = sorted(
-        s.group_by("donor_id").agg(pl.col("cell type").n_unique().alias("k")).filter(pl.col("k") == 2)["donor_id"]
+        s.group_by("donor_id", maintain_order=True)
+        .agg(pl.col("cell type").n_unique().alias("k"))
+        .filter(pl.col("k") == 2)["donor_id"]
     )
     g = s.filter((pl.col("cell type") == "Glia") & pl.col("donor_id").is_in(both)).sort("donor_id")
     n = s.filter((pl.col("cell type") == "Neuron") & pl.col("donor_id").is_in(both)).sort("donor_id")

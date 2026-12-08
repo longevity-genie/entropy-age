@@ -257,7 +257,7 @@ def analyse_species(species, samples, genes, counts, hgnc, gene_sets, n_boot, wo
         "mapped": mapping.height,
         "protein_coding": int(coding.sum()),
         "subsample": size,
-    } | {f"matched_by_{k}": v for k, v in mapping.group_by("matched_by").len().iter_rows()}
+    } | {f"matched_by_{k}": v for k, v in mapping.group_by("matched_by", maintain_order=True).len().iter_rows()}
     tissues_table = pl.DataFrame(table, infer_schema_length=None).with_columns(
         species=pl.lit(species), reason=pl.col("reason").cast(pl.String), turnover=pl.col("turnover").cast(pl.String)
     )

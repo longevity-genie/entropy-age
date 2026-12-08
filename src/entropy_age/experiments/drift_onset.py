@@ -145,7 +145,7 @@ def run(ctx: Context) -> list[Path]:
     header = pl.read_csv(betas_path, n_rows=0).columns
     samples = samples.filter(pl.col("barcode").is_in(header))
     groups = (
-        samples.group_by("species", "tissue")
+        samples.group_by("species", "tissue", maintain_order=True)
         .agg(
             pl.len().alias("n"),
             (pl.col("age") < pl.col("maturity")).sum().alias("before"),
