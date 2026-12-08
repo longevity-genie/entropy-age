@@ -32,13 +32,15 @@ against R193, take `maintain_order` back where it costs and a sort follows, then
 **Kit:** v0.1.255 has no `watchdog.sh wait-quota`, though the quota watcher's line names it (reported in
 `#agent-chat > kit defects`, 2026-12-08). Until it exists, wait on a job event instead.
 
-**Found at seating, unsettled:**
-- About 40 untracked files from earlier runs (`*_rsesame.png` figures, per-person CSVs, `docs/figures/captioned/`,
-  the 2 Dec manuscript-skills outputs in `manuscript/`). Per-person tables must not be committed without a look
-  (the atlas privacy pass of 2 Dec). Not sorted.
-- `uv run ruff check`: 44 errors, 43 long lines, in `scripts/atlas_export.py`, `atlas_validate.py`,
-  `tcga_tumour_cpgs.py`, `clocks_biolearn.py`, `box1_schematic.py` (src and tests are clean). 612 tests pass.
-- `docs/seats/LEAD_STATE.md` (the kept post in `#entropy-age > state`) is of 2026-11-18 and no longer true.
+**Settled from seating (2026-12-08):** lint is clean over the repository (bc39edd); the untracked November
+outputs are sorted (4bcfa51). Left untracked on purpose: three figures stale or being rewritten, and the
+manuscript-skills outputs of 2 Dec in `manuscript/`. The state post was refreshed (13a5dd8).
+
+**Per-person tables already public:** this repository is public and tracks, since November, per-person tables of
+human cohorts with exact ages: `data/output/incident_cancer/per_person.csv` (GEO sample id, age, ICD code, years to
+diagnosis, scores, clock values), `data/output/per_person/same_donor_scores.csv`. The values come from public GEO
+records; desk #94 (2 Dec) binned ages only for the atlas release. Told to Anton in the report of 2026-12-08; not
+asked on the desk, nothing changed. New per-person human tables are ignored by `.gitignore`.
 
 **Asks for Anton's go** are copied to `#entropy-age > human decisions` (his rule of 2026-12-07; ⛔ #48, ❓ #132,
 #133, #40 posted that day, #154 on 2026-12-08): close each there with the outcome when he answers.
