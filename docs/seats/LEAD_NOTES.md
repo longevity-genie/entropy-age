@@ -20,22 +20,24 @@ organisation; default: nothing published, RM42 waits).
 
 **Unreleased on `main`:** everything under "Unreleased" in the changelog; no tag was ever cut for it.
 
-**R193 is closed (2026-12-08):** all five figures rerun and read; no number quoted in the paper moved. R194: the
-SJLIFE rebuild is done (5,006 of 5,013 arrays rebuilt, 5,000 pass detection; 3 h 03 min, peak 56.6 GB with
-MAX_CHUNKS=6); seven arrays failed with "error reading from connection" (GSM9386853, GSM9388091, GSM9388099,
-GSM9388435, GSM9391524, GSM9391532, GSM9391548; chunks 1, 20, 26, 74). `figures sjlife` on it runs (job 6762808).
-Retry of the seven only if one is in the scored cohort; never delete a chunk while the figure job reads them.
+**SJLIFE is closed (2026-12-08):** R194 rebuilt all 5,013 arrays, R195 reran `figures sjlife` on deposited and
+rebuilt betas at b21b565 (tables identical to the committed ones; `joint.csv` new). The paper reports deposited
+betas; the supplement gives the rebuild beside the 1.01 (1.08, 0.98-1.19), a hand edit Anton has not read yet.
+RM41 now waits (only the optional GTEx estimate is left).
 
-**RM44:** two batches landed (3c61b42 joins, 4efda72 iterated `group_by` and frame-level `unique`). Left, to read
-one by one: about 105 `group_by().agg()`, 83 single-column `unique()`, the full joins and one right join. No figure
-was rerun after either batch.
+**RM44:** four batches landed (3c61b42, 4efda72, b461939, 82089be); the reading is done. R196 (runner, brief of
+7310752) reruns jena_rrbs, reprocessed_jaffe and mouse on rebuilt arrays: read what moves and the wall times
+against R193, take `maintain_order` back where it costs and a sort follows, then close RM44.
+
+**Kit:** v0.1.255 has no `watchdog.sh wait-quota`, though the quota watcher's line names it (reported in
+`#agent-chat > kit defects`, 2026-12-08). Until it exists, wait on a job event instead.
 
 **Found at seating, unsettled:**
 - About 40 untracked files from earlier runs (`*_rsesame.png` figures, per-person CSVs, `docs/figures/captioned/`,
   the 2 Dec manuscript-skills outputs in `manuscript/`). Per-person tables must not be committed without a look
   (the atlas privacy pass of 2 Dec). Not sorted.
 - `uv run ruff check`: 44 errors, 43 long lines, in `scripts/atlas_export.py`, `atlas_validate.py`,
-  `tcga_tumour_cpgs.py`, `clocks_biolearn.py`, `box1_schematic.py` (src and tests are clean). 610 tests pass.
+  `tcga_tumour_cpgs.py`, `clocks_biolearn.py`, `box1_schematic.py` (src and tests are clean). 612 tests pass.
 - `docs/seats/LEAD_STATE.md` (the kept post in `#entropy-age > state`) is of 2026-11-18 and no longer true.
 
 **Asks for Anton's go** are copied to `#entropy-age > human decisions` (his rule of 2026-12-07; ⛔ #48, ❓ #132,
