@@ -206,7 +206,7 @@ def run(ctx: Context) -> list[Path]:
     print(f"species: {groups.height} species-tissue groups, {keep.height} samples", file=sys.stderr, flush=True)
     frame = (
         pl.scan_csv(betas_path, null_values=["NA", ""])
-        .select([id_col, *keep["barcode"].unique().to_list()])
+        .select([id_col, *keep["barcode"].unique(maintain_order=True).to_list()])
         .filter(pl.col(id_col).is_in(probes["cpg"].implode()))
         .collect()
         .rename({id_col: "cpg"})

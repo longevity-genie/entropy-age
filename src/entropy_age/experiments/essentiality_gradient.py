@@ -87,7 +87,7 @@ def cpg_entrez(links: pl.DataFrame, hgnc: pl.DataFrame) -> pl.DataFrame:
     pairs = (
         links.filter(pl.col("promoter"))
         .select("cpg", "symbol")
-        .unique()
+        .unique(maintain_order=True)
         .join(lookup, on="symbol", maintain_order="left")
     )
     single = pairs.group_by("cpg", maintain_order=True).agg(

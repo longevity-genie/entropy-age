@@ -263,7 +263,7 @@ def rescale(boot: pl.DataFrame, point: pl.DataFrame, keys: list[str]) -> pl.Data
     resample by its own spread, which resampling inflates, shrinks every resampled gap toward zero (roadmap RM9);
     one divisor for the point estimate and all its resamples keeps them on one scale.
     """
-    sd = point.select(*keys, "sd").unique()
+    sd = point.select(*keys, "sd").unique(maintain_order=True)
     if sd.group_by(keys, maintain_order=True).len()["len"].max() != 1:
         raise ValueError("rescale: conflicting sd for one key")
     out = boot.join(sd, on=keys, how="left", maintain_order="left")

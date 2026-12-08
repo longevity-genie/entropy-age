@@ -566,7 +566,9 @@ def export_check(
     parts, flags = [], []
     has_identity = scored is not None and {"array", "export_id"} <= set(scored.columns)
     if has_identity and current is not None:
-        ids = scored.select(pl.col("sample").cast(pl.String), pl.col("array").cast(pl.String), "export_id").unique()
+        ids = scored.select(pl.col("sample").cast(pl.String), pl.col("array").cast(pl.String), "export_id").unique(
+            maintain_order=True
+        )
         j = array_ids(current).join(ids, on="sample", how="right", suffix="_scored")
         bad = j.filter(~(pl.col("array") == pl.col("array_scored")).fill_null(False))["sample"].to_list()
         drop |= set(bad) & passing

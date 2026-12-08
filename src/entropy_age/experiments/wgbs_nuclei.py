@@ -107,7 +107,7 @@ def matrix(ctx: Context, samples: pl.DataFrame) -> pl.DataFrame:
             print(f"wgbs_nuclei: {gsm}: {columns[-1].height} probe CpGs", file=sys.stderr, flush=True)
     frame = columns[0]
     for c in columns[1:]:
-        frame = frame.join(c, on="cpg", how="full", coalesce=True)
+        frame = frame.join(c, on="cpg", how="full", coalesce=True, maintain_order="left")
     cache.parent.mkdir(parents=True, exist_ok=True)
     frame.write_parquet(cache)
     return frame

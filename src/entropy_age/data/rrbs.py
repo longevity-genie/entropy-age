@@ -139,7 +139,7 @@ def promoters(refseq: Path, link: Path) -> pl.DataFrame:
         .with_columns(chr=pl.col("chrom").str.strip_prefix("chr"), tss=tss)
         .filter(pl.col("chr").is_in(list(_CHROMOSOMES.values())))
         .select("chr", (pl.col("tss") - up).clip(0).alias("start"), (pl.col("tss") + down + 1).alias("end"), "entrez")
-        .unique()
+        .unique(maintain_order=True)
     )
 
 
@@ -244,7 +244,9 @@ def cpg_genes(cpgs: pl.DataFrame, prom: pl.DataFrame) -> pl.DataFrame:
         hi = np.searchsorted(sorted_pos, ends, side="left")
         for a, b, e in zip(lo, hi, entrez, strict=True):
             rows.extend((n, int(e)) for n in names[a:b])
-    return pl.DataFrame(rows, schema={"feature": pl.String, "entrez": pl.Int64}, orient="row").unique()
+    return pl.DataFrame(rows, schema={"feature": pl.String, "entrez": pl.Int64}, orient="row").unique(
+        maintain_order=True
+    )
 
 
 # ----------------------------------------------------------------------------- Thompson et al. 2018 (GSE120132)

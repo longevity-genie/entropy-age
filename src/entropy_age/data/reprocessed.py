@@ -104,7 +104,7 @@ def read_betas(paths: ProjectPaths, gse: str, *, passed_only: bool = True, colla
     for c in chunks[1:]:
         more = pl.read_parquet(c)
         more = more.select("probe", *(n for n in more.columns[1:] if n not in frame.columns))  # one array per sample
-        frame = frame.join(more, on="probe", how="full", coalesce=True)
+        frame = frame.join(more, on="probe", how="full", coalesce=True, maintain_order="left")
     if passed_only:
         keep = set(read_qc(paths, gse).filter(pl.col("passed"))["sample"].to_list())
         frame = frame.select("probe", *(c for c in frame.columns[1:] if c in keep))

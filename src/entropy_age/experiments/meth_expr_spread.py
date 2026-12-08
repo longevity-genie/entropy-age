@@ -101,7 +101,7 @@ def _promoter_genes(annotation: AnnotationLayout) -> pl.DataFrame:
     return (
         links.join(hgnc.select("symbol", "ensembl"), on="symbol", maintain_order="left")
         .select("cpg", "ensembl")
-        .unique()
+        .unique(maintain_order=True)
     )
 
 

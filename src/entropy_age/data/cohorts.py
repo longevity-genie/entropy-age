@@ -346,7 +346,7 @@ def _fibres(matrix: Path, supplementary: Path) -> tuple[pl.DataFrame, pl.DataFra
         read_series_matrix(matrix)
         .samples.select(pl.col("sample_id").alias("donor"), "sex")
         .filter(pl.col("sex").is_in(["male", "female"]))
-        .unique()
+        .unique(maintain_order=True)
     )
     if sex["donor"].is_duplicated().any():
         raise ValueError(f"{matrix.name} gives two sexes for one person")

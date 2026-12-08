@@ -50,7 +50,11 @@ def placebo_membership(
     pool = links.filter(pl.col("promoter") & pl.col("cpg").is_in(list(features)) & ~pl.col("symbol").is_in(list(taken)))
     genes = np.array(sorted(set(pool["symbol"].drop_nulls().to_list())))
     pick = set(rng.choice(genes, size=min(n_genes, genes.size), replace=False).tolist())
-    rows = pool.filter(pl.col("symbol").is_in(list(pick))).select(pl.col("cpg").alias("feature")).unique()
+    rows = (
+        pool.filter(pl.col("symbol").is_in(list(pick)))
+        .select(pl.col("cpg").alias("feature"))
+        .unique(maintain_order=True)
+    )
     return rows.with_columns(group=pl.lit(name))
 
 

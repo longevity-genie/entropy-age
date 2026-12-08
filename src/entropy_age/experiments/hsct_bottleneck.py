@@ -158,7 +158,7 @@ def run(ctx: Context) -> list[Path]:
     write_table(table, out / "comparisons")
 
     rng = ctx.rng(250_000)
-    pairs = table["pair"].unique().to_list()
+    pairs = table["pair"].unique(maintain_order=True).to_list()
     rows = []
     for group in sets:
         for measure in ("F", "B"):

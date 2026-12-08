@@ -160,7 +160,7 @@ def read_manifest_450k(path: Path) -> tuple[pl.DataFrame, pl.DataFrame]:
         .with_columns(promoter=pl.col("region").is_in(list(PROMOTER_REGIONS)))
         .unique(maintain_order=True)
     )
-    promoter_cpgs = links.filter(pl.col("promoter"))["cpg"].unique()
+    promoter_cpgs = links.filter(pl.col("promoter"))["cpg"].unique(maintain_order=True)
     probes = table.select(
         "cpg",
         "chr",

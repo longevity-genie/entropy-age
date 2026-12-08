@@ -209,7 +209,7 @@ def fetch_taxonomy_cmd() -> None:
 
     paths = ProjectPaths.default().ensure()
     matrix, _ = layout(paths)
-    species = pl.read_csv(paths.output / "species_shield" / "species_gaps.csv")["species"].unique()
+    species = pl.read_csv(paths.output / "species_shield" / "species_gaps.csv")["species"].unique(maintain_order=True)
     names = organisms(matrix).filter(pl.col("species").is_in(species.implode()))["organism"].to_list()
     table = fetch_lineages(names, lineages_path(paths))
     typer.echo(f"{table.height} lineages -> {lineages_path(paths)}")

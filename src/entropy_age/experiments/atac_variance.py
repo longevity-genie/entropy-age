@@ -135,7 +135,7 @@ def run(ctx: Context) -> list[Path]:
     membership = (
         promoter_peaks.join(cpg_sets.rename({"feature": "cpg"}), on="cpg", maintain_order="left")
         .select(pl.col("peak").cast(pl.String).alias("feature"), "group", "gene")
-        .unique()
+        .unique(maintain_order=True)
     )
     info = (
         promoter_peaks.group_by("peak", maintain_order=True)

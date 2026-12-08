@@ -199,7 +199,7 @@ def run(ctx: Context) -> list[Path]:
     membership = (
         promoter.join(cpg_sets.rename({"feature": "cpg"}), on="cpg", maintain_order="left")
         .select(pl.col("peak").cast(pl.String).alias("feature"), "group", "gene")
-        .unique()
+        .unique(maintain_order=True)
     )
     island = promoter.group_by("peak", maintain_order=True).agg(pl.col("cpg_island").any())
     island = dict(zip(island["peak"].to_list(), island["cpg_island"].to_list(), strict=True))

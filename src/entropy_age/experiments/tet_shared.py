@@ -137,7 +137,7 @@ def run(ctx: Context) -> list[Path]:
     samples = samples.filter(pl.col("barcode").is_in(header))
     frame = (
         pl.scan_csv(betas_path, null_values=["NA", ""])
-        .select([header[0], *samples["barcode"].unique().to_list()])
+        .select([header[0], *samples["barcode"].unique(maintain_order=True).to_list()])
         .filter(pl.col(header[0]).is_in(promoter))
         .collect()
         .rename({header[0]: "cpg"})

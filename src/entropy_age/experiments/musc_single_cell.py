@@ -189,7 +189,7 @@ def load_promoters(ctx: Context) -> Promoters:
     prom = promoters(rr.track(TRACKS[0]), rr.track(TRACKS[1]))
     isl = islands(rr.track(TRACKS[2]))
     cpgs, names = read_cells(folder, prom)
-    sites = cpgs.select("chr", "pos").unique().with_columns(cpg=pl.format("{}:{}", "chr", "pos"))
+    sites = cpgs.select("chr", "pos").unique(maintain_order=True).with_columns(cpg=pl.format("{}:{}", "chr", "pos"))
     links = cpg_genes(sites, prom).rename({"feature": "cpg"})
     on_island = dict(
         zip(

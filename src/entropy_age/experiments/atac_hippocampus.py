@@ -97,7 +97,7 @@ def run(ctx: Context) -> list[Path]:
         pl.read_parquet(ann.links_450k)
         .filter(pl.col("promoter"))
         .select("cpg", pl.col("symbol").alias("gene"))
-        .unique()
+        .unique(maintain_order=True)
     )
     island = pl.read_parquet(ann.probes_450k).select("cpg", "cpg_island")
     genes = sorted(links["gene"].unique().to_list())
@@ -108,7 +108,7 @@ def run(ctx: Context) -> list[Path]:
         cpg_sets.select(pl.col("feature").alias("cpg"), "group")
         .join(links, on="cpg", maintain_order="left")
         .select(pl.col("gene").alias("feature"), "group", "gene")
-        .unique()
+        .unique(maintain_order=True)
     )
     gene_info = (
         links.join(island, on="cpg", maintain_order="left")

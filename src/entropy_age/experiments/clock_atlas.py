@@ -97,7 +97,7 @@ def run(ctx: Context) -> list[Path]:
             if wide.height < MIN_ARRAYS:
                 continue
             age = wide["age"].to_numpy().astype(float)
-            output = dict(scores.select("clock", "output").unique().iter_rows())
+            output = dict(scores.select("clock", "output").unique(maintain_order=True).iter_rows())
             accs = {}
             for clock in [c for c in wide.columns if c not in ("sample", "age")]:
                 pred = wide[clock].to_numpy().astype(float)

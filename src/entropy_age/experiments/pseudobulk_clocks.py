@@ -479,7 +479,7 @@ def run_methylation(ctx: Context) -> list[Path]:
     del ref_beta
     print(f"[pseudobulk_clocks] scAge reference: {ref_keys.height} CpGs over {bl6.height} mice", file=sys.stderr)
 
-    keys = pl.concat([clock_keys, ref_keys]).unique()
+    keys = pl.concat([clock_keys, ref_keys]).unique(maintain_order=True)
     cells = read_musc_cells(folder, keys)
 
     # bulk control for every clock (bulk tables keep CpGs with MIN_BULK_READS reads)

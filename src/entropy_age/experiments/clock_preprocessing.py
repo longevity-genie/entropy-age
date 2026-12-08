@@ -336,7 +336,7 @@ def read_common(ctx: Context, path: Path | None = None) -> dict[tuple[str, str],
     for (gse, track), part in table.group_by("series", "track", maintain_order=True):
         record = {"status": dict(part.select("clock", "status").iter_rows()), "arrays": int(part["arrays"].max())}
         for column in ("samples_sha256", "parquet", "parquet_fingerprint"):
-            values = part[column].unique().to_list() if column in part.columns else []
+            values = part[column].unique(maintain_order=True).to_list() if column in part.columns else []
             record[column] = values[0] if len(values) == 1 else None
         out[(gse, track)] = record
     return out

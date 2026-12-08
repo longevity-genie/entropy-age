@@ -106,7 +106,7 @@ def run(ctx: Context) -> list[Path]:
                 mem = (
                     prom.filter(pl.col("symbol").is_in(genes))
                     .select(pl.col("cpg").alias("feature"))
-                    .unique()
+                    .unique(maintain_order=True)
                     .with_columns(group=pl.lit(f"placebo_{group}_{b}"))
                 )
                 t = _matched_sd(metrics, mem, LIFESPAN_METRICS, 0, ctx.seed)

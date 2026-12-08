@@ -104,7 +104,7 @@ def run(ctx: Context) -> list[Path]:
     lookalike = probes.filter(~pl.col("cpg").is_in(members["feature"].implode()))["cpg"]
     frame = (
         pl.scan_csv(betas_path, null_values=["NA", ""])
-        .select([id_col, *keep["barcode"].unique().to_list()])
+        .select([id_col, *keep["barcode"].unique(maintain_order=True).to_list()])
         .filter(pl.col(id_col).is_in(lookalike.implode()))
         .collect()
         .rename({id_col: "cpg"})

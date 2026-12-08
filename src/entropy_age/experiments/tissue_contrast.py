@@ -126,7 +126,7 @@ def _jaffe(paths, features) -> Prepared:
 
 def _lunnon(paths, features) -> dict[str, Prepared]:
     s = pl.read_parquet(cohort_layout("lunnon", paths).samples).drop_nulls("age")
-    blood_donors = s.filter(pl.col("tissue") == "whole blood")["donor"].unique()
+    blood_donors = s.filter(pl.col("tissue") == "whole blood")["donor"].unique(maintain_order=True)
     s = s.filter(pl.col("donor").is_in(blood_donors.implode()))
     out = {}
     for tissue in ("whole blood", *LUNNON_BRAIN):

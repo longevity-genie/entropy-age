@@ -91,7 +91,7 @@ def _human(ctx: Context):
     )
     frame = (
         pl.scan_csv(betas_path, null_values=["NA", ""])
-        .select([header[0], *samples["barcode"].unique().to_list()])
+        .select([header[0], *samples["barcode"].unique(maintain_order=True).to_list()])
         .filter(pl.col(header[0]).is_in(probes["cpg"].implode()))
         .collect()
         .rename({header[0]: "cpg"})

@@ -187,3 +187,20 @@ def test_joint_model_gives_the_risk_to_the_clock_a_measure_only_follows():
     assert follows["low"] < 1 < follows["high"]
     assert rows[("B follower + DunedinPACE", "DunedinPACE")]["odds_ratio"] > 1.6
     assert rows[("B own + DunedinPACE", "B own")]["low"] > 1.3
+
+
+def test_reading_rebuilt_betas_keeps_the_first_chunks_probe_order(tmp_path, monkeypatch):
+    from entropy_age.data import reprocessed
+
+    probes = [f"cg{i:03d}" for i in range(400)]
+    rng = np.random.default_rng(3)
+    order = [probes[i] for i in rng.permutation(400)]
+    one = pl.DataFrame({"probe": order, "GSM1": rng.uniform(size=400)})
+    two = pl.DataFrame({"probe": probes + ["cg999"], "GSM2": rng.uniform(size=401)})  # one probe only this chunk has
+    paths = _rebuild(tmp_path, monkeypatch, [one, two], {"GSM1": 0.99, "GSM2": 0.99})
+
+    frame = reprocessed.read_betas(paths, "GSE314261")
+
+    assert frame["probe"].to_list() == [*order, "cg999"]
+    assert frame.columns == ["probe", "GSM1", "GSM2"]
+    assert frame.filter(pl.col("probe") == "cg999")["GSM1"].to_list() == [None]

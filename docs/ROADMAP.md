@@ -27,7 +27,7 @@ artifact was last published before the December manuscript rounds; it is rebuilt
 
 ## RM41 — One preprocessing from raw IDATs: SJLIFE written up, GTEx optional
 
-**State:** unattended (left of antonkulaga's ask of 2026-11-18; 77 series folders are in `data/interim/sesame/`,
+**State:** waits until a referee or a new claim needs sizes compared across arrays (item 2; left of antonkulaga's ask of 2026-11-18; 77 series folders are in `data/interim/sesame/`,
 their reruns are R93 to R192 in the changelog) · **Owner:** lead
 
 1. SJLIFE GSE314261: done 2026-12-08 (R194, R195; reported on deposited betas, the rebuild as a sensitivity line).
@@ -38,18 +38,17 @@ their reruns are R93 to R192 in the changelog) · **Owner:** lead
 3. Kept on deposited betas, each labelled so in the paper (his decision of 2026-11-18): Hannum, Lunnon, MESA,
    GSE68194, GSE41037, GTEx, the mammal superseries.
 
-## RM44 — Row order of tracked tables: what is left to read
+## RM44 — Row order of tracked tables: the cost and the first reruns
 
 **State:** unattended · **Owner:** lead
 
-Done 2026-12-08: every inner, left and semi join, every frame-level `unique`, and every `group_by` not sorted
-in its own chain keeps its order (332 calls, three batches). Left: (1) 83 `unique()` on a single column or
-expression (most feed `is_in`, a set or a sort; those that feed a loop or a column order need
-`maintain_order=True`), the full joins and 1 right join, read one by one; (2) time `figures jena_rrbs` or another
-long RRBS figure once against its last run (R193: 46 min), since ordered grouping is slower on long frames, and
-take the flag back where it costs and a sort follows; (3) no figure was rerun after the three batches: the next
-rerun of a figure may differ from its committed table in row order or Monte Carlo digits, and is read with that
-in mind.
+Done 2026-12-08, four batches: every join, `group_by` and `unique` in `src/entropy_age` whose order could reach a
+loop, a column order or a written table keeps it, and `reprocessed.read_betas` returns probes in a fixed order.
+Left: (1) time one long RRBS figure against its last run (`figures jena_rrbs`, R193: 46 min), since ordered
+grouping is slower on long frames, and take the flag back where it costs and a sort follows; (2) no figure was
+rerun after the batches: rerun two figures on rebuilt arrays (one small, one with a bootstrap) and read what
+moves against the committed tables, row order or Monte Carlo digits, so the size of the effect is known before
+the next result is compared with an old one.
 
 ## RM40 — Replacement data: what the searches did not find
 

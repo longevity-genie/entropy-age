@@ -114,7 +114,7 @@ def _design_share(probes: pl.DataFrame, membership: pl.DataFrame, masked: set[st
         }
     ]
     for group in SETS:
-        cpgs = membership.filter(pl.col("group") == group)["feature"].unique()
+        cpgs = membership.filter(pl.col("group") == group)["feature"].unique(maintain_order=True)
         s = p.filter(pl.col("cpg").is_in(cpgs.implode()))
         rows.append(
             {
