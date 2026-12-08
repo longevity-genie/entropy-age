@@ -43,3 +43,4 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
   chunks of one R process. Item stopped (same failure twice); figure job 6762179 cancelled; the lead asked for a
   clean stop after N chunks. The role's text sends a twice-failed item to the desk: sent to the lead instead,
   since the fix is in the lead's script and holds no choice for the maintainers. Said to the person in session.
+- 02:03: R194 relaunched on 5baa4ec: rebuild 6762807 (MAX_CHUNKS 6 in a loop), figure 6762808 afterok. Watchers armed per job.
