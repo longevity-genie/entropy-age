@@ -25,16 +25,17 @@ paragraph, cross-study and cross-platform pairings named in Results, the chromat
 (same or different chip; second modality from the same samples or not; same cell or tissue type or not). The
 artifact was last published before the December manuscript rounds; it is rebuilt from `manuscript/` first.
 
-## RM41 — One preprocessing from raw IDATs: SJLIFE left
+## RM41 — One preprocessing from raw IDATs: SJLIFE written up, GTEx optional
 
 **State:** unattended (left of antonkulaga's ask of 2026-11-18; 77 series folders are in `data/interim/sesame/`,
 their reruns are R93 to R192 in the changelog) · **Owner:** lead
 
-1. **SJLIFE GSE314261** (5,013 EPIC arrays, about 70 GB of raw files as listed on 2026-11-18) is the one listed
-   series with IDATs not rebuilt: `data/input/geo/GSE314261/` holds only the series matrix and the 27 GB deposited
-   table, which R48 and R60 read. Run R194 (`docs/RUNS.md`): check GEO's raw file list first, fetch paced (NCBI
-   refused the cluster after about 4 GB in one burst), rebuild with `scripts/sesame_preprocess.R`, rerun
-   `figures sjlife`.
+1. **SJLIFE on the rebuild: what is left after R194** (run done 2026-12-08, changelog). (a) The supplement quotes
+   "B added nothing to DunedinPACE for death (1.01)" from a joint model fitted by hand; a base-model refit from the
+   deposited per-person table gives 0.89 to 0.91, and 1.00 to 1.02 on the rebuild. Find the model that gave 1.01
+   (run log R48, R48b), put the joint fit in `sjlife_deaths.py` with a test, and quote what it gives. (b) Decide with
+   the numbers of (a) whether the supplement reports SJLIFE on the rebuild or adds it as a sensitivity line; the
+   study table says "deposited" today.
 2. **GTEx on the 450k probes (item 9 d of the ask), optional:** the supplement now says gap sizes are not
    compared across array types and that this estimate was not run (2026-12-07; no sentence of the paper sets a
    GTEx size against a 450k cohort's). Run it only if a referee or a new claim needs sizes compared: `figures gtex`
