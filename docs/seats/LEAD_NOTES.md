@@ -20,16 +20,22 @@ organisation; default: nothing published, RM42 waits).
 
 **Unreleased on `main`:** everything under "Unreleased" in the changelog; no tag was ever cut for it.
 
-**R193 is closed (2026-12-08):** all five figures rerun and read; no number quoted in the paper moved. The kept
-copies in `data/interim/uncommitted_2026-12-02/` can go. R194: the SJLIFE rebuild runs split by MAX_CHUNKS (job
-6762807), `figures sjlife` on it is queued behind (6762808); GSM9386853 failed to read in chunk 1, retry undecided.
+**R193 is closed (2026-12-08):** all five figures rerun and read; no number quoted in the paper moved. R194: the
+SJLIFE rebuild is done (5,006 of 5,013 arrays rebuilt, 5,000 pass detection; 3 h 03 min, peak 56.6 GB with
+MAX_CHUNKS=6); seven arrays failed with "error reading from connection" (GSM9386853, GSM9388091, GSM9388099,
+GSM9388435, GSM9391524, GSM9391532, GSM9391548; chunks 1, 20, 26, 74). `figures sjlife` on it runs (job 6762808).
+Retry of the seven only if one is in the scored cohort; never delete a chunk while the figure job reads them.
+
+**RM44:** two batches landed (3c61b42 joins, 4efda72 iterated `group_by` and frame-level `unique`). Left, to read
+one by one: about 105 `group_by().agg()`, 83 single-column `unique()`, the full joins and one right join. No figure
+was rerun after either batch.
 
 **Found at seating, unsettled:**
 - About 40 untracked files from earlier runs (`*_rsesame.png` figures, per-person CSVs, `docs/figures/captioned/`,
   the 2 Dec manuscript-skills outputs in `manuscript/`). Per-person tables must not be committed without a look
   (the atlas privacy pass of 2 Dec). Not sorted.
 - `uv run ruff check`: 44 errors, 43 long lines, in `scripts/atlas_export.py`, `atlas_validate.py`,
-  `tcga_tumour_cpgs.py`, `clocks_biolearn.py`, `box1_schematic.py` (src and tests are clean). 601 tests pass.
+  `tcga_tumour_cpgs.py`, `clocks_biolearn.py`, `box1_schematic.py` (src and tests are clean). 610 tests pass.
 - `docs/seats/LEAD_STATE.md` (the kept post in `#entropy-age > state`) is of 2026-11-18 and no longer true.
 
 **Asks for Anton's go** are copied to `#entropy-age > human decisions` (his rule of 2026-12-07; ⛔ #48, ❓ #132,
