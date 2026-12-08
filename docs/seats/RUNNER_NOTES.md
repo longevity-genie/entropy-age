@@ -62,8 +62,12 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
   **no watcher armed for it** (the session's usage limit was reached). Still owed: send the lead the second set
   of tables with what moved against `data/interim/r194_first_result/`, the detection count over 5,013, then the
   R194 entry of `RUN_LOG.md` and `RUN_STATUS.md`.
-- 06:50: figure rerun 6764615 done; second result and the comparison sent to the lead, with the question on
+- 06:45: figure rerun 6764615 done; second result and the comparison sent to the lead, with the question on
   where r159 to r174 are logged. R194 logged. No job running, no watcher armed. Kept until the lead says:
   `data/interim/r194_first_result/`, `data/interim/sesame/GSE314261_first_pass_chunks/`.
-- 07:00: the lead committed R194's tables and figure; on the lead's word the first-pass chunk files and the kept
+- 06:47: the lead committed R194's tables and figure; on the lead's word the first-pass chunk files and the kept
   first result were removed from `data/interim/`. `docs/RUNS.md` holds no waiting run.
+- 06:48: R195 submitted at b21b565: jobs 6765332 (deposited betas) and 6765333 (rebuild), 4 cores and 48 GB each (measured 37.9 and 37.6 GB), script entropy_r193.sbatch, logs entropy-r195-sjlife-<variant>-<job>.out. Watchers armed per job. Nothing of it is committed.
+- The three times above were first written ahead of the clock (06:50, 07:00, 07:15) and corrected here: read
+  `date` before writing a time.
+- 07:05: R195 done (jobs 6765332, 6765333), reported and logged. No job running, no watcher armed.

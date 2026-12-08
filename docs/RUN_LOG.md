@@ -3,6 +3,23 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R195 — `figures sjlife` twice at current code: deposited betas, then the rebuild (RM41), 2026-12-08
+
+- **Run:** `entropy-age figures sjlife --scale paper --seed 42`, without and with `ENTROPY_AGE_BETAS=sesame`; both
+  started at b21b565, source clean; 4 cores, 48 GB each.
+- **Deposited betas:** job 6765332, 10 min 47 s, peak 41.0 GB. 4,518 of 4,518 first draws, 277 deaths, 92,530 CpGs;
+  573 reference CpGs, neutrophils 0.03.
+- **Rebuild:** job 6765333, 3 min 49 s, peak 37.6 GB. 4,512 of 4,518 first draws, 277 deaths, 103,072 CpGs; 8,916
+  CpGs measured in no array dropped; 10,120 median-filled; 1,478 over the 5 % limit kept out of the scores; 600
+  reference CpGs, neutrophils 0.05.
+- **Against HEAD:** `git diff --stat` over both folders empty: `effects.csv` (44 rows) and the figure unchanged in
+  each. New: `joint.csv` in each folder (24 rows), untracked, not committed by the runner.
+- **`joint.csv`, housekeeping B** (odds ratio of death per SD, 95 % interval, p):
+  - deposited, beside DunedinPACE: B 1.012 (0.904 to 1.134), p 0.83; DunedinPACE 1.779 (1.547 to 2.047), p 8.2e-16.
+  - deposited, beside PhenoAge: B 1.129 (1.019 to 1.252), p 0.021; PhenoAge 1.526 (1.324 to 1.759), p 5.2e-9.
+  - rebuild, beside DunedinPACE: B 1.081 (0.981 to 1.191), p 0.12; DunedinPACE 1.732 (1.517 to 1.978), p 4.4e-16.
+  - rebuild, beside PhenoAge: B 1.060 (0.961 to 1.170), p 0.24; PhenoAge 1.533 (1.322 to 1.779), p 1.6e-8.
+
 ## R194 — SJLIFE (GSE314261) rebuilt from IDATs with SeSAMe, and `figures sjlife` on the rebuild (RM41), 2026-12-07/08
 
 - **Input:** `GSE314261_RAW.tar` from GEO, 74,741,227,520 bytes, 10,026 members (5,013 Grn and 5,013 Red IDATs),
