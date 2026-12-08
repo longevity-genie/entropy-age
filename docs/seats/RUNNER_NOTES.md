@@ -29,8 +29,9 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
 - R194: fetch runs as a background task of the session (`fetch_r194.sh`, `fetch_r194.log` beside the job logs);
   after a reset, run the script again, it resumes. Rebuild not yet submitted.
 - The eight changed tables carried one timestamp, 2026-12-02 22:12: said to the lead, not interpreted.
-- Jobs r159 to r174 ran after 2026-11-24 (sacct); `RUN_LOG.md` has entries only to R158 plus three later. To
-  check with the lead: where those runs are logged.
+- Jobs r159 to r174 ran after 2026-11-24 (sacct); `RUN_LOG.md` has entries only to R158 plus three later. The
+  lead, 2026-12-08: the reruns on rebuilt arrays of 24 Nov to 2 Dec (R93 to R192) are recorded in
+  `docs/CHANGELOG.md`, which is their record; the log is not backfilled.
 - R194: rebuild job 6761959 (REBUILD_ONLY=1), figure job 6762031 queued afterok on it (code 3fbc86e or later); script entropy_r194.sbatch. Watchers: one per job, re-arm after a reset. Send the lead the figure's stderr lines (first draws with betas, median-filled CpGs, clocks not scored) with the tables.
 - 2026-12-08: the first rebuild job (6761959, 12 workers, 96 GB) died of memory in chunk 3; relaunched as 6762178
   (8 workers, 128 GB), figure requeued as 6762179 behind it. Measured for EPIC with chunks of 64: about 13 GB per
@@ -64,3 +65,5 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
 - 06:50: figure rerun 6764615 done; second result and the comparison sent to the lead, with the question on
   where r159 to r174 are logged. R194 logged. No job running, no watcher armed. Kept until the lead says:
   `data/interim/r194_first_result/`, `data/interim/sesame/GSE314261_first_pass_chunks/`.
+- 07:00: the lead committed R194's tables and figure; on the lead's word the first-pass chunk files and the kept
+  first result were removed from `data/interim/`. `docs/RUNS.md` holds no waiting run.
