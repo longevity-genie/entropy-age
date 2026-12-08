@@ -50,3 +50,14 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
   runs since 05:05, watcher armed; the job script's last `git status` line names the wrong folders, the tables
   are under `data/output/sjlife_deaths_rsesame/`. The R194 entry of `RUN_LOG.md` is still to write, once the
   figure ends.
+- 05:09: figure job 6762808 done (3 min 57 s, peak 37.5 GB: size `figures sjlife` on the rebuild from this, not
+  96 GB). First result kept in `data/interim/r194_first_result/`. On the lead's word, a retry of chunks 1, 20, 26,
+  74 (the 7 unread arrays are all in the scored cohort): their files and the joined QC table moved to
+  `data/interim/sesame/GSE314261_first_pass_chunks/`, job 6764483 rebuilds them, watcher armed. If one of the
+  seven reads: rerun the figure, send both sets with what moved. If all fail the same way: move the files back
+  unchanged, keep the first result, send one array's error text.
+- 05:23: retry job 6764483 done (12 min 41 s, peak 50.2 GB): all seven arrays read, no failed list left, the
+  joined QC table has 5,013 arrays. Figure rerun submitted as job 6764615 (4 cores, 48 GB, from the measured 37.5 GB);
+  **no watcher armed for it** (the session's usage limit was reached). Still owed: send the lead the second set
+  of tables with what moved against `data/interim/r194_first_result/`, the detection count over 5,013, then the
+  R194 entry of `RUN_LOG.md` and `RUN_STATUS.md`.
