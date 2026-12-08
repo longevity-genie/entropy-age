@@ -71,3 +71,4 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
 - The three times above were first written ahead of the clock (06:50, 07:00, 07:15) and corrected here: read
   `date` before writing a time.
 - 07:05: R195 done (jobs 6765332, 6765333), reported and logged. No job running, no watcher armed.
+- 08:50: R196 submitted at 13a5dd8: jobs 6766836 (jena_rrbs, 8 cores, 48 GB), 6766837 (reprocessed_jaffe, 4 cores, 16 GB), 6766838 (mouse on rebuilt arrays, 4 cores, 16 GB): the cores and memory of R193's jobs, so the times compare; 16 cores in all, the whole share. Script entropy_r193.sbatch, logs entropy-r196-<name>-<job>.out. Watchers armed per job. R193's times to set beside them: jena_rrbs 52 min 19 s and 27.6 GB (job 6761000; the brief says 46 min, job 6761001), reprocessed_jaffe 32 min 55 s and 4.9 GB, mouse 3 h 05 min and 1.7 GB.
