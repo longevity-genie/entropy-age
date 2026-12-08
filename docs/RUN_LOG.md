@@ -3,6 +3,21 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R196 — three figures after the row-order batches: what moves, and the time (RM44), 2026-12-08
+
+- Each `figures NAME --scale paper --seed 42`, started 08:48 CET at 13a5dd8 (source clean), at the cores and
+  memory of its R193 job; compared with `HEAD` and with R193's time (R193 ran at a0fb4bd). One run each, on shared
+  nodes: no measure of the time's noise.
+- **`reprocessed_jaffe`** (job 6766837, 4 cores): 36 min 15 s and 4.8 GB, against 32 min 55 s and 4.9 GB. Every
+  tracked table and the figure byte-identical to `HEAD`.
+- **`jena_rrbs`** (job 6766836, 8 cores): 54 min 43 s and 27.7 GB, against 52 min 19 s and 27.6 GB. `gaps.csv` and
+  `gaps_off_floor.csv`: the same rows as `HEAD` in another order, no number differs; `contrast.csv`, `sizes.csv`
+  and the figure byte-identical. The lead committed the two tables in the new order.
+- **`mouse`** with `ENTROPY_AGE_BETAS=sesame` (job 6766838, 4 cores): 2 h 38 min 03 s and 1.6 GB, against 3 h 05 min
+  and 1.6 GB. `set_sizes.csv`: the same three rows in another order (housekeeping, non_essential, core_essential),
+  no number differs; every other tracked table byte-identical. The figure is untracked, so not compared.
+- As measured: no number moved in any of the three; the times differ by +10 %, +4.6 % and -15 %.
+
 ## R195 — `figures sjlife` twice at current code: deposited betas, then the rebuild (RM41), 2026-12-08
 
 - **Run:** `entropy-age figures sjlife --scale paper --seed 42`, without and with `ENTROPY_AGE_BETAS=sesame`; both
