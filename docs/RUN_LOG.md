@@ -3,6 +3,29 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R193 — five figures rerun on current code, to settle tables left changed and uncommitted (RM37), 2026-12-07/08
+
+- Each `figures NAME --scale paper --seed 42`; tests passed (601) at a0fb4bd before submission; the regenerated
+  tables were compared with `HEAD` and with the lead's kept copy (`data/interim/uncommitted_2026-12-02/`) after
+  sorting rows. The lead read each and committed what stands (159ab87, 9d576ba); the runner committed no table.
+- **`reprocessed_jaffe`** (job 6761001, a0fb4bd, 33 min, 4.9 GB; 213 donors, 93,509 CpGs; paired pilot 208 donors,
+  89,446 CpGs). `gaps.csv`: same rows as the kept copy; 6 of 24 rows differ from the then-committed table.
+  `per_cpg_agreement.csv`: identical to the kept copy. Both gaps tables gain `n_genes` and `p_gene`.
+  `paired_gaps.csv` came out in another row order (a join; fixed by the lead in 159ab87).
+- **`jena_rrbs`** (job 6761000, started at a0fb4bd, 52 min, 27.6 GB) and **`mouse_atlas_rrbs`** (same job, 159ab87,
+  7.5 min): `gaps.csv` and `gaps_off_floor.csv` hold the same rows as `HEAD` and as the kept copies, in another
+  row order; no value differs. Order fixed by the lead in 9d576ba.
+- **`series_neurons`** (same job, 159ab87, 19 min, 3.1 GB): `gaps.csv` equals the kept copy to rounding (1e-13
+  relative); against the then-committed table the `gap` column is equal and the intervals differ, the committed
+  one recording 0 and 10 donor resamples where the rerun has 12 and 200.
+- **`mouse`** with `ENTROPY_AGE_BETAS=sesame` (job 6760999, a0fb4bd, 3 h 05 min, 1.7 GB; the brief's
+  "mouse_tissues"). `tissues.csv` identical to the kept copy; against `HEAD`, `cpgs` differs in all 11 rows (up to
+  1.1 %) and `Young_ctrl` in one. `set_sizes.csv` same rows, another order. `point_estimates.csv` same rows and
+  order, plus `n_genes` and `p_gene`.
+- As measured: in every figure the current code reproduces the uncommitted values, to the byte or to rounding. An
+  error of the runner's first report, corrected the same night: it said `reprocessed_jaffe/gaps.csv` changed row
+  order; the comparison then called any pair equal after sorting "other order".
+
 ## R136 — senescence by division and by damage in six donors (RM40, GSE227160), 2026-11-22
 
 - Commit 287ec10; `figures senescence_donors --scale paper --seed 42`; job 6592188 after the SeSAMe rebuild of 48
