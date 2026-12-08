@@ -25,19 +25,6 @@ paragraph, cross-study and cross-platform pairings named in Results, the chromat
 (same or different chip; second modality from the same samples or not; same cell or tissue type or not). The
 artifact was last published before the December manuscript rounds; it is rebuilt from `manuscript/` first.
 
-## RM41 — One preprocessing from raw IDATs: SJLIFE written up, GTEx optional
-
-**State:** waits until a referee or a new claim needs sizes compared across arrays (item 2; left of antonkulaga's ask of 2026-11-18; 77 series folders are in `data/interim/sesame/`,
-their reruns are R93 to R192 in the changelog) · **Owner:** lead
-
-1. SJLIFE GSE314261: done 2026-12-08 (R194, R195; reported on deposited betas, the rebuild as a sensitivity line).
-2. **GTEx on the 450k probes (item 9 d of the ask), optional:** the supplement now says gap sizes are not
-   compared across array types and that this estimate was not run (2026-12-07; no sentence of the paper sets a
-   GTEx size against a 450k cohort's). Run it only if a referee or a new claim needs sizes compared: `figures gtex`
-   restricted to the probes both arrays carry, about 60 GB, a runner job.
-3. Kept on deposited betas, each labelled so in the paper (his decision of 2026-11-18): Hannum, Lunnon, MESA,
-   GSE68194, GSE41037, GTEx, the mammal superseries.
-
 ## RM44 — Row order of tracked tables: the cost and the first reruns
 
 **State:** unattended · **Owner:** lead

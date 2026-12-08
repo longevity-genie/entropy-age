@@ -23,7 +23,7 @@ organisation; default: nothing published, RM42 waits).
 **SJLIFE is closed (2026-12-08):** R194 rebuilt all 5,013 arrays, R195 reran `figures sjlife` on deposited and
 rebuilt betas at b21b565 (tables identical to the committed ones; `joint.csv` new). The paper reports deposited
 betas; the supplement gives the rebuild beside the 1.01 (1.08, 0.98-1.19), a hand edit Anton has not read yet.
-RM41 now waits (only the optional GTEx estimate is left).
+RM41 left the roadmap (changelog, 2026-12-08).
 
 **RM44:** four batches landed (3c61b42, 4efda72, b461939, 82089be); the reading is done. R196 (runner, brief of
 7310752) reruns jena_rrbs, reprocessed_jaffe and mouse on rebuilt arrays: read what moves and the wall times
