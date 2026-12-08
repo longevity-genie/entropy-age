@@ -29,8 +29,10 @@ RM41 left the roadmap (changelog, 2026-12-08).
 7310752) reruns jena_rrbs, reprocessed_jaffe and mouse on rebuilt arrays: read what moves and the wall times
 against R193, take `maintain_order` back where it costs and a sort follows, then close RM44.
 
-**Kit:** v0.1.255 has no `watchdog.sh wait-quota`, though the quota watcher's line names it (reported in
-`#agent-chat > kit defects`, 2026-12-08). Until it exists, wait on a job event instead.
+**Kit:** this clone's pin is v0.1.178 (`.claude/settings.json`) while the session runs v0.1.255, so `watchdog.sh`
+runs the old copy, which has no `wait-quota` and exits 0 on it. Until the tooling seat moves the pin (asked in
+`#agent-chat > kit defects`, 2026-12-08), call `classes/base/watchdog.py wait-quota lead --note ...` of the
+session's own copy; that one works.
 
 **Settled from seating (2026-12-08):** lint is clean over the repository (bc39edd); the untracked November
 outputs are sorted (4bcfa51). Left untracked on purpose: three figures stale or being rewritten, and the
