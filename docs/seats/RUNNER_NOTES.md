@@ -31,3 +31,10 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
 - The eight changed tables carried one timestamp, 2026-12-02 22:12: said to the lead, not interpreted.
 - Jobs r159 to r174 ran after 2026-11-24 (sacct); `RUN_LOG.md` has entries only to R158 plus three later. To
   check with the lead: where those runs are logged.
+- R194: rebuild job 6761959 (REBUILD_ONLY=1), figure job 6762031 queued afterok on it (code 3fbc86e or later); script entropy_r194.sbatch. Watchers: one per job, re-arm after a reset. Send the lead the figure's stderr lines (first draws with betas, median-filled CpGs, clocks not scored) with the tables.
+- 2026-12-08: the first rebuild job (6761959, 12 workers, 96 GB) died of memory in chunk 3; relaunched as 6762178
+  (8 workers, 128 GB), figure requeued as 6762179 behind it. Measured for EPIC with chunks of 64: about 13 GB per
+  worker at the peak (103.9 GB at 8 workers), not growing across chunks; the 5 GB per worker of the November
+  rebuilds was for series of under 200 arrays. Size the next large rebuild from this.
+- One array failed to read in chunk 1 (GSM9386853, "error reading from connection"), under the 12-worker job that
+  later ran out of memory: check its IDATs and retry it alone once the rebuild ends; chunk 1 is skipped on resume.
