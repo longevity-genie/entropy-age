@@ -199,7 +199,7 @@ def run(ctx: Context) -> list[Path]:
         flush=True,
     )
     contrast = []
-    for (metric, group), c in boots["colon"].group_by("metric", "group"):
+    for (metric, group), c in boots["colon"].group_by("metric", "group", maintain_order=True):
         h = boots["hippocampus"].filter((pl.col("metric") == metric) & (pl.col("group") == group))
         dc = (c["matched_diff"] / c["sd_full"]).to_numpy()
         dh = (h["matched_diff"] / h["sd_full"]).to_numpy()

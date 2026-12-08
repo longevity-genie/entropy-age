@@ -187,7 +187,7 @@ def run(ctx: Context) -> list[Path]:
     # what the universal hotspots are, against a level-matched background
     rows = []
     ann = pl.DataFrame({"cpg": features}).join(
-        probes.select("cpg", "promoter", "cpg_island").unique("cpg"),
+        probes.select("cpg", "promoter", "cpg_island").unique("cpg", maintain_order=True),
         on="cpg",
         how="left",
         maintain_order="left",

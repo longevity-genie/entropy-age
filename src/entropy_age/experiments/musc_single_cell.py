@@ -220,7 +220,7 @@ def load_promoters(ctx: Context) -> Promoters:
     link = _columns(rr.track(TRACKS[1]), [2, 6], ["symbol", "entrez"], truncate_ragged_lines=True).with_columns(
         pl.col("entrez").cast(pl.Int64, strict=False)
     )
-    symbols = dict(link.drop_nulls().unique(subset="symbol").iter_rows())
+    symbols = dict(link.drop_nulls().unique(subset="symbol", maintain_order=True).iter_rows())
     decile_of = expression_deciles(ctx.paths.input / "geo" / GSE / RNA_TABLE, symbols)
     expressed = np.array([decile_of.get(int(g), -1) for g in genes])
     return Promoters(names, genes, k, n, island_share, mouse, old, sets, expressed)

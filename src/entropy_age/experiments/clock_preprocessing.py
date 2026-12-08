@@ -139,7 +139,12 @@ def compare(
     ``unknown`` and ``one_track_only`` empty."""
     status_masked, status_unmasked = status_masked or {}, status_unmasked or {}
     common = common_masked is not None and common_unmasked is not None and unknown is None
-    output = dict(pl.concat([masked, unmasked]).select("clock", "output").unique("clock", keep="first").iter_rows())
+    output = dict(
+        pl.concat([masked, unmasked])
+        .select("clock", "output")
+        .unique("clock", keep="first", maintain_order=True)
+        .iter_rows()
+    )
     clocks = sorted(
         set(masked["clock"])
         | set(unmasked["clock"])
@@ -157,7 +162,7 @@ def compare(
         pair = pair.filter(pl.col("sample").is_in(sorted(arrays)))
     if ages is not None:
         pair = pair.join(
-            ages.select("sample", pl.col("age").cast(pl.Float64)).unique("sample"),
+            ages.select("sample", pl.col("age").cast(pl.Float64)).unique("sample", maintain_order=True),
             on="sample",
             how="left",
             maintain_order="left",
@@ -264,7 +269,7 @@ def ages_of(ctx: Context, gse: str, by_accession: dict[str, list[dict]]) -> pl.D
             frames.append(table.select(pl.col("sample").cast(pl.String), "age"))
     if gse in AGES_ELSEWHERE and (path := ctx.paths.root / AGES_ELSEWHERE[gse]).exists():
         frames.append(pl.read_csv(path).select(pl.col("sample").cast(pl.String), pl.col("age").cast(pl.Float64)))
-    return pl.concat(frames).drop_nulls().unique("sample", keep="first") if frames else None
+    return pl.concat(frames).drop_nulls().unique("sample", keep="first", maintain_order=True) if frames else None
 
 
 def tracks(ctx: Context) -> list[tuple[str, Path, Path, Path, Path]]:

@@ -135,7 +135,7 @@ def _lookup(probes: pl.DataFrame, segments: pl.DataFrame, column: str) -> np.nda
     out = np.full(probes.height, None, dtype=object)
     chroms = probes["chr"].to_numpy()
     positions = probes["pos"].to_numpy()
-    for (chrom,), seg in segments.sort("chr", "start").group_by("chr"):
+    for (chrom,), seg in segments.sort("chr", "start").group_by("chr", maintain_order=True):
         rows = np.flatnonzero(chroms == chrom)
         if rows.size == 0:
             continue

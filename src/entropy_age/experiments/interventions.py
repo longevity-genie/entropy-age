@@ -69,7 +69,7 @@ def membership(paths, features: list[str], cpgs: pl.DataFrame) -> pl.DataFrame:
     return (
         links.join(sets.select(pl.col("gene_set").alias("group"), "entrez"), on="entrez", maintain_order="left")
         .select("feature", "group", pl.col("entrez").cast(pl.String).alias("gene"))
-        .unique(subset=["feature", "group"])
+        .unique(subset=["feature", "group"], maintain_order=True)
     )
 
 
@@ -77,7 +77,7 @@ def _sets(features: list[str], members: pl.DataFrame) -> dict:
     out = {}
     for group in SETS:
         rows = members.filter(pl.col("group") == group)
-        by_gene = {g: sel["feature"].to_list() for (g,), sel in rows.group_by("gene")}
+        by_gene = {g: sel["feature"].to_list() for (g,), sel in rows.group_by("gene", maintain_order=True)}
         in_set, genes = gene_counts(features, by_gene)
         if in_set.sum() >= 2:
             out[group] = (in_set, genes)

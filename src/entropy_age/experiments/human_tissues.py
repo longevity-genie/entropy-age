@@ -159,7 +159,7 @@ def summarise_gtex(boot: pl.DataFrame, point: pl.DataFrame) -> pl.DataFrame:
             }
         )
 
-    for key, sel in boot.group_by(*keys):
+    for key, sel in boot.group_by(*keys, maintain_order=True):
         full = point.filter(*(pl.col(k) == v for k, v in zip(keys, key, strict=True)))
         classes = sel.group_by("boot", "turnover").agg(pl.col("matched_diff_sd").mean())
         wide = classes.pivot(on="turnover", index="boot", values="matched_diff_sd").sort("boot")
@@ -256,7 +256,7 @@ def _fibre_sets(paths, features: list[str]) -> dict[str, FibreSet]:
     lay = cohort_layout("fibres", paths)
     samples = pl.read_parquet(lay.samples)
     samples = samples.filter(pl.col("sample").is_in(pl.read_parquet_schema(lay.betas).names()))  # failed arrays
-    first = samples.sort("replicate").unique(subset=["donor", "fibre", "timepoint"], keep="first")
+    first = samples.sort("replicate").unique(subset=["donor", "fibre", "timepoint"], keep="first", maintain_order=True)
     out = {}
     for timepoint in TIMEPOINTS:
         s = first.filter(pl.col("timepoint") == timepoint)
@@ -311,7 +311,7 @@ def _boot_fibres(seed: int) -> list[dict]:
 def summarise_fibres(boot: pl.DataFrame) -> pl.DataFrame:
     """Whole muscle minus each fibre type (negative = more protection in whole muscle)."""
     rows = []
-    for (timepoint, group), sel in boot.group_by("timepoint", "group"):
+    for (timepoint, group), sel in boot.group_by("timepoint", "group", maintain_order=True):
         wide = sel.pivot(on="fibre", index="boot", values="matched_diff_sd").sort("boot")
         for fibre in ("T1", "T2"):
             diff = (wide["WM"] - wide[fibre]).drop_nulls().to_numpy()

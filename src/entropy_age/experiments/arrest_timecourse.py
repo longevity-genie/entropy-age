@@ -54,7 +54,7 @@ def read_samples(sdrf: Path) -> pl.DataFrame:
             pl.col("Factor Value[compound]").alias("compound"),
             pl.col("Factor Value[time]").str.extract(r"(\d+)").cast(pl.Int64).alias("month"),
         )
-        .unique(subset="sample")
+        .unique(subset="sample", maintain_order=True)
         .with_columns(
             chip=pl.col("sample").str.extract(r"^(\d+)_"), position=pl.col("sample").str.extract(r"_(R\d+C\d+)")
         )

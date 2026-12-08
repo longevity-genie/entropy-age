@@ -218,7 +218,11 @@ def _load(ctx: Context, source: GtexRnaSource, members: set[str], protein_coding
             continue
         if n < MIN_DONORS:
             raise ValueError(f"{tissue} has {n} donors, fewer than MIN_DONORS={MIN_DONORS}: reclassify it")
-        t = samples.filter(pl.col("tissue") == tissue).unique(subset="donor", keep="first").sort("donor")
+        t = (
+            samples.filter(pl.col("tissue") == tissue)
+            .unique(subset="donor", keep="first", maintain_order=True)
+            .sort("donor")
+        )
         p, info = prepare_tissue(tissue, t, read_counts(source, t["sample"].to_list()), genes, protein_coding)
         for name, adjustment in ADJUSTMENTS.items():
             tissues[(tissue, name)] = p if adjustment is None else _adjusted(p, members, *adjustment)[0]
@@ -272,7 +276,7 @@ def class_contrasts(boot: pl.DataFrame, point: pl.DataFrame, turnover: dict[str,
     boot = boot.with_columns(turnover=pl.col("tissue").replace_strict(turnover))
     point = point.with_columns(turnover=pl.col("tissue").replace_strict(turnover))
     rows = []
-    for key, sel in boot.group_by(*keys):
+    for key, sel in boot.group_by(*keys, maintain_order=True):
         wide = (
             sel.group_by("boot", "turnover")
             .agg(pl.col("matched_diff_sd").mean())

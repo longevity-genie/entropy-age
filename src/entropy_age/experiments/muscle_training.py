@@ -108,7 +108,9 @@ def run(ctx: Context) -> list[Path]:
         )
         keep = [spec["reference"], *spec["conditions"]]
         table = (
-            table.filter(pl.col("condition").is_in(keep)).unique(["person", "condition"], keep="first").sort("sample")
+            table.filter(pl.col("condition").is_in(keep))
+            .unique(["person", "condition"], keep="first", maintain_order=True)
+            .sort("sample")
         )
         with_reference = set(table.filter(pl.col("condition") == spec["reference"])["person"].to_list())
         table = table.filter(pl.col("person").is_in(list(with_reference)))

@@ -155,7 +155,7 @@ def islands(path: Path) -> pl.DataFrame:
 def in_intervals(chroms: np.ndarray, positions: np.ndarray, intervals: pl.DataFrame) -> np.ndarray:
     """Whether each 0-based position falls in any interval of its chromosome (intervals may overlap)."""
     out = np.zeros(positions.size, dtype=bool)
-    for (chrom,), sel in intervals.group_by("chr"):
+    for (chrom,), sel in intervals.group_by("chr", maintain_order=True):
         rows = np.flatnonzero(chroms == chrom)
         if rows.size == 0:
             continue
@@ -231,7 +231,7 @@ def prepare_rrbs(paths: ProjectPaths) -> RrbsLayout:
 def cpg_genes(cpgs: pl.DataFrame, prom: pl.DataFrame) -> pl.DataFrame:
     """``feature`` (CpG) and ``entrez`` for every promoter that holds it."""
     rows = []
-    for (chrom,), sel in prom.group_by("chr"):
+    for (chrom,), sel in prom.group_by("chr", maintain_order=True):
         c = cpgs.filter(pl.col("chr") == chrom)
         if c.height == 0:
             continue

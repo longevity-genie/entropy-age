@@ -185,7 +185,7 @@ def read_sdrf(sdrf: Path) -> pl.DataFrame:
             (pl.col("Characteristics[sex]") == "female").alias("female"),
         )
         .with_columns(epic=pl.lit(False))
-        .unique(subset="sample", keep="first")
+        .unique(subset="sample", keep="first", maintain_order=True)
         .sort("person", "age")
     )
 

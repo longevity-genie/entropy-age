@@ -42,15 +42,16 @@ their reruns are R93 to R192 in the changelog) · **Owner:** lead
 3. Kept on deposited betas, each labelled so in the paper (his decision of 2026-11-18): Hannum, Lunnon, MESA,
    GSE68194, GSE41037, GTEx, the mammal superseries.
 
-## RM44 — Row order of tracked tables: `unique` and `group_by` without an order
+## RM44 — Row order of tracked tables: what is left to read
 
 **State:** unattended · **Owner:** lead
 
-Done 2026-12-08: all 214 inner, left and semi joins keep their left side's row order. Left: the `unique(...)` and
-`group_by(...)` calls that set no `maintain_order` (262 and 121 lines match, counted 2026-12-08), and 3 full joins and 1 right
-join. Not a blanket change: `group_by().agg()` followed by a sort or a join on its keys needs nothing, and
-`maintain_order` on a large `group_by` costs time. Read each one whose result is iterated, written by
-`write_table`, or picks a row with `keep="first"`; fix those, with a test where the order reaches a tracked file.
+Done 2026-12-08: every inner, left and semi join, every `group_by` a loop iterates and every frame-level `unique`
+keeps its order (250 calls). Left, to read one by one, not to change in bulk: about 105 `group_by(...).agg(...)`
+whose result is not iterated directly (needs nothing when a sort or a keyed join follows; `maintain_order` costs
+time on a large frame), 83 `unique()` on a single column or expression (most feed `is_in`, a set or a sort),
+the full joins and 1 right join. Fix those whose order reaches a table written by `write_table` or a random
+draw, with a test where it reaches a tracked file.
 
 ## RM40 — Replacement data: what the searches did not find
 

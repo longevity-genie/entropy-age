@@ -337,7 +337,7 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame) -> pl.DataFrame:
     with_class = boot.with_columns(turnover=pl.col("tissue").replace_strict(TURNOVER))
     by_class = _mean_by_class(with_class, "matched_diff_sd")
     rows = []
-    for (measure, metric, group), sel in by_class.group_by("measure", "metric", "group"):
+    for (measure, metric, group), sel in by_class.group_by("measure", "metric", "group", maintain_order=True):
         if measure.startswith("dispersion Aged_"):
             continue
         wide = sel.pivot(on="turnover", index="boot", values="matched_diff_sd")
@@ -362,7 +362,7 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame) -> pl.DataFrame:
             )
     treated = with_class.filter(pl.col("measure").str.starts_with("dispersion Aged_"))
     treated = treated.with_columns(arm=pl.col("measure").str.strip_prefix("dispersion "))
-    for (group, turnover), sel in treated.group_by("group", "turnover"):
+    for (group, turnover), sel in treated.group_by("group", "turnover", maintain_order=True):
         wide = (
             sel.group_by("boot", "arm")
             .agg(pl.col("matched_diff_sd").mean())

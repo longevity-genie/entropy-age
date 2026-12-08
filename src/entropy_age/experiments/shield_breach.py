@@ -276,7 +276,9 @@ def run(ctx: Context) -> list[Path]:
         pl.col("region").is_in(list(PROMOTER_REGIONS)) & pl.col("cpg").is_in(probes["cpg"].implode())
     )
     identity = {
-        t: links.filter(pl.col("symbol").is_in(list(g))).select("cpg", "symbol").unique(subset="cpg")
+        t: links.filter(pl.col("symbol").is_in(list(g)))
+        .select("cpg", "symbol")
+        .unique(subset="cpg", maintain_order=True)
         for t, g in IDENTITY.items()
     }
     id_cpgs = set(pl.concat(identity.values())["cpg"].to_list())

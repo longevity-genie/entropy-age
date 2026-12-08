@@ -120,8 +120,8 @@ def run(ctx: Context) -> list[Path]:
     genes_all = read_genes(source)
     rows, gene_rows = [], []
     for rna_tissue, tissue in GTEX_RNA.items():
-        m = meth_samples.filter(pl.col("tissue") == tissue).unique("donor", keep="first")
-        r = rna_samples.filter(pl.col("tissue") == rna_tissue).unique("donor", keep="first")
+        m = meth_samples.filter(pl.col("tissue") == tissue).unique("donor", keep="first", maintain_order=True)
+        r = rna_samples.filter(pl.col("tissue") == rna_tissue).unique("donor", keep="first", maintain_order=True)
         both = m.join(
             r.select("donor", pl.col("sample").alias("rna_sample"), "rin", "ischemic_minutes"),
             on="donor",

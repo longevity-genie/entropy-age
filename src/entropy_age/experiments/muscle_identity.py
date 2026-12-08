@@ -173,7 +173,7 @@ def identity_gene_cpgs(links: pl.DataFrame, enhancer_cpgs: set[str], genes=IDENT
     promoter = linked.filter(pl.col("region").is_in(list(PROMOTER_REGIONS))).with_columns(kind=pl.lit("promoter"))
     enhancer = linked.filter(pl.col("cpg").is_in(list(enhancer_cpgs))).with_columns(kind=pl.lit("enhancer"))
     both = pl.concat([promoter.select("cpg", "symbol", "kind"), enhancer.select("cpg", "symbol", "kind")])
-    return both.sort("kind", descending=True).unique(subset="cpg", keep="first").sort("cpg")
+    return both.sort("kind", descending=True).unique(subset="cpg", keep="first", maintain_order=True).sort("cpg")
 
 
 def ols_slope(y: np.ndarray, predictor: np.ndarray, cov: np.ndarray) -> tuple[float, float]:

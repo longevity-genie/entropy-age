@@ -92,7 +92,7 @@ def spread_slopes(y: np.ndarray, age: np.ndarray, covariates: np.ndarray) -> np.
 def peak_cpgs(peaks: pl.DataFrame, manifest: pl.DataFrame) -> pl.DataFrame:
     """``peak`` (row index) and ``cpg`` for every 450k CpG inside a peak (half-open [start, end))."""
     rows = []
-    for (chrom,), probes in manifest.group_by("chr"):
+    for (chrom,), probes in manifest.group_by("chr", maintain_order=True):
         p = peaks.with_row_index("peak").filter(pl.col("chr") == chrom).sort("start")
         if p.is_empty():
             continue

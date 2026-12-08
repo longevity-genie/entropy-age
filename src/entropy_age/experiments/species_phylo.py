@@ -145,7 +145,9 @@ def run(ctx: Context) -> list[Path]:
         for group in SETS:
             sel = gaps.filter((pl.col("metric") == metric) & (pl.col("group") == group))
             scopes = {"all tissues": sel} | {
-                t: s for (t,), s in sel.group_by("tissue") if s["species"].n_unique() >= MIN_SPECIES
+                t: s
+                for (t,), s in sel.group_by("tissue", maintain_order=True)
+                if s["species"].n_unique() >= MIN_SPECIES
             }
             for scope, s in scopes.items():
                 y = s["gap_sd"].to_numpy()

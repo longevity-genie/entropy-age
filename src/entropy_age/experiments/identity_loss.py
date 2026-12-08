@@ -784,7 +784,10 @@ def _heldout_fidelity(ctx: Context, samples: pl.DataFrame) -> tuple[pl.DataFrame
     print("identity_loss: held-out marker selection done", file=sys.stderr, flush=True)
 
     published = read_markers(ctx.paths.input / MARKERS)
-    pub_key = {t: set(zip(sub["start"], sub["end"], strict=True)) for (t,), sub in published.group_by(["type"])}
+    pub_key = {
+        t: set(zip(sub["start"], sub["end"], strict=True))
+        for (t,), sub in published.group_by(["type"], maintain_order=True)
+    }
     bs, be = blocks["start"].to_numpy(), blocks["end"].to_numpy()
     summary = []
     for t, sel in insample.items():

@@ -433,7 +433,9 @@ def compare_groups(
                 values[matched], in_group[matched], strata[matched], n_permutations, rng
             )
             if "gene" in members.columns:
-                gene_of = dict(members.select("feature", "gene").unique("feature", keep="first").iter_rows())
+                gene_of = dict(
+                    members.select("feature", "gene").unique("feature", keep="first", maintain_order=True).iter_rows()
+                )
                 feats = base["feature"].to_numpy()[matched][in_group[matched]]
                 genes = np.array([str(gene_of.get(f)) for f in feats])
                 p_gene, n_genes = gene_clustered_p(values[matched], in_group[matched], strata[matched], genes)

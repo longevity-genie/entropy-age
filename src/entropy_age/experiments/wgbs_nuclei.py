@@ -132,7 +132,10 @@ def run(ctx: Context) -> list[Path]:
         ("every donor (diagnosis held)", samples),
         ("controls", samples.filter(pl.col("diagnosis") == "Control")),
     ):
-        per_type = {t: subset.filter(pl.col("cell_type") == t).unique("donor", keep="first") for t in ("Olig2", "NeuN")}
+        per_type = {
+            t: subset.filter(pl.col("cell_type") == t).unique("donor", keep="first", maintain_order=True)
+            for t in ("Olig2", "NeuN")
+        }
         both = sorted(set(per_type["Olig2"]["donor"].to_list()) & set(per_type["NeuN"]["donor"].to_list()))
         if len(both) < MIN_DONORS:
             print(f"wgbs_nuclei: {label}: {len(both)} donors with both, skipped", file=sys.stderr)

@@ -68,7 +68,11 @@ def gtex_expression(path: Path, hgnc: pl.DataFrame, tissues: list[str]) -> pl.Da
         }
     )
     ids = hgnc.select("ensembl", "entrez").drop_nulls()
-    return out.join(ids, on="ensembl", maintain_order="left").drop("ensembl").unique(subset="entrez", keep="first")
+    return (
+        out.join(ids, on="ensembl", maintain_order="left")
+        .drop("ensembl")
+        .unique(subset="entrez", keep="first", maintain_order=True)
+    )
 
 
 def cpg_entrez(links: pl.DataFrame, hgnc: pl.DataFrame) -> pl.DataFrame:
@@ -76,7 +80,9 @@ def cpg_entrez(links: pl.DataFrame, hgnc: pl.DataFrame) -> pl.DataFrame:
     current = hgnc.select("symbol", "entrez")
     old = hgnc.select(pl.col("previous").alias("symbol"), "entrez").explode("symbol").drop_nulls()
     lookup = pl.concat([current, old.filter(~pl.col("symbol").is_in(current["symbol"].implode()))]).unique(
-        subset="symbol", keep="first"
+        subset="symbol",
+        keep="first",
+        maintain_order=True,
     )
     pairs = (
         links.filter(pl.col("promoter"))

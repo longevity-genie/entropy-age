@@ -62,7 +62,7 @@ def barcode_of(cell: str) -> str:
 
 def gene_counts(peak_sums: np.ndarray, peak_gene: pl.DataFrame, genes: list[str]) -> np.ndarray:
     """Counts per gene: the sum over the distinct peaks that hold any of the gene's promoter CpGs."""
-    pairs = peak_gene.unique(["peak", "gene"])
+    pairs = peak_gene.unique(["peak", "gene"], maintain_order=True)
     index = {g: i for i, g in enumerate(genes)}
     out = np.zeros(len(genes))
     np.add.at(out, np.array([index[g] for g in pairs["gene"]], dtype=int), peak_sums[pairs["peak"].to_numpy()])
@@ -131,7 +131,7 @@ def run(ctx: Context) -> list[Path]:
             col = {b.decode(): i for i, b in enumerate(m["barcodes"][:])}
             by_group = {
                 s: np.array([col[barcode_of(c)] for c in g["cell"] if barcode_of(c) in col], dtype=int)
-                for (s,), g in cells.group_by("subclass")
+                for (s,), g in cells.group_by("subclass", maintain_order=True)
             }
             sums = subclass_peak_sums(m["indptr"][:], m["indices"][:], m["data"][:], by_group, kind.size)
         peak_gene = peak_cpgs(peaks, manifest).join(links, on="cpg", maintain_order="left")

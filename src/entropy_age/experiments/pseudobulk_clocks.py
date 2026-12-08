@@ -551,7 +551,7 @@ def run_methylation(ctx: Context) -> list[Path]:
     ref_sorted = ref_keys["key"].to_numpy()
     cell_rows = []
     sc = cells.join(ref_keys, on="key", maintain_order="left")
-    for (cell, mouse), part in sc.group_by("cell", "mouse"):
+    for (cell, mouse), part in sc.group_by("cell", "mouse", maintain_order=True):
         state = np.full(ref_sorted.size, np.nan)
         j = np.searchsorted(ref_sorted, part["key"].to_numpy())
         state[j] = binarise(part["meth"].to_numpy().astype(float), part["total"].to_numpy().astype(float))

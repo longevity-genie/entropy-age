@@ -94,7 +94,12 @@ def build_mm285_probes(paths: ProjectPaths) -> Path:
         .with_columns(cpg_island=pl.col("end").is_not_null() & (pl.col("pos") < pl.col("end")))
         .drop("end")
     )
-    entrez = pl.read_parquet(lay.probes).select("symbol", "entrez").drop_nulls().unique(subset="symbol", keep="first")
+    entrez = (
+        pl.read_parquet(lay.probes)
+        .select("symbol", "entrez")
+        .drop_nulls()
+        .unique(subset="symbol", keep="first", maintain_order=True)
+    )
     probes = probes.join(entrez, on="symbol", how="left", maintain_order="left").select(
         "cpg", "symbol", "entrez", "chr", "promoter", "cpg_island"
     )
