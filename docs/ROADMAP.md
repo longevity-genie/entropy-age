@@ -30,10 +30,7 @@ artifact was last published before the December manuscript rounds; it is rebuilt
 **State:** unattended (left of antonkulaga's ask of 2026-11-18; 77 series folders are in `data/interim/sesame/`,
 their reruns are R93 to R192 in the changelog) · **Owner:** lead
 
-1. **SJLIFE on the rebuild: the supplement's sentence** (R194 done 2026-12-08; the joint model is in the module,
-   `joint.csv`). After R195 (`docs/RUNS.md`: `figures sjlife` on deposited and on rebuilt betas at current code):
-   read both `joint.csv`, commit them, and add the rebuild to the supplement as a sensitivity line beside the
-   deposited 1.01 (rebuild from the per-person table: 1.08, 0.98-1.19). The study table keeps "deposited".
+1. SJLIFE GSE314261: done 2026-12-08 (R194, R195; reported on deposited betas, the rebuild as a sensitivity line).
 2. **GTEx on the 450k probes (item 9 d of the ask), optional:** the supplement now says gap sizes are not
    compared across array types and that this estimate was not run (2026-12-07; no sentence of the paper sets a
    GTEx size against a 450k cohort's). Run it only if a referee or a new claim needs sizes compared: `figures gtex`

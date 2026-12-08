@@ -493,7 +493,7 @@ Source: `docs/PROVENANCE.md`, `docs/extension.md`.
 | Accessibility | C11 | R23, R24, R27, atac_variance | `data/output/atac_variance/gaps`, `atac_cortex/gaps`, `atac_hippocampus/` |
 | Clocks read direction | C8, C9 | R38, R33, R29, R64 | `data/output/stochastic_component/`, `own_clocks/`, `shield_clocks/correlations`, `clock_weights/summary` |
 | Breast cancer over 2 years, look-alike drift B (adjusted 1.14 on processed data, age-matched 1.49; 1.01 on rebuilt arrays) | C12 | R168, R166 | `data/output/incident_cancer/effects.csv`, `data/output/cancer_matched/odds_ratios.csv`, `data/output/incident_cancer_rsesame/effects.csv` |
-| B beside DunedinPACE/PhenoAge (1.44), SJLIFE (1.01) | C12 | R48, R48b | `data/output/sjlife_deaths/`, `data/output/incident_cancer/per_person.csv` (joint models fitted ad hoc from the per-person tables; not in a module) |
+| B beside DunedinPACE/PhenoAge (1.44), SJLIFE (1.01) | C12 | R48, R48b | `data/output/sjlife_deaths/joint.csv` (rebuilt arrays: `data/output/sjlife_deaths_rsesame/joint.csv`), `data/output/incident_cancer/per_person.csv` (the EPIC-Italy joint model fitted ad hoc from the per-person table; not in a module) |
 
 ## Supplementary Table S4. Provenance of every comparison
 

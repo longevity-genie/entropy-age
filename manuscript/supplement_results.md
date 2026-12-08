@@ -662,7 +662,7 @@ colorectal signal (0.92). An association of drift with later breast cancer is th
 once failed arrays are removed; the small residual estimate on the processed data is not robust to how the arrays are
 processed.
 
-In another cohort, of childhood-cancer survivors (SJLIFE, 277 deaths among 4,518), B added nothing to DunedinPACE for death (1.01; Supplementary Fig. S20). Genome-wide hypomethylation before breast cancer reported in EPIC-Italy (van
+In another cohort, of childhood-cancer survivors (SJLIFE, 277 deaths among 4,518), B added nothing to DunedinPACE for death (odds ratio per SD 1.01, 95 % interval 0.90-1.13; Supplementary Fig. S20), and the same held on the arrays rebuilt from raw IDATs (1.08, 0.98-1.19; 4,512 first draws). Genome-wide hypomethylation before breast cancer reported in EPIC-Italy (van
 Veldhoven et al. 2015) did not replicate in NOWAC; B survives adjustment for mean methylation, but a cohort-specific
 finding remains possible until a second prospective cohort is tested. A second series, not prospective (GSE283951; 32 cases
 and 53 controls on the EPIC array, rebuilt from raw files, scores centred within chip; blood not shown to precede
