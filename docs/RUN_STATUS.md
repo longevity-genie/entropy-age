@@ -3,13 +3,13 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): what runs now, what is next, what waits on whom. Times
 are the scheduler's clock (CET).
 
-**As of 2026-12-08 02:25 CET.** 8 cores running, 4 queued behind the rebuild.
+**As of 2026-12-08 05:15 CET.** 4 cores running.
 
-- **Done, R193:** all five figures rerun and reported; the lead reads the last (`mouse`). `docs/RUN_LOG.md`.
-- **Running, R194 rebuild:** job 6762807, 8 cores, 128 GB, since 02:03, on 5baa4ec: SeSAMe EPIC, 60 of 79 chunks
-  of 64 arrays left, a fresh R process every 6 chunks (the lead's `MAX_CHUNKS`). Two earlier jobs died of memory
-  (6761959 in chunk 3, 6762178 in chunk 20: one process's use grew over the chunks). About 3 h at the measured
-  rate of 2.5 to 3.5 min a chunk.
-- **Queued, R194 figure:** job 6762808, 4 cores, 96 GB, starts if the rebuild ends well: `figures sjlife` with
-  `ENTROPY_AGE_BETAS=sesame`.
+- **Done, R193:** all five figures rerun and reported. `docs/RUN_LOG.md`.
+- **Done, R194 rebuild:** job 6762807 ended well at 05:05 after 3 h 03 min (8 cores, peak 56.6 GB with a fresh R
+  process every 6 chunks): 5,006 of 5,013 arrays rebuilt, 7 failed to read, 5,000 pass detection. Sent to the
+  lead, who decides on a retry of the 7.
+- **Running, R194 figure:** job 6762808, 4 cores, 96 GB (unmeasured for this figure), since 05:05, at 4efda72:
+  `figures sjlife` with `ENTROPY_AGE_BETAS=sesame`. Its printed lines and tables go to the lead when it ends;
+  nothing of it is committed.
 - **Next:** nothing further in `docs/RUNS.md`.

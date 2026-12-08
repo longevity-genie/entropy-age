@@ -44,3 +44,9 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
   clean stop after N chunks. The role's text sends a twice-failed item to the desk: sent to the lead instead,
   since the fix is in the lead's script and holds no choice for the maintainers. Said to the person in session.
 - 02:03: R194 relaunched on 5baa4ec: rebuild 6762807 (MAX_CHUNKS 6 in a loop), figure 6762808 afterok. Watchers armed per job.
+- 05:05: rebuild 6762807 done (79 chunks, 18 min per 6 chunks, peak 56.6 GB at 8 workers with a fresh process
+  every 6 chunks: size the next large EPIC rebuild from this). 7 arrays failed to read (lists in the
+  `failed.chunkNNN.csv` files beside the betas); counts sent to the lead in the runs topic. Figure job 6762808
+  runs since 05:05, watcher armed; the job script's last `git status` line names the wrong folders, the tables
+  are under `data/output/sjlife_deaths_rsesame/`. The R194 entry of `RUN_LOG.md` is still to write, once the
+  figure ends.
