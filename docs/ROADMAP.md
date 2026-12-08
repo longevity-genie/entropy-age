@@ -17,7 +17,7 @@ the answers to #48, and a last check of every quoted number against `data/output
 
 ## RM42 — Provenance of every comparison: the artifact's table and icons
 
-**State:** unattended (left of antonkulaga's ask of 2026-11-18; the paper's part landed) · **Owner:** lead
+**State:** blocked: desk #154 (the page belongs to another account's organisation, claude.ai refuses this session; a new page is the maintainer's to allow) · **Owner:** lead
 
 Landed: `docs/provenance.csv`, Supplementary Tables S4 (provenance) and S5 (analysis coverage), the Methods
 paragraph, cross-study and cross-platform pairings named in Results, the chromatin reruns on matched references

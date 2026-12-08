@@ -15,7 +15,8 @@ The work of 24 Nov to 2 Dec ran under
 
 **Open decisions (desk, all with defaults applied, none blocking work):** #48 authors, fee, AI statement;
 #132 title (default applied, 73007a6); #133 one paper or two (default: one); #26 code reuse; #28 CALERIE;
-#40 second breast cohort.
+#40 second breast cohort; #154 the results page (claude.ai refuses this account: the page's owner is another
+organisation; default: nothing published, RM42 waits).
 
 **Unreleased on `main`:** everything under "Unreleased" in the changelog; no tag was ever cut for it.
 
@@ -32,7 +33,7 @@ copies in `data/interim/uncommitted_2026-12-02/` can go. R194: the SJLIFE rebuil
 - `docs/seats/LEAD_STATE.md` (the kept post in `#entropy-age > state`) is of 2026-11-18 and no longer true.
 
 **Asks for Anton's go** are copied to `#entropy-age > human decisions` (his rule of 2026-12-07; ⛔ #48, ❓ #132,
-#133, #40 posted that day): close each there with the outcome when he answers.
+#133, #40 posted that day, #154 on 2026-12-08): close each there with the outcome when he answers.
 
 **For the maintainer by hand:** answer desk #48 before submission; nothing else.
 
