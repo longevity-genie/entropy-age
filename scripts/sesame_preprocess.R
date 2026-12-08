@@ -9,12 +9,16 @@
 # The chip (Sentrix barcode) and array position are read from GEO's file names (GSMnnn_<chip>_<RxxCxx>_Grn.idat).
 #
 # Usage (inside the sesame environment, as a Slurm job):
-#   Rscript scripts/sesame_preprocess.R IDAT_DIR OUT_PREFIX [PLATFORM|auto] [WORKERS] [CHUNK]
+#   Rscript scripts/sesame_preprocess.R IDAT_DIR OUT_PREFIX [PLATFORM|auto] [WORKERS] [CHUNK] [MAX_CHUNKS]
 # Writes OUT_PREFIX.betas.chunkNNN.parquet (columns: probe, then one per GSM) with OUT_PREFIX.qc.chunkNNN.csv, then
 # OUT_PREFIX.qc.csv and
 # OUT_PREFIX.session.txt (package versions). Probe ids are the platform's (cg... for HM450/EPIC; EPICv2 and the
 # mouse arrays carry suffixes, which the Python side collapses or maps). A stopped run (a preempted job) resumes:
 # chunks already written are skipped. A pair SeSAMe cannot read is listed in OUT_PREFIX.failed.chunkNNN.csv.
+# MAX_CHUNKS (0 or absent: no limit): after writing that many new chunks with more still to do, the process stops
+# with exit status 75 before the merged QC table is written; the caller starts it again until it exits 0. One R
+# process grew past 128 GB over 20 chunks of 64 EPIC arrays (GSE314261, 2026-12-08), so a long series runs as
+# several short processes. The chunks are the same either way: each is computed from its own arrays alone.
 
 suppressPackageStartupMessages({
   library(sesame)
@@ -28,6 +32,8 @@ out <- args[2]
 platform <- if (length(args) >= 3 && args[3] != "auto") args[3] else NULL
 workers <- if (length(args) >= 4) as.integer(args[4]) else 1L
 chunk <- if (length(args) >= 5) as.integer(args[5]) else 200L
+max_chunks <- if (length(args) >= 6) as.integer(args[6]) else 0L
+if (is.na(max_chunks) || max_chunks < 0) stop("MAX_CHUNKS must be a whole number, 0 for no limit")
 
 pfxs <- searchIDATprefixes(idat_dir)
 if (length(pfxs) == 0) stop("no IDAT pairs under ", idat_dir)
@@ -71,6 +77,7 @@ one <- function(pfx) {
 
 param <- if (workers > 1) MulticoreParam(workers) else SerialParam()
 groups <- split(seq_along(pfxs), ceiling(seq_along(pfxs) / chunk))
+written <- 0L
 for (i in seq_along(groups)) {
   betas_file <- sprintf("%s.betas.chunk%03d.parquet", out, i)
   qc_file <- sprintf("%s.qc.chunk%03d.csv", out, i)
@@ -78,13 +85,25 @@ for (i in seq_along(groups)) {
     message(sprintf("chunk %d of %d: already written", i, length(groups)))
     next
   }
+  if (max_chunks > 0 && written >= max_chunks) {  # a chunk is still to do and this process has done its share
+    message(sprintf("stopping before chunk %d of %d after %d new chunks: run again to go on",
+      i, length(groups), written))
+    quit(save = "no", status = 75)
+  }
+  unlink(sprintf("%s.failed.chunk%03d.csv", out, i))  # an earlier attempt's list, rewritten below if any fail now
   res <- bplapply(pfxs[groups[[i]]], function(p) tryCatch(one(p), error = function(e) conditionMessage(e)),
     BPPARAM = param)
   failed <- vapply(res, is.character, logical(1))
+  first_error <- if (any(failed)) trimws(substr(res[failed][[1]], 1, 300)) else ""
   if (any(failed)) {  # an unreadable pair is listed, never silently dropped
     write.csv(data.frame(prefix = basename(pfxs[groups[[i]]][failed]), error = unlist(res[failed])),
       sprintf("%s.failed.chunk%03d.csv", out, i), row.names = FALSE)
     res <- res[!failed]
+  }
+  # every array of the chunk failed (SeSAMe's platform data not cached, an unreadable folder): stop, and leave no
+  # chunk file, since a resume would take an empty chunk as done and never read these arrays again
+  if (length(res) == 0) {
+    stop(sprintf("chunk %d: all %d arrays failed; first error: %s", i, length(failed), first_error))
   }
   # bind by probe name: a chunk can hold arrays of different platforms (HM450 beside EPIC), whose beta vectors differ
   # in length and order; binding by position put one platform's values under the other's probe ids (Codex review
@@ -106,6 +125,9 @@ for (i in seq_along(groups)) {
   file.rename(paste0(betas_file, ".part"), betas_file)
   write.csv(meta, qc_file, row.names = FALSE)
   message(sprintf("chunk %d of %d: %d samples", i, length(groups), ncol(betas)))
+  written <- written + 1L
+  rm(res, betas, frame, meta)
+  gc(verbose = FALSE)
 }
 qc_files <- sprintf("%s.qc.chunk%03d.csv", out, seq_along(groups))
 write.csv(do.call(rbind, lapply(qc_files, read.csv)), paste0(out, ".qc.csv"), row.names = FALSE)
