@@ -19,24 +19,11 @@ The work of 24 Nov to 2 Dec ran under
 
 **Unreleased on `main`:** everything under "Unreleased" in the changelog; no tag was ever cut for it.
 
-**Waiting to land:** branch `build/rm44` (worktree `.worktrees/rm44`, 2 commits: every inner, left and semi join
-keeps its row order; 610 tests pass). Land it as a fast-forward once job 6760999 (R193 `mouse`) has ended, so the
-code under a running job does not change; then remove the worktree and the branch.
-
-**R193 so far (2026-12-08):** Jaffe, the two RRBS figures and the neuron table are read and committed (159ab87,
-9d576ba); the paper's text did not need a change. `mouse` (rebuilt mouse tissues, about 700 fewer CpGs per tissue
-in the uncommitted copy) is the one left: read its tables against the paper's mouse numbers. R194: the SJLIFE
-rebuild runs (job 6761959), `figures sjlife` on it is queued behind it (6762031, code 3fbc86e).
+**R193 is closed (2026-12-08):** all five figures rerun and read; no number quoted in the paper moved. The kept
+copies in `data/interim/uncommitted_2026-12-02/` can go. R194: the SJLIFE rebuild runs split by MAX_CHUNKS (job
+6762807), `figures sjlife` on it is queued behind (6762808); GSM9386853 failed to read in chunk 1, retry undecided.
 
 **Found at seating, unsettled:**
-- Eight tracked outputs were rewritten on 2026-12-02 22:12, one minute after 73007a6, and never committed:
-  `data/output/{jena_rrbs,mouse_atlas_rrbs,reprocessed_jaffe,series_neurons}/gaps.csv`,
-  `reprocessed_jaffe/per_cpg_agreement.csv`, `mouse_tissues_rsesame/{tissues,set_sizes}.csv`,
-  `docs/figures/reprocessed_jaffe.png`. In `reprocessed_jaffe/gaps.csv` only the `kl_slope` rows moved (raw
-  slopes by about 10 %, the SD-scaled gap in the third decimal, e.g. −0.1011 to −0.1021). The committed copies
-  date from 14 to 23 Nov. Which code change moved them is unknown. Copies as found are in
-  `data/interim/uncommitted_2026-12-02/`; run R193 (`docs/RUNS.md`, the runner) reruns the five figures on current
-  code. On its result: commit what current code gives, and bring the paper's numbers in line if any moved.
 - About 40 untracked files from earlier runs (`*_rsesame.png` figures, per-person CSVs, `docs/figures/captioned/`,
   the 2 Dec manuscript-skills outputs in `manuscript/`). Per-person tables must not be committed without a look
   (the atlas privacy pass of 2 Dec). Not sorted.
