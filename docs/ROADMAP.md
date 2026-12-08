@@ -30,12 +30,10 @@ artifact was last published before the December manuscript rounds; it is rebuilt
 **State:** unattended (left of antonkulaga's ask of 2026-11-18; 77 series folders are in `data/interim/sesame/`,
 their reruns are R93 to R192 in the changelog) · **Owner:** lead
 
-1. **SJLIFE on the rebuild: what is left after R194** (run done 2026-12-08, changelog). (a) The supplement quotes
-   "B added nothing to DunedinPACE for death (1.01)" from a joint model fitted by hand; a base-model refit from the
-   deposited per-person table gives 0.89 to 0.91, and 1.00 to 1.02 on the rebuild. Find the model that gave 1.01
-   (run log R48, R48b), put the joint fit in `sjlife_deaths.py` with a test, and quote what it gives. (b) Decide with
-   the numbers of (a) whether the supplement reports SJLIFE on the rebuild or adds it as a sensitivity line; the
-   study table says "deposited" today.
+1. **SJLIFE on the rebuild: the supplement's sentence** (R194 done 2026-12-08; the joint model is in the module,
+   `joint.csv`). After R195 (`docs/RUNS.md`: `figures sjlife` on deposited and on rebuilt betas at current code):
+   read both `joint.csv`, commit them, and add the rebuild to the supplement as a sensitivity line beside the
+   deposited 1.01 (rebuild from the per-person table: 1.08, 0.98-1.19). The study table keeps "deposited".
 2. **GTEx on the 450k probes (item 9 d of the ask), optional:** the supplement now says gap sizes are not
    compared across array types and that this estimate was not run (2026-12-07; no sentence of the paper sets a
    GTEx size against a 450k cohort's). Run it only if a referee or a new claim needs sizes compared: `figures gtex`

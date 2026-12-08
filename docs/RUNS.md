@@ -12,4 +12,12 @@ grammar (`unattended`, `urgent`, `building`, `after <R-id>` or `after job <slurm
 - the roadmap item it serves (`RMn`);
 - what the lead needs back (a table, a figure, a number), and anything the run must not do.
 
-No run is waiting (R193 and R194 are done; `docs/RUN_LOG.md` and the changelog have them).
+## R195 — `figures sjlife` twice at current code: deposited betas, then the rebuild
+
+- Why: the figure now writes `joint.csv` (each drift measure beside DunedinPACE and beside PhenoAge), and the
+  committed deposited table is of 2026-11-13 code. Serves RM41 item 1.
+- Run: `uv run entropy-age figures sjlife --scale paper --seed 42`, then the same with `ENTROPY_AGE_BETAS=sesame`.
+  The rebuild run took 2 min 33 s and 37.6 GB (job 6764615); the deposited run streams the 27 GB table (R48b: 9 min 48 s).
+- Back: per folder, the printed lines, `git diff --stat HEAD -- data/output/sjlife_deaths data/output/sjlife_deaths_rsesame`,
+  the largest change of an odds ratio in `effects.csv` against `HEAD`, and the `joint.csv` rows of housekeeping B.
+- Must not: commit the tables or figures (the lead reads them first).

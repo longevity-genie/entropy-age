@@ -3,7 +3,7 @@
 import numpy as np
 import polars as pl
 
-from entropy_age.experiments.sjlife_deaths import EXPOSURES, death_rows, first_draws
+from entropy_age.experiments.sjlife_deaths import EXPOSURES, death_rows, first_draws, joint_rows
 
 
 def test_first_draw_is_the_youngest_sample_of_each_person():
@@ -147,3 +147,43 @@ def test_the_run_refuses_rebuilt_betas_when_there_is_no_rebuild(tmp_path, monkey
     assert sjlife_deaths.run(ctx) == []
     assert "has no rebuild" in capsys.readouterr().err
     assert not (paths.output / "sjlife_deaths_rsesame").exists()
+
+
+def test_joint_model_gives_the_risk_to_the_clock_a_measure_only_follows():
+    rng = np.random.default_rng(5)
+    n = 4000
+    age = rng.uniform(20, 60, n)
+    chip = np.array([i % 40 for i in range(n)])
+    clock = rng.normal(size=n)
+    follower = 0.6 * clock + 0.8 * rng.normal(size=n)  # correlated with the clock, no risk of its own
+    own = rng.normal(size=n)  # a risk of its own
+    risk = -3 + 0.03 * (age - 40) + 0.7 * clock + 0.5 * own
+    died = rng.uniform(size=n) < 1 / (1 + np.exp(-risk))
+    people = pl.DataFrame(
+        {
+            "age": age,
+            "female": rng.uniform(size=n) < 0.5,
+            "survivor": rng.uniform(size=n) < 0.9,
+            "diagnosis": rng.choice(["ALL", "HL"], n),
+            **{e: rng.integers(0, 2, n).astype(float) for e in EXPOSURES},
+            "age_at_death": np.where(died, age + 1.0, np.nan),
+            "barcode": [f"{c}_R01C01" for c in chip],
+        }
+    ).with_columns(pl.col("age_at_death").fill_nan(None))
+    measures = {"B follower": follower, "B own": own, "DunedinPACE": clock, "Hannum": rng.normal(size=n)}
+    alone = {r["measure"]: r for r in death_rows(people, measures) if not r["lag_over_2y"]}
+    assert alone["B follower"]["low"] > 1  # by itself the follower looks like a risk
+    rows = {(r["model"], r["term"]): r for r in joint_rows(people, measures)}
+    assert set(rows) == {
+        ("B follower + DunedinPACE", "B follower"),
+        ("B follower + DunedinPACE", "DunedinPACE"),
+        ("B own + DunedinPACE", "B own"),
+        ("B own + DunedinPACE", "DunedinPACE"),
+    }
+    kept = people.filter(pl.col("survivor"))
+    assert rows[("B own + DunedinPACE", "B own")]["deaths"] == kept["age_at_death"].is_not_null().sum()
+    assert rows[("B own + DunedinPACE", "B own")]["alive"] == kept["age_at_death"].is_null().sum()
+    follows = rows[("B follower + DunedinPACE", "B follower")]
+    assert follows["low"] < 1 < follows["high"]
+    assert rows[("B follower + DunedinPACE", "DunedinPACE")]["odds_ratio"] > 1.6
+    assert rows[("B own + DunedinPACE", "B own")]["low"] > 1.3

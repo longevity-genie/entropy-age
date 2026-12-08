@@ -55,6 +55,7 @@ EXPOSURES = (
     "treatment_alkylating_classic_5",
 )
 LAG = 2.0
+JOINT_WITH = ("DunedinPACE", "PhenoAge")  # the clocks each drift measure is fitted beside
 MAX_MISSING = 0.05  # rebuilt betas only: the share of people a CpG may miss (pOOBAH masks single values)
 
 
@@ -209,6 +210,57 @@ def death_rows(people: pl.DataFrame, measures: dict[str, np.ndarray], extra: np.
     return rows
 
 
+def joint_rows(
+    people: pl.DataFrame, measures: dict[str, np.ndarray], beside: tuple[str, ...] = JOINT_WITH
+) -> list[dict]:
+    """Each drift measure and one clock in the same model of death among survivors (all deaths): does the measure
+    add to the clock? Both are centred within the array chip and scaled to SD 1; age, sex, treatment exposures and
+    diagnosis are held. Two rows per model, the measure's and the clock's."""
+    survivor = people["survivor"].to_numpy()
+    y = people["age_at_death"].is_not_null().to_numpy()[survivor].astype(float)
+    chip = people["barcode"].str.split("_").list.first().to_numpy() if "barcode" in people.columns else None
+
+    def scaled(v: np.ndarray) -> np.ndarray:
+        z = (v - v.mean()) / v.std(ddof=1)
+        if chip is not None:
+            z = z - _group_means(z, chip)
+            z = z / z.std(ddof=1)
+        return z[survivor]
+
+    diag = dummies(people["diagnosis"].to_numpy()[survivor])
+    held = [
+        people["age"].to_numpy()[survivor],
+        people["female"].to_numpy().astype(float)[survivor],
+        *(people[e].to_numpy()[survivor] for e in EXPOSURES if e in people.columns),
+        diag[:, diag.std(axis=0) > 0],
+    ]
+    rows = []
+    if y.sum() < 20:
+        return rows
+    for clock in beside:
+        if clock not in measures:
+            continue
+        for name in measures:
+            if name in CLOCKS_USED:
+                continue
+            design = np.column_stack([np.ones(len(y)), scaled(measures[name]), scaled(measures[clock]), *held])
+            beta, se = logit(y, design)
+            for i, term in ((1, name), (2, clock)):
+                rows.append(
+                    {
+                        "model": f"{name} + {clock}",
+                        "term": term,
+                        "deaths": int(y.sum()),
+                        "alive": int((1 - y).sum()),
+                        "odds_ratio": float(np.exp(beta[i])),
+                        "low": float(np.exp(beta[i] - 1.96 * se[i])),
+                        "high": float(np.exp(beta[i] + 1.96 * se[i])),
+                        "p": float(2 * stats.norm.sf(abs(beta[i] / se[i]))),
+                    }
+                )
+    return rows
+
+
 def run(ctx: Context) -> list[Path]:
     matrix = matrix_path(ctx.paths, GSE)
     table = ctx.paths.input / "geo" / GSE / TABLE
@@ -292,6 +344,9 @@ def run(ctx: Context) -> list[Path]:
     print(f"sjlife: {len(keep_ref)} reference CpGs; neutrophils {fractions[:, -2].mean():.2f}", file=sys.stderr)
     result = pl.DataFrame(death_rows(people, measures, extra))
     write_table(result, out / "effects")
+    joint = joint_rows(people, measures)
+    if joint:
+        write_table(pl.DataFrame(joint), out / "joint")
     write_table(people.with_columns(**{k: pl.Series(v) for k, v in measures.items()}), out / "per_person")
     return [_figure(ctx, result)]
 
