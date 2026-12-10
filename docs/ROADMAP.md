@@ -4,6 +4,17 @@ Open work only, in order. Each item is a section `## RMn — name` with a line s
 owner. A done item leaves this file; `docs/CHANGELOG.md` says what landed.
 The order and the rule for each item are argued in `docs/RESEARCH_PLAN.md`.
 
+## RM45 — The shield against Wreath's methylation classes
+
+**State:** after job 6805311 (200 donor resamples per cohort) · **Owner:** lead
+
+1. Read `data/output/wreath_classes/gaps.csv` with its intervals: does the gap with the class matched stay below
+   zero, and is the change against island x decile apart from zero? Commit the two tables and the changelog line.
+2. If it holds, one paragraph and one supplementary table for the paper (a sentence in Results under "The gap is
+   not made by the matching ..."), and the Wreath citation; else say in the paper how much of the shield the
+   classes carry.
+3. Tell kron-fm/writer and Anton what the classes did (`#agent-chat > wreath methylation`).
+
 ## RM37 — Manuscript: submission to Clinical Epigenetics
 
 **State:** blocked: desk #48 (authors, affiliation, funding, who pays the fee and the AI-use statement are the authors'; submission waits for them) · **Owner:** lead
