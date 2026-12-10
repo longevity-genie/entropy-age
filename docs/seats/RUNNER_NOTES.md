@@ -75,3 +75,16 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
 - 09:45: R196 jaffe (6766837) and jena (6766836) done and sent to the lead; mouse (6766838) runs, watcher armed. Changed and left in the tree for the lead: jena_rrbs/gaps.csv, gaps_off_floor.csv (row order only).
 - 11:30: R196 mouse (6766838) done, sent, logged. No job running, no watcher armed. Left changed in the tree for
   the lead: `data/output/mouse_tissues_rsesame/set_sizes.csv`.
+
+## 2026-12-10
+
+- R197 (GSE253985, D6) started 20:55. Everything under the account's datasets folder `gse253985/`: `ref/` (reference
+  and its md5, `genome/` the Bismark index), `sra/` (runs; `<run>.ok` written after `vdb-validate`), `trial/`.
+  Tools in the env `bismark` under the account's envs folder (micromamba). This Bismark is the Rust suite 3.6.0:
+  one binary with subcommands (`bismark align|dedup|extract`), options differ from the Perl one: read
+  `bismark <sub> --help` before writing a job.
+- Scripts beside the job logs: `r197_genome.sbatch`, `r197_trial.sbatch`, `r197_fetch.sh` (paced loop, resumes,
+  skips runs with `.ok`; run it in a herdr tab). Jobs 6808106 (index) and 6808127 (trial, afterok), watcher per job.
+- The SRA files come from AWS's open-data copy (`vdb-dump --info` path), not NCBI's own servers; still paced.
+- Runs to samples (SRA runinfo): NEO P2 SRR27696466, P5 SRR27696465, P8 SRR27696464; OLD P2 SRR27696462 and
+  SRR27696463 (one sample, two runs), P5 SRR27696461, P8 SRR27696460.
