@@ -128,6 +128,7 @@ from entropy_age.experiments import (
     tms_cell_noise,
     wgbs_nuclei,
     within_person,
+    wreath_classes,
 )
 from entropy_age.experiments.common import Context, Scale, ScaleName
 
@@ -215,6 +216,7 @@ FIGURES: dict[str, Callable[[Context], list[Path]]] = {
     "sex_drift": sex_drift.run,
     "species_hotspots": species_hotspots.run,
     "floor_check": floor_check.run,
+    "wreath_classes": wreath_classes.run,
     "level_match": level_match.run,
     "level_match_reference": level_match_reference.run,
     "equilibrium_drift": equilibrium_drift.run,
