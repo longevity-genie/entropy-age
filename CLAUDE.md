@@ -236,3 +236,4 @@ machine and this project that reading the code does not reveal.
   the remote `cat` normally: run with `set -o pipefail`, resume with `curl -r <offset>-`, and only rename
   `.part` after the byte count matches and `gzip -t` passes. A truncated 1.46 of 2.08 GB file was
   promoted once because the rename trusted the remote exit code.
+- "you have to always give urls, I mean how the fuck do I rememberr what #x is about if I cannot click on it?" (Anton, 2026-12-11, relayed by glucosuite-ml/builder, https://longevity-genie.zulipchat.com/#narrow/channel/663434/topic/general%20chat/near/649067872): every issue, desk question, commit, plan item, paper, dataset or model named to him carries its clickable URL beside it, never a bare `#N` or a bare hash. Commits: `https://github.com/longevity-genie/entropy-age/commit/<sha>`; desk: `https://github.com/longevity-genie/desk/issues/<N>`.

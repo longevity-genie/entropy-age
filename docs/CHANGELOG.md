@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-11: CLAUDE.md §8 gains Anton's rule of 2026-12-11: everything named to him carries its clickable URL, never a bare `#N` or commit hash.
+
 - 2026-12-10: D6, Anton chose to align GSE253985 (two fibroblast lines at passages 2, 5 and 8) for the culture test of the shield with read depth and epialleles (RM13 item 3); run R197 in `docs/RUNS.md`. The level tracks, read first, show essential and housekeeping promoters changing less from passage 2 than matched CpGs (relative entropy -0.06 to -0.11 SD in both lines) but carry no depth, so they decide nothing.
 
 - 2026-12-10: RM45 read: `wreath_classes` with 200 donor resamples per cohort (job 6805311, 28 min 54 s, 35.7 GB with 8 workers; point estimates identical to job 6805308). Every essential-set gap stays below zero with Wreath's class matched, every interval too: relative entropy, housekeeping blood -0.112 (-0.161 to -0.077), cortex -0.041 (-0.065 to -0.018); core-essential -0.064 (-0.102 to -0.035), -0.057 (-0.083 to -0.030). The paired change against island x decile is +0.014 to +0.034 SD with every interval above zero: about a quarter of the gap goes with the class. Inside C41 the gap is small and below zero (housekeeping -0.034, -0.051 to -0.019; cortex -0.018, -0.039 to -0.000), inside C17 large (-0.232, -0.061). Supplementary Note 6 gains one paragraph with these numbers, and the paper's reference list the Wreath article (Mao et al. 2026, Nat Genet 58:2859); the paper's main text is unchanged. Tables `data/output/wreath_classes/gaps.csv` and `composition.csv` tracked.
