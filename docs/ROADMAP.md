@@ -6,7 +6,7 @@ The order and the rule for each item are argued in `docs/RESEARCH_PLAN.md`.
 
 ## RM45 — The shield against Wreath's methylation classes
 
-**State:** after job 6805311 (200 donor resamples per cohort) · **Owner:** lead
+**State:** building (job 6805311, 200 donor resamples per cohort, queued) · **Owner:** lead
 
 1. Read `data/output/wreath_classes/gaps.csv` with its intervals: does the gap with the class matched stay below
    zero, and is the change against island x decile apart from zero? Commit the two tables and the changelog line.
