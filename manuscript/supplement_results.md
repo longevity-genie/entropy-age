@@ -91,6 +91,19 @@ housekeeping and core-essential promoters than at look-alikes, in white blood ce
 and within 27 purified cell-type groups (−0.060, −0.029; no resampling interval computed; Supplementary Fig. S11). The shield is therefore not an averaging artefact of
 arrays.
 
+Island status and starting level are a coarse description of a CpG, so we also matched on an outside, data-driven one:
+the 23 methylation classes of Wreath (Mao et al. 2026), which group the genome's 100-bp bins by their methylation across
+296 whole-genome bisulfite profiles of over 90 tissues and cell types, with no ages. Housekeeping and core-essential
+promoter CpGs on the 450k array are 43 to 51 % in Wreath's "consistently hypomethylated" promoter class (C41), against
+26 % of all promoter CpGs, and C41 itself drifts less than its matched CpGs (blood −0.204 SD, 95 % interval −0.277 to
+−0.148; cortex −0.060, −0.085 to −0.041). With the class added to island × decile, the housekeeping gap on relative
+entropy was −0.112 SD (−0.161 to −0.077) in blood and −0.041 (−0.065 to −0.018) in cortex, against −0.147 and −0.058
+without it; core-essential −0.064 (−0.102 to −0.035) and −0.057 (−0.083 to −0.030). About a quarter of the gap thus goes
+with the class (paired change +0.014 to +0.034 SD, every interval above zero) and the rest does not. The gap is largest
+inside Wreath's "variably hypomethylated" promoter class (C17; housekeeping −0.232 SD in blood, −0.061 in cortex) and
+small inside C41 (−0.034 and −0.018, both intervals below zero). Intervals resample donors (200 resamples per cohort;
+`data/output/wreath_classes/`).
+
 The p-values in the result tables are mostly set-label tests computed with the samples fixed, which do not test an
 association with age (Methods); a false-discovery correction over them would count the wrong tests, so claims rest
 instead on intervals that resample donors, animals or cultures, and on the placebo sets above.

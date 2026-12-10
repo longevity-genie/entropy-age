@@ -763,6 +763,7 @@ Luo Q, et al. 2023. A meta-analysis of immune-cell fractions at high resolution 
 
 Meer MV, et al. 2018. A whole lifespan mouse multi-tissue DNA methylation clock. eLife 7:e40675. doi:10.7554/eLife.40675.
 
+Mao W, Chen KM, et al. 2026. A framework for genome-wide characterization of DNA methylation and variant effect prediction. Nat Genet 58:2859. doi:10.1038/s41588-026-02807-4.
 Meyer DH, Schumacher B. 2024. Aging clocks based on accumulating stochastic variation. Nat Aging 4:871-885. doi:10.1038/s43587-024-00619-x.
 
 Minteer CJ, et al. 2023. More than bad luck: cancer and aging are linked to replication-driven changes to the epigenome. Sci Adv 9:eadf4163. doi:10.1126/sciadv.adf4163.
