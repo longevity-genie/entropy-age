@@ -46,7 +46,7 @@ it out. Left: the same test in the culture series (EPIC manifest needed for the 
 doublings), and what cortex's two strongly age-tracking components are.
 ## RM13 — Answer the prior work (novelty review)
 
-**State:** waits until 2026-12-13 (left: item 3, step (a) on GSE253985) · **Owner:** lead
+**State:** waits until 2026-12-13 (left: item 3 (b), read depth and epialleles on GSE253985) · **Owner:** lead
 
 Progress: `docs/NOVELTY_REVIEW.md`. To make the paper new, in order: (1) does essentiality still predict protection
 after matching on chromatin, expression level and breadth? First answer from R4's tables (`docs/extension.md`):
@@ -66,8 +66,13 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
   sequencing of two fibroblast lines (neonatal foreskin; dermal, donor 86 y) at passages 2, 5 and 8, reads in SRA
   (PRJNA1068062, 6 samples, 7 runs, about 590 Gb of bases, so about 300 GB to fetch). Cost before any answer:
   the fetch, paced for NCBI, and a Bismark alignment of the order of days on 32 cores of the shared cap. Weak
-  design: two lines, three passages each. Plan: (a) read the shield's change across passages from the processed
-  level tracks first (`*_meth.bw`, small), (b) the read-level epiallele test only if (a) shows the shield moving.
+  design: two lines, three passages each. (a) done 2026-12-10 from the level tracks (exploratory, not a module):
+  essential and housekeeping promoter CpGs change less from passage 2 than CpGs of the same island status and
+  level (relative entropy, -0.06 to -0.11 SD in both lines, outside 200 within-stratum label shuffles), and the
+  non-essential set more (+0.08 to +0.11). It does not decide anything: the mean change is nearly as large at
+  passage 5 as at 8 (0.044 against 0.048 in the neonatal line), so most of it is sampling noise, and the tracks
+  carry no read depth, so a set at better-covered CpGs would look shielded by depth alone. (b) needs the reads:
+  depth per CpG first, then the epiallele test. Not started; it is the costly step above.
 - (5) done (R60): slide batch explains 36 % of B against 13 % by chance, 20-23 % of F and S; smoking moves only S;
   chemotherapy moves F against B (alkylating F −0.16, anthracyclines +0.21). Batch must be held in every use.
 
