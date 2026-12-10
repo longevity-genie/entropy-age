@@ -46,7 +46,7 @@ it out. Left: the same test in the culture series (EPIC manifest needed for the 
 doublings), and what cortex's two strongly age-tracking components are.
 ## RM13 — Answer the prior work (novelty review)
 
-**State:** waits until 2026-12-13 (left: item 3 needs a read-level culture series; search again) · **Owner:** lead
+**State:** waits until 2026-12-13 (left: item 3, step (a) on GSE253985) · **Owner:** lead
 
 Progress: `docs/NOVELTY_REVIEW.md`. To make the paper new, in order: (1) does essentiality still predict protection
 after matching on chromatin, expression level and breadth? First answer from R4's tables (`docs/extension.md`):
@@ -62,7 +62,12 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
   (B6D2F1 B −0.004, p 0.37; −0.008 with 5 components, p 0.12; R55), so its effect is on the share, not the rate.
 - (4) done (R59): off the 0 % floor (10-90 % CpGs) the species shield holds (−0.24 SD, negative in 93 % of
   groups) and the lifespan lean vanishes (−0.014, p 0.48): the lean was the floor; fits Crofts 2026.
-- (3) no read-level culture series at hand (the passage series are arrays); waits for one.
+- (3) found 2026-12-10: GSE253985 (Moqri, PRC2-AgeIndex, PMID 39009581), enzymatic whole-genome methylation
+  sequencing of two fibroblast lines (neonatal foreskin; dermal, donor 86 y) at passages 2, 5 and 8, reads in SRA
+  (PRJNA1068062, 6 samples, 7 runs, about 590 Gb of bases, so about 300 GB to fetch). Cost before any answer:
+  the fetch, paced for NCBI, and a Bismark alignment of the order of days on 32 cores of the shared cap. Weak
+  design: two lines, three passages each. Plan: (a) read the shield's change across passages from the processed
+  level tracks first (`*_meth.bw`, small), (b) the read-level epiallele test only if (a) shows the shield moving.
 - (5) done (R60): slide batch explains 36 % of B against 13 % by chance, 20-23 % of F and S; smoking moves only S;
   chemotherapy moves F against B (alkylating F −0.16, anthracyclines +0.21). Batch must be held in every use.
 
