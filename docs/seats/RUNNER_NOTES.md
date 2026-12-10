@@ -89,3 +89,4 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
 - Runs to samples (SRA runinfo): NEO P2 SRR27696466, P5 SRR27696465, P8 SRR27696464; OLD P2 SRR27696462 and
   SRR27696463 (one sample, two runs), P5 SRR27696461, P8 SRR27696460.
 - 21:37: first run (SRR27696462, 4.46 GB) fetched in 3 min; the fetch loop runs in herdr tab `r197-fetch` (w1:t3), log `r197_fetch.log` beside the job logs. Index job at 39 min, 11.5 GB so far.
+- 23:50: trial done, directional kept. Per-run script `r197_align.sbatch` (RUN=..., resumable by `.done` markers per step under `gse253985/runs/<run>/`). First run job 6809900, watcher armed.
