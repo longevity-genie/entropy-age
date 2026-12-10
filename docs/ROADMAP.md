@@ -46,7 +46,7 @@ it out. Left: the same test in the culture series (EPIC manifest needed for the 
 doublings), and what cortex's two strongly age-tracking components are.
 ## RM13 — Answer the prior work (novelty review)
 
-**State:** waits until 2026-12-13 (left: item 3 (b), read depth and epialleles on GSE253985) · **Owner:** lead
+**State:** building (R197 aligns GSE253985 for item 3 (b), read depth and epialleles; D6) · **Owner:** lead
 
 Progress: `docs/NOVELTY_REVIEW.md`. To make the paper new, in order: (1) does essentiality still predict protection
 after matching on chromatin, expression level and breadth? First answer from R4's tables (`docs/extension.md`):
@@ -72,7 +72,7 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
   non-essential set more (+0.08 to +0.11). It does not decide anything: the mean change is nearly as large at
   passage 5 as at 8 (0.044 against 0.048 in the neonatal line), so most of it is sampling noise, and the tracks
   carry no read depth, so a set at better-covered CpGs would look shielded by depth alone. (b) needs the reads:
-  depth per CpG first, then the epiallele test. Not started; it is the costly step above.
+  depth per CpG first, then the epiallele test. Anton chose to run it (D6, 2026-12-10): R197 aligns the reads.
 - (5) done (R60): slide batch explains 36 % of B against 13 % by chance, 20-23 % of F and S; smoking moves only S;
   chemotherapy moves F against B (alkylating F −0.16, anthracyclines +0.21). Batch must be held in every use.
 

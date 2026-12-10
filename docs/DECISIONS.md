@@ -79,3 +79,14 @@ before it was asked again, and the pin moved to v0.1.163 before it landed. What 
 - **How this pass landed:** commits on `main`, pushed when a maintainer says. Rejected: the kit's branch and
   pull request (D1 rejected it already), and pushing at once under D1 (winternewt's own rule holds pushes for
   their word).
+
+## D6 — Align GSE253985's reads to test the shield in culture (2026-12-10)
+
+Asked by the lead in `#entropy-age > human decisions` (649005627): align the reads of GSE253985 (two fibroblast
+lines, passages 2, 5 and 8; about 300 GB from NCBI, then days of Bismark on the shared cap) to test the shield in
+culture with read depth and epialleles, against leaving clonality in culture as an open limitation (the default).
+antonkulaga answered in `#entropy-age > general chat` (649015678): "1", the alignment. Why: the level tracks
+showed essential promoters changing less across passages, but with no read depth that decides nothing, and the
+novelty review's item 3 (Hollmann 2020) needs read-level data. Rejected: leaving it open. The cost accepted is the
+CPU days on the shared cap for a two-line design.
+
