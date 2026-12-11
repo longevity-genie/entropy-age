@@ -196,10 +196,11 @@ def conditionally_separable(column: np.ndarray, y: np.ndarray, strata: np.ndarra
         values = np.sort(column[idx])
         observed = column[idx][y[idx] == 1].sum()
         lo, hi = values[:d].sum(), values[-d:].sum()
-        if hi - lo > 1e-12:
+        if hi - lo > 1e-12 * max(1.0, float(np.abs(values).max())):
             constant = False
-            at_max &= bool(np.isclose(observed, hi))
-            at_min &= bool(np.isclose(observed, lo))
+            tol = 1e-9 * (hi - lo)  # relative to the stratum's own range, so a shift of the column changes nothing
+            at_max &= bool(abs(observed - hi) <= tol)
+            at_min &= bool(abs(observed - lo) <= tol)
     return constant or at_max or at_min
 
 
@@ -307,7 +308,7 @@ def death_fit(
     held = held[:, usable]
     for n in names:
         centred = terms[n] - (_group_means(terms[n], chip) if chip is not None else terms[n].mean())
-        if not centred.std() > 0:
+        if not centred.std() > 1e-9 * max(terms[n].std(), np.abs(terms[n]).max(), 1e-300):
             raise ValueError(f"{n} does not vary within chips; it has no within-chip unit")
     z = [chip_scaled(terms[n], chip)[keep] for n in names]  # per SD of within-chip deviation in both modes
     held = (held - held.mean(axis=0)) / held.std(axis=0)  # SD units, so the run-off rule below means one thing
@@ -315,9 +316,18 @@ def death_fit(
         design = np.column_stack([np.ones(len(y)), *z, held])
         beta, se = logit(y, design)
         finite = np.isfinite(se).all() and (se > 0).all() and np.isfinite(beta).all()
-        first, used, converged = 1, int(len(y)), bool(finite and np.abs(beta[1:]).max() < 15)
+        full = np.linalg.matrix_rank(design) == design.shape[1]  # an unidentified coefficient is no result
+        first, used = 1, int(len(y))
+        converged = bool(finite and full and np.abs(beta[1:]).max() < 15)
     else:
-        beta, se, used, converged = clogit(y, np.column_stack([*z, held]), chip[keep])
+        x = np.column_stack([*z, held])
+        beta, se, used, converged = clogit(y, x, chip[keep])
+        reads_x = x[informative(y, chip[keep])]
+        full = np.linalg.matrix_rank(reads_x - reads_x.mean(axis=0)) == x.shape[1]
+        strata = chip[keep][informative(y, chip[keep])]
+        y_reads = y[informative(y, chip[keep])]
+        free = not any(conditionally_separable(zz[informative(y, chip[keep])], y_reads, strata) for zz in z)
+        converged = bool(converged and full and free)
         first = 0
     return [
         {

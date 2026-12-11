@@ -246,3 +246,18 @@ def test_b_checks_repeat_on_blood_draws_only():
     assert not {r["group"] for r in b_checks(people.drop("source"), split["B"], np.zeros((people.height, 3)), {})} & {
         "blood draws only"
     }
+
+
+def test_degenerate_terms_are_not_called_converged():
+    from entropy_age.experiments.shield_split import conditionally_separable, death_fit
+
+    rng = np.random.default_rng(14)
+    people, split = _people(rng, 3000, lambda a, b: 4.0 * (b - 1))
+    people = people.with_columns(barcode=pl.Series([f"{i % 400}_R01C01" for i in range(people.height)]))
+    twin = death_fit(people, {"B": split["B"], "B again": split["B"].copy()})
+    assert not twin[0]["converged"]
+    # a shift of a continuous covariate does not change whether it separates
+    strata = np.array([0, 0, 1, 1])
+    y = np.array([1.0, 0, 0, 1])
+    x = np.array([1.0, 0.0, 1.0, 0.0])
+    assert conditionally_separable(x + 100.0, y, strata) == conditionally_separable(x, y, strata) is False
