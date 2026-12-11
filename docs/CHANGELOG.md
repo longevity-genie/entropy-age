@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-11: new module `culture_epialleles` (RM13 item 3 (b), D6): per 450k promoter CpG of each GSE253985 sample, from R197's Bismark BAMs, the depth, level, read pairs with 4+ CpG calls and their share with discordant CpGs (PDR); the change from passage 2 to 5 and 8 per fibroblast line, each gene set against CpGs of the same island status, start-level decile and depth tertile, with a within-stratum shuffle null per row and the old line's two passage-2 runs (one library) as the design's null. `extract` per BAM (streams `samtools view`, no new dependency), `analyse` once all seven tallies exist. Tests on SAM fixtures; four mutations (strand shift, mate conflicts, chunk splits, shuffle strata) each caught.
+
 - 2026-12-11: new analysis `essentiality_culture` (theory test 3, `theory/README.md`, "Results of the tests"): does
   DepMap essentiality lower promoter drift in culture beyond the culture's own expression, does the difference grow
   with doublings, and is it absent in arrest? Sturm GSE179847 (rebuilt; RNA GSE179848 of the same cultures) and

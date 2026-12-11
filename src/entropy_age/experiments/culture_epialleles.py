@@ -1,0 +1,409 @@
+"""The shield in culture, read by read (RM13 item 3 (b); GSE253985, D6).
+
+Moqri et al. (PRC2-AgeIndex, PMID 39009581) sequenced two human fibroblast lines (neonatal foreskin, ``NEO``; dermal
+fibroblasts of an 86-year-old donor, ``OLD``) at passages 2, 5 and 8 by enzymatic whole-genome methylation
+sequencing. R197 aligned the reads with Bismark (GRCh38, directional, deduplicated). The level tracks alone
+(exploratory, 2026-12-10) carried no depth, so a set at better-covered CpGs would have looked shielded by depth
+alone. Here every 450k promoter CpG (the probes' hg38 positions, so the gene sets and island status are those of the
+array analyses) gets, per sample:
+
+* ``depth`` and ``level``: CpG calls at the probe's cytosine and the share methylated (both mates of a pair count
+  once; a pair whose mates disagree at a CpG drops that CpG);
+* ``reads4`` and ``pdr``: read pairs covering the probe that carry at least ``MIN_CPG`` CpG calls, and the share of
+  them whose CpGs are discordant (some methylated, some not; Landan 2012's proportion of discordant reads).
+  Discordance is what clonal drift and stochastic loss look like inside one molecule, which a level cannot show.
+
+Per line and later passage, the change from passage 2 per CpG: the level change, the relative entropy of the later
+level from the passage-2 level (bits; the paper's headline measure in a two-time form) and the PDR change. Each set
+against CpGs of the same island status, decile of the passage-2 level and depth tertile (``level_match.stratum_gap``),
+in SD of the change over all CpGs; below zero, the set changes less than its look-alikes. A null per row: the set's
+labels shuffled within strata ``N_SHUFFLE`` times. A null for the design: the old line's two passage-2 runs
+(SRR27696462, SRR27696463: one library sequenced twice) as if they were two passages, where no biology separates them.
+
+Two steps. ``extract`` runs per Bismark BAM as a Slurm job (``samtools`` from ``ENTROPY_AGE_SAMTOOLS`` or the path;
+streams the unsorted, deduplicated BAM, mates adjacent) and writes a per-probe tally parquet. ``analyse`` reads the
+tallies of all seven runs from ``ENTROPY_AGE_CULTURE_TALLIES`` (default ``data/interim/culture_epialleles``) and
+refuses when one is missing. Usage: ``python -m entropy_age.experiments.culture_epialleles extract BAM OUT`` and
+``... analyse``.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from collections.abc import Iterable, Iterator
+from pathlib import Path
+
+import numpy as np
+import polars as pl
+
+from entropy_age.data.annotation import AnnotationLayout, link_membership
+from entropy_age.experiments.common import write_table
+from entropy_age.experiments.level_match import _codes, stratum_gap
+from entropy_age.experiments.tissue_contrast import SETS
+from entropy_age.paths import ProjectPaths
+from entropy_age.stochasticity import baseline_strata
+
+MANIFEST = "HM450.hg38.manifest.tsv.gz"
+MIN_CPG = 4  # CpG calls a read pair needs for its discordance to count
+MIN_DEPTH = 5  # calls at a CpG in each of the two samples compared, for the level measures
+MIN_READS4 = 4  # pairs with MIN_CPG calls at a CpG in each sample, for the PDR measure
+N_SHUFFLE = 1000
+CHUNK_LINES = 2_000_000
+EPS = 1e-3  # level clip for the relative entropy
+
+# GSE253985 runs (ENA filereport of PRJNA1068062): sample -> runs
+RUNS = {
+    ("OLD", 2): ("SRR27696462", "SRR27696463"),
+    ("OLD", 5): ("SRR27696461",),
+    ("OLD", 8): ("SRR27696460",),
+    ("NEO", 2): ("SRR27696466",),
+    ("NEO", 5): ("SRR27696465",),
+    ("NEO", 8): ("SRR27696464",),
+}
+HALVES = ("SRR27696462", "SRR27696463")  # one library, two runs: the design's null
+MEASURES = ("level_change", "kl", "pdr_change")
+_CIGAR = re.compile(r"(\d+)([MIDNSHP=X])")
+
+
+# ----------------------------------------------------------------------------- reads -> calls
+def call_positions(pos: int, cigar: str, xm: str, bottom: bool) -> list[tuple[int, bool]]:
+    """(top-strand 1-based position of the CpG's C, methylated) for every CpG call (``Z``/``z``) of one read.
+
+    ``pos`` is the SAM 1-based leftmost position, ``xm`` Bismark's call string over the read as stored (reference
+    orientation). On the bottom strand (``XG:Z:GA``) the called C is the CpG's G on the top strand, one base right of
+    the C, so its position moves one left: both strands of one CpG then share the coordinate of the CpG report's ``+``
+    row and of the manifest's ``CpG_beg + 1``.
+    """
+    out = []
+    shift = 1 if bottom else 0
+    if cigar.endswith("M") and cigar[:-1].isdigit():
+        for i, ch in enumerate(xm):
+            if ch == "Z" or ch == "z":
+                out.append((pos + i - shift, ch == "Z"))
+        return out
+    ref, read = pos, 0
+    for length, op in _CIGAR.findall(cigar):
+        n = int(length)
+        if op in "M=X":
+            for i in range(n):
+                ch = xm[read + i]
+                if ch == "Z" or ch == "z":
+                    out.append((ref + i - shift, ch == "Z"))
+            ref += n
+            read += n
+        elif op in "IS":
+            read += n
+        elif op in "DN":
+            ref += n
+    return out
+
+
+def parse_sam(lines: Iterable[str]) -> pl.DataFrame:
+    """CpG calls of SAM text lines: ``qname``, ``chrom``, ``pos``, ``methylated``. Lines without an ``XM`` tag are
+    refused: a BAM that is not Bismark's would otherwise give no calls and look like an empty sample."""
+    qn, ch, ps, me = [], [], [], []
+    for line in lines:
+        f = line.rstrip("\n").split("\t")
+        if len(f) < 11:
+            continue
+        tags = {t[:2]: t[5:] for t in f[11:]}
+        if "XM" not in tags or "XG" not in tags:
+            raise ValueError(f"culture_epialleles: a read without Bismark's XM/XG tags: {f[0]}")
+        for p, m in call_positions(int(f[3]), f[5], tags["XM"], tags["XG"] == "GA"):
+            qn.append(f[0])
+            ch.append(f[2])
+            ps.append(p)
+            me.append(m)
+    return pl.DataFrame(
+        {"qname": qn, "chrom": ch, "pos": ps, "methylated": me},
+        schema={"qname": pl.String, "chrom": pl.String, "pos": pl.Int64, "methylated": pl.Boolean},
+    )
+
+
+def pair_calls(calls: pl.DataFrame) -> pl.DataFrame:
+    """One call per (pair, CpG): where both mates call a CpG and agree, once; where they disagree, dropped."""
+    return (
+        calls.group_by("qname", "chrom", "pos", maintain_order=True)
+        .agg(pl.col("methylated").min().alias("lo"), pl.col("methylated").max().alias("hi"))
+        .filter(pl.col("lo") == pl.col("hi"))
+        .select("qname", "chrom", "pos", pl.col("lo").alias("methylated"))
+    )
+
+
+def tally(calls: pl.DataFrame, probes: pl.DataFrame) -> pl.DataFrame:
+    """Per probe (``cpg``, ``chrom``, ``pos``): ``depth``, ``methylated``, ``reads4``, ``discordant``."""
+    paired = pair_calls(calls)
+    reads = paired.group_by("qname", maintain_order=True).agg(
+        pl.len().alias("n"), pl.col("methylated").sum().alias("n_meth")
+    )
+    reads = reads.with_columns(
+        (pl.col("n") >= MIN_CPG).alias("long"),
+        ((pl.col("n") >= MIN_CPG) & (pl.col("n_meth") > 0) & (pl.col("n_meth") < pl.col("n"))).alias("disc"),
+    )
+    hits = paired.join(probes, on=["chrom", "pos"], how="inner", maintain_order="left").join(
+        reads, on="qname", how="left", maintain_order="left"
+    )
+    return hits.group_by("cpg", maintain_order=True).agg(
+        pl.len().alias("depth"),
+        pl.col("methylated").cast(pl.Int64).sum().alias("methylated"),
+        pl.col("long").cast(pl.Int64).sum().alias("reads4"),
+        pl.col("disc").cast(pl.Int64).sum().alias("discordant"),
+    )
+
+
+def _add(total: pl.DataFrame | None, part: pl.DataFrame) -> pl.DataFrame:
+    if total is None:
+        return part
+    return pl.concat([total, part]).group_by("cpg", maintain_order=True).agg(pl.all().sum())
+
+
+def chunks(lines: Iterator[str], size: int = CHUNK_LINES) -> Iterator[list[str]]:
+    """Blocks of about ``size`` lines that never split one read name (mates are adjacent in Bismark's output)."""
+    block: list[str] = []
+    for line in lines:
+        if len(block) >= size and line.split("\t", 1)[0] != block[-1].split("\t", 1)[0]:
+            yield block
+            block = []
+        block.append(line)
+    if block:
+        yield block
+
+
+def tally_stream(lines: Iterator[str], probes: pl.DataFrame, size: int = CHUNK_LINES) -> pl.DataFrame:
+    total = None
+    for block in chunks(lines, size):
+        total = _add(total, tally(parse_sam(block), probes))
+    if total is None:
+        return pl.DataFrame(
+            schema={"cpg": pl.String, **dict.fromkeys(("depth", "methylated", "reads4", "discordant"), pl.Int64)}
+        )
+    return total.sort("cpg")
+
+
+# ----------------------------------------------------------------------------- probes and sets
+def probe_positions(manifest: pl.DataFrame, promoter: pl.DataFrame) -> pl.DataFrame:
+    """``cpg``, ``chrom``, ``pos`` (1-based top-strand C: ``CpG_beg + 1``, checked against R197's first CpG report:
+    46,492 of 46,823 chr1 probes at offset 0, 4 at -1) for the promoter probes in ``promoter`` (``cpg``)."""
+    return (
+        manifest.drop_nulls(["CpG_chrm", "CpG_beg"])
+        .select(
+            pl.col("Probe_ID").alias("cpg"),
+            pl.col("CpG_chrm").alias("chrom"),
+            (pl.col("CpG_beg").cast(pl.Int64) + 1).alias("pos"),
+        )
+        .filter(pl.col("cpg").is_in(promoter["cpg"].implode()))
+        .sort("cpg")
+    )
+
+
+def _promoter_probes(paths: ProjectPaths) -> tuple[pl.DataFrame, pl.DataFrame]:
+    annotation = AnnotationLayout(paths)
+    probes = pl.read_parquet(annotation.probes_450k).filter(pl.col("promoter") & ~pl.col("chr").is_in(["X", "Y"]))
+    membership = link_membership(pl.read_parquet(annotation.links_450k), pl.read_parquet(annotation.gene_sets))
+    membership = membership.filter(pl.col("group").is_in(SETS) & pl.col("feature").is_in(probes["cpg"].implode()))
+    return probes.select("cpg", "cpg_island"), membership
+
+
+def extract(bam: Path, out: Path, paths: ProjectPaths) -> Path:
+    samtools = os.environ.get("ENTROPY_AGE_SAMTOOLS") or shutil.which("samtools")
+    if not samtools:
+        raise SystemExit("culture_epialleles: no samtools (set ENTROPY_AGE_SAMTOOLS); nothing run")
+    manifest = paths.input / "annotation" / "zhou" / MANIFEST
+    if not manifest.exists():
+        raise SystemExit(f"culture_epialleles: missing {manifest}; nothing run")
+    promoter, _ = _promoter_probes(paths)
+    probes = probe_positions(pl.read_csv(manifest, separator="\t", null_values="NA", infer_schema_length=0), promoter)
+    with tempfile.NamedTemporaryFile("w", suffix=".bed", delete=False) as bed:
+        for chrom, pos in probes.select("chrom", "pos").sort("chrom", "pos").iter_rows():
+            bed.write(f"{chrom}\t{pos - 1}\t{pos + 1}\n")
+    try:
+        proc = subprocess.Popen([samtools, "view", "-L", bed.name, str(bam)], stdout=subprocess.PIPE, text=True)
+        assert proc.stdout is not None
+        table = tally_stream(iter(proc.stdout), probes)
+        if proc.wait() != 0:
+            raise SystemExit(f"culture_epialleles: samtools exited {proc.returncode} on {bam}")
+    finally:
+        os.unlink(bed.name)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    table.write_parquet(out)
+    print(f"culture_epialleles: {table.height} probes, {int(table['depth'].sum())} calls -> {out}", flush=True)
+    return out
+
+
+# ----------------------------------------------------------------------------- analysis
+def sample_table(tallies: dict[str, pl.DataFrame], runs: tuple[str, ...]) -> pl.DataFrame:
+    """Sum of the runs' tallies: ``cpg``, ``depth``, ``level``, ``reads4``, ``pdr``."""
+    total = None
+    for run in runs:
+        total = _add(total, tallies[run])
+    assert total is not None
+    return total.select(
+        "cpg",
+        "depth",
+        (pl.col("methylated") / pl.col("depth")).alias("level"),
+        "reads4",
+        (pl.col("discordant") / pl.col("reads4")).alias("pdr"),
+    )
+
+
+def relative_entropy(later: np.ndarray, start: np.ndarray) -> np.ndarray:
+    """Binary relative entropy (bits) of the later level from the start level, both clipped to [EPS, 1 - EPS]."""
+    q = np.clip(later, EPS, 1 - EPS)
+    p = np.clip(start, EPS, 1 - EPS)
+    return q * np.log2(q / p) + (1 - q) * np.log2((1 - q) / (1 - p))
+
+
+def change_table(start: pl.DataFrame, later: pl.DataFrame, islands: pl.DataFrame) -> pl.DataFrame:
+    """Per CpG measured in both: ``baseline`` (the start level), ``depth_min``, ``cpg_island`` and the three changes;
+    ``pdr_change`` null where either side has fewer than ``MIN_READS4`` long pairs."""
+    both = (
+        start.join(later, on="cpg", suffix="_later", maintain_order="left")
+        .filter((pl.col("depth") >= MIN_DEPTH) & (pl.col("depth_later") >= MIN_DEPTH))
+        .join(islands, on="cpg", maintain_order="left")
+    )
+    kl = relative_entropy(both["level_later"].to_numpy(), both["level"].to_numpy())
+    pdr_ok = (pl.col("reads4") >= MIN_READS4) & (pl.col("reads4_later") >= MIN_READS4)
+    return both.select(
+        pl.col("cpg").alias("feature"),
+        pl.col("level").alias("baseline"),
+        pl.min_horizontal("depth", "depth_later").alias("depth_min"),
+        "cpg_island",
+        (pl.col("level_later") - pl.col("level")).abs().alias("level_change"),
+        pl.Series("kl", kl),
+        pl.when(pdr_ok).then(pl.col("pdr_later") - pl.col("pdr")).alias("pdr_change"),
+    )
+
+
+def strata(frame: pl.DataFrame) -> np.ndarray:
+    """Island status x decile of the start level x tertile of the smaller depth."""
+    decile = baseline_strata(frame["baseline"].to_numpy(), 10)
+    depth = baseline_strata(frame["depth_min"].to_numpy().astype(float), 3)
+    return _codes([frame["cpg_island"].cast(pl.String).to_numpy(), decile.astype(str), depth.astype(str)])
+
+
+def shuffle_within(in_group: np.ndarray, codes: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """The labels permuted within each stratum (each stratum keeps its count of set CpGs)."""
+    order = np.lexsort((rng.random(codes.size), codes))
+    out = np.empty_like(in_group)
+    out[order] = in_group[np.lexsort((np.arange(codes.size), codes))]
+    return out
+
+
+def set_gaps(frame: pl.DataFrame, membership: pl.DataFrame, rng: np.random.Generator, n_shuffle: int) -> list[dict]:
+    """Each set's matched gap per measure, in SD of the measure over the CpGs used, with its shuffle null."""
+    rows = []
+    for measure in MEASURES:
+        f = frame.filter(pl.col(measure).is_not_null() & pl.col(measure).is_finite())
+        if f.height < 10:
+            continue
+        codes = strata(f)
+        sd = float(f[measure].std())
+        for group in SETS:
+            members = membership.filter(pl.col("group") == group)["feature"].unique().implode()
+            in_group = f["feature"].is_in(members).to_numpy()
+            found = stratum_gap(f, in_group, codes, (measure,))
+            gap = found[measure] / sd
+            null = np.array(
+                [
+                    stratum_gap(f, shuffle_within(in_group, codes, rng), codes, (measure,))[measure] / sd
+                    for _ in range(n_shuffle)
+                ]
+            )
+            null = null[np.isfinite(null)]
+            p = float((1 + (np.abs(null) >= abs(gap)).sum()) / (1 + null.size)) if null.size else float("nan")
+            rows.append(
+                {
+                    "measure": measure,
+                    "group": group,
+                    "cpgs": int(in_group.sum()),
+                    "matched": found["n_matched"],
+                    "controls": int((~in_group).sum()),
+                    "gap_sd": gap,
+                    "null_low": float(np.quantile(null, 0.025)) if null.size else float("nan"),
+                    "null_high": float(np.quantile(null, 0.975)) if null.size else float("nan"),
+                    "p_shuffle": p,
+                    "abs_level_diff": found["abs_level_diff"],
+                }
+            )
+    return rows
+
+
+def comparisons(tallies: dict[str, pl.DataFrame]) -> list[tuple[str, str, pl.DataFrame, pl.DataFrame]]:
+    """(line, comparison, start sample, later sample): passage 2 to 5 and to 8 per line, and the two runs of one
+    passage-2 library (the null)."""
+    out = []
+    for line in ("NEO", "OLD"):
+        start = sample_table(tallies, RUNS[(line, 2)])
+        for later in (5, 8):
+            out.append((line, f"P2 -> P{later}", start, sample_table(tallies, RUNS[(line, later)])))
+    a, b = HALVES
+    out.append(("OLD", "P2 run A -> run B (null)", sample_table(tallies, (a,)), sample_table(tallies, (b,))))
+    return out
+
+
+def analyse(paths: ProjectPaths, folder: Path, seed: int = 42, n_shuffle: int = N_SHUFFLE) -> list[Path]:
+    needed = sorted({r for runs in RUNS.values() for r in runs})
+    missing = [r for r in needed if not (folder / f"{r}.parquet").exists()]
+    if missing:
+        raise SystemExit(f"culture_epialleles: no tally for {', '.join(missing)} in {folder}; nothing run")
+    tallies = {r: pl.read_parquet(folder / f"{r}.parquet") for r in needed}
+    islands, membership = _promoter_probes(paths)
+    rng = np.random.default_rng([seed, 197])
+    rows, coverage = [], []
+    for line, comparison, start, later in comparisons(tallies):
+        frame = change_table(start, later, islands)
+        coverage.append(
+            {
+                "line": line,
+                "comparison": comparison,
+                "cpgs": frame.height,
+                "cpgs_pdr": int(frame["pdr_change"].is_not_null().sum()),
+                "median_depth_min": float(frame["depth_min"].median()),
+            }
+        )
+        rows += [{"line": line, "comparison": comparison} | r for r in set_gaps(frame, membership, rng, n_shuffle)]
+    out = paths.output / "culture_epialleles"
+    depth = (
+        pl.concat(
+            [
+                sample_table(tallies, runs).select(
+                    pl.lit(line).alias("line"), pl.lit(passage).alias("passage"), "depth", "reads4", "pdr", "level"
+                )
+                for (line, passage), runs in RUNS.items()
+            ]
+        )
+        .group_by("line", "passage", maintain_order=True)
+        .agg(
+            pl.len().alias("probes_seen"),
+            pl.col("depth").median().alias("median_depth"),
+            pl.col("reads4").median().alias("median_reads4"),
+            pl.col("pdr").mean().alias("mean_pdr"),
+            pl.col("level").mean().alias("mean_level"),
+        )
+    )
+    return [
+        write_table(pl.DataFrame(rows), out / "gaps"),
+        write_table(pl.DataFrame(coverage), out / "coverage"),
+        write_table(depth, out / "samples"),
+    ]
+
+
+def main(argv: list[str]) -> None:
+    paths = ProjectPaths()
+    if argv[:1] == ["extract"] and len(argv) == 3:
+        extract(Path(argv[1]), Path(argv[2]), paths)
+    elif argv[:1] == ["analyse"]:
+        folder = Path(os.environ.get("ENTROPY_AGE_CULTURE_TALLIES") or paths.interim / "culture_epialleles")
+        for p in analyse(paths, folder):
+            print(p)
+    else:
+        raise SystemExit("usage: culture_epialleles extract BAM OUT.parquet | analyse")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
