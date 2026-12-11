@@ -1,0 +1,107 @@
+"""Theory test 1: the shield share split into numerator A and denominator B (shield_split)."""
+
+import numpy as np
+import polars as pl
+import pytest
+
+from entropy_age.experiments.shield_split import clock_links, death_models, exposure_links, partial, parts
+from entropy_age.experiments.sjlife_deaths import EXPOSURES
+
+
+def _people(rng, n: int, risk_of) -> tuple[pl.DataFrame, dict[str, np.ndarray]]:
+    """People whose look-alikes drift by B and whose set CpGs move less (A = 0.3 + 0.6 B + own noise), so F falls as B
+    rises; death drawn from ``risk_of(A, B)``."""
+    age = rng.uniform(20, 60, n)
+    b = 1 + 0.15 * rng.normal(size=n)
+    a = 0.3 + 0.6 * b + 0.1 * rng.normal(size=n)
+    risk = -3 + 0.03 * (age - 40) + risk_of(a, b)
+    died = rng.uniform(size=n) < 1 / (1 + np.exp(-risk))
+    people = pl.DataFrame(
+        {
+            "age": age,
+            "female": rng.uniform(size=n) < 0.5,
+            "survivor": rng.uniform(size=n) < 0.9,
+            "diagnosis": rng.choice(["ALL", "HL", "control"], n),
+            **{e: rng.integers(0, 2, n).astype(float) for e in EXPOSURES},
+            "age_at_death": np.where(died, age + 1.0, np.nan),
+            "barcode": [f"{i % 30}_R01C01" for i in range(n)],
+        }
+    ).with_columns(pl.col("age_at_death").fill_nan(None))
+    return people, parts(a - b, b)
+
+
+def test_parts_round_trip():
+    p, b = np.array([-0.1, 0.05, -0.3]), np.array([0.5, 1.0, 1.5])
+    s = parts(p, b)
+    assert np.allclose(s["A"] - s["B"], s["P"]) and np.allclose(s["P"] / s["B"], s["F"])
+    assert np.allclose(s["B"] * (1 + s["F"]), s["A"])
+
+
+def test_death_carried_by_b_leaves_a_null_at_fixed_b():
+    rng = np.random.default_rng(3)
+    people, split = _people(rng, 6000, lambda a, b: 4.0 * (b - 1))
+    rows = {r["term"]: r for r in death_models(people, {"A": split["A"], "B": split["B"]})}
+    assert rows["B"]["odds_ratio"] > 1.3 and rows["B"]["p"] < 1e-4
+    assert rows["A"]["low"] < 1 < rows["A"]["high"]
+    # F alone is then below 1 (a "stronger shield" with more deaths) although A has no risk of its own
+    f = death_models(people, {"F": split["F"]})[0]
+    assert f["odds_ratio"] < 1 and f["p"] < 0.01
+
+
+def test_death_carried_by_the_numerator_shows_at_fixed_b():
+    rng = np.random.default_rng(4)
+    people, split = _people(rng, 6000, lambda a, b: -6.0 * (a - 0.6 * b))
+    rows = {r["term"]: r for r in death_models(people, {"A": split["A"], "B": split["B"]})}
+    assert rows["A"]["odds_ratio"] < 0.8 and rows["A"]["p"] < 0.01
+    assert rows["B"]["odds_ratio"] > 1  # B enters with the opposite sign: the risk sits in A - B
+    adj = death_models(people, {"A": split["A"]}, extra=rng.normal(size=(people.height, 3)))
+    assert adj[0]["adjusted"] and adj[0]["deaths"] == rows["A"]["deaths"]
+
+
+def test_clock_links_separate_denominator_from_numerator():
+    rng = np.random.default_rng(5)
+    n = 2000
+    age = rng.uniform(20, 70, n)
+    divisions = rng.normal(size=n)
+    b = 1 + 0.15 * divisions + 0.05 * rng.normal(size=n)
+    design = np.column_stack([np.ones(n), age])
+    clock = 0.02 * age + divisions + 0.3 * rng.normal(size=n)
+    # T6: A follows B only
+    only_b = parts(0.3 - 0.4 * b + 0.05 * rng.normal(size=n), b)
+    r = {(x["term"], x["given"]): x for x in clock_links(clock, only_b, design)}
+    assert r[("B", "")]["r"] > 0.5 and r[("F", "")]["r"] < 0
+    assert r[("A", "B")]["low"] < 0 < r[("A", "B")]["high"]
+    # T2/T3: the numerator falls with divisions at a given B
+    lower = parts(0.3 - 0.4 * b - 0.1 * divisions + 0.03 * rng.normal(size=n), b)
+    r = {(x["term"], x["given"]): x for x in clock_links(clock, lower, design)}
+    assert r[("A", "B")]["r"] < -0.3 and r[("A", "B")]["high"] < 0
+    assert r[("A", "B")]["n"] == n and r[("A", "B")]["df"] == n - 4
+
+
+def test_clock_links_drop_rows_without_a_clock():
+    rng = np.random.default_rng(6)
+    n = 200
+    split = parts(rng.normal(size=n), 1 + rng.uniform(size=n))
+    clock = rng.normal(size=n)
+    clock[:7] = np.nan
+    rows = clock_links(clock, split, np.ones((n, 1)))
+    assert {x["n"] for x in rows} == {n - 7}
+
+
+def test_partial_refuses_too_few_degrees_of_freedom():
+    rng = np.random.default_rng(7)
+    with pytest.raises(ValueError):
+        partial(rng.normal(size=12), rng.normal(size=12), np.column_stack([np.ones(12), rng.normal(size=12)]))
+
+
+def test_exposure_raising_b_leaves_a_null_at_fixed_b():
+    rng = np.random.default_rng(8)
+    n = 4000
+    people, _ = _people(rng, n, lambda a, b: 0.0 * a)
+    alk = people[EXPOSURES[3]].to_numpy()
+    b = 1 + 0.4 * alk + 0.3 * rng.normal(size=n)
+    split = parts(0.1 * rng.normal(size=n), b)
+    rows = {(r["exposure"], r["term"]): r for r in exposure_links(people, split, np.ones((n, 1)))}
+    assert rows[(EXPOSURES[3], "B")]["r"] > 0.3
+    assert rows[(EXPOSURES[3], "A")]["low"] < 0 < rows[(EXPOSURES[3], "A")]["high"]
+    assert rows[(EXPOSURES[3], "A")]["n"] == int(people["survivor"].sum())
