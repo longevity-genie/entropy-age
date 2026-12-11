@@ -149,6 +149,42 @@ joint death models have wide intervals; chip enters as centring alone, as in `sj
 the A-at-fixed-B correlation is a conditional association on the measured scale, and shared measurement noise between
 A and B would push it upward, opposite to what is seen.
 
+**Test 2: look-alikes re-matched inside Polycomb and non-Polycomb chromatin** (`figures polycomb_match`, 2026-12-11).
+Hannum blood (deposited betas; no IDATs exist) and Jaffe cortex (deposited betas). Each set CpG keeps its island x
+young-level decile stratum among the paper's CpGs, and its look-alikes are drawn only from CpGs of that stratum in
+one Roadmap chromHMM pool: (a) inactive with no Polycomb mark (quiescent, heterochromatin, ZNF/repeats), (b) Polycomb
+only (Polycomb repressed and weak Polycomb repressed), and for orientation every state without H3K27me3, active states
+included. Unmethylated inactive islands are rare among promoter CpGs, so a pool may also draw on every other
+autosomal island CpG of the array. Gaps are in SD of the age slope of relative entropy over the paper's CpGs, with 95
+% intervals from 200 donor resamples; below zero means the essential promoters drift less than their look-alikes. In
+blood (E062, mononuclear cells) the housekeeping gap is -0.147 (-0.225 to -0.088) against all look-alikes. Against
+inactive non-Polycomb look-alikes it grows to -0.257 (-0.438 to -0.124), a paired change of -0.110 (-0.229 to -0.028);
+it stays there with at least 20 look-alikes per stratum (-0.260) and with the lowest decile cut into five level bins
+(-0.288, -0.502 to -0.145). Against Polycomb-only look-alikes it grows further, to -0.511 (-0.764 to -0.324). The
+neutrophil map E030 gives the same order (inactive non-Polycomb -0.285, -0.468 to -0.156; Polycomb only -0.452), and
+so does core-essential (-0.085 against all look-alikes, -0.247 against inactive non-Polycomb, -0.536 against
+Polycomb only). The gap closes only against the broad pool of every state without H3K27me3 (housekeeping -0.021,
+-0.050 to -0.000; core-essential -0.013, -0.042 to +0.011), and that pool is mostly active promoter chromatin, so
+closing there is the activity matching `chromatin_match` already reported. In cortex (E073) the housekeeping gap is
+-0.058 (-0.088 to -0.025) against all look-alikes, -0.067 (-0.198 to +0.024) against inactive non-Polycomb, -0.082
+(-0.176 to -0.014) with at least 20 per stratum, and -0.154 (-0.210 to -0.098) against Polycomb only. The signed age
+slope of methylation (above zero a gain) says the Polycomb difference is a directed gain: the Polycomb-only pool gains
++0.47 SD more than its look-alikes in blood and +0.52 in cortex, while the inactive non-Polycomb pool gains about as
+much as its look-alikes in blood (-0.03). Reading: the blood gap does not shrink toward zero against inactive
+non-Polycomb islands; it nearly doubles. The outcome T5 named as its refutation is what is seen, so T5 is weakened as
+the main source of the gap: the Polycomb programme is real and makes Polycomb look-alikes drift and gain more, and it
+inflates the gap where they are used, but removing it leaves inactive islands that still drift more than essential
+promoters. T1 is supported, since the gap remains against inactive islands and vanishes only against active
+chromatin. Caveats: in the lowest decile the inactive pool is thin (as few as 3 to 7 look-alikes in the stratum that
+holds most set CpGs; the rule of at least 20 per stratum and the fine level bins agree with the plain matching for
+the single maps, while with both blood maps jointly that rule keeps 13,525 of 42,133 housekeeping CpGs at a level
+mismatch of 0.044 and gives -0.199, -0.349 to -0.083); donor resampling keeps the look-alike CpGs fixed, so the
+intervals do not cover the choice of a few controls; chromHMM states come from reference epigenomes of other donors;
+Roadmap counts ZNF/repeats with H3K36me3 and H3K9me3, so "inactive" means without a TSS, enhancer or Polycomb state;
+the Jaffe rebuild was not run. Codex reviewed the code before the numbers were read; its findings (thin pools, the
+paired change comparing different set CpGs when a pool drops strata, no signed slope, the tests not guarding island
+matching, empty-group shares) were fixed as described in the changelog.
+
 **Test 3: essentiality beyond expression in dividing and arrested cultures** (`figures essentiality_culture`, 2026-12-11).
 Per promoter CpG of about 8,150 broadly expressed genes (71,000 to 76,000 CpGs per series), the rate of drift was
 regressed on the gene's DepMap essentiality with island status, starting level and the culture's own expression
