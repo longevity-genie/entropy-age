@@ -429,6 +429,53 @@ interval that could be partly undefined; the figure failing when a mean over rar
 draw's interval; no test of the class setup) were fixed, and the leave-outs were run with a 12-sample floor, since
 leaving out the stomach or the T-cell block keeps 17 renewing samples.
 
+**Test 9: within-person change split into directed and divergent parts in a second longitudinal cohort** (`figures
+within_person_split`, R209, 2026-12-11). SJLIFE (GSE314261, rebuilt EPIC arrays, PBMC only): 372 survivors with two to
+five arrays, 422 consecutive pairs of distinct draws (median 4.7 years apart) and 365 first-to-last spans (median 5.5
+years), 85,663 drift CpGs measured in every array; SATSA (rebuilt 450k waves, 287 people in 172 twin pairs, 628 pairs,
+spans of median 10.2 years) was run again with the same code beside it. Gaps are housekeeping promoters minus look-alikes
+of the same island status and young-level decile, in SD of each per-CpG metric, below zero when the set changes less,
+with 95 % intervals from 200 resamples of people (SATSA: of twin pairs). Two of `within_person`'s metrics were kept for
+comparison, |b| (the absolute directed slope) and q (the divergence slope of consecutive pairs); because |b| grows with
+a CpG's noise and q ignores leverage and shared arrays, the test reads two estimators free of both: the squared
+directed slope from the product of two independent halves of the people, and the divergence per year from one
+leverage-corrected span per person. SATSA repeats its earlier result: |b| -0.142 (-0.197 to -0.096; the earlier
+`satsa_idats` gave -0.140), q -0.015 (-0.070 to +0.041; earlier -0.014), and the corrected measures place the shield
+in directed change only: squared directed slope -0.070 (-0.126 to -0.021), span divergence +0.049 (-0.017 to +0.117).
+SJLIFE as first specified (one array per draw, no batch term) shows no shield in either part: |b| +0.004 (-0.017 to
++0.019), squared directed slope +0.018 (+0.014 to +0.021, the set changing slightly more), q -0.016 (-0.038 to
++0.016), span divergence -0.020 (-0.048 to +0.026); SJLIFE minus SATSA in |b| is +0.146 (+0.089 to +0.210), and in q
+-0.001 (-0.058 to +0.059). The directed change in SJLIFE is dominated by array batch: every pair of draws crosses array
+chips, and the median directed slope at housekeeping CpGs is 2.1 x 10^-4 per year against 0.3 x 10^-5 in SATSA. With
+each CpG's chip effect removed (estimated with age held on all 4,997 blood arrays, each array left out of its own
+chip's mean) SJLIFE turns to SATSA's pattern: |b| -0.132 (-0.214 to -0.033), signed directed slope -0.147 (-0.205 to
+-0.087, the set gaining less), squared directed slope -0.049 (-0.138 to +0.006), q +0.024 (-0.015 to +0.081), span
+divergence +0.010 (-0.044 to +0.085), measurement floor 0.000. Cell fractions held (11 EpiDISH fractions' changes in
+the directed fit) change neither cohort (SATSA |b| -0.143, squared directed -0.073, span divergence +0.065; SJLIFE
+without chip term |b| +0.012), nor do the CpGs both cohorts measure (54,142) or same-day replicate arrays added as
+zero-year pairs (SJLIFE q -0.006). Core-essential promoters agree at about half the size (SATSA |b| -0.081, SJLIFE with
+chip held -0.077; neither shows a divergence gap). The rule set before the numbers were read put both parts on one
+scale, the set-minus-look-alike difference in mean-square change over the median span (b^2 T^2 and q T): it could
+place the shield in no row, because the total gap's interval spans zero everywhere (SATSA housekeeping: directed -2.9 x
+10^-6, -5.2 to -0.9 x 10^-6; divergent +4.4 x 10^-5, -1.5 to +10.5 x 10^-5). Over five to ten years most of a CpG's
+mean-square change is divergence, and there the set is not shielded. Reading: wherever the shield shows within a
+person, it is in the directed part; the shared, cohort-wide drift that housekeeping promoters follow less is what
+separates them, while the person-to-person divergence that error correction (T1 or T2 read as repair of stochastic
+events) predicted to be smaller is no smaller at housekeeping promoters in either cohort. This is the outcome the test
+assigned to T4 and T5. It fits the cross-sectional tests as the directed counterpart of what they measure: tests 2, 7
+and 8 favoured activity (T1) over Polycomb (T5) and division (T2, T3), and test 5 weakened T4 for fibrotic lung, so the
+combined reading is that active promoters are kept from a shared directed gain, the removal-dominated kinetics T4
+describes acting where T1 says (activity), with no sign that they shed stochastic errors faster. Caveats: in SJLIFE the
+result depends on the chip term, a descriptive adjustment (chip also tracks calendar time, so it can remove real
+change shared by a batch's draws; the age slope it holds is pooled over arrays), and the prespecified variant without it
+shows nothing; divergence over five to ten years is small against the measurement floor, so its intervals are wide and
+a modest divergence shield cannot be excluded; SATSA's twins' spans are treated as independent; the cell fractions
+come from a whole-blood reference applied to PBMC; strata and SD units are each cohort's own, so the cross-cohort
+differences are of standardised gaps. Codex reviewed the code three times before the paper run was read; its findings
+(the noise bias of |b| and of a sandwich correction with shared arrays, leverage in the divergence fit, chip effects
+subtracting an array's own value, replicates changing the primary pairs, bootstrap streams and twin clusters, a
+share rule that could classify a gap of the wrong sign) were fixed, and the chip variant was labelled descriptive.
+
 **Test 10: tissue-specific, highly expressed genes in their own tissue and where they are silent** (`figures
 own_tissue_genes`, R208, 2026-12-11). GTEx methylation (deposited EPIC values) of lung (223 donors), transverse
 colon (224), ovary (164) and prostate (123), with expression from GTEx v10 RNA-seq of the same donors and tissue

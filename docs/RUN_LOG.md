@@ -3,6 +3,25 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R209 — theory test 9, `figures within_person_split` (theory/README.md, test 9), 2026-12-11
+
+- **Run:** `entropy-age figures within_person_split --scale paper --seed 42`, 8 cores, 32 GB asked, compute partition
+  with nice 100, at a8e61c6; job 6817981, 1 h 34 min 50 s, 15.6 GB peak (the next run fits in 20 GB). 200 resamples per
+  variant, 20 split-halves per estimate.
+- **Earlier passes:** job 6817724 (quick, first version) cancelled after the first Codex review; 6817850 cancelled
+  before it ran far, on code the second review changed; 6817916 (quick, 5 resamples, 10 min 19 s, 15.3 GB) on code
+  before the third review's share-rule fix. Their tables were overwritten.
+- **Inputs:** SJLIFE rebuilt arrays, 4,997 blood arrays read (for the chip effects), 857 arrays of 372 people with two
+  or more, 85,663 drift CpGs measured in all of them (15,844 with a masked value left out); 422 pairs of distinct
+  draws, 365 spans; 62 same-day arrays on another chip for the replicate variant. SATSA rebuild, 915 arrays of 287
+  people in 172 twin pairs, 59,744 drift CpGs, 628 pairs, 287 spans; 54,142 CpGs in both. EpiDISH: 592 (SJLIFE) and 272
+  (SATSA) usable markers; 30 SATSA arrays under 90 % of them.
+- **Result, as measured (housekeeping, SD, below 0 means the set changes less):** SATSA |b| -0.142 (-0.197 to -0.096),
+  squared directed -0.070 (-0.126 to -0.021), span divergence +0.049 (-0.017 to +0.117); SJLIFE |b| +0.004 (-0.017 to
+  +0.019), span divergence -0.020 (-0.048 to +0.026); SJLIFE with chip held |b| -0.132 (-0.214 to -0.033), span
+  divergence +0.010 (-0.044 to +0.085). Tables in `data/output/within_person_split/` (`gaps.csv`, `differences.csv`,
+  `shares.csv`), figure `docs/figures/within_person_split.png`; the reading is in `theory/README.md`, test 9.
+
 ## R208 — theory test 10, `figures own_tissue_genes` (theory/README.md, test 10), 2026-12-11
 
 - **Run:** `entropy-age figures own_tissue_genes --scale paper --seed 42`, 8 cores and 32 GB asked, compute partition

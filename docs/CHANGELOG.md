@@ -4,6 +4,19 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-11: R209, theory test 9 (`within_person_split`, new module with tests): the within-person shield split into
+  directed and divergent change in SJLIFE (rebuilt EPIC, PBMC, 372 people with 2-5 arrays) and, with the same code, in
+  SATSA (rebuilt 450k, 287 people), with a noise-free squared directed slope (independent halves of the people) and a
+  leverage-corrected span divergence, 200 resamples. SATSA repeats `satsa_idats` (|b| -0.142 SD, q -0.015; below 0 the
+  housekeeping set changes less) and places the shield in directed change (squared directed slope -0.070, -0.126 to
+  -0.021; span divergence +0.049, -0.017 to +0.117). SJLIFE without a batch term shows no shield (|b| +0.004, -0.017 to
+  +0.019; q -0.016, -0.038 to +0.016), since its between-draw change is dominated by array chip; with each CpG's chip
+  effect removed it follows SATSA (|b| -0.132, -0.214 to -0.033; squared directed -0.049, -0.138 to +0.006; span
+  divergence +0.010, -0.044 to +0.085). Cell fractions, shared CpGs and replicate arrays change neither reading. The
+  prespecified mean-square rule places the shield nowhere, since divergence dominates change over 5-10 years and is not
+  shielded. Reading in `theory/README.md`, "Results of the tests". Three Codex reviews before the paper run (noise bias
+  of |b|, leverage and shared arrays in the divergence fit, chip leave-out, replicate pairs, twin clusters, the share
+  rule) fixed in a8e61c6.
 - 2026-12-11: R208, theory test 10 (`own_tissue_genes`, new module with tests): tissue-specific, highly expressed
   genes in GTEx lung, transverse colon, ovary and prostate (deposited methylation; expression from GTEx v10 RNA of the
   same donors and tissue), each set against island x young-level look-alikes on the same CpGs in all four tissues, 200
