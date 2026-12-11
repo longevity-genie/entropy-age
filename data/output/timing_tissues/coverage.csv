@@ -1,0 +1,6 @@
+tissue,donors,cpgs,housekeeping,background,single_track_share
+blood (Hannum),656,94851,33657,54833,0.0
+whole blood (GTEx),54,81173,29000,46869,0.0
+colon (GTEx),224,81173,29000,46869,0.0
+cortex (Jaffe),213,94980,33691,54917,0.0
+skeletal muscle (GTEx),47,81173,29000,46869,0.0

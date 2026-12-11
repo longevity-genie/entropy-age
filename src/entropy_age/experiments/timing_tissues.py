@@ -56,10 +56,10 @@ reports the median and the 2.5 and 97.5 % points over resamples (``human_tissues
 ``ENTROPY_AGE_BOOT`` (200 at paper scale, 100 at quick), spawned workers ``ENTROPY_AGE_WORKERS``. ``entropy-age
 figures timing_tissues`` as a Slurm job.
 
-Tables: ``effects`` (every row), ``tertiles`` (per tissue the housekeeping CpGs per timing tertile: counts, mean
-expression, young level, island share, common-PMD share among CpGs with a PMD call, and the gap against island x
-decile background CpGs with nothing else held), ``coverage`` (CpGs per tissue and the share timed by one track
-only).
+Tables: ``effects`` (every row; parquet), ``effects_main`` (relative entropy only; CSV too), ``tertiles`` (per
+tissue the housekeeping CpGs per timing tertile: counts, mean expression, young level, island share, common-PMD share
+among CpGs with a PMD call, and the gap against island x decile background CpGs with nothing else held), ``coverage``
+(CpGs per tissue and the share timed by one track only).
 """
 
 from __future__ import annotations
@@ -442,6 +442,11 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame, n_boot: int) -> pl.DataFr
     ).with_columns(finite)
 
 
+def main_rows(summary: pl.DataFrame) -> pl.DataFrame:
+    """The relative-entropy rows (the paper's measure), small enough for a tracked CSV."""
+    return summary.filter(pl.col("metric") == METRICS[0])
+
+
 # ----------------------------------------------------------------------------- run
 def _settings(ctx: Context) -> tuple[int, int]:
     workers = int(os.environ.get("ENTROPY_AGE_WORKERS", "1"))
@@ -570,7 +575,8 @@ def run(ctx: Context) -> list[Path]:
     summary = summarise(point, boot, n_boot)
     turnover = {k: v[2] for k, v in TISSUES.items()}
     summary = summary.with_columns(turnover=pl.col("tissue").replace_strict(turnover, default="contrast"))
-    write_table(summary, out / "effects")
+    write_table(summary, out / "effects")  # every measure: parquet only (over the CSV limit)
+    write_table(main_rows(summary), out / "effects_main")
     write_table(pl.DataFrame(tert), out / "tertiles")
     write_table(pl.DataFrame(coverage), out / "coverage")
     return []

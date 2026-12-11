@@ -3,6 +3,24 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R203 — theory test 6, `figures timing_tissues` (theory/README.md, test 6), 2026-12-11
+
+- **Run:** `entropy-age figures timing_tissues --scale paper --seed 42`, 200 resamples, 8 workers, 8 cores and 40 GB
+  asked, compute partition with nice 100. Run from a clean detached worktree at 9967c8b with the main clone's
+  environment and data (`ENTROPY_AGE_HOME` the main clone, the worktree's source first on the path), because
+  uncommitted sibling modules in the main clone broke the import of the figure registry: job 6814900 stopped after 7 s
+  on that (`NameError` in another module), job 6814903 is the reported run, 48 min 16 s, 27.4 GB peak over all
+  workers.
+- **Smoke runs:** jobs 6814770 (2 resamples, 1 min 46 s, 5.3 GB) and 6814835 (4 resamples, 3 min 28 s), on code
+  before the second and third Codex reviews; their tables were overwritten.
+- **Inputs:** deposited betas. 94,980 of 109,137 of the paper's promoter CpGs have one gene, Repli-seq timing (none
+  from one track only) and GTEx v8 expression; 2,370 blocks of 1 Mb. Hannum 656 donors (33,657 housekeeping and 54,833
+  background CpGs), Jaffe 213 (33,691 and 54,917), GTEx whole blood 54, colon 224, skeletal muscle 47 (29,000 and
+  46,869 each).
+- **Afterwards:** `effects_main.csv` (relative-entropy rows) was written from the run's `effects.parquet` by the
+  `main_rows` filter added in the commit that records this run; nothing else changed.
+- **Result, as measured:** in `theory/README.md`, test 6; tables in `data/output/timing_tissues/`.
+
 ## R202 — theory test 1 follow-up: where SJLIFE's B link to death comes from (`shield_split` `b_checks`), 2026-12-11
 
 - **Run:** `ENTROPY_AGE_BETAS=sesame entropy-age figures shield_split --scale paper --seed 42`, 4 cores, 48 GB,

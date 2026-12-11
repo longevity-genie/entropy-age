@@ -289,6 +289,47 @@ because reference-free components cannot separate cell mix from disease. Caveats
 200-resample run, job 6814188, replaces them); the independent review was by a Claude subagent, the Codex CLI being
 refused by this session's permissions.
 
+**Test 6: replication timing and the shield at fixed expression** (`figures timing_tissues`, R203, 2026-12-11). Per
+promoter CpG of the paper's set (each with one gene), the age slope of relative entropy in SD was regressed on
+lateness (BJ and IMR-90 Repli-seq, sign turned so that a coefficient is per SD later replication), with island x
+young-level decile and the gene's own-tissue GTEx expression decile as fixed effects and breadth as a covariate, in
+Hannum blood (656 donors), GTEx whole blood (54) and transverse colon (224), Jaffe cortex (213) and GTEx skeletal
+muscle (47); 95 % intervals from 200 resamples of donors and 1 Mb genomic blocks. Within housekeeping promoters,
+drift hardly follows timing once expression is held: +0.018 SD per SD later in Hannum blood (+0.002 to +0.041),
++0.004 in GTEx blood (-0.022 to +0.039), +0.016 in colon (-0.011 to +0.036), +0.008 in cortex (-0.014 to +0.033) and
++0.005 in muscle (-0.046 to +0.041); above zero means later housekeeping promoters drift more. No renewing tissue
+differs from cortex (Hannum +0.010, -0.021 to +0.038; GTEx blood -0.004, -0.045 to +0.031; colon +0.009, -0.030 to
++0.037), and late minus early tertile agrees (+0.027 in Hannum, +0.039 in colon, +0.023 in cortex, every interval
+spanning zero). Background promoter CpGs behave differently: later replication raises their drift in renewing
+tissue (Hannum +0.062, +0.041 to +0.091; GTEx blood +0.049, +0.009 to +0.119; colon +0.109, +0.045 to +0.169), while
+cortex gives +0.001 and muscle +0.011. The housekeeping-minus-background interaction (above zero would mean lateness
+raises drift more at housekeeping promoters, a shield that weakens at late timing) is therefore below zero in
+renewing tissue: -0.044 in Hannum (-0.078 to -0.012), -0.045 in GTEx blood (-0.111 to +0.004), -0.093 in colon
+(-0.156 to -0.024), against +0.007 in cortex (-0.023 to +0.036) and -0.007 in muscle; Hannum minus cortex is -0.051
+(-0.096 to -0.013) and colon minus cortex -0.099 (-0.178 to -0.027). Measured at 45 donors in every tissue the
+interaction keeps its sign (GTEx blood -0.042, -0.068 to -0.020; colon -0.056; Hannum -0.018, intervals of the last
+two spanning zero), binary entropy and dispersion agree, and holding island relation, probe design and common-PMD
+status as well halves it (Hannum -0.020, -0.047 to +0.007; colon -0.053, -0.097 to -0.008), so part of the background's
+timing effect sits in open-sea, shore and PMD context. The plain tertile gaps do look weaker at late timing (blood
+-0.152 early, -0.113 late; colon -0.183 and -0.142; cortex -0.067 and -0.049), but late housekeeping genes are less
+expressed (log2 TPM 2.9 against 4.1 in blood) and ten times as often in common PMDs (4.4 % against 0.4 %), and the
+difference goes with expression. Reading: T2's prediction, a weaker shield at late-replicating housekeeping
+promoters in renewing tissue only, is not seen; at a given expression, housekeeping drift is close to flat across
+timing in every tissue, which is what T1 predicts. Replication timing does matter for drift in dividing tissue, but at
+the look-alikes: their late-replicating promoters drift more in blood and colon, with no such rise in cortex or muscle, so the
+division-linked drift that T2 describes is real and housekeeping promoters escape it. This matches test 1, where the
+division-linked part of B was missing from the housekeeping numerator, and tests 2 and 3, where the gap stayed
+against inactive islands and showed no selection signature: active promoters are kept clean wherever in S phase
+they are copied. It weakens T2 as the mechanism of the shield itself and leaves it as the source of much of the
+look-alike drift in renewing tissue; T3 gains nothing here. Caveats: timing comes from fibroblasts, not from blood,
+gut or brain cells; the betas are the deposited ones (Hannum has no raw arrays; the Jaffe and GTEx rebuilds were not
+used); GTEx blood and muscle have about 50 donors, and bulk muscle holds dividing satellite, stromal and vessel
+cells; no cell-composition or plate terms beyond those of `tissue_contrast` and `human_tissues`; the housekeeping
+slope was named as the primary reading before any number was seen, and the interaction was made a co-primary on
+Codex's second review, after the smoke run's point estimates had been seen. Codex reviewed the code three times
+before the full run was read; its findings (unequal donor counts, GTEx donor pairing, group-specific expression bins,
+genomic-block resampling, context strata, identification guards, intervals from too few resamples) were fixed.
+
 ## What the theories do not cover
 
 - Cancer and mortality: no theory predicts that drift at look-alike promoters forecasts disease, and the data agree
