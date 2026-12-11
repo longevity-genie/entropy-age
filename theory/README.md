@@ -120,6 +120,35 @@ opposite answers under at least two theories. Test 11 is already paid for by R19
 
 ## Results of the tests
 
+**Test 1: the per-person shield share split into numerator and denominator** (`figures shield_split`, R199,
+2026-12-11). F = (A - B) / B, with A the housekeeping (or core-essential) promoters' own deviation and B that of their
+look-alikes; both rise with drift, and the mitotic clocks' CpGs were kept out of both (91 of epiTOC2's 163 CpGs had
+sat in the matched background). Death among SJLIFE survivors (277 deaths, odds ratio per SD, above 1 meaning more
+deaths; age, sex, treatment, diagnosis held, measures centred within chip) goes with B. On the rebuilt arrays, with
+cells and mean beta also held and A and B in one model, B gives 1.33 (1.11-1.60) and A 0.91 (0.75-1.10); beside
+DunedinPACE B still gives 1.24 (1.04-1.49) and A 0.91 (0.75-1.10), while without the cell and mean-beta terms B
+beside DunedinPACE falls to 1.07 (0.93-1.23). The deposited betas agree on B (2.00, 1.40-2.84 in the adjusted joint
+model) and there also give the numerator a protective sign at a given B (A 0.58, 0.40-0.84; beside DunedinPACE
+0.63, 0.43-0.93), which the rebuild does not repeat. The mitotic clock tells a different story. On the rebuild epiTOC2
+rises with B (partial r +0.55 in SJLIFE, +0.32 in EPIC-Italy, age, sex and chip held; above 0 means more estimated
+divisions), and at a given B it is lower where A is higher (r -0.53, -0.55 to -0.50, in SJLIFE; -0.63, -0.67 to -0.58,
+in EPIC-Italy; -0.44 and -0.56 with cells and mean beta held; the core-essential set gives the same). A on its own
+barely moves with epiTOC2 (+0.16 in SJLIFE, -0.10 in EPIC-Italy, -0.05 with cells held). The deposited SJLIFE table
+measures 83 % of epiTOC2's weight, under the 90 % rule, so it gives no epiTOC2 result. Treatment repeats the clock's
+pattern on a small scale: alkylating agents raise B (r +0.09) and lower A at a given B (-0.04 housekeeping, -0.06
+core-essential), and anthracyclines lower B (-0.06). Reading: death supports T6, since it rides on B with the numerator
+adding nothing on the preferred rebuild. For epiTOC2 the numerator is lower at a given B in people with more
+divisions, the outcome the test assigned to T2 or T3; but the numerator itself does not fall as epiTOC2 rises, so
+what the partial correlation shows is that the division-linked part of B is missing from the housekeeping promoters.
+That fits T2 (restoration keeping pace with each division) and T1 (active promoters kept clean whatever the division
+count), weakens T3 (selection should lower the numerator itself with divisions) and weakens the strong form of T6 in
+which F's clock link is a ratio artefact with nothing set-specific behind it. T5 remains a reading of the same numbers:
+epiTOC2 is built on Polycomb targets, and if B carries a Polycomb gain that housekeeping promoters lack, the partial
+correlation measures that programme (test 2 can separate the two). Caveats: A and B correlate at about 0.9, so the
+joint death models have wide intervals; chip enters as centring alone, as in `sjlife_deaths`, without chip indicators;
+the A-at-fixed-B correlation is a conditional association on the measured scale, and shared measurement noise between
+A and B would push it upward, opposite to what is seen.
+
 **Test 3: essentiality beyond expression in dividing and arrested cultures** (`figures essentiality_culture`, 2026-12-11).
 Per promoter CpG of about 8,150 broadly expressed genes (71,000 to 76,000 CpGs per series), the rate of drift was
 regressed on the gene's DepMap essentiality with island status, starting level and the culture's own expression

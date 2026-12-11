@@ -3,6 +3,22 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R199 — theory test 1, `figures shield_split` on deposited and rebuilt SJLIFE (theory/README.md, test 1), 2026-12-11
+
+- **Run:** `entropy-age figures shield_split --scale paper --seed 42`, without and with `ENTROPY_AGE_BETAS=sesame`, 4
+  cores, compute partition with nice 100, module at 6ddf801 (the clone's HEAD moved to 5b1eaa9 by the deposited rerun;
+  `shield_split` unchanged between them).
+- **First pass** at 283ed79 (jobs 6812103, 6812104): the deposited run stopped at epiTOC2's coverage rule (141 of 163
+  CpGs, 83 % of its weight) before writing anything; the rebuilt run finished. Codex's review then changed the code
+  (b6bdb6f, 6ddf801), so both were rerun.
+- **Rebuilt:** job 6812960, 17 min 0 s, 35.8 GB peak. SJLIFE 4,512 of 4,518 first draws, 277 deaths, 90,782 drift
+  CpGs (523 mitotic-clock CpGs kept out), epiTOC2 on 149 CpGs (median weight share 0.91, passes); EPIC-Italy 712
+  people, 88,067 drift CpGs, epiTOC2 on all 163 CpGs.
+- **Deposited:** job 6812959 ran out of memory at 24 GB after 18 min; job 6813751 at 48 GB, 18 min 33 s, 39.4 GB peak.
+  4,518 first draws, 277 deaths, 90,633 drift CpGs; epiTOC2 fails coverage, so no epiTOC2 rows (`coverage.csv`).
+- **Result, as measured:** tables in `data/output/shield_split/` and `data/output/shield_split_rsesame/`; the reading
+  is in `theory/README.md` ("Results of the tests", test 1).
+
 ## R198 — theory test 3, `figures essentiality_culture` (theory/README.md, test 3), 2026-12-11
 
 - **Run:** `entropy-age figures essentiality_culture --scale paper --seed 42`, 4 cores, 64 GB, compute partition
