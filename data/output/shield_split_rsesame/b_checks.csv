@@ -1,0 +1,193 @@
+cohort,set,adjustment,group,model,term,chip,deaths,alive,informative,dropped,converged,odds_ratio,low,high,p
+SJLIFE (rebuilt betas),housekeeping,none,all survivors,B,B,centred,277,3894,4171,5,true,1.157885506361737,1.0542857643975423,1.2716655114931774,0.0021736960929786236
+SJLIFE (rebuilt betas),housekeeping,none,all survivors,B + DunedinPACE,B,centred,277,3894,4171,5,true,1.0826428600861886,0.982043291108688,1.1935477520266242,0.11052512236653515
+SJLIFE (rebuilt betas),housekeeping,none,all survivors,B + DunedinPACE,DunedinPACE,centred,277,3894,4171,5,true,1.7345589485757502,1.519270022743894,1.980355500367424,3.7751811055305713e-16
+SJLIFE (rebuilt betas),housekeeping,none,all survivors,B + PhenoAge,B,centred,277,3894,4171,5,true,1.0634863010061473,0.963763146166555,1.1735280778543908,0.2204731830593878
+SJLIFE (rebuilt betas),housekeeping,none,all survivors,B + PhenoAge,PhenoAge,centred,277,3894,4171,5,true,1.5298653564674136,1.319321420859847,1.7740089502933947,1.8189614087794712e-8
+SJLIFE (rebuilt betas),housekeeping,none,all survivors,B,B,conditional,277,3894,1518,5,true,1.1846740232717219,1.0577905238223368,1.3267773815399841,0.0033674837051968502
+SJLIFE (rebuilt betas),housekeeping,none,all survivors,B + DunedinPACE,B,conditional,277,3894,1518,5,true,1.1072641666805174,0.9798760366079963,1.2512133055716115,0.102260655583129
+SJLIFE (rebuilt betas),housekeeping,none,all survivors,B + DunedinPACE,DunedinPACE,conditional,277,3894,1518,5,true,1.8912087884968345,1.6173125795411192,2.211490052654184,1.428130021622906e-15
+SJLIFE (rebuilt betas),housekeeping,none,all survivors,B + PhenoAge,B,conditional,277,3894,1518,5,true,1.0880621030402344,0.966372633472799,1.2250751925971848,0.16309734645855323
+SJLIFE (rebuilt betas),housekeeping,none,all survivors,B + PhenoAge,PhenoAge,conditional,277,3894,1518,5,true,1.5235718546977348,1.2949658392271823,1.7925346955966024,3.848243623024888e-7
+SJLIFE (rebuilt betas),housekeeping,cells,all survivors,B,B,centred,277,3894,4171,5,true,1.247040289670069,1.10719868049609,1.4045441992069836,0.0002746574837367654
+SJLIFE (rebuilt betas),housekeeping,cells,all survivors,B + DunedinPACE,B,centred,277,3894,4171,5,true,1.1575458609478562,1.0250978506665596,1.3071068477279986,0.01828345056870501
+SJLIFE (rebuilt betas),housekeeping,cells,all survivors,B + DunedinPACE,DunedinPACE,centred,277,3894,4171,5,true,1.5441619171045313,1.3301166393648676,1.7926518289211935,1.1491595844886372e-8
+SJLIFE (rebuilt betas),housekeeping,cells,all survivors,B + PhenoAge,B,centred,277,3894,4171,5,true,1.2037760695640771,1.064912541256415,1.360747262817916,0.003019923197653173
+SJLIFE (rebuilt betas),housekeeping,cells,all survivors,B + PhenoAge,PhenoAge,centred,277,3894,4171,5,true,1.4675183353102252,1.2088541785903308,1.7815300659199957,0.00010563357748777317
+SJLIFE (rebuilt betas),housekeeping,cells,all survivors,B,B,conditional,277,3894,1518,5,true,1.2269464261550045,1.0633899694359696,1.4156589547793197,0.005078333560441314
+SJLIFE (rebuilt betas),housekeeping,cells,all survivors,B + DunedinPACE,B,conditional,277,3894,1518,5,true,1.1317830147449834,0.9721873173675744,1.3175781761211098,0.11042550559745003
+SJLIFE (rebuilt betas),housekeeping,cells,all survivors,B + DunedinPACE,DunedinPACE,conditional,277,3894,1518,5,true,1.8522492532500499,1.5501906257087943,2.2131647806841097,1.149149946481455e-11
+SJLIFE (rebuilt betas),housekeeping,cells,all survivors,B + PhenoAge,B,conditional,277,3894,1518,5,true,1.179822818536173,1.0186831559273821,1.366452242818736,0.027310114330978214
+SJLIFE (rebuilt betas),housekeeping,cells,all survivors,B + PhenoAge,PhenoAge,conditional,277,3894,1518,5,true,1.6031785444486701,1.2591062680724263,2.0412744424783646,0.00012852696754653167
+SJLIFE (rebuilt betas),housekeeping,mean beta,all survivors,B,B,centred,277,3894,4171,5,true,1.156305782688633,1.0535243541260642,1.269114527673446,0.0022294279101118305
+SJLIFE (rebuilt betas),housekeeping,mean beta,all survivors,B + DunedinPACE,B,centred,277,3894,4171,5,true,1.081818993424647,0.982083948818963,1.1916825806406242,0.11101351233887569
+SJLIFE (rebuilt betas),housekeeping,mean beta,all survivors,B + DunedinPACE,DunedinPACE,centred,277,3894,4171,5,true,1.726255583706987,1.5129323921999729,1.9696573063297016,4.96118564670817e-16
+SJLIFE (rebuilt betas),housekeeping,mean beta,all survivors,B + PhenoAge,B,centred,277,3894,4171,5,true,1.0654636778280508,0.965645650190606,1.1755998160886454,0.20642682488247466
+SJLIFE (rebuilt betas),housekeeping,mean beta,all survivors,B + PhenoAge,PhenoAge,centred,277,3894,4171,5,true,1.5138550822906915,1.300598145957947,1.762079407309456,8.663750070375278e-8
+SJLIFE (rebuilt betas),housekeeping,mean beta,all survivors,B,B,conditional,277,3894,1518,5,true,1.1807104995680286,1.056034033884188,1.320106397198812,0.0035277992471873304
+SJLIFE (rebuilt betas),housekeeping,mean beta,all survivors,B + DunedinPACE,B,conditional,277,3894,1518,5,true,1.106836240731875,0.9825259756817022,1.246874376982728,0.09492423610842897
+SJLIFE (rebuilt betas),housekeeping,mean beta,all survivors,B + DunedinPACE,DunedinPACE,conditional,277,3894,1518,5,true,1.8846432974102993,1.6117040736890331,2.203804294136739,2.027841090788574e-15
+SJLIFE (rebuilt betas),housekeeping,mean beta,all survivors,B + PhenoAge,B,conditional,277,3894,1518,5,true,1.0876257744112743,0.9653351078054956,1.225408477945952,0.16750413492942495
+SJLIFE (rebuilt betas),housekeeping,mean beta,all survivors,B + PhenoAge,PhenoAge,conditional,277,3894,1518,5,true,1.527038834157548,1.2806857815831525,1.8207804244868482,2.40396274896354e-6
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,all survivors,B,B,centred,277,3894,4171,5,true,1.2514382636301151,1.1113830904338045,1.4091430229213446,0.00021226826716994214
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,all survivors,B + DunedinPACE,B,centred,277,3894,4171,5,true,1.1628847842258896,1.0301750256272673,1.3126905503855384,0.01465232340371989
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,all survivors,B + DunedinPACE,DunedinPACE,centred,277,3894,4171,5,true,1.5540058113236204,1.3379397067127128,1.804964789901498,7.852038113371383e-9
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,all survivors,B + PhenoAge,B,centred,277,3894,4171,5,true,1.2084583949227012,1.0696188104004927,1.3653197550932663,0.0023589705750836775
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,all survivors,B + PhenoAge,PhenoAge,centred,277,3894,4171,5,true,1.4732303115852028,1.2135634407450824,1.7884582528630597,0.00008980311723513045
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,all survivors,B,B,conditional,277,3894,1518,5,true,1.222963724268891,1.0581058148772153,1.413507278618626,0.006439316937542037
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,all survivors,B + DunedinPACE,B,conditional,277,3894,1518,5,true,1.136572169934392,0.9776477775761852,1.3213309814625,0.09574560086814501
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,all survivors,B + DunedinPACE,DunedinPACE,conditional,277,3894,1518,5,true,1.8722000137785364,1.5620498102064353,2.2439315754784577,1.148643836158368e-11
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,all survivors,B + PhenoAge,B,conditional,277,3894,1518,5,true,1.1774295413234337,1.0153522911989996,1.3653786343890781,0.030646272226932468
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,all survivors,B + PhenoAge,PhenoAge,conditional,277,3894,1518,5,true,1.6003721256936454,1.2566409457643357,2.038124692124675,0.0001379751316752991
+SJLIFE (rebuilt betas),housekeeping,none,blood draws only,B,B,centred,277,3886,4163,5,true,1.1624895728980802,1.058123212243253,1.2771499495146603,0.0017058270843975348
+SJLIFE (rebuilt betas),housekeeping,none,blood draws only,B + DunedinPACE,B,centred,277,3886,4163,5,true,1.087045371730055,0.9857875970306534,1.1987041059951467,0.09431512444341789
+SJLIFE (rebuilt betas),housekeeping,none,blood draws only,B + DunedinPACE,DunedinPACE,centred,277,3886,4163,5,true,1.734049941419664,1.5189378457268863,1.979626228812922,3.7671184081996345e-16
+SJLIFE (rebuilt betas),housekeeping,none,blood draws only,B + PhenoAge,B,centred,277,3886,4163,5,true,1.0675546603531663,0.9671255486553032,1.1784126212221067,0.1946799901541154
+SJLIFE (rebuilt betas),housekeeping,none,blood draws only,B + PhenoAge,PhenoAge,centred,277,3886,4163,5,true,1.5278471259448747,1.3176371097314932,1.7715931215186393,1.9938500107549904e-8
+SJLIFE (rebuilt betas),housekeeping,none,blood draws only,B,B,conditional,277,3886,1516,5,true,1.198566536997267,1.0688966805719804,1.343966886341997,0.0019318049688286907
+SJLIFE (rebuilt betas),housekeeping,none,blood draws only,B + DunedinPACE,B,conditional,277,3886,1516,5,true,1.1219735324293088,0.9908401235779781,1.270461881303531,0.06954103529377625
+SJLIFE (rebuilt betas),housekeeping,none,blood draws only,B + DunedinPACE,DunedinPACE,conditional,277,3886,1516,5,true,1.8926917843872402,1.6180719940267771,2.213920149357503,1.50182042943324e-15
+SJLIFE (rebuilt betas),housekeeping,none,blood draws only,B + PhenoAge,B,conditional,277,3886,1516,5,true,1.1005978062182278,0.9762639904700476,1.2407663735186587,0.11706096029879992
+SJLIFE (rebuilt betas),housekeeping,none,blood draws only,B + PhenoAge,PhenoAge,conditional,277,3886,1516,5,true,1.5202009082327512,1.2921314618344535,1.7885260669303062,4.4099864359062495e-7
+SJLIFE (rebuilt betas),housekeeping,cells,blood draws only,B,B,centred,277,3886,4163,5,true,1.2535480309948897,1.1124978454730443,1.4124815363961434,0.0002068925709306121
+SJLIFE (rebuilt betas),housekeeping,cells,blood draws only,B + DunedinPACE,B,centred,277,3886,4163,5,true,1.1633288610145436,1.0298695820476285,1.3140829309461124,0.014957207145252586
+SJLIFE (rebuilt betas),housekeeping,cells,blood draws only,B + DunedinPACE,DunedinPACE,centred,277,3886,4163,5,true,1.5408226463870909,1.3271261510547014,1.7889289768968322,1.3836828021127941e-8
+SJLIFE (rebuilt betas),housekeeping,cells,blood draws only,B + PhenoAge,B,centred,277,3886,4163,5,true,1.2101614335830195,1.0700450648644781,1.3686252508600538,0.0023788203502796575
+SJLIFE (rebuilt betas),housekeeping,cells,blood draws only,B + PhenoAge,PhenoAge,centred,277,3886,4163,5,true,1.4611253338277366,1.203522879749806,1.773865106409132,0.00012706815374865385
+SJLIFE (rebuilt betas),housekeeping,cells,blood draws only,B,B,conditional,277,3886,1516,5,true,1.2405492079683338,1.0739259132690213,1.4330246792409282,0.0033984792397594695
+SJLIFE (rebuilt betas),housekeeping,cells,blood draws only,B + DunedinPACE,B,conditional,277,3886,1516,5,true,1.1453371309591078,0.9821297609020712,1.3356658109502506,0.08361203727225225
+SJLIFE (rebuilt betas),housekeeping,cells,blood draws only,B + DunedinPACE,DunedinPACE,conditional,277,3886,1516,5,true,1.8486282225188213,1.546882734120698,2.209234242332972,1.398001119249534e-11
+SJLIFE (rebuilt betas),housekeeping,cells,blood draws only,B + PhenoAge,B,conditional,277,3886,1516,5,true,1.193153162371224,1.0289874418865819,1.3835100516546124,0.019368218993371957
+SJLIFE (rebuilt betas),housekeeping,cells,blood draws only,B + PhenoAge,PhenoAge,conditional,277,3886,1516,5,true,1.5946351947783335,1.2521756488428144,2.0307545564998755,0.00015485440406897075
+SJLIFE (rebuilt betas),housekeeping,mean beta,blood draws only,B,B,centred,277,3886,4163,5,true,1.1606414422569775,1.0571303355176676,1.2742880534448946,0.001773821200206099
+SJLIFE (rebuilt betas),housekeeping,mean beta,blood draws only,B + DunedinPACE,B,centred,277,3886,4163,5,true,1.0859583364309895,0.9856387468792843,1.1964885838730093,0.09541630672552208
+SJLIFE (rebuilt betas),housekeeping,mean beta,blood draws only,B + DunedinPACE,DunedinPACE,centred,277,3886,4163,5,true,1.7256913348106286,1.5125037352290498,1.9689277544755994,5.051018697418567e-16
+SJLIFE (rebuilt betas),housekeeping,mean beta,blood draws only,B + PhenoAge,B,centred,277,3886,4163,5,true,1.0694086708061346,0.9689085999337015,1.1803331142623752,0.1826230315329438
+SJLIFE (rebuilt betas),housekeeping,mean beta,blood draws only,B + PhenoAge,PhenoAge,centred,277,3886,4163,5,true,1.5123145465703736,1.2993156157833303,1.7602307399265051,9.259048391586672e-8
+SJLIFE (rebuilt betas),housekeeping,mean beta,blood draws only,B,B,conditional,277,3886,1516,5,true,1.1936253863409705,1.0661133855617684,1.3363884012833125,0.0021357875922881847
+SJLIFE (rebuilt betas),housekeeping,mean beta,blood draws only,B + DunedinPACE,B,conditional,277,3886,1516,5,true,1.1203326292665337,0.9922594416993398,1.2649365150405696,0.06657404283918754
+SJLIFE (rebuilt betas),housekeeping,mean beta,blood draws only,B + DunedinPACE,DunedinPACE,conditional,277,3886,1516,5,true,1.8865000142974901,1.612786160807627,2.2066671890105174,2.0870032543522947e-15
+SJLIFE (rebuilt betas),housekeeping,mean beta,blood draws only,B + PhenoAge,B,conditional,277,3886,1516,5,true,1.099883253251785,0.9750081407876233,1.240751866755169,0.1215323751523972
+SJLIFE (rebuilt betas),housekeeping,mean beta,blood draws only,B + PhenoAge,PhenoAge,conditional,277,3886,1516,5,true,1.5262651843742523,1.2801145971925936,1.8197475586496248,2.451897849102742e-6
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,blood draws only,B,B,centred,277,3886,4163,5,true,1.2576199891863709,1.1164282583210763,1.4166678650535096,0.00016151443606177433
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,blood draws only,B + DunedinPACE,B,centred,277,3886,4163,5,true,1.1683047541420393,1.0346780382244163,1.3191891082304419,0.012069713541854123
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,blood draws only,B + DunedinPACE,DunedinPACE,centred,277,3886,4163,5,true,1.5503215086693432,1.3346652329225612,1.8008236979244383,9.603547570673192e-9
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,blood draws only,B + PhenoAge,B,centred,277,3886,4163,5,true,1.2144806781913524,1.0744585747152062,1.372750287828526,0.0018767523789547428
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,blood draws only,B + PhenoAge,PhenoAge,centred,277,3886,4163,5,true,1.466682527905875,1.2080910208919886,1.7806254665116792,0.0001087099028631999
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,blood draws only,B,B,conditional,277,3886,1516,5,true,1.2362062930561173,1.068180650797949,1.4306624987542615,0.0044425269415318686
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,blood draws only,B + DunedinPACE,B,conditional,277,3886,1516,5,true,1.148947017806427,0.9864181504531399,1.338255230928045,0.07438020050746952
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,blood draws only,B + DunedinPACE,DunedinPACE,conditional,277,3886,1516,5,true,1.8657852168034978,1.5564285944451948,2.2366297353225955,1.5520428815835653e-11
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,blood draws only,B + PhenoAge,B,conditional,277,3886,1516,5,true,1.190465562608293,1.025271591590113,1.382275942668327,0.02216955401532028
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,blood draws only,B + PhenoAge,PhenoAge,conditional,277,3886,1516,5,true,1.5908446389024096,1.2488793307447714,2.0264461127844102,0.00016999729507780734
+SJLIFE (rebuilt betas),housekeeping,none,alkylating agents: yes,B,B,centred,183,2179,2362,7,true,1.160398749074897,1.0429522865330825,1.2910708133452797,0.00628619229510314
+SJLIFE (rebuilt betas),housekeeping,none,alkylating agents: no,B,B,centred,94,1715,1809,8,true,1.0761842756476558,0.8632448294283988,1.341650196640226,0.5139492996178779
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,alkylating agents: yes,B,B,centred,183,2179,2362,7,true,1.2333364962217486,1.0705106286524415,1.420928360914383,0.0036936310350254636
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,alkylating agents: no,B,B,centred,94,1715,1809,8,true,1.1400457083816253,0.8818323423199338,1.4738677125178765,0.31717430131390745
+SJLIFE (rebuilt betas),housekeeping,none,anthracyclines: yes,B,B,centred,115,2252,2367,10,true,1.0321484164082078,0.8739207339886721,1.2190240053370562,0.7093764112266133
+SJLIFE (rebuilt betas),housekeeping,none,anthracyclines: no,B,B,centred,162,1642,1804,6,true,1.2231449034903568,1.0762385370190017,1.3901039625270541,0.0020324209039026004
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,anthracyclines: yes,B,B,centred,115,2252,2367,10,true,1.1088951610150521,0.8960040869496316,1.3723692737929694,0.34192631472874
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,anthracyclines: no,B,B,centred,162,1642,1804,6,true,1.3306054368653335,1.1338768058057729,1.5614666598258862,0.0004666507354796421
+SJLIFE (rebuilt betas),housekeeping,none,chest radiation: yes,B,B,centred,143,1019,1162,8,true,1.179027425950348,1.0363737575482628,1.341316934183725,0.012314500872979929
+SJLIFE (rebuilt betas),housekeeping,none,chest radiation: no,B,B,centred,134,2875,3009,6,true,1.1145509455451506,0.9522205164158252,1.3045547631039727,0.1768910844039452
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,chest radiation: yes,B,B,centred,143,1019,1162,8,true,1.173367934490495,1.0005751972589247,1.3760008377803215,0.04917457023682766
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,chest radiation: no,B,B,centred,134,2875,3009,6,true,1.248573694191456,1.0199620933316553,1.52842569348309,0.03143206258116032
+SJLIFE (rebuilt betas),housekeeping,none,brain radiation: yes,B,B,centred,98,1025,1123,11,true,1.0901820334855126,0.8987830307605045,1.3223401259912102,0.38070204204344904
+SJLIFE (rebuilt betas),housekeeping,none,brain radiation: no,B,B,centred,179,2869,3048,6,true,1.1600022414759323,1.0386908591278547,1.2954818928117222,0.008449077027668662
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,brain radiation: yes,B,B,centred,98,1025,1123,11,true,1.2417468194345977,0.9577761926697038,1.6099117678817552,0.10218399475198803
+SJLIFE (rebuilt betas),housekeeping,cells and mean beta,brain radiation: no,B,B,centred,179,2869,3048,6,true,1.2326357383631263,1.0688342004225753,1.4215402752730983,0.004039565888344299
+SJLIFE (rebuilt betas),core_essential,none,all survivors,B,B,centred,277,3894,4171,5,true,1.1556091369227284,1.0479605860767758,1.2743155564072488,0.0037434057187415415
+SJLIFE (rebuilt betas),core_essential,none,all survivors,B + DunedinPACE,B,centred,277,3894,4171,5,true,1.0806462251228892,0.9752472345060155,1.1974361193281058,0.13852690702287893
+SJLIFE (rebuilt betas),core_essential,none,all survivors,B + DunedinPACE,DunedinPACE,centred,277,3894,4171,5,true,1.7378001893627382,1.5223547383120535,1.9837357365850279,2.765313360687203e-16
+SJLIFE (rebuilt betas),core_essential,none,all survivors,B + PhenoAge,B,centred,277,3894,4171,5,true,1.065769517736978,0.9617800864290004,1.1810024775566628,0.2239709044273286
+SJLIFE (rebuilt betas),core_essential,none,all survivors,B + PhenoAge,PhenoAge,centred,277,3894,4171,5,true,1.534115362304029,1.3246249996890964,1.7767367710934154,1.1108498282452688e-8
+SJLIFE (rebuilt betas),core_essential,none,all survivors,B,B,conditional,277,3894,1518,5,true,1.1787554429134819,1.0480137307062984,1.3258074331351968,0.0061092210617796515
+SJLIFE (rebuilt betas),core_essential,none,all survivors,B + DunedinPACE,B,conditional,277,3894,1518,5,true,1.1064270255357112,0.9748899957542838,1.2557116886696924,0.1173057577393588
+SJLIFE (rebuilt betas),core_essential,none,all survivors,B + DunedinPACE,DunedinPACE,conditional,277,3894,1518,5,true,1.896655546116176,1.6223286024550183,2.2173696840267545,9.71829154506385e-16
+SJLIFE (rebuilt betas),core_essential,none,all survivors,B + PhenoAge,B,conditional,277,3894,1518,5,true,1.0878358696545212,0.9616018103440795,1.2306412764380819,0.18095672909852323
+SJLIFE (rebuilt betas),core_essential,none,all survivors,B + PhenoAge,PhenoAge,conditional,277,3894,1518,5,true,1.5307977885874997,1.3026854725703765,1.7988546881701581,2.3170424782706363e-7
+SJLIFE (rebuilt betas),core_essential,cells,all survivors,B,B,centred,277,3894,4171,5,true,1.2177583076019933,1.082573259287138,1.369824428057799,0.0010323775705116645
+SJLIFE (rebuilt betas),core_essential,cells,all survivors,B + DunedinPACE,B,centred,277,3894,4171,5,true,1.1366594534306076,1.0067245788737758,1.2833646264189988,0.03862006888713297
+SJLIFE (rebuilt betas),core_essential,cells,all survivors,B + DunedinPACE,DunedinPACE,centred,277,3894,4171,5,true,1.555763713505272,1.3408958198433092,1.805062478711098,5.599007338187973e-9
+SJLIFE (rebuilt betas),core_essential,cells,all survivors,B + PhenoAge,B,centred,277,3894,4171,5,true,1.1812710940443802,1.0471858305054058,1.332525094377319,0.006727468268119438
+SJLIFE (rebuilt betas),core_essential,cells,all survivors,B + PhenoAge,PhenoAge,centred,277,3894,4171,5,true,1.4843728555156996,1.22376989987379,1.800471456618658,0.00006067917146095947
+SJLIFE (rebuilt betas),core_essential,cells,all survivors,B,B,conditional,277,3894,1518,5,true,1.205615485745463,1.0478460833845185,1.387139506953607,0.008971683912618492
+SJLIFE (rebuilt betas),core_essential,cells,all survivors,B + DunedinPACE,B,conditional,277,3894,1518,5,true,1.12420103428743,0.9675389141668903,1.3062295965440935,0.12626139235643602
+SJLIFE (rebuilt betas),core_essential,cells,all survivors,B + DunedinPACE,DunedinPACE,conditional,277,3894,1518,5,true,1.8609184781135988,1.5581062409345405,2.2225811637257418,7.171770443582692e-12
+SJLIFE (rebuilt betas),core_essential,cells,all survivors,B + PhenoAge,B,conditional,277,3894,1518,5,true,1.1623841687345422,1.006255860797766,1.3427369800892417,0.04088004409252967
+SJLIFE (rebuilt betas),core_essential,cells,all survivors,B + PhenoAge,PhenoAge,conditional,277,3894,1518,5,true,1.6155814127475905,1.2691233029776832,2.056619159928385,0.00009807878825050106
+SJLIFE (rebuilt betas),core_essential,mean beta,all survivors,B,B,centred,277,3894,4171,5,true,1.14909678092743,1.0424361471498806,1.2666707841510914,0.005170848359834113
+SJLIFE (rebuilt betas),core_essential,mean beta,all survivors,B + DunedinPACE,B,centred,277,3894,4171,5,true,1.0751253048827312,0.970948747303445,1.190479337255832,0.1636078048647902
+SJLIFE (rebuilt betas),core_essential,mean beta,all survivors,B + DunedinPACE,DunedinPACE,centred,277,3894,4171,5,true,1.7315415568138117,1.5178369595796108,1.9753347973576871,3.110443922602798e-16
+SJLIFE (rebuilt betas),core_essential,mean beta,all survivors,B + PhenoAge,B,centred,277,3894,4171,5,true,1.0659313649471882,0.9622423133217127,1.180793713857706,0.2213863508549414
+SJLIFE (rebuilt betas),core_essential,mean beta,all survivors,B + PhenoAge,PhenoAge,centred,277,3894,4171,5,true,1.5209435512416112,1.3090098691806986,1.7671901033957098,4.3242401903015985e-8
+SJLIFE (rebuilt betas),core_essential,mean beta,all survivors,B,B,conditional,277,3894,1518,5,true,1.170113543483187,1.041688200092499,1.314371905644321,0.008083358017659902
+SJLIFE (rebuilt betas),core_essential,mean beta,all survivors,B + DunedinPACE,B,conditional,277,3894,1518,5,true,1.1024936589140402,0.9741375158791801,1.2477625059421513,0.12232647751248046
+SJLIFE (rebuilt betas),core_essential,mean beta,all survivors,B + DunedinPACE,DunedinPACE,conditional,277,3894,1518,5,true,1.8915806052819466,1.618076843981785,2.2113147466308436,1.2485148470928176e-15
+SJLIFE (rebuilt betas),core_essential,mean beta,all survivors,B + PhenoAge,B,conditional,277,3894,1518,5,true,1.0874166121518347,0.9609322479846327,1.2305496988614786,0.18406589830569398
+SJLIFE (rebuilt betas),core_essential,mean beta,all survivors,B + PhenoAge,PhenoAge,conditional,277,3894,1518,5,true,1.538451559583881,1.293356980220319,1.829992212036381,1.1421475555246879e-6
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,all survivors,B,B,centred,277,3894,4171,5,true,1.2183532764407665,1.0833293971395903,1.3702062457949558,0.0009822501215577524
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,all survivors,B + DunedinPACE,B,centred,277,3894,4171,5,true,1.1367516389728036,1.00720482877666,1.2829607759891821,0.03786695472264786
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,all survivors,B + DunedinPACE,DunedinPACE,centred,277,3894,4171,5,true,1.5661004523661923,1.3489816507311119,1.8181645581111576,3.828028170978926e-9
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,all survivors,B + PhenoAge,B,centred,277,3894,4171,5,true,1.1818353452839618,1.0482174474115709,1.332485723083036,0.006346936928057923
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,all survivors,B + PhenoAge,PhenoAge,centred,277,3894,4171,5,true,1.4904478028390287,1.2286212056818413,1.8080712287192462,0.000051450632831965945
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,all survivors,B,B,conditional,277,3894,1518,5,true,1.2039934465341209,1.0445985909117224,1.387710295523091,0.010400947433762197
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,all survivors,B + DunedinPACE,B,conditional,277,3894,1518,5,true,1.12564473403124,0.9703750034921415,1.305759178351014,0.11807839607708676
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,all survivors,B + DunedinPACE,DunedinPACE,conditional,277,3894,1518,5,true,1.8789732597042852,1.5679363623192526,2.2517116099415277,8.416571033011044e-12
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,all survivors,B + PhenoAge,B,conditional,277,3894,1518,5,true,1.1618136322835935,1.004535591242226,1.3437163679693993,0.04328205169473485
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,all survivors,B + PhenoAge,PhenoAge,conditional,277,3894,1518,5,true,1.6102831680663372,1.2645332916795882,2.050568299323816,0.0001119085093701651
+SJLIFE (rebuilt betas),core_essential,none,blood draws only,B,B,centred,277,3886,4163,5,true,1.1591882986082853,1.051047396232202,1.2784556780667875,0.00311226198455504
+SJLIFE (rebuilt betas),core_essential,none,blood draws only,B + DunedinPACE,B,centred,277,3886,4163,5,true,1.0841869398457487,0.9783440405421175,1.2014805342717123,0.12301043794433889
+SJLIFE (rebuilt betas),core_essential,none,blood draws only,B + DunedinPACE,DunedinPACE,centred,277,3886,4163,5,true,1.7376619595994347,1.5223461154805995,1.9834313991635941,2.688520013166946e-16
+SJLIFE (rebuilt betas),core_essential,none,blood draws only,B + PhenoAge,B,centred,277,3886,4163,5,true,1.0690579506222566,0.9645873206060269,1.1848433805563732,0.2030923525645404
+SJLIFE (rebuilt betas),core_essential,none,blood draws only,B + PhenoAge,PhenoAge,centred,277,3886,4163,5,true,1.532849872796678,1.3236060107666734,1.7751723046133756,1.1701498734382896e-8
+SJLIFE (rebuilt betas),core_essential,none,blood draws only,B,B,conditional,277,3886,1516,5,true,1.1897440251297096,1.056841767163382,1.33935929607617,0.00404309227280996
+SJLIFE (rebuilt betas),core_essential,none,blood draws only,B + DunedinPACE,B,conditional,277,3886,1516,5,true,1.1182248029474362,0.9839621451948951,1.2708077399452786,0.08684948214814588
+SJLIFE (rebuilt betas),core_essential,none,blood draws only,B + DunedinPACE,DunedinPACE,conditional,277,3886,1516,5,true,1.899004197582554,1.6238223902985502,2.220819816244271,9.780045607425582e-16
+SJLIFE (rebuilt betas),core_essential,none,blood draws only,B + PhenoAge,B,conditional,277,3886,1516,5,true,1.0980419779639037,0.9698000934773997,1.2432419768569343,0.1399313115125082
+SJLIFE (rebuilt betas),core_essential,none,blood draws only,B + PhenoAge,PhenoAge,conditional,277,3886,1516,5,true,1.5292901396040384,1.3014173899991657,1.79706245595169,2.4653525316371206e-7
+SJLIFE (rebuilt betas),core_essential,cells,blood draws only,B,B,centred,277,3886,4163,5,true,1.2219872452356904,1.0862412387342126,1.3746972350808422,0.0008471649378627607
+SJLIFE (rebuilt betas),core_essential,cells,blood draws only,B + DunedinPACE,B,centred,277,3886,4163,5,true,1.1405754486707194,1.010121591871124,1.2878769888490702,0.03379509121682949
+SJLIFE (rebuilt betas),core_essential,cells,blood draws only,B + DunedinPACE,DunedinPACE,centred,277,3886,4163,5,true,1.553185876447282,1.3385838422539007,1.802192952466352,6.482274530985433e-9
+SJLIFE (rebuilt betas),core_essential,cells,blood draws only,B + PhenoAge,B,centred,277,3886,4163,5,true,1.185396970941794,1.0507025052951093,1.3373585497669613,0.005715243829599613
+SJLIFE (rebuilt betas),core_essential,cells,blood draws only,B + PhenoAge,PhenoAge,centred,277,3886,4163,5,true,1.4788838605293602,1.2192004956715006,1.7938784315615242,0.00007133215813873923
+SJLIFE (rebuilt betas),core_essential,cells,blood draws only,B,B,conditional,277,3886,1516,5,true,1.214449485026226,1.0549088400129083,1.3981184873400228,0.006852761507798962
+SJLIFE (rebuilt betas),core_essential,cells,blood draws only,B + DunedinPACE,B,conditional,277,3886,1516,5,true,1.1332177711396656,0.9745260801261977,1.3177507949920175,0.104213419637412
+SJLIFE (rebuilt betas),core_essential,cells,blood draws only,B + DunedinPACE,DunedinPACE,conditional,277,3886,1516,5,true,1.8586163306624306,1.555896372582742,2.2202344098731874,8.284013299298206e-12
+SJLIFE (rebuilt betas),core_essential,cells,blood draws only,B + PhenoAge,B,conditional,277,3886,1516,5,true,1.1711134739136302,1.0132643097645695,1.3535528248307873,0.03248498647269905
+SJLIFE (rebuilt betas),core_essential,cells,blood draws only,B + PhenoAge,PhenoAge,conditional,277,3886,1516,5,true,1.6086459826739765,1.2634375669230284,2.048175521545794,0.00011461981663862453
+SJLIFE (rebuilt betas),core_essential,mean beta,blood draws only,B,B,centred,277,3886,4163,5,true,1.1525272289986104,1.0453799963826294,1.2706566207308836,0.004351897727524997
+SJLIFE (rebuilt betas),core_essential,mean beta,blood draws only,B + DunedinPACE,B,centred,277,3886,4163,5,true,1.078525367235867,0.9739232811442872,1.1943620101211345,0.14640273362533313
+SJLIFE (rebuilt betas),core_essential,mean beta,blood draws only,B + DunedinPACE,DunedinPACE,centred,277,3886,4163,5,true,1.7313104095221996,1.5177008358234443,1.974984570983409,3.0916561760877337e-16
+SJLIFE (rebuilt betas),core_essential,mean beta,blood draws only,B + PhenoAge,B,centred,277,3886,4163,5,true,1.0691537067129029,0.9649816303689461,1.1845714079975769,0.2010853744344392
+SJLIFE (rebuilt betas),core_essential,mean beta,blood draws only,B + PhenoAge,PhenoAge,centred,277,3886,4163,5,true,1.5201893594378477,1.3084122541728709,1.766244301960444,4.4491600088181825e-8
+SJLIFE (rebuilt betas),core_essential,mean beta,blood draws only,B,B,conditional,277,3886,1516,5,true,1.1804145896020775,1.0497299434327463,1.327368636155049,0.005593175145027085
+SJLIFE (rebuilt betas),core_essential,mean beta,blood draws only,B + DunedinPACE,B,conditional,277,3886,1516,5,true,1.1133940489676661,0.9822916397729251,1.2619941553846281,0.09286565229236651
+SJLIFE (rebuilt betas),core_essential,mean beta,blood draws only,B + DunedinPACE,DunedinPACE,conditional,277,3886,1516,5,true,1.8941872961343207,1.6197980303505946,2.215057337771958,1.2364108173564095e-15
+SJLIFE (rebuilt betas),core_essential,mean beta,blood draws only,B + PhenoAge,B,conditional,277,3886,1516,5,true,1.0975610640531925,0.969032524691414,1.2431371069915231,0.14293155498250348
+SJLIFE (rebuilt betas),core_essential,mean beta,blood draws only,B + PhenoAge,PhenoAge,conditional,277,3886,1516,5,true,1.5399385533617433,1.2946150599804864,1.8317497003052037,1.0798279821986268e-6
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,blood draws only,B,B,centred,277,3886,4163,5,true,1.222479992704933,1.08690686901127,1.3749635549946622,0.0008093583337168415
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,blood draws only,B + DunedinPACE,B,centred,277,3886,4163,5,true,1.140535195344535,1.0104848710862098,1.2873231149134312,0.03326589267404801
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,blood draws only,B + DunedinPACE,DunedinPACE,centred,277,3886,4163,5,true,1.5631007001334465,1.3463207288320478,1.8147858429523356,4.517671849109449e-9
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,blood draws only,B + PhenoAge,B,centred,277,3886,4163,5,true,1.1858169294803738,1.0515982318243973,1.3371663699003555,0.005420473811340734
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,blood draws only,B + PhenoAge,PhenoAge,centred,277,3886,4163,5,true,1.484729507928254,1.2238492904058416,1.8012199124467896,0.000060988990245376034
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,blood draws only,B,B,conditional,277,3886,1516,5,true,1.2130831907948114,1.0516363223984426,1.3993153302586043,0.008026436769057016
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,blood draws only,B + DunedinPACE,B,conditional,277,3886,1516,5,true,1.1340939543140454,0.976609124933135,1.3169742780149916,0.09900442753874793
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,blood draws only,B + DunedinPACE,DunedinPACE,conditional,277,3886,1516,5,true,1.8735069659683716,1.5631165238477318,2.245532113557221,1.0943739995519415e-11
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,blood draws only,B + PhenoAge,B,conditional,277,3886,1516,5,true,1.170808762409115,1.011546334264126,1.355146187278886,0.034524546877110894
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,blood draws only,B + PhenoAge,PhenoAge,conditional,277,3886,1516,5,true,1.6020222255012906,1.2577357862587681,2.040551949813153,0.00013475467615492386
+SJLIFE (rebuilt betas),core_essential,none,alkylating agents: yes,B,B,centred,183,2179,2362,7,true,1.157322174353182,1.0348196748909078,1.2943265843788463,0.01047899396938571
+SJLIFE (rebuilt betas),core_essential,none,alkylating agents: no,B,B,centred,94,1715,1809,8,true,1.0783793575372798,0.8666941454804711,1.341767502211332,0.4985322600392129
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,alkylating agents: yes,B,B,centred,183,2179,2362,7,true,1.2042662425902029,1.046764406627268,1.3854666569291683,0.009347015122940852
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,alkylating agents: no,B,B,centred,94,1715,1809,8,true,1.1291746828252198,0.8824171196688197,1.444935094654521,0.33420505407336254
+SJLIFE (rebuilt betas),core_essential,none,anthracyclines: yes,B,B,centred,115,2252,2367,10,true,1.021612982327412,0.8627666759542489,1.2097049118239869,0.8041357133451131
+SJLIFE (rebuilt betas),core_essential,none,anthracyclines: no,B,B,centred,162,1642,1804,6,true,1.2360412078174123,1.0815035090190281,1.4126610359392253,0.0018720772326662313
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,anthracyclines: yes,B,B,centred,115,2252,2367,10,true,1.0807923107093842,0.8796646326357428,1.3279060855141023,0.4595699755356589
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,anthracyclines: no,B,B,centred,162,1642,1804,6,true,1.3026900323583106,1.113669650040656,1.5237923744655744,0.0009463561069142928
+SJLIFE (rebuilt betas),core_essential,none,chest radiation: yes,B,B,centred,143,1019,1162,8,true,1.1598644044580149,1.0157504505624129,1.3244251439749517,0.028461463164415685
+SJLIFE (rebuilt betas),core_essential,none,chest radiation: no,B,B,centred,134,2875,3009,6,true,1.1303160614090262,0.9634011171902378,1.3261500073877635,0.1329338547280476
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,chest radiation: yes,B,B,centred,143,1019,1162,8,true,1.1369742817229438,0.9703310762710096,1.3322365416423654,0.11239116384825637
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,chest radiation: no,B,B,centred,134,2875,3009,6,true,1.2411419412186735,1.0235191257922984,1.5050361829434498,0.028067271412115975
+SJLIFE (rebuilt betas),core_essential,none,brain radiation: yes,B,B,centred,98,1025,1123,11,true,1.1217666264603405,0.9227901714376672,1.363647341713384,0.24874080784348196
+SJLIFE (rebuilt betas),core_essential,none,brain radiation: no,B,B,centred,179,2869,3048,6,true,1.1479660634049542,1.0229984446968299,1.288199497820362,0.018941476258014244
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,brain radiation: yes,B,B,centred,98,1025,1123,11,true,1.2378299299788085,0.9772888287323681,1.5678301956431586,0.07681453359216893
+SJLIFE (rebuilt betas),core_essential,cells and mean beta,brain radiation: no,B,B,centred,179,2869,3048,6,true,1.2005512764481785,1.041318912119643,1.3841325175276842,0.011812389379866258

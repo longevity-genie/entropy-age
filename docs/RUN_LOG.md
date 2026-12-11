@@ -3,6 +3,19 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R202 — theory test 1 follow-up: where SJLIFE's B link to death comes from (`shield_split` `b_checks`), 2026-12-11
+
+- **Run:** `ENTROPY_AGE_BETAS=sesame entropy-age figures shield_split --scale paper --seed 42`, 4 cores, 48 GB,
+  compute partition with nice 100, at bc2dd86. Job 6814588, 14 min 7 s, 35.8 GB peak. Earlier submissions on code
+  the Codex reviews then changed were cancelled or superseded (6814004, 6814066, 6814067, 6814394, 6814519); their
+  tables were overwritten.
+- **Inputs as in R199:** 4,512 rebuilt first draws, 277 deaths among 4,171 survivors; 8 first draws are saliva (all
+  living survivors). Conditional fits read 1,518 survivors on chips holding both a death and a survivor.
+- **Every fit converged** (192 rows; positive definite Hessian, positive SEs, full rank); 5 to 11 binary covariates
+  per fit (rare diagnosis levels) were dropped as separating deaths.
+- **Unchanged:** `death.csv`, `epitoc2.csv`, `exposures.csv` of R199 are byte-identical. New: `b_checks.csv`.
+- **Result, as measured:** in `theory/README.md`, test 1.
+
 ## R201 — theory test 4, `figures clock_composition` (theory/README.md, test 4), 2026-12-11
 
 - **Run:** `entropy-age figures clock_composition --scale paper --seed 42` on the clone at 42d7104 with the module not

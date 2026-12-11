@@ -147,7 +147,21 @@ epiTOC2 is built on Polycomb targets, and if B carries a Polycomb gain that hous
 correlation measures that programme (test 2 can separate the two). Caveats: A and B correlate at about 0.9, so the
 joint death models have wide intervals; chip enters as centring alone, as in `sjlife_deaths`, without chip indicators;
 the A-at-fixed-B correlation is a conditional association on the measured scale, and shared measurement noise between
-A and B would push it upward, opposite to what is seen.
+A and B would push it upward, opposite to what is seen. A follow-up (R202, rebuilt arrays, B alone or beside one
+clock, odds ratio per SD of B's within-chip deviation) asks where B's link to death comes from. B alone gives 1.16
+(1.05-1.27) with the chip centred and 1.19 (1.06-1.33) with the chip conditioned on (a conditional logistic regression
+with the array chip as stratum, which holds each chip's own death rate). Beside DunedinPACE the cell fractions create
+the remaining signal and mean beta does not: 1.08 (0.98-1.19) with neither, 1.08 (0.98-1.19) with mean beta, 1.16
+(1.03-1.31) with cells, 1.16 (1.03-1.31) with both; conditioned on the chip, both held, it is 1.14 (0.98-1.32). Beside
+PhenoAge, with cells and mean beta held, B gives 1.21 (1.07-1.37), and 1.18 (1.02-1.37) conditioned on the chip; with
+neither 1.06 (0.96-1.17). The clocks keep their own larger links (DunedinPACE 1.55 to 1.89, PhenoAge 1.47 to 1.60).
+GrimAge is not scored here. Within treatment groups, cells and mean beta held, B is above 1 in all eight: alkylating
+agents 1.23 (1.07-1.42, 183 deaths) and without them 1.14 (0.88-1.47); anthracyclines 1.11 (0.90-1.37) and without
+1.33 (1.13-1.56); chest radiation 1.17 (1.00-1.38) and without 1.25 (1.02-1.53); brain radiation 1.24 (0.96-1.61) and
+without 1.23 (1.07-1.42). Leaving out the 8 saliva first draws (all living survivors) moves no odds ratio by more than
+0.02. So B carries a modest risk of its own once blood-cell mix is held, which survives the chip held exactly beside
+PhenoAge and becomes uncertain beside DunedinPACE; it does not come from mean methylation, a chip effect or one
+treatment.
 
 **Test 2: look-alikes re-matched inside Polycomb and non-Polycomb chromatin** (`figures polycomb_match`, 2026-12-11).
 Hannum blood (deposited betas; no IDATs exist) and Jaffe cortex (deposited betas). Each set CpG keeps its island x
@@ -278,8 +292,9 @@ refused by this session's permissions.
 ## What the theories do not cover
 
 - Cancer and mortality: no theory predicts that drift at look-alike promoters forecasts disease, and the data agree
-  (EPIC-Italy breast odds ratio 1.01 on rebuilt arrays; SJLIFE B beside DunedinPACE 1.08, 0.98-1.19). T6 accounts for
-  the only person-level outcome signal, the paradoxical F in SJLIFE.
+  (EPIC-Italy breast odds ratio 1.01 on rebuilt arrays). In SJLIFE, B beside DunedinPACE gives 1.07 (0.93-1.23) in the
+  base model and 1.24 (1.04-1.49) with cell fractions and mean beta held (rebuilt arrays, A in the same model; test 1);
+  the modest risk B keeps with the cell mix held is not predicted by any theory, and T6 accounts for the paradoxical F.
 - Tet1 knockout strengthening the shield is unexplained by T4 unless Tet3 and Tet1 act at different promoters; the
   two arrays share only 150 CpG positions.
 - Mortal BJ fibroblasts carrying a much smaller gap (-0.029) than their telomerase counterparts (-0.134) is
