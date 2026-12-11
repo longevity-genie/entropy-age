@@ -159,11 +159,36 @@ def _sym_poly(w: np.ndarray, d: int) -> np.ndarray:
     return e
 
 
-def clogit(y: np.ndarray, x: np.ndarray, strata: np.ndarray) -> tuple[np.ndarray, np.ndarray, int]:
+MIN_DEATHS = 20  # fewer deaths in a fit and it is not made (as ``death_rows``)
+
+
+def informative(y: np.ndarray, strata: np.ndarray) -> np.ndarray:
+    """Mask of people in strata holding both outcomes (the only ones a conditional likelihood reads)."""
+    out = np.zeros(y.size, dtype=bool)
+    for g in np.unique(strata):
+        idx = strata == g
+        d = y[idx].sum()
+        out[idx] = 0 < d < idx.sum()
+    return out
+
+
+def separable(column: np.ndarray, y: np.ndarray) -> bool:
+    """A binary covariate whose deaths, or whose survivors, all sit on one value: its coefficient has no finite
+    estimate. A covariate with more than two values is never flagged here."""
+    values = np.unique(column)
+    if values.size > 2:
+        return False
+    if values.size < 2:
+        return True
+    hi = column == values[1]
+    return not (((y == 1) & hi).any() and ((y == 1) & ~hi).any() and ((y == 0) & hi).any() and ((y == 0) & ~hi).any())
+
+
+def clogit(y: np.ndarray, x: np.ndarray, strata: np.ndarray) -> tuple[np.ndarray, np.ndarray, int, bool]:
     """Conditional logistic regression with one stratum per value of ``strata`` (no intercept: each stratum's own
     baseline is conditioned away, so a chip's death rate cannot enter). Coefficients, SEs (inverse of the numerical
-    Hessian of the exact log-likelihood) and the number of people in strata with both outcomes (the others carry no
-    information). Raises when no stratum has both outcomes."""
+    Hessian of the exact log-likelihood), the number of people in strata with both outcomes (the others carry no
+    information) and whether the optimiser converged. Raises when no stratum has both outcomes."""
     groups: dict[tuple[int, int], tuple[list, list]] = {}
     for g in np.unique(strata):
         idx = np.flatnonzero(strata == g)
@@ -184,6 +209,8 @@ def clogit(y: np.ndarray, x: np.ndarray, strata: np.ndarray) -> tuple[np.ndarray
             m = eta.max(axis=1, keepdims=True)
             w = np.exp(eta - m)
             e = _sym_poly(w, d)
+            if not (e[:, d] > 0).all():  # underflow at extreme logits: no usable likelihood at this beta
+                return np.inf, np.full_like(beta, np.nan)
             ll += float((cases @ beta).sum() - (np.log(e[:, d]) + d * m[:, 0]).sum())
             # P(member i among the cases) = w_i e_{d-1}(w without i) / e_d(w)
             prob = np.zeros_like(w)
@@ -201,7 +228,10 @@ def clogit(y: np.ndarray, x: np.ndarray, strata: np.ndarray) -> tuple[np.ndarray
         step[j] = h
         hess[:, j] = (nll_grad(beta + step)[1] - nll_grad(beta - step)[1]) / (2 * h)
     hess = (hess + hess.T) / 2
-    return beta, np.sqrt(np.diag(np.linalg.pinv(hess))), used
+    se = np.sqrt(np.diag(np.linalg.pinv(hess)))
+    # converged: the score is near zero at the estimate (BFGS may stop on precision loss at an optimum) and finite SEs
+    small = bool(np.abs(nll_grad(beta)[1]).max() < 1e-3 * max(1.0, used / 1000))
+    return beta, se, used, bool(small and np.isfinite(se).all())
 
 
 def death_fit(
@@ -214,8 +244,11 @@ def death_fit(
 ) -> list[dict]:
     """``death_models`` with two choices: ``chip_mode`` ``centred`` (each term centred within its chip, as
     ``joint_rows``) or ``conditional`` (conditional logistic regression with the chip as stratum, so a chip's own
-    death rate is held whatever the terms do), and ``subset`` (a mask over ``people``, within survivors). Terms are
-    scaled to SD 1 over everyone before the subset is taken; constant covariates in the subset are dropped."""
+    death rate is held whatever the terms do), and ``subset`` (a mask over ``people``, within survivors). In both
+    modes a term is scaled by the SD of its within-chip deviations over everyone, so the odds ratios of the two modes
+    are per the same unit. Covariates constant among the people a fit reads are dropped, and so are binary ones that
+    separate deaths (no finite estimate), counted in ``dropped``. A fit with under ``MIN_DEATHS`` deaths is not made
+    (no rows); ``converged`` says whether the fit converged with finite standard errors."""
     keep = people["survivor"].to_numpy().astype(bool)
     if subset is not None:
         keep = keep & subset
@@ -233,17 +266,23 @@ def death_fit(
             *([] if extra is None else [extra[keep]]),
         ]
     )
-    held = held[:, held.std(axis=0) > 0]
+    if y.sum() < MIN_DEATHS:
+        return []
     names = list(terms)
+    reads = np.ones(y.size, dtype=bool) if chip_mode == "centred" else informative(y, chip[keep])
+    spread = held[reads].std(axis=0)
+    usable = spread > 1e-9 * (np.abs(held[reads]).mean(axis=0) + 1e-12)
+    usable &= np.array([not separable(held[reads, j], y[reads]) for j in range(held.shape[1])])
+    dropped = int((~usable).sum())
+    held = held[:, usable]
+    z = [chip_scaled(terms[n], chip)[keep] for n in names]  # per SD of within-chip deviation in both modes
     if chip_mode == "centred":
-        z = [chip_scaled(terms[n], chip)[keep] for n in names]
         design = np.column_stack([np.ones(len(y)), *z, held])
         beta, se = logit(y, design)
-        first, used = 1, int(len(y))
+        first, used, converged = 1, int(len(y)), bool(np.isfinite(se).all())
     else:
-        z = [((terms[n] - terms[n].mean()) / terms[n].std(ddof=1))[keep] for n in names]
-        held = (held - held.mean(axis=0)) / held.std(axis=0)  # scaled for the optimiser; terms keep SD units
-        beta, se, used = clogit(y, np.column_stack([*z, held]), chip[keep])
+        held = (held - held.mean(axis=0)) / held.std(axis=0)  # scaled for the optimiser only
+        beta, se, used, converged = clogit(y, np.column_stack([*z, held]), chip[keep])
         first = 0
     return [
         {
@@ -253,6 +292,8 @@ def death_fit(
             "deaths": int(y.sum()),
             "alive": int((1 - y).sum()),
             "informative": used,
+            "dropped": dropped,
+            "converged": converged,
             "odds_ratio": float(np.exp(beta[first + i])),
             "low": float(np.exp(beta[first + i] - 1.96 * se[first + i])),
             "high": float(np.exp(beta[first + i] + 1.96 * se[first + i])),

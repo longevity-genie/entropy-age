@@ -149,7 +149,8 @@ def test_clogit_matches_brute_force_and_recovers_a_within_stratum_effect():
     x = rng.normal(size=(strata.size, 2))
     base = rng.normal(scale=2.0, size=60)[strata]  # strong stratum effects
     y = (rng.uniform(size=strata.size) < 1 / (1 + np.exp(-(base - 1 + 0.8 * x[:, 0])))).astype(float)
-    beta, se, used = clogit(y, x, strata)
+    beta, se, used, converged = clogit(y, x, strata)
+    assert converged
 
     def nll(b):  # the conditional likelihood by enumerating every case set
         total = 0.0
@@ -194,3 +195,23 @@ def test_conditional_chip_removes_a_chip_level_confounder():
     assert cond["informative"] < n
     with pytest.raises(ValueError):
         death_fit(people.drop("barcode"), {"m": marker}, chip_mode="conditional")
+
+
+def test_death_fit_drops_separating_covariates_and_refuses_few_deaths():
+    from entropy_age.experiments.shield_split import death_fit, separable
+
+    assert separable(np.array([0.0, 0, 1, 1]), np.array([1.0, 0, 0, 0]))  # no death among the ones
+    assert not separable(np.array([0.0, 0, 1, 1]), np.array([1.0, 0, 1, 0]))
+    assert not separable(np.array([0.1, 0.2, 0.3, 0.4]), np.array([1.0, 0, 0, 0]))
+    rng = np.random.default_rng(12)
+    people, split = _people(rng, 3000, lambda a, b: 4.0 * (b - 1))
+    died = people["age_at_death"].is_not_null().to_numpy()
+    # a diagnosis level nobody who died carries: its coefficient has no finite estimate
+    diagnosis = np.where(~died & (rng.uniform(size=died.size) < 0.05), "never died", people["diagnosis"].to_numpy())
+    chips = [f"{i % 400}_R01C01" for i in range(died.size)]  # array chips hold about 8 arrays
+    people = people.with_columns(diagnosis=pl.Series(diagnosis), barcode=pl.Series(chips))
+    for mode in ("centred", "conditional"):
+        row = death_fit(people, {"B": split["B"]}, chip_mode=mode)[0]
+        assert row["dropped"] >= 1 and row["converged"] and row["odds_ratio"] > 1.2
+    few = rng.uniform(size=died.size) < 0.02
+    assert death_fit(people, {"B": split["B"]}, subset=few & died | ~died & (rng.uniform(size=died.size) < 0.1)) == []
