@@ -215,3 +215,15 @@ def test_death_fit_drops_separating_covariates_and_refuses_few_deaths():
         assert row["dropped"] >= 1 and row["converged"] and row["odds_ratio"] > 1.2
     few = rng.uniform(size=died.size) < 0.02
     assert death_fit(people, {"B": split["B"]}, subset=few & died | ~died & (rng.uniform(size=died.size) < 0.1)) == []
+
+
+def test_conditional_separation_is_found_within_chips():
+    from entropy_age.experiments.shield_split import conditionally_separable
+
+    strata = np.array([0, 0, 1, 1, 2, 2, 3, 3])
+    y = np.array([1.0, 0, 1, 0, 1, 0, 1, 0])
+    # pooled, every cell is filled; within the chips that vary, the death always carries the 1
+    x = np.array([1.0, 0, 1, 0, 1, 1, 0, 0])
+    assert conditionally_separable(x, y, strata)
+    assert not conditionally_separable(np.array([1.0, 0, 0, 1, 1, 1, 0, 0]), y, strata)
+    assert conditionally_separable(np.array([1.0, 1, 0, 0, 1, 1, 0, 0]), y, strata)  # constant within each chip

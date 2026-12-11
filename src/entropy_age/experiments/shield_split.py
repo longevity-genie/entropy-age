@@ -184,6 +184,25 @@ def separable(column: np.ndarray, y: np.ndarray) -> bool:
     return not (((y == 1) & hi).any() and ((y == 1) & ~hi).any() and ((y == 0) & hi).any() and ((y == 0) & ~hi).any())
 
 
+def conditionally_separable(column: np.ndarray, y: np.ndarray, strata: np.ndarray) -> bool:
+    """A covariate with no finite conditional estimate: in every stratum with both outcomes the cases already hold
+    the largest (or every one the smallest) sum of its values the stratum allows, or it is constant within each."""
+    at_max = at_min = constant = True
+    for g in np.unique(strata):
+        idx = strata == g
+        d = int(y[idx].sum())
+        if not 0 < d < idx.sum():
+            continue
+        values = np.sort(column[idx])
+        observed = column[idx][y[idx] == 1].sum()
+        lo, hi = values[:d].sum(), values[-d:].sum()
+        if hi - lo > 1e-12:
+            constant = False
+            at_max &= bool(np.isclose(observed, hi))
+            at_min &= bool(np.isclose(observed, lo))
+    return constant or at_max or at_min
+
+
 def clogit(y: np.ndarray, x: np.ndarray, strata: np.ndarray) -> tuple[np.ndarray, np.ndarray, int, bool]:
     """Conditional logistic regression with one stratum per value of ``strata`` (no intercept: each stratum's own
     baseline is conditioned away, so a chip's death rate cannot enter). Coefficients, SEs (inverse of the numerical
@@ -228,10 +247,16 @@ def clogit(y: np.ndarray, x: np.ndarray, strata: np.ndarray) -> tuple[np.ndarray
         step[j] = h
         hess[:, j] = (nll_grad(beta + step)[1] - nll_grad(beta - step)[1]) / (2 * h)
     hess = (hess + hess.T) / 2
-    se = np.sqrt(np.diag(np.linalg.pinv(hess)))
-    # converged: the score is near zero at the estimate (BFGS may stop on precision loss at an optimum) and finite SEs
+    if not np.isfinite(hess).all():  # a probe met an underflowed likelihood: no usable curvature
+        return beta, np.full_like(beta, np.nan), used, False
+    # converged: the score is near zero at the estimate (BFGS may stop on precision loss at an optimum), the
+    # curvature is positive definite (a flat or separating direction is not) and no coefficient runs off
     small = bool(np.abs(nll_grad(beta)[1]).max() < 1e-3 * max(1.0, used / 1000))
-    return beta, se, used, bool(small and np.isfinite(se).all())
+    eig = np.linalg.eigvalsh(hess)
+    definite = bool(eig.min() > 1e-8 * max(1.0, eig.max()))
+    se = np.sqrt(np.diag(np.linalg.pinv(hess)))
+    ok = small and definite and np.isfinite(se).all() and (se > 0).all() and np.abs(beta).max() < 15
+    return beta, se, used, bool(ok)
 
 
 def death_fit(
@@ -266,20 +291,30 @@ def death_fit(
             *([] if extra is None else [extra[keep]]),
         ]
     )
-    if y.sum() < MIN_DEATHS:
-        return []
     names = list(terms)
     reads = np.ones(y.size, dtype=bool) if chip_mode == "centred" else informative(y, chip[keep])
+    if y[reads].sum() < MIN_DEATHS or (1 - y[reads]).sum() < MIN_DEATHS:  # deaths the likelihood actually reads
+        return []
     spread = held[reads].std(axis=0)
     usable = spread > 1e-9 * (np.abs(held[reads]).mean(axis=0) + 1e-12)
     usable &= np.array([not separable(held[reads, j], y[reads]) for j in range(held.shape[1])])
+    if chip_mode == "conditional":
+        strata = chip[keep][reads]
+        usable &= np.array(
+            [not conditionally_separable(held[reads, j], y[reads], strata) for j in range(held.shape[1])]
+        )
     dropped = int((~usable).sum())
     held = held[:, usable]
+    for n in names:
+        centred = terms[n] - (_group_means(terms[n], chip) if chip is not None else terms[n].mean())
+        if not centred.std() > 0:
+            raise ValueError(f"{n} does not vary within chips; it has no within-chip unit")
     z = [chip_scaled(terms[n], chip)[keep] for n in names]  # per SD of within-chip deviation in both modes
     if chip_mode == "centred":
         design = np.column_stack([np.ones(len(y)), *z, held])
         beta, se = logit(y, design)
-        first, used, converged = 1, int(len(y)), bool(np.isfinite(se).all())
+        finite = np.isfinite(se).all() and (se > 0).all() and np.isfinite(beta).all()
+        first, used, converged = 1, int(len(y)), bool(finite and np.abs(beta[1:]).max() < 15)
     else:
         held = (held - held.mean(axis=0)) / held.std(axis=0)  # scaled for the optimiser only
         beta, se, used, converged = clogit(y, np.column_stack([*z, held]), chip[keep])
