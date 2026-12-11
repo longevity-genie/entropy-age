@@ -18,41 +18,49 @@ methylation donor of a tissue (``all donors``, primary) and, as a check, on the 
 
 **Genes.** A gene is specific to tissue T when its expression in T is at least ``HIGH`` (log2(CPM + 1) of 4, about 15
 CPM) and at least ``FOLD`` (2 in log2, four-fold) above its expression in each of the three other tissues
-(``specific_sets``); a ``strict`` version asks for 5 and eight-fold. Genes of the paper's three sets (by symbol through
-HGNC, and the genes of the sets' CpGs) are left out of these sets. CpGs are the autosomal promoter CpGs of the 450k
-annotation measured in all four tissues and linked to exactly one gene (``essentiality_gradient.cpg_entrez``), with that
-gene's expression known; set membership of a CpG is the paper's (``link_membership``: RefSeq, then symbol), and a CpG of
-any set is never a tissue-specific or background CpG. Look-alikes (``background``) are the remaining CpGs of genes
-in no tissue-specific set.
+(``specific_sets``, the primary definition). Two other definitions (:data:`VARIANTS`) flag subsets: ``strict`` (5 and
+eight-fold) and ``silent elsewhere`` (the primary rule with at most 1 CPM in each other tissue, added on Codex's review
+because four-fold above allows real expression elsewhere). Genes of the paper's three sets (by symbol through HGNC, and
+the genes of the sets' CpGs) are left out of these sets. CpGs are the autosomal promoter CpGs of the 450k annotation
+measured in all four tissues and linked to exactly one gene (``essentiality_gradient.cpg_entrez``), with that gene's
+expression known; set membership of a CpG is the paper's (``link_membership``: RefSeq, then symbol), and a CpG of any
+set is never a tissue-specific or background CpG. Look-alikes (``background``) are the remaining CpGs of genes in no
+tissue-specific set.
 
 **Gaps.** Per CpG the drift measure (``kl_slope``, relative entropy, the paper's measure; binary entropy and dispersion
-too) in SD over the tissue's analysed CpGs. A set's gap in a tissue is the mean over its CpGs of the CpG's value minus
-the mean of the background CpGs of its stratum; below zero, the set drifts less than its look-alikes. Strata are the
-published matching (island x young-level decile, ``island x level``) and, as in ``mesa_expression``, that matching with
-the decile of the gene's own expression in the tissue added (``+ own expression decile``, deciles over the analysed
-CpGs of that tissue).
+too), in SD over the tissue's analysed CpGs (``scale`` ``SD``) and in raw units (``raw``; the tissues' SDs differ, so
+cross-tissue contrasts are read on both). A set's gap in a tissue is the mean over its CpGs of the CpG's value minus the
+mean of the background CpGs of its stratum; below zero, the set drifts less than its look-alikes. A stratum with fewer
+than ``MIN_BACKGROUND`` background CpGs compares nothing, and every gap row says how many CpGs and genes it compared.
+Strata are the published matching (island x young-level decile, ``island x level``) and, as in ``mesa_expression``,
+that matching with the decile of the gene's own expression in the tissue added (``+ own expression decile``, deciles
+over the analysed CpGs of that tissue).
 
 **Contrasts** (fixed before the numbers were read). Primary: ``own minus elsewhere``, the gap of each tissue's specific
 genes in their own tissue minus the mean of their gaps in the three other tissues, per tissue and averaged over the
 four (``all four``), under ``island x level``; below zero, tissue-specific genes are more shielded where they are
-expressed. ``own minus other sets`` compares, inside one tissue, its own specific genes with the other tissues' specific
-genes (the same arrays, so donor numbers cancel); its average over the four tissues equals the primary average.
-``own minus housekeeping``: the own-tissue gap of the specific genes minus the housekeeping gap in that tissue; T3 and
-T7 expect it above zero. ``gradient``: in step with expression, the slope of a CpG's value minus its stratum's
-background mean (``island x level``) on the gene's log2(CPM + 1) in each tissue, across the four tissues with each CpG
-as a fixed effect (only a CpG's own differences between tissues count), for the specific genes and for the background
-promoters; below zero, a promoter drifts less (against its look-alikes) in the tissues where its gene is expressed
-more. Under ``+ own expression decile`` T1 expects the own-tissue advantage to shrink toward zero.
+expressed. ``own`` and ``elsewhere`` are its two terms, read apart: T1 expects ``own`` below zero and ``elsewhere`` near
+zero. ``own minus other sets`` compares, inside one tissue, its own specific genes with the other tissues' specific
+genes (the same arrays and units); its average over the four tissues is the primary average, so it is reported per
+tissue only. ``own minus housekeeping``: the own-tissue gap of the specific genes minus the housekeeping gap in that
+tissue; T3 and T7 expect it above zero. ``gradient``: in step with expression, the slope of a CpG's value minus its
+stratum's background mean (``island x level``) on the gene's log2(CPM + 1), across the four tissues with each CpG and
+each tissue as fixed effects (only a CpG's own differences between tissues, beyond what all CpGs of the group share in
+that tissue, count; ``gradient, CpG effects only`` drops the tissue effects), for the specific genes and for the
+background promoters; below zero, a promoter drifts less against its look-alikes in the tissues where its gene is
+expressed more. Under ``+ own expression decile`` T1 expects the own-tissue advantage to shrink toward zero.
 
 **Intervals.** Each resample draws GTEx donors with replacement once for the four tissues (a drawn donor brings every
-tissue they gave, so contrasts between tissues keep the donor pairing) and, within each set, genes with replacement
-(all CpGs of a gene together; one draw for all tissues), and divides by the full sample's SD. ``p_boot`` is the
-two-sided percentile sign tail, floored at one over the resamples. Resamples: ``ENTROPY_AGE_BOOT`` (200 at paper
-scale, 100 at quick), spawned workers ``ENTROPY_AGE_WORKERS``. Needs ``ENTROPY_AGE_GTEX_RNA`` and
-``ENTROPY_AGE_GTEX_ATTRIBUTES`` (``data.gtex_rna``); without them it refuses and runs nothing.
+tissue they gave, so contrasts between tissues keep the donor pairing) and, within each set and within the background,
+genes with replacement (all CpGs of a gene together; one draw for all tissues), and divides by the full sample's SD.
+The intervals are conditional on the RNA medians and the set calls, which are not redrawn. ``p_boot`` is the two-sided
+percentile sign tail, floored at one over the resamples. Resamples: ``ENTROPY_AGE_BOOT`` (200 at paper scale, 100 at
+quick), spawned workers ``ENTROPY_AGE_WORKERS``. Needs ``ENTROPY_AGE_GTEX_RNA`` and ``ENTROPY_AGE_GTEX_ATTRIBUTES``
+(``data.gtex_rna``); without them it refuses and runs nothing. The ``RNA donors`` check changes the donor ages and so
+the young reference of relative entropy (its youngest fifth), as every subsample does; it is a check, not a twin.
 
 Tables: ``effects`` (every row, CSV too), ``sets`` (per set and tissue: genes, CpGs, mean expression, young level,
-island share), ``donors`` (per tissue: methylation donors and those with RNA).
+island share), ``donors`` (per tissue: methylation donors, those with RNA, genes per definition), ``genes_<tissue>``.
 """
 
 from __future__ import annotations
@@ -81,30 +89,46 @@ from entropy_age.stochasticity import baseline_strata
 TISSUES = {"lung": "Lung", "colon": "Colon - Transverse", "ovary": "Ovary", "prostate": "Prostate"}
 METRICS = ("kl_slope", "entropy_slope", "dispersion_slope")
 HIGH, FOLD = 4.0, 2.0  # log2(CPM + 1) in the own tissue; log2 margin over each other tissue
-STRICT = (5.0, 3.0)
+#: set definition -> (own-tissue floor, log2 margin over every other tissue, ceiling in every other tissue or None)
+VARIANTS: dict[str, tuple[float, float, float | None]] = {
+    "": (HIGH, FOLD, None),
+    "strict": (5.0, 3.0, None),
+    "silent elsewhere": (HIGH, FOLD, 1.0),  # at most 1 CPM in each other tissue
+}
 HK, BACKGROUND = "housekeeping", "background"
 MATCHINGS = ("island x level", "+ own expression decile")
+SCALES = ("SD", "raw")
 ALL_DONORS, RNA_DONORS = "all donors", "RNA donors"
 ALL_FOUR = "all four"
+MIN_BACKGROUND = 10  # background CpGs a stratum needs before its set CpGs are compared
 MIN_RESAMPLES = 0.9
-KEYS = ["sampling", "metric", "matching", "kind", "set", "tissue"]
+KEYS = ["sampling", "scale", "metric", "matching", "kind", "set", "tissue"]
+EXTRA = ("sampling", "boot", "scale")  # the keys a contrast is taken within
 
 
-def specific(tissue: str, strict: bool = False) -> str:
-    return f"{tissue}-specific{' strict' if strict else ''}"
+def specific(tissue: str, variant: str = "") -> str:
+    return f"{tissue}-specific{f' {variant}' if variant else ''}"
+
+
+def pooled(variant: str = "") -> str:
+    return f"tissue-specific{f' {variant}' if variant else ''}"
 
 
 # ----------------------------------------------------------------------------- genes
-def specific_sets(expr: pl.DataFrame, tissues: list[str], high: float, fold: float, exclude: set[int]) -> dict:
-    """Per tissue the ``entrez`` ids expressed at ``high`` or more there and ``fold`` or more above every other tissue
-    (columns of ``expr`` named by tissue, log2 scale), genes in ``exclude`` left out. Genes with an unknown value in any
-    of the tissues are left out."""
+def specific_sets(
+    expr: pl.DataFrame, tissues: list[str], high: float, fold: float, exclude: set[int], ceiling: float | None = None
+) -> dict:
+    """Per tissue the ``entrez`` ids expressed at ``high`` or more there, ``fold`` or more above every other tissue and,
+    with ``ceiling``, at most ``ceiling`` in every other tissue (columns of ``expr`` named by tissue, log2 scale);
+    genes in ``exclude`` left out. Genes with an unknown value in any of the tissues are left out."""
     values = expr.select(tissues).to_numpy().astype(float)
     ok = np.isfinite(values).all(axis=1) & ~expr["entrez"].is_in(sorted(exclude)).to_numpy()
     out = {}
     for j, t in enumerate(tissues):
         others = np.delete(values, j, axis=1).max(axis=1)
         sel = ok & (values[:, j] >= high) & (values[:, j] - others >= fold)
+        if ceiling is not None:
+            sel &= others <= ceiling
         out[t] = set(expr["entrez"].filter(pl.Series(sel)).to_list())
     return out
 
@@ -146,28 +170,29 @@ class CpgFrame:
     features: list[str]
     entrez: np.ndarray
     island: np.ndarray
-    group: np.ndarray  # a tissue-specific set name, HK, BACKGROUND or "" (other sets)
-    strict: np.ndarray  # in a strict tissue-specific set
+    group: np.ndarray  # a tissue-specific set name (primary definition), HK, BACKGROUND or "" (other sets)
+    variant: dict[str, np.ndarray]  # set definition -> CpG's gene passes it (all True for "" within the sets)
     expression: dict[str, np.ndarray]  # tissue -> log2(CPM + 1) of the CpG's gene
 
 
 def set_masks(cf: CpgFrame) -> dict[str, np.ndarray]:
     masks = {}
     for t in TISSUES:
-        masks[specific(t)] = cf.group == specific(t)
-        masks[specific(t, True)] = (cf.group == specific(t)) & cf.strict
+        for v in VARIANTS:
+            masks[specific(t, v)] = (cf.group == specific(t)) & cf.variant[v]
     masks[HK] = cf.group == HK
     return masks
 
 
-def residuals(y: np.ndarray, strata: np.ndarray, background: np.ndarray) -> np.ndarray:
-    """``y`` minus the mean of the finite background values of its stratum; NaN where that stratum has none."""
+def residuals(y: np.ndarray, strata: np.ndarray, background: np.ndarray, min_background: int = 1) -> np.ndarray:
+    """``y`` minus the mean of the finite background values of its stratum; NaN where that stratum has fewer than
+    ``min_background`` of them."""
     _, inv = np.unique(strata, return_inverse=True)
     ok = background & np.isfinite(y)
     k = inv.max() + 1
     sums = np.bincount(inv[ok], weights=y[ok], minlength=k)
     counts = np.bincount(inv[ok], minlength=k)
-    mean = np.where(counts > 0, sums / np.maximum(counts, 1), np.nan)
+    mean = np.where(counts >= max(min_background, 1), sums / np.maximum(counts, 1), np.nan)
     return y - mean[inv]
 
 
@@ -178,101 +203,118 @@ def weighted_mean(values: np.ndarray, mask: np.ndarray, weights: np.ndarray) -> 
     return float(np.sum(values[sel] * weights[sel]) / np.sum(weights[sel]))
 
 
-def tissue_gaps(cf: CpgFrame, tissue: str, values: dict, baseline: np.ndarray, weights: np.ndarray):
-    """Gap rows of one tissue for every metric, matching and set, and the ``island x level`` residuals (for the
-    gradient)."""
+def matching_strata(cf: CpgFrame, tissue: str, baseline: np.ndarray) -> dict[str, np.ndarray]:
     base = np.char.add(np.char.add(cf.island.astype(int).astype(str), ":"), baseline_strata(baseline).astype(str))
     expr = cf.expression[tissue]
-    strata = {MATCHINGS[0]: base, MATCHINGS[1]: np.char.add(np.char.add(base, "|"), deciles(expr, expr).astype(str))}
+    return {MATCHINGS[0]: base, MATCHINGS[1]: np.char.add(np.char.add(base, "|"), deciles(expr, expr).astype(str))}
+
+
+def tissue_gaps(cf: CpgFrame, tissue: str, values: dict, baseline: np.ndarray, weights: np.ndarray, scale: str):
+    """Gap rows of one tissue for every metric, matching and set (with the CpGs and genes compared), and the
+    ``island x level`` residuals (for the gradient)."""
+    strata = matching_strata(cf, tissue, baseline)
     bg = cf.group == BACKGROUND
     masks = set_masks(cf)
     rows, resid = [], {}
     for metric, y in values.items():
         for matching, s in strata.items():
-            r = residuals(y, s, bg)
+            r = residuals(y, s, bg, MIN_BACKGROUND)
             if matching == MATCHINGS[0]:
                 resid[metric] = r
             for name, mask in masks.items():
-                est = weighted_mean(r, mask, weights)
+                used = mask & np.isfinite(r)
                 rows.append(
                     {
+                        "scale": scale,
                         "metric": metric,
                         "matching": matching,
                         "kind": "gap",
                         "set": name,
                         "tissue": tissue,
-                        "estimate": est,
+                        "estimate": weighted_mean(r, mask, weights),
+                        "cpgs": int(used.sum()),
+                        "genes": int(np.unique(cf.entrez[used]).size),
                     }
                 )
     return rows, resid
 
 
-def within_cpg_slope(r: np.ndarray, e: np.ndarray, weights: np.ndarray) -> float:
-    """Slope of ``r`` on ``e`` (CpGs x tissues) with each CpG as a fixed effect, rows weighted by ``weights`` (per
-    CpG); CpGs with a non-finite value in any tissue are left out. NaN when ``e`` has no within-CpG variation."""
+def panel_slope(r: np.ndarray, e: np.ndarray, weights: np.ndarray, tissue_effects: bool = True) -> float:
+    """Slope of ``r`` on ``e`` (CpGs x tissues) with each CpG as a fixed effect and, with ``tissue_effects``, each
+    tissue too (two-way demeaning of the balanced panel, rows weighted by ``weights`` per CpG); CpGs with a non-finite
+    value in any tissue are left out. NaN when ``e`` keeps no variation."""
     ok = np.isfinite(r).all(axis=1) & np.isfinite(e).all(axis=1) & (weights > 0)
     if not ok.any():
         return float("nan")
-    rc = r[ok] - r[ok].mean(axis=1, keepdims=True)
-    ec = e[ok] - e[ok].mean(axis=1, keepdims=True)
     w = weights[ok][:, None]
+
+    def demeaned(x: np.ndarray) -> np.ndarray:
+        x = x - x.mean(axis=1, keepdims=True)
+        if tissue_effects:
+            x = x - np.sum(w * x, axis=0, keepdims=True) / np.sum(w)
+        return x
+
+    rc, ec = demeaned(r[ok]), demeaned(e[ok])
     den = float(np.sum(w * ec * ec))
-    if den <= 1e-12:
+    if den <= 1e-12 * max(1.0, float(np.sum(w * e[ok] ** 2))):
         return float("nan")
     return float(np.sum(w * ec * rc) / den)
 
 
-def gradient_rows(cf: CpgFrame, resid: dict[str, dict[str, np.ndarray]], weights: np.ndarray) -> list[dict]:
-    """The within-CpG expression gradient across the four tissues, for the specific genes (all four sets together),
-    their strict subset and the background promoters."""
+GRADIENTS = {"gradient": True, "gradient, CpG effects only": False}
+
+
+def gradient_rows(cf: CpgFrame, resid: dict[str, dict[str, np.ndarray]], weights: np.ndarray, scale: str) -> list[dict]:
+    """The expression gradient across the four tissues (CpG and tissue fixed effects; CpG effects only as a variant),
+    for the specific genes (all four sets together, per definition) and the background promoters."""
     tissues = list(TISSUES)
     e = np.column_stack([cf.expression[t] for t in tissues])
     is_specific = np.isin(cf.group, [specific(t) for t in tissues])
-    groups = {
-        "tissue-specific": is_specific,
-        "tissue-specific strict": is_specific & cf.strict,
-        BACKGROUND: cf.group == BACKGROUND,
-    }
+    groups = {pooled(v): is_specific & cf.variant[v] for v in VARIANTS} | {BACKGROUND: cf.group == BACKGROUND}
     rows = []
-    for metric in METRICS:
+    for metric in resid[tissues[0]]:
         r = np.column_stack([resid[t][metric] for t in tissues])
         for name, mask in groups.items():
-            est = within_cpg_slope(r, e, np.where(mask, weights, 0))
-            rows.append(
-                {
-                    "metric": metric,
-                    "matching": MATCHINGS[0],
-                    "kind": "gradient",
-                    "set": name,
-                    "tissue": ALL_FOUR,
-                    "estimate": est,
-                }
-            )
+            for kind, both in GRADIENTS.items():
+                rows.append(
+                    {
+                        "scale": scale,
+                        "metric": metric,
+                        "matching": MATCHINGS[0],
+                        "kind": kind,
+                        "set": name,
+                        "tissue": ALL_FOUR,
+                        "estimate": panel_slope(r, e, np.where(mask, weights, 0), both),
+                    }
+                )
     return rows
 
 
 def contrasts(gaps: pl.DataFrame) -> pl.DataFrame:
-    """Contrast rows from gap rows (``metric``, ``matching``, ``set``, ``tissue``, ``estimate``, any extra key such as
-    ``sampling`` or ``boot``), each within the same extra keys."""
-    extra = [c for c in gaps.columns if c not in ("metric", "matching", "kind", "set", "tissue", "estimate")]
-    keys = [*extra, "metric", "matching"]
+    """Contrast rows from gap rows (``metric``, ``matching``, ``set``, ``tissue``, ``estimate``; taken within the
+    extra keys of :data:`EXTRA` present, such as ``sampling``, ``scale`` or ``boot``). A missing or unknown cell makes
+    every contrast using it unknown."""
+    keys = [c for c in EXTRA if c in gaps.columns] + ["metric", "matching"]
     g = gaps.filter(pl.col("kind") == "gap")
     rows = []
     tissues = list(TISSUES)
     for key_values, part in g.group_by(keys, maintain_order=True):
         key = dict(zip(keys, key_values, strict=True))
-        val = {(s, t): e for s, t, e in part.select("set", "tissue", "estimate").iter_rows()}
-        for strict in (False, True):
-            label = " strict" if strict else ""
-            own_else, own_other, own_hk = [], [], []
+        val = {
+            (s, t): np.nan if e is None else float(e)
+            for s, t, e in part.select("set", "tissue", "estimate").iter_rows()
+        }
+        for v in VARIANTS:
+            own_else, own_other, own_hk, owns, elses = [], [], [], [], []
             for t in tissues:
-                own = val.get((specific(t, strict), t), np.nan)
-                elsewhere = np.mean([val.get((specific(t, strict), m), np.nan) for m in tissues if m != t])
-                others = np.mean([val.get((specific(s, strict), t), np.nan) for s in tissues if s != t])
-                hk = val.get((HK, t), np.nan)
+                own = val.get((specific(t, v), t), np.nan)
+                elsewhere = np.mean([val.get((specific(t, v), m), np.nan) for m in tissues if m != t])
+                others = np.mean([val.get((specific(s, v), t), np.nan) for s in tissues if s != t])
                 own_else.append(own - elsewhere)
                 own_other.append(own - others)
-                own_hk.append(own - hk)
+                own_hk.append(own - val.get((HK, t), np.nan))
+                owns.append(own)
+                elses.append(elsewhere)
                 for kind, est in (
                     ("own minus elsewhere", own_else[-1]),
                     ("own minus other sets", own_other[-1]),
@@ -280,49 +322,46 @@ def contrasts(gaps: pl.DataFrame) -> pl.DataFrame:
                     ("own", own),
                     ("elsewhere", elsewhere),
                 ):
-                    rows.append(
-                        {**key, "kind": kind, "set": f"tissue-specific{label}", "tissue": t, "estimate": float(est)}
-                    )
+                    rows.append({**key, "kind": kind, "set": pooled(v), "tissue": t, "estimate": float(est)})
             for kind, ests in (
                 ("own minus elsewhere", own_else),
-                ("own minus other sets", own_other),
                 ("own minus housekeeping", own_hk),
+                ("own", owns),
+                ("elsewhere", elses),
             ):
                 rows.append(
-                    {
-                        **key,
-                        "kind": kind,
-                        "set": f"tissue-specific{label}",
-                        "tissue": ALL_FOUR,
-                        "estimate": float(np.mean(ests)),
-                    }
+                    {**key, "kind": kind, "set": pooled(v), "tissue": ALL_FOUR, "estimate": float(np.mean(ests))}
                 )
     return pl.DataFrame(rows, schema_overrides={"estimate": pl.Float64}) if rows else pl.DataFrame()
 
 
+def fit(p: Prepared, rows: np.ndarray) -> tuple[dict[str, np.ndarray], np.ndarray]:
+    """Raw drift measures of donors ``rows`` and the young level."""
+    m = _lifespan_metrics(p, rows)
+    return {k: m[k].to_numpy().astype(float) for k in METRICS}, m["baseline"].to_numpy().astype(float)
+
+
 def sample_rows(cf: CpgFrame, prepared: dict, rows_of: dict, sd: dict, weights: np.ndarray) -> list[dict]:
-    """Gap, contrast and gradient rows of one sample (``rows_of``: tissue -> donor rows, None for all)."""
-    gaps, resid = [], {}
-    for tissue, p in prepared.items():
-        values, baseline = measures(p, rows_of[tissue], sd[tissue])
-        g, r = tissue_gaps(cf, tissue, values, baseline, weights)
-        gaps += g
-        resid[tissue] = r
-    frame = pl.DataFrame(gaps, schema_overrides={"estimate": pl.Float64})
-    out = frame.to_dicts() + contrasts(frame).to_dicts()
-    return out + gradient_rows(cf, resid, weights)
+    """Gap, contrast and gradient rows of one sample (``rows_of``: tissue -> donor rows), in SD of the analysed CpGs
+    (``sd``: tissue -> metric -> the full sample's SD) and in raw units."""
+    fitted = {t: fit(p, rows_of[t]) for t, p in prepared.items()}
+    out = []
+    for scale in SCALES:
+        gaps, resid = [], {}
+        for tissue, (raw, baseline) in fitted.items():
+            values = {k: raw[k] / sd[tissue][k] for k in METRICS} if scale == "SD" else raw
+            g, r = tissue_gaps(cf, tissue, values, baseline, weights, scale)
+            gaps += g
+            resid[tissue] = r
+        frame = pl.DataFrame(gaps, schema_overrides={"estimate": pl.Float64})
+        out += frame.to_dicts() + contrasts(frame.drop("cpgs", "genes")).to_dicts()
+        out += gradient_rows(cf, resid, weights, scale)
+    return out
 
 
-def measures(p: Prepared, rows: np.ndarray | None, sd: dict[str, float]) -> tuple[dict, np.ndarray]:
-    """Drift measures in SD (the full sample's), and the young level."""
-    m = _lifespan_metrics(p, rows)
-    values = {k: m[k].to_numpy().astype(float) / sd[k] for k in METRICS}
-    return values, m["baseline"].to_numpy().astype(float)
-
-
-def own_sd(p: Prepared, rows: np.ndarray | None) -> dict[str, float]:
-    m = _lifespan_metrics(p, rows)
-    sd = {k: float(np.nanstd(m[k].to_numpy().astype(float))) for k in METRICS}
+def own_sd(p: Prepared, rows: np.ndarray) -> dict[str, float]:
+    raw, _ = fit(p, rows)
+    sd = {k: float(np.nanstd(v)) for k, v in raw.items()}
     bad = [k for k, v in sd.items() if not np.isfinite(v) or v <= 0]
     if bad:
         raise ValueError(f"own_tissue_genes: {p.label}: no spread of {bad}")
@@ -339,10 +378,10 @@ def _init(state: dict) -> None:
 
 
 def gene_weights(rng: np.random.Generator, cf: CpgFrame) -> np.ndarray:
-    """Per CpG the number of times its gene was drawn, genes drawn with replacement within each set; background and
-    other CpGs keep weight 1."""
+    """Per CpG the number of times its gene was drawn, genes drawn with replacement within each set and within the
+    background (all CpGs of a gene together); CpGs of the other sets keep weight 1."""
     w = np.ones(len(cf.features))
-    for name in [specific(t) for t in TISSUES] + [HK]:
+    for name in [specific(t) for t in TISSUES] + [HK, BACKGROUND]:
         mask = cf.group == name
         genes = np.unique(cf.entrez[mask])
         if genes.size == 0:
@@ -423,13 +462,13 @@ def build_frame(
     features: list[str],
     ann: pl.DataFrame,
     expr: pl.DataFrame,
-    sets: dict,
-    strict_sets: dict,
+    sets: dict[str, dict[str, set[int]]],
     members: dict[str, set[str]],
 ) -> CpgFrame:
     """The analysed CpGs: ``features`` with one gene (``ann``: cpg, entrez, cpg_island) whose expression is known in
-    every tissue. ``members`` holds CpG ids (the paper's membership, ``link_membership``): ``HK`` and ``any set``. A
-    CpG in any of the paper's sets is never put in a tissue-specific set or the background."""
+    every tissue. ``sets``: definition (:data:`VARIANTS`) -> tissue -> entrez ids; the primary definition (``""``)
+    places a CpG, the others flag it. ``members`` holds CpG ids (the paper's membership, ``link_membership``): ``HK``
+    and ``any set``. A CpG in any of the paper's sets is never put in a tissue-specific set or the background."""
     frame = (
         pl.DataFrame({"cpg": features})
         .join(ann, on="cpg", how="inner", maintain_order="left")
@@ -440,17 +479,17 @@ def build_frame(
     cpgs = frame["cpg"]
     in_set = cpgs.is_in(sorted(members["any set"])).to_numpy()
     group = np.full(entrez.size, BACKGROUND, dtype=object)
-    for t, genes in sets.items():
+    for t, genes in sets[""].items():
         group[np.isin(entrez, sorted(genes))] = specific(t)
     group[in_set] = ""
     group[cpgs.is_in(sorted(members[HK])).to_numpy()] = HK
-    strict = np.isin(entrez, sorted(set().union(*strict_sets.values()))) & ~in_set
+    variant = {v: np.isin(entrez, sorted(set().union(*per.values()))) & ~in_set for v, per in sets.items()}
     return CpgFrame(
         features=frame["cpg"].to_list(),
         entrez=entrez,
         island=frame["cpg_island"].fill_null(False).to_numpy().astype(bool),
         group=group.astype(str),
-        strict=strict,
+        variant=variant,
         expression={t: frame[t].to_numpy().astype(float) for t in TISSUES},
     )
 
@@ -514,8 +553,10 @@ def run(ctx: Context) -> list[Path]:
     ) | set(ann.filter(pl.col("cpg").is_in(sorted(members["any set"])))["entrez"].to_list())
     coding = set(hgnc.filter(pl.col("protein_coding"))["entrez"].drop_nulls().to_list())
     expr_coding = expr.filter(pl.col("entrez").is_in(sorted(coding)))
-    sets = specific_sets(expr_coding, list(TISSUES), HIGH, FOLD, set_genes)
-    strict_sets = specific_sets(expr_coding, list(TISSUES), *STRICT, set_genes)
+    sets = {
+        v: specific_sets(expr_coding, list(TISSUES), hi, fold, set_genes, ceil)
+        for v, (hi, fold, ceil) in VARIANTS.items()
+    }
     features = sorted(ann["cpg"].to_list())
     prepared = {}
     for tissue in TISSUES:
@@ -524,7 +565,10 @@ def run(ctx: Context) -> list[Path]:
             p.label, p.x.astype(np.float32), p.ages, p.covariates, p.features, p.donors, p.technical
         )
     common = set.intersection(*(set(p.features) for p in prepared.values()))
-    cf = build_frame([f for f in features if f in common], ann, expr, sets, strict_sets, members)
+    cf = build_frame([f for f in features if f in common], ann, expr, sets, members)
+    empty = [k for k in [*(specific(t) for t in TISSUES), HK, BACKGROUND] if not (cf.group == k).any()]
+    if empty:
+        raise ValueError(f"own_tissue_genes: no CpG in {empty}")
     for tissue, p in prepared.items():  # every tissue's columns in the frame's CpG order
         col = {f: i for i, f in enumerate(p.features)}
         idx = np.array([col[f] for f in cf.features])
@@ -548,8 +592,7 @@ def run(ctx: Context) -> list[Path]:
                 "rna_tissue": TISSUES[t],
                 "methylation_donors": int(p.x.shape[0]),
                 "with_rna": int(samplings[RNA_DONORS][t].size),
-                "genes_specific": len(sets[t]),
-                "genes_specific_strict": len(strict_sets[t]),
+                **{f"genes_{pooled(v).replace(' ', '_')}": len(sets[v][t]) for v in VARIANTS},
             }
             for t, p in prepared.items()
         ]
@@ -577,6 +620,7 @@ def run(ctx: Context) -> list[Path]:
     write_table(set_table(cf, baselines), out / "sets")
     write_table(donor_table, out / "donors")
     for t in TISSUES:
-        genes = hgnc.filter(pl.col("entrez").is_in(sorted(sets[t]))).select("symbol", "entrez")
-        write_table(genes.with_columns(strict=pl.col("entrez").is_in(sorted(strict_sets[t]))), out / f"genes_{t}")
+        genes = hgnc.filter(pl.col("entrez").is_in(sorted(sets[""][t]))).select("symbol", "entrez")
+        flags = {v.replace(" ", "_"): pl.col("entrez").is_in(sorted(sets[v][t])) for v in VARIANTS if v}
+        write_table(genes.with_columns(**flags), out / f"genes_{t}")
     return []
