@@ -398,14 +398,21 @@ def _init(state: dict) -> None:
 
 def gene_weights(rng: np.random.Generator, cf: CpgFrame) -> np.ndarray:
     """Per CpG the number of times its gene was drawn, genes drawn with replacement within each set and within the
-    background (all CpGs of a gene together); CpGs of the other sets keep weight 1."""
+    background, all CpGs of a gene with one multiplicity (a gene with CpGs in several of these groups is drawn in the
+    first that holds it: tissue-specific sets, housekeeping, background); CpGs of the other sets keep weight 1."""
     w = np.ones(len(cf.features))
-    for name in [specific(t) for t in TISSUES] + [HK, BACKGROUND]:
-        mask = cf.group == name
-        genes = np.unique(cf.entrez[mask])
+    order = [specific(t) for t in TISSUES] + [HK, BACKGROUND]
+    drawn_in = np.isin(cf.group, order)
+    home: dict[int, str] = {}
+    for name in order:
+        for g in np.unique(cf.entrez[cf.group == name]):
+            home.setdefault(int(g), name)
+    for name in order:
+        genes = np.array(sorted(g for g, h in home.items() if h == name))
         if genes.size == 0:
             continue
         drawn = np.bincount(np.searchsorted(genes, rng.choice(genes, genes.size)), minlength=genes.size)
+        mask = drawn_in & np.isin(cf.entrez, genes)
         w[mask] = drawn[np.searchsorted(genes, cf.entrez[mask])]
     return w
 
@@ -489,7 +496,7 @@ def build_frame(
     places a CpG, the others flag it. ``members`` holds CpG ids (the paper's membership, ``link_membership``): ``HK``
     and ``any set``. A CpG in any of the paper's sets is never put in a tissue-specific set or the background."""
     frame = (
-        pl.DataFrame({"cpg": features})
+        pl.DataFrame({"cpg": features}, schema={"cpg": pl.String})
         .join(ann, on="cpg", how="inner", maintain_order="left")
         .join(expr, on="entrez", how="inner", maintain_order="left")
         .filter(pl.all_horizontal([pl.col(t).is_finite() for t in TISSUES]))
@@ -567,13 +574,14 @@ def run(ctx: Context) -> list[Path]:
     # genes of the paper's sets, left out of the tissue-specific sets: curated Entrez ids, else by symbol, and the genes
     # of member CpGs
     curated = gene_sets.filter(pl.col("gene_set").is_in(SETS))
+    fallback = curated.filter(pl.col("entrez").is_null())["symbol"].drop_nulls().to_list()
+    by_symbol = set()
+    if fallback:
+        resolved = symbol_ensembl(fallback, hgnc).join(hgnc.select("ensembl", "entrez").drop_nulls(), on="ensembl")
+        by_symbol = set(resolved["entrez"].to_list())
     set_genes = (
         set(curated["entrez"].drop_nulls().to_list())
-        | set(
-            symbol_ensembl(curated.filter(pl.col("entrez").is_null())["symbol"].drop_nulls().to_list(), hgnc)
-            .join(hgnc.select("ensembl", "entrez").drop_nulls(), on="ensembl", how="inner")["entrez"]
-            .to_list()
-        )
+        | by_symbol
         | set(ann.filter(pl.col("cpg").is_in(sorted(members["any set"])))["entrez"].to_list())
     )
     coding = set(hgnc.filter(pl.col("protein_coding"))["entrez"].drop_nulls().to_list())
@@ -641,7 +649,7 @@ def run(ctx: Context) -> list[Path]:
         else (pl.DataFrame())
     )
     summary = summarise(point, boot, n_boot)
-    write_table(summary, out / "effects")
+    write_table(summary, out / "effects", csv_max_rows=10_000)  # a few thousand rows, tracked
     write_table(set_table(cf, baselines), out / "sets")
     write_table(donor_table, out / "donors")
     for t in TISSUES:

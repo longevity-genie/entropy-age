@@ -232,3 +232,14 @@ def test_summarise_refuses_intervals_from_too_few_resamples():
     assert out["low"][0] is None and out["resamples"][0] == 2
     out = summarise(point, boot.filter(pl.col("estimate").is_finite()), n_boot=2)
     assert out["low"][0] is not None and out["low"][0] <= -0.1 and out["p_boot"][0] == 0.5
+
+
+def test_gene_weights_share_one_draw_for_a_gene_in_two_groups():
+    cf, _ = _frame()
+    entrez = cf.entrez.copy()
+    hk = np.flatnonzero(cf.group == HK)
+    entrez[0] = entrez[hk[0]]  # a background CpG of a housekeeping gene
+    cf2 = CpgFrame(cf.features, entrez, cf.island, cf.group, cf.variant, cf.expression)
+    for seed in range(20):
+        w = gene_weights(np.random.default_rng(seed), cf2)
+        assert w[0] == w[hk[0]]
