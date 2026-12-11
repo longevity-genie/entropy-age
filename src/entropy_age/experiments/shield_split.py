@@ -12,7 +12,9 @@ information (``P = A - B``), so "the numerator at fixed B" is one number whichev
 ``ENTROPY_AGE_BETAS=sesame``): the drift CpGs, reference and covariates of ``sjlife_deaths`` with one change: every
 CpG a mitotic clock reads (``mitotic_clocks.cpgs``, EpiTOC1's included) is kept out of A and B, as ``clock_drift``
 does, since 91 of epiTOC2's 163 CpGs are in the matched background. epiTOC2 (``mitotic_clocks.score``, its 90 %
-coverage rule) is scored on the same betas; DunedinPACE as in ``sjlife_deaths``.
+coverage rule) is scored on the same betas before any median fill; where it fails that rule (the deposited table
+measures 141 of its 163 CpGs, 83 % of its weight) no epiTOC2 row is written and ``coverage`` says why. DunedinPACE
+and the adjustments' mean beta (over ``sjlife_deaths``' own CpGs) as in ``sjlife_deaths``.
 
 - ``death``: logistic models of having died by the data freeze among survivors (all deaths), each measure centred
   within its array chip and scaled to SD 1, age, sex, the four exposures and diagnosis held (``joint_rows``'
@@ -31,7 +33,8 @@ and the ``epitoc2`` rows with age, sex and chip held (``adjusted``: mean beta an
 clock track the cohort is skipped with a printed reason.
 
 ``entropy-age figures shield_split`` (a Slurm job: it streams SJLIFE's 28 GB table). Writes ``death``,
-``epitoc2`` and ``exposures`` (small, tracked CSVs) and the per-person parts (parquet only, never committed).
+``epitoc2``, ``exposures`` and ``coverage`` (epiTOC2's coverage per cohort), small tracked CSVs, and the per-person
+parts (parquet only, never committed).
 """
 
 from __future__ import annotations
@@ -50,6 +53,9 @@ from entropy_age.experiments.common import Context, dummies, max_missing, write_
 from entropy_age.experiments.incident_cancer import _group_means, logit
 from entropy_age.experiments.per_person import _islands, _sets
 from entropy_age.experiments.shield_clocks import linear_score, residual
+from entropy_age.experiments.sjlife_deaths import (
+    CLOCKS_USED as SJLIFE_CLOCKS,
+)
 from entropy_age.experiments.sjlife_deaths import (
     EXPOSURES,
     GSE,
@@ -71,11 +77,16 @@ GROUPS = ("housekeeping", "core_essential")
 CLOCK = "epiTOC2"
 BESIDE = "DunedinPACE"
 EPIC_ITALY = "GSE51032"
-EPIC_ITALY_CLOCK_TRACK = Path("data/interim/clocks/GSE51032_cpgs_unmasked.parquet")
+EPIC_ITALY_CLOCK_TRACK = Path("clocks/GSE51032_cpgs_unmasked.parquet")  # under the interim folder
 
 
 def parts(p: np.ndarray, b: np.ndarray) -> dict[str, np.ndarray]:
-    """``A`` (the set's own deviation), ``B``, ``P = A - B`` and ``F = P / B`` from the matched gap and background."""
+    """``A`` (the set's own deviation), ``B``, ``P = A - B`` and ``F = P / B`` from the matched gap and background.
+    Raises when a B is not a positive finite number (F would be undefined, and one infinite F would blank a whole
+    chip-scaled vector)."""
+    bad = ~(np.isfinite(b) & (b > 0)) | ~np.isfinite(p)
+    if bad.any():
+        raise ValueError(f"{int(bad.sum())} people with B not positive and finite, or P not finite")
     return {"A": p + b, "B": b, "P": p, "F": p / b}
 
 
@@ -201,13 +212,15 @@ def _design(age: np.ndarray, female: np.ndarray, chip: np.ndarray | None, *more:
     return np.column_stack(cols)
 
 
-def _epitoc2(betas: pl.DataFrame, samples: list[str], coef: dict[str, pl.DataFrame]) -> tuple[np.ndarray, dict]:
-    """epiTOC2 per sample (NaN where an array measures under the coverage rule's share), and its coverage row.
-    Raises when the clock fails coverage on these arrays."""
+def _epitoc2(betas: pl.DataFrame, samples: list[str], coef: dict[str, pl.DataFrame]) -> tuple[np.ndarray | None, dict]:
+    """epiTOC2 per sample (NaN where an array measures under the coverage rule's share) and its coverage row; ``None``
+    for the scores when the clock fails coverage on these arrays (the caller then writes no epiTOC2 rows and says
+    so: unknown, never a null result)."""
     scores, cover = mitotic_clocks.score(betas, samples, coef)
     row = cover.filter(pl.col("clock") == CLOCK).row(0, named=True)
     if not row["passed"]:
-        raise ValueError(f"{CLOCK} fails coverage: {row}")
+        print(f"shield_split: {CLOCK} fails coverage here, not scored: {row}", file=sys.stderr, flush=True)
+        return None, row
     s = dict(scores.filter(pl.col("clock") == CLOCK).select("sample", "prediction").iter_rows())
     return np.array([s.get(x, np.nan) for x in samples], dtype=float), row
 
@@ -237,7 +250,12 @@ def _sjlife(ctx: Context, coef: dict[str, pl.DataFrame]) -> dict | None:
     reference = next(iter(rdata.read_rda(str(ctx.paths.input / EPIDISH)).values()))
     ref_cpgs = [str(c) for c in reference.coords["dim_0"].values]
     e2 = coef[CLOCK]["cpg"].to_list()
-    wanted = sorted(set(features) | set(pace["cpg"].to_list()) | set(ref_cpgs) | set(e2))
+    # mean beta over sjlife_deaths' own CpGs (every drift CpG, its age clocks', EpiDISH's), so the adjusted models
+    # hold the same covariate; the mitotic CpGs are read for that and for epiTOC2 but kept out of A and B
+    age_clocks = {c: read_clock(lay.file(c)) for c in SJLIFE_CLOCKS if lay.file(c).exists()}
+    mean_cpgs = set(features) | set(out_of_drift) | {c for w in age_clocks.values() for c in w["cpg"].to_list()}
+    mean_cpgs |= set(ref_cpgs)
+    wanted = sorted(mean_cpgs | set(pace["cpg"].to_list()) | set(e2))
     if rebuilt:
         cpgs, x_all, kept = rebuilt_rows(ctx.paths, set(wanted), people["sample"].to_list())
         people = people.filter(pl.col("sample").is_in(kept))
@@ -253,7 +271,7 @@ def _sjlife(ctx: Context, coef: dict[str, pl.DataFrame]) -> dict | None:
     frame = pl.DataFrame({"cpg": have, **{s: x_all[i, [col[c] for c in have]] for i, s in enumerate(ids)}})
     clock, cover = _epitoc2(frame, ids, coef)
     missing = np.isnan(x_all).mean(axis=0)
-    mean_beta = np.nanmean(x_all, axis=1)
+    mean_beta = np.nanmean(x_all[:, [col[c] for c in cpgs if c in mean_cpgs]], axis=1)
     if rebuilt:
         x_all, measured = fill_missing(x_all)
         cpgs = [c for c, m in zip(cpgs, measured, strict=True) if m]
@@ -279,7 +297,7 @@ def _sjlife(ctx: Context, coef: dict[str, pl.DataFrame]) -> dict | None:
         f"shield_split: SJLIFE {'rebuilt' if rebuilt else 'deposited'} betas, {people.height} first draws, "
         f"{people['age_at_death'].is_not_null().sum()} deaths, {len(kept)} drift CpGs "
         f"({len(out_of_drift)} mitotic-clock CpGs kept out), {CLOCK} on {cover['cpgs_used']} CpGs "
-        f"(median weight share {cover['median_weight_share']:.3f}, {int(np.isnan(clock).sum())} arrays under it)",
+        f"(median weight share {cover['median_weight_share']:.3f}, passed {cover['passed']})",
         file=sys.stderr,
         flush=True,
     )
@@ -287,6 +305,7 @@ def _sjlife(ctx: Context, coef: dict[str, pl.DataFrame]) -> dict | None:
         "people": people,
         "scores": scores,
         "clock": clock,
+        "coverage": cover,
         "pace": pace_acc,
         "extra": extra,
         "label": f"SJLIFE ({'rebuilt' if rebuilt else 'deposited'} betas)",
@@ -310,6 +329,8 @@ def sjlife_tables(s: dict) -> tuple[list[dict], list[dict], list[dict]]:
                 death += [{"cohort": s["label"], "set": g, **r} for r in death_models(people, m, adjusted)]
         base = _design(people["age"].to_numpy(), people["female"].to_numpy(), chip, people["survivor"].to_numpy())
         for adjusted, design in ((False, base), (True, np.column_stack([base, extra]))):
+            if s["clock"] is None:
+                continue
             links += [
                 {"cohort": s["label"], "set": g, "clock": CLOCK, "adjusted": adjusted, **r}
                 for r in clock_links(s["clock"], split, design)
@@ -320,13 +341,13 @@ def sjlife_tables(s: dict) -> tuple[list[dict], list[dict], list[dict]]:
 
 
 # ----------------------------------------------------------------------------- EPIC-Italy
-def _epic_italy(ctx: Context, coef: dict[str, pl.DataFrame]) -> list[dict]:
+def _epic_italy(ctx: Context, coef: dict[str, pl.DataFrame], coverage: list[dict]) -> list[dict]:
     from entropy_age.experiments.health_states import loo_scores
     from entropy_age.experiments.incident_cancer import _adjustments, chips
     from entropy_age.experiments.incident_cancer import read_people as cancer_people
     from entropy_age.experiments.syndromes import read_betas, usable
 
-    track = ctx.paths.root / EPIC_ITALY_CLOCK_TRACK
+    track = ctx.paths.interim / EPIC_ITALY_CLOCK_TRACK
     matrix = matrix_path(ctx.paths, EPIC_ITALY)
     if not reprocessed.in_use():
         print(
@@ -358,6 +379,9 @@ def _epic_italy(ctx: Context, coef: dict[str, pl.DataFrame]) -> list[dict]:
     scores = loo_scores(x[:, ok], _islands(kept, probes), _sets(kept, membership))
     betas = pl.scan_parquet(track).filter(pl.col("cpg").is_in(coef[CLOCK]["cpg"].implode())).select("cpg", *ids)
     clock, cover = _epitoc2(betas.collect(), ids, coef)
+    coverage.append({"cohort": "EPIC-Italy (rebuilt arrays)", **cover})
+    if clock is None:
+        return []
     extra = _adjustments(ctx, matrix, people, x_all, wanted)
     chip_of = chips(matrix)
     chip = np.array([chip_of[s] for s in ids])
@@ -387,19 +411,26 @@ def run(ctx: Context) -> list[Path]:
         raise FileNotFoundError(f"shield_split: no mitotic coefficients in {mitotic_clocks.DIR}")
     out = ctx.out_dir("shield_split")
     links: list[dict] = []
+    coverage: list[dict] = []
     s = _sjlife(ctx, coef)
     if s is not None:
+        coverage.append({"cohort": s["label"], **s["coverage"]})
         death, sj_links, expo = sjlife_tables(s)
         links += sj_links
         write_table(pl.DataFrame(death), out / "death")
         write_table(pl.DataFrame(expo), out / "exposures")
         per = s["people"].select("sample", "age", "survivor", "age_at_death")
-        cols = {CLOCK: s["clock"], f"{BESIDE} acceleration": s["pace"]}
+        cols = {f"{BESIDE} acceleration": s["pace"]}
+        if s["clock"] is not None:
+            cols[CLOCK] = s["clock"]
         for g in GROUPS:
             if f"P_{g}" in s["scores"]:
                 cols |= {f"{k} {g}": v for k, v in parts(s["scores"][f"P_{g}"], s["scores"][f"B_{g}"]).items()}
         per.with_columns(**{k: pl.Series(v) for k, v in cols.items()}).write_parquet(out / "per_person.parquet")
-    links += _epic_italy(ctx, coef)
+    links += _epic_italy(ctx, coef, coverage)
+    write_table(pl.DataFrame(coverage), out / "coverage")
+    (out / "epitoc2.csv").unlink(missing_ok=True)  # an earlier run's rows must not stand for this one's
+    (out / "epitoc2.parquet").unlink(missing_ok=True)
     if links:
         write_table(pl.DataFrame(links), out / "epitoc2")
     return []

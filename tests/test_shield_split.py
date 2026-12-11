@@ -99,9 +99,39 @@ def test_exposure_raising_b_leaves_a_null_at_fixed_b():
     n = 4000
     people, _ = _people(rng, n, lambda a, b: 0.0 * a)
     alk = people[EXPOSURES[3]].to_numpy()
-    b = 1 + 0.4 * alk + 0.3 * rng.normal(size=n)
+    b = 1 + 0.4 * alk + 0.1 * rng.normal(size=n)
     split = parts(0.1 * rng.normal(size=n), b)
     rows = {(r["exposure"], r["term"]): r for r in exposure_links(people, split, np.ones((n, 1)))}
     assert rows[(EXPOSURES[3], "B")]["r"] > 0.3
     assert rows[(EXPOSURES[3], "A")]["low"] < 0 < rows[(EXPOSURES[3], "A")]["high"]
     assert rows[(EXPOSURES[3], "A")]["n"] == int(people["survivor"].sum())
+
+
+def test_parts_refuse_an_undefined_share():
+    with pytest.raises(ValueError):
+        parts(np.array([0.1, 0.2]), np.array([1.0, 0.0]))
+    with pytest.raises(ValueError):
+        parts(np.array([np.nan, 0.2]), np.array([1.0, 1.0]))
+
+
+def test_epitoc2_under_coverage_is_unknown_not_scored():
+    from entropy_age.experiments.shield_split import _epitoc2
+
+    cpgs = [f"cg{i:03d}" for i in range(20)]
+    coef = {
+        "epiTOC2": pl.DataFrame({"cpg": cpgs, "delta": [0.01] * 20, "beta0": [0.05] * 20}),
+        "epiTOC3": pl.DataFrame({"cpg": cpgs[:2], "delta": [0.01] * 2, "beta0": [0.05] * 2}),
+        "HypoClock": pl.DataFrame({"cpg": cpgs[:2]}),
+        "RepliTali": pl.DataFrame({"term": ["(Intercept)", cpgs[0]], "coefficient": [1.0, 1.0]}),
+        "epiCMIT": pl.DataFrame({"cpg": cpgs[:2], "class": ["hyper", "hypo"]}),
+    }
+    rng = np.random.default_rng(9)
+    samples = ["s1", "s2", "s3"]
+    full = pl.DataFrame({"cpg": cpgs, **{s: rng.uniform(0.05, 0.2, 20) for s in samples}})
+    scores, row = _epitoc2(full, samples, coef)
+    assert row["passed"] and np.isfinite(scores).all()
+    expected = 2 * ((full["s2"].to_numpy() - 0.05) / (0.01 * 0.95)).mean()
+    assert np.isclose(scores[1], expected)
+    short = full.head(16)  # 80 % of the weight measured
+    scores, row = _epitoc2(short, samples, coef)
+    assert scores is None and not row["passed"]
