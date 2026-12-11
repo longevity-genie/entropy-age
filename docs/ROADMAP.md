@@ -73,10 +73,12 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
   passage 5 as at 8 (0.044 against 0.048 in the neonatal line), so most of it is sampling noise, and the tracks
   carry no read depth, so a set at better-covered CpGs would look shielded by depth alone. (b) needs the reads:
   depth per CpG first, then the epiallele test. Anton chose to run it (D6, 2026-12-10): R197 aligns the reads.
-  First run (SRR27696462, half of the old line's passage 2; 2026-12-11): 80 % mapped, 10.6 % duplicates, mean
-  depth 1.95 at covered CpGs (60.6 % covered), CHH 0.7 %. So per-CpG variance is out even after the two halves
-  merge (about 4x); the test reads within reads instead: the share of reads with discordant CpGs (PDR) and
-  4-CpG epiallele entropy, pooled per gene set against island-by-level matched CpGs, with depth as a covariate.
+  First run (SRR27696462, 12.9 of the old line's 79.5 Gb at passage 2; 2026-12-11): 80 % mapped, 10.6 %
+  duplicates, mean depth 1.95 at covered CpGs (60.6 % covered), CHH 0.7 %. Scaled by bases, each sample should
+  reach about 10-15x at covered CpGs (runs: OLD P2 = SRR27696462 + SRR27696463, P5 SRR27696461, P8 SRR27696460;
+  NEO P2 SRR27696466, P5 SRR27696465, P8 SRR27696464). Test: per 450k promoter CpG, the share of reads (pairs
+  with 4+ CpGs) with discordant CpGs (PDR) and the level, change from passage 2, sets against island-by-level
+  matched CpGs with depth as a stratum; the old line's two passage-2 runs against each other as the null.
   The other six runs end about 2026-12-13 to 2026-12-14 (two chains, 61 h).
 - (5) done (R60): slide batch explains 36 % of B against 13 % by chance, 20-23 % of F and S; smoking moves only S;
   chemotherapy moves F against B (alkylating F −0.16, anthracyclines +0.21). Batch must be held in every use.
