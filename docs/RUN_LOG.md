@@ -3,6 +3,25 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R207 — theory test 12, `figures culture_arms` (theory/README.md, test 12), 2026-12-11
+
+- **Run:** `entropy-age figures culture_arms --scale paper --seed 42`, 2 cores and 8 GB asked, compute partition with
+  nice 100, at bf3b777; job 6817918, 13 min 40 s, 0.33 GB peak. 2,000 resamples of cell lines (agent fits, joint fit)
+  or of samples within arms (arrest and oxygen contrasts), per series, source and gene set.
+- **Earlier passes:** a first version run on the login node (5 min, one core) before any review; jobs 6817839 and
+  6817854 cancelled for the second and third Codex reviews. Their tables were overwritten.
+- **Inputs:** no array read; the per-sample scores of R94 (`passaged_cells_sturm_sesame`, `passaged_cells_sesame`, and
+  the deposited betas on the same samples, `*_deposited_subset`). Sturm: 56 arms of 9 lines after leaving out the
+  5-azacytidine and regrowth arms, 44 dividing arms in 12 experiments carry the within-experiment fits, 371 samples in
+  18 experiments the joint fit. Endicott without its TERT arms: 17 arms; its within-experiment fits rest on the three
+  mitomycin experiments only.
+- **Result, as measured (rebuilt, housekeeping):** elasticity of look-alike drift per day (C) on the division rate
+  1.00 (0.62 to 1.15); gap per 10 doublings +0.0014 per doubling of the rate (+0.0006 to +0.0025); joint fit C +0.0091
+  per 10 doublings and +0.0079 per 100 days (+0.0018 to +0.0094); contact-inhibited arms keep 29 % of their dividing
+  arms' drift per day (own spans, descriptive); ambient minus 3 % oxygen, C per 10 doublings, Sturm -0.0009 (-0.0059
+  to +0.0065, 3 lines), Endicott +0.0080 (+0.0010 to +0.0148, 1 line). Tables in `data/output/culture_arms/`, figure
+  `docs/figures/culture_arms.png`; the reading is in `theory/README.md`, test 12.
+
 ## R206 — theory test 2, `figures polycomb_match` (theory/README.md, test 2), 2026-12-11
 
 - **Run:** `entropy-age figures polycomb_match --scale paper --seed 42`, 200 donor resamples, 8 workers, 8 cores and

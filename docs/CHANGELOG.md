@@ -4,6 +4,17 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-11: R207, theory test 12 (`culture_arms`, new module with tests): drift per day and per doubling under
+  Sturm's agents (GSE179847) and the oxygen arms of both culture series (GSE197512), from the saved per-sample scores,
+  rebuilt arrays primary. Within an experiment, look-alike drift per day follows the division rate with elasticity
+  1.00 (0.62 to 1.15; above 0 means faster arms drift more per day, 1 means drift per doubling is constant), and the
+  housekeeping gap per doubling moves little (+0.0014 per 10 doublings per doubling of the rate, on a gap of -0.0060);
+  a fifth of look-alike drift accrues per day at fixed doublings, and contact-inhibited arms keep about 29 % of their
+  dividing arms' drift per day. Ambient against 3 % oxygen raises look-alike drift per doubling in Endicott's one line
+  (+0.0080, +0.0010 to +0.0148) and not in Sturm's three (-0.0009, -0.0059 to +0.0065). Reading in
+  `theory/README.md`, "Results of the tests". Three Codex reviews (pooled intercept, elasticity on the concave B,
+  oxygen pooled over agents, noise-made share, bootstrap copies as experiments, windows, ratio denominators, aliased
+  joint fits, a failing figure) fixed in b9e33cf, bc7e237 and bf3b777.
 - 2026-12-11: R205, theory test 8 (`read_entropy_classes`, new module with tests; `read_entropy._fit` and `_variant` take a sample floor, default unchanged): the read-level epiallele-entropy gap of the GSE186458 sorted cells by class, post-mitotic (neurons, cardiomyocytes, islet alpha, beta and delta cells, adipocytes; 28 samples, 19 putative donors) against renewing (colon, stomach and tonsil epithelium, three T-cell types; 26 samples, 15 putative donors), cell-type fixed effects, with putative-donor resampling, rarefaction to 10 fragments, shared windows and donor-sharing blocks left out. The housekeeping gap (below 0: less entropy gain with age than matched windows) is -0.090 SD (-0.116 to -0.049) in post-mitotic and -0.090 SD (-0.113 to -0.045) in renewing cells; post-mitotic minus renewing -0.3 x 10^-4 bits per CpG per year (-2.4 to +1.5 x 10^-4), and every variant and leave-out agrees. The gap T2 and T3 predicted to be absent in post-mitotic cells is there, which supports T1 and T4; reading in `theory/README.md`, "Results of the tests". Codex review (review-t8) before the numbers were read: block leave-outs, an undefined ratio interval refused, the figure's error bars, a class-setup test.
 - 2026-12-11: R204, theory test 7 (`celltype_variability`, new module with tests): each promoter CpG's SD of
   methylation across the 33 sorted cell-type groups of the Loyfer atlas (GSE186458, from `read_entropy`'s cached

@@ -429,6 +429,54 @@ interval that could be partly undefined; the figure failing when a mean over rar
 draw's interval; no test of the class setup) were fixed, and the leave-outs were run with a 12-sample floor, since
 leaving out the stomach or the T-cell block keeps 17 renewing samples.
 
+**Test 12: drift per day and per doubling under Sturm's agents and the oxygen arms** (`figures culture_arms`, R207,
+2026-12-11). Per-sample scores of the two culture series against each experiment's earliest day, from the R SeSAMe
+rebuilds (Sturm GSE179847: 56 arms of 9 lines once the 5-azacytidine and regrowth arms are left out; Endicott GSE197512
+without its TERT arms). Look-alike drift is read as C, the squared deviation with the array floor removed, which grows
+in step with accumulated drift (B, the absolute deviation, gives the same reading); the housekeeping gap as P (below 0
+when set CpGs drift less); the share as gap per doubling over look-alike drift per doubling (more negative is a
+stronger shield). Intervals come from 2,000 resamples of cell lines for the agent fits and of samples within arms for
+the arrest and oxygen contrasts. Agents: within an experiment, look-alike drift per day follows the division rate with
+an elasticity of 1.00 (0.62 to 1.15; leave-one-line-out 0.86 to 1.06; 44 dividing arms in 12 experiments), the value T2
+predicts (drift made by time alone would give 0), and drift per doubling does not move with the rate (+0.0008 per
+doubling of the rate, -0.0047 to +0.0024, beside a mean of 0.0099 per 10 doublings). The gap per doubling moves a
+little: +0.0014 per doubling of the rate (+0.0006 to +0.0025, on a mean gap of -0.0060 per 10 doublings), so faster
+arms carry a slightly smaller gap per doubling, which the squared measure does not repeat (+0.0002, -0.0004 to
++0.0009). The share moves by +0.07 per doubling of the rate on the squared measure (-0.06 to +0.09, inside the margin
+of +/-0.10 set in the code before the reported run) and +0.08 on absolute deviations (+0.03 to +0.13, undecided). Core-essential promoters
+agree (elasticity 1.00; share +0.03, inside the margin). Drift without division is above zero, though. R89's joint fit
+on the kept arms gives C +0.0091 per 10 doublings and +0.0079 per 100 days at fixed doublings (+0.0018 to +0.0094), so
+at the median rate of 0.30 doublings a day about a fifth of look-alike drift accrues with time. Contact-inhibited Sturm
+arms, dividing at under 2 % of their sister arms' rate, keep 29 % of their drift per day (20 % to 93 %, five
+contrasts), an excess of +0.0057 per 100 days (+0.0040 to +0.0076) over what their division rate allows; the shared
+days hold too few arrested samples, so each arm is fitted over its own span and these numbers are descriptive. The
+mitomycin-arrested Endicott arms keep 5 % (-1 % to 11 %) over the 7 days both arms cover. Oxygen: in Sturm's three lines,
+ambient minus 3 % oxygen look-alike drift per 10 doublings is -0.0009 (-0.0059 to +0.0065; above zero in 1 of 3
+control pairs) on a 3 % mean of 0.0066, with the share +0.06 (-0.19 to +0.31); the dexamethasone pairs agree. In
+Endicott's one foreskin line it is +0.0080 (+0.0010 to +0.0148) on 0.0072, about double, with the gap per doubling
+larger in step (-0.0025, -0.0044 to -0.0003) and the share -0.03 (-0.21 to +0.21; squared measure -0.08, -0.16 to
++0.02), undecided against the margin. The deposited betas give the same readings (elasticity 0.96; Endicott oxygen
++0.0081). Reading: T2's agent prediction holds for the look-alikes, whose drift in culture is paced mostly by division,
+and the shield stays a roughly constant share of that drift whatever sets the pace. T1 predicts the same constant share,
+since a promoter kept clean in proportion to the drift around it keeps its share at any pace, so this test does not
+separate T1 from T2 for the shield itself. The oxygen prediction is seen in Endicott's one line and missing in Sturm's
+three, so it stays open. The part of drift that accrues per day without division (about a fifth in dividing arms, a
+quarter to a third of the dividing rate in contact-inhibited arms) lies outside T2's strong form; it matches test 8,
+where look-alike windows gained entropy in post-mitotic cells in vivo, and it qualifies the statement under T2 that
+arrested and confluent cultures do not drift. Together with test 3 (no selection signature in culture), test 6
+(housekeeping drift flat across replication timing) and test 8 (the gap as large in post-mitotic cells), it leaves T2 as
+the main pacemaker of look-alike drift in dividing cells, and T1 as the better account of the shield; T3 gains nothing,
+since selection would tie the share to the number of doublings and the share here holds across division rates.
+Caveats: agents can act on methylation by routes other than growth, so each agent contrast is an association; the Sturm
+arrest contrasts compare windows of different length; oxygen rests on three Sturm lines and one Endicott line; resampling
+samples within an arm treats time points of one culture as independent, so those intervals are narrow at best; Sturm's
+study parts 1 and 2 have no control arm in their own experiment and enter only through agent-against-agent contrasts;
+Endicott's within-experiment fits rest on its three mitomycin experiments. Codex reviewed the code three times; a first
+version had been run and its numbers seen before the first review. Its findings (a pooled intercept read as drift
+without division, the elasticity taken on the concave B, oxygen pooled over agents, a share that shared noise could
+make, bootstrap copies counted as experiments, one-sided windows, unchecked ratio denominators, aliased joint fits, a
+figure failing on refusal rows) were fixed before the reported run.
+
 ## What the theories do not cover
 
 - Cancer and mortality: no theory predicts that drift at look-alike promoters forecasts disease, and the data agree
