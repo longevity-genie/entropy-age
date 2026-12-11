@@ -35,7 +35,8 @@ where the matched slope's interval excludes zero). ``differences`` holds post-mi
 raw units (bits per CpG per year for entropy) and in SD units, with intervals from the two classes' independent
 resamples. ``leave_one_block_out`` gives each class's point estimate without each block of groups that share donors
 (``block_of``: the three islet types, the three stomach sites and the three T-cell types each form one block; every
-other group is its own), with the samples, groups and putative donors left. ``class_samples`` lists the samples,
+other group is its own), with the samples, groups and putative donors left; its sample floor is
+``LEAVE_OUT_MIN_SAMPLES``, since two of the renewing leave-outs keep 17 samples. ``class_samples`` lists the samples,
 groups and putative donors of each class.
 
 Limits: few donors per class (the islet and T-cell groups come from three donors each), ages differ between classes
@@ -104,6 +105,9 @@ BLOCKS: dict[str, tuple[str, ...]] = {
     ),
 }
 RAREFY_DEPTH = 10
+#: the leave-outs' sample floor: leaving out the stomach or the T-cell block leaves 17 renewing samples, under
+#: ``read_entropy.MIN_SAMPLES``; the 3/4-observed rule of ``fe_age_slopes`` still applies
+LEAVE_OUT_MIN_SAMPLES = 12
 SAMPLE_LEVEL = "samples within cell-type groups (sample-level)"
 DONOR_LEVEL = "putative-donor clusters (age, sex, lab, organ)"
 
@@ -249,7 +253,7 @@ def run(ctx: Context) -> list[Path]:
             w = _variant(
                 **(common | {"age": common["age"][kept], "female": common["female"][kept], "group": group[kept]}),
                 label=f"without {g}", resampling="none", counts=cc[kept], min_reads=MIN_READS,
-                draw=within_groups, rng=ctx.rng(seed), point_only=True,
+                draw=within_groups, rng=ctx.rng(seed), point_only=True, min_samples=LEAVE_OUT_MIN_SAMPLES,
             )  # fmt: skip
             left = {"class": c, "left_out": str(g), "groups_left": int(np.unique(group[kept]).size),
                     "putative_donors_left": int(np.unique(donors[kept]).size)}  # fmt: skip

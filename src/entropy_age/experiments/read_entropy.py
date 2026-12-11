@@ -502,7 +502,7 @@ def _metrics(counts: np.ndarray, min_reads: int) -> dict[str, np.ndarray]:
     return {k: m[k].reshape(counts.shape[:2]) for k in (*MEASURES[:-1], "reads")}
 
 
-def _fit(counts, base, age, female, group, cols, ids, min_reads, cov=None):
+def _fit(counts, base, age, female, group, cols, ids, min_reads, cov=None, min_samples=MIN_SAMPLES):
     """Slopes (and SE, df) of every measure over windows ``cols``, the young-reference mean level and its depth."""
     c = counts[:, cols].astype(np.int32, copy=False)  # rarefied draws are uint8: pooled references would overflow
     ref = young_reference(c, age, group, ids)
@@ -523,9 +523,9 @@ def _fit(counts, base, age, female, group, cols, ids, min_reads, cov=None):
     for m, v in values.items():
         elig = scorable if m == "relative_entropy" else None
         if cov is None:
-            fits[m] = fe_age_slopes(v, age, female, group, eligible=elig)
+            fits[m] = fe_age_slopes(v, age, female, group, min_samples=min_samples, eligible=elig)
         else:
-            fits[m] = cov_age_slopes(v, age, np.column_stack([female, cov]), eligible=elig)
+            fits[m] = cov_age_slopes(v, age, np.column_stack([female, cov]), min_samples=min_samples, eligible=elig)
     return fits, baseline, ref_reads
 
 
@@ -571,11 +571,13 @@ def _variant(
     cov: np.ndarray | None = None,
     window_mask: np.ndarray | None = None,
     point_only: bool = False,
+    min_samples: int = MIN_SAMPLES,
     skip: tuple[str, ...] = (),
     frame: dict | None = None,
 ) -> dict:
     """Point fit, contrasts and bootstrap of one variant: its gap rows and what the raw tables need. ``counts`` may be
-    a list of independent draws of the same variant (rarefactions, mixtures): the windows are those of the first draw
+    a list of independent draws of the same variant (rarefactions, mixtures); ``min_samples`` is the floor of
+    ``fe_age_slopes`` (lowered only for small leave-out subsets): the windows are those of the first draw
     (the same in every draw: they depend on depth only), the point is the mean over draws, and resample b uses draw
     b mod draws. Measures in ``skip`` get no row. ``frame`` (the ``frame`` of another variant's result, run on the
     same donor resamples) fixes the windows and the young-level strata to that variant's, resample by resample, so
@@ -585,7 +587,7 @@ def _variant(
     cols0 = np.arange(draws[0].shape[1]) if window_mask is None else np.flatnonzero(window_mask)
     if frame is not None:
         cols0 = frame["cols0"]
-    fits, baseline, ref_reads = _fit(draws[0], base, age, female, group, cols0, None, min_reads, cov)
+    fits, baseline, ref_reads = _fit(draws[0], base, age, female, group, cols0, None, min_reads, cov, min_samples)
     keep0 = _keeps(fits, baseline) if frame is None else frame["keep0"]
     baseline = baseline if frame is None else frame["baseline"]
     union = np.any([keep0[m] for m in MEASURES], axis=0)
@@ -600,7 +602,9 @@ def _variant(
         sub = c[:, cols] if rows is None else c[np.ix_(rows, cols)]
         idx = np.arange(age.size) if rows is None else rows
         cv = None if cov is None else cov[idx]
-        f, bl, _ = _fit(sub, _metrics(sub, min_reads), age[idx], female[idx], group[idx], at_cols, rows, min_reads, cv)
+        f, bl, _ = _fit(
+            sub, _metrics(sub, min_reads), age[idx], female[idx], group[idx], at_cols, rows, min_reads, cv, min_samples
+        )
         return {m: v[0] for m, v in f.items()}, bl
 
     def strata_level(own: np.ndarray, b: int | None) -> np.ndarray:
@@ -627,7 +631,9 @@ def _variant(
         if len(draws) == 1:
             sub = {m: base[m][rows] for m in (*MEASURES[:-1], "reads")}
             c = None if cov is None else cov[rows]
-            f, bl, _ = _fit(draws[0][rows], sub, age[rows], female[rows], group[rows], cols, rows, min_reads, c)
+            f, bl, _ = _fit(
+                draws[0][rows], sub, age[rows], female[rows], group[rows], cols, rows, min_reads, c, min_samples
+            )
             s = {m: v[0] for m, v in f.items()}
         else:
             s, bl = fit_draw(draws[b % len(draws)], rows)
