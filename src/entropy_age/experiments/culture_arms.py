@@ -220,12 +220,13 @@ def rate_effects(arms: pl.DataFrame) -> dict[str, float]:
     div = usable.filter(pl.col("rate_pd_per_day") > DIVIDING)
     units = (div["subexperiment"] + "|" + div["donor"]).to_numpy()
     lr = np.log(div["rate_pd_per_day"].to_numpy())
-    b_day = div["B_per_100_days"].to_numpy()
-    positive = np.isfinite(b_day) & (b_day > 0)
-    out["log_filter_removed"] = float((~positive).sum())
-    with np.errstate(divide="ignore", invalid="ignore"):
-        e, n_units, n_arms = _within(units[positive], lr[positive], np.log(b_day[positive]))
-    out |= {"elasticity_B_per_day": e, "elasticity_units": float(n_units), "elasticity_arms": float(n_arms)}
+    for s in ("C", "B"):  # C, linear in accumulated drift, is the test (T2: 1); B, concave, is descriptive
+        per_day = div[f"{s}_per_100_days"].to_numpy()
+        positive = np.isfinite(per_day) & (per_day > 0)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            e, n_units, n_arms = _within(units[positive], lr[positive], np.log(per_day[positive]))
+        out |= {f"elasticity_{s}_per_day": e, f"elasticity_{s}_units": float(n_units)}
+        out |= {f"elasticity_{s}_arms": float(n_arms), f"elasticity_{s}_log_filter_removed": float((~positive).sum())}
     halving = lr / np.log(2)
     for name, col in (
         ("C_per_10_pd_per_doubled_rate", "C_per_10_pd"),
@@ -313,17 +314,23 @@ def agent_effects(arms: pl.DataFrame, rng: np.random.Generator, draws: int = DRA
     return pl.DataFrame(rows)
 
 
-def _identified(frame: pl.DataFrame) -> bool:
-    """Doublings and days separable with one intercept per experiment: doublings keep variance after days and the
-    experiment intercepts are removed, and residual degrees of freedom remain."""
-    units = (frame["subexperiment"] + "|" + frame["donor"]).to_numpy()
-    levels = np.unique(units)
-    d = frame["doublings"].to_numpy().astype(float)
-    design = np.column_stack([frame["days"].to_numpy(), *((units == u).astype(float) for u in levels)])
-    if not np.isfinite(design).all() or not np.isfinite(d).all() or frame.height <= design.shape[1] + 1:
+def _identified(frame: pl.DataFrame, y: str) -> bool:
+    """``joint_rates``' design on the rows it fits (doublings, days, one intercept per experiment) has full column
+    rank and residual degrees of freedom, so neither the per-doubling nor the per-day term is aliased."""
+    frame = frame.drop_nulls(["doublings", "days", y]).filter(
+        pl.col("doublings").is_finite() & pl.col("days").is_finite() & pl.col(y).is_finite()
+    )
+    if frame.height < 10:
         return False
-    resid = d - design @ np.linalg.lstsq(design, d, rcond=None)[0]
-    return bool(resid @ resid > 1e-6 * ((d - d.mean()) @ (d - d.mean())))
+    units = (frame["subexperiment"] + "|" + frame["donor"]).to_numpy()
+    design = np.column_stack(
+        [
+            frame["doublings"].to_numpy(),
+            frame["days"].to_numpy(),
+            *((units == u).astype(float) for u in np.unique(units)),
+        ]
+    )
+    return bool(np.linalg.matrix_rank(design) == design.shape[1] and frame.height > design.shape[1])
 
 
 def joint_effects(scores: pl.DataFrame, group: str, rng: np.random.Generator, draws: int = DRAWS) -> pl.DataFrame:
@@ -337,18 +344,16 @@ def joint_effects(scores: pl.DataFrame, group: str, rng: np.random.Generator, dr
         .drop("n")
         .filter(pl.col("doublings").is_finite() & pl.col("days").is_finite())
     )
-    if not _identified(kept):
-        return pl.DataFrame()
     rows = []
     for s in SCORES:
         y = f"{s}_{group}"
-        point = joint_rates(kept, y)
+        point = joint_rates(kept, y) if _identified(kept, y) else None
         if point is None:
             continue
         boot = []
         for _ in range(draws):
             sample = _resample_lines(kept, rng)
-            r = joint_rates(sample, y) if _identified(sample) else None
+            r = joint_rates(sample, y) if _identified(sample, y) else None
             boot.append(r)
         for k, scale in (("per_10_doublings", 1.0), ("per_10_days", 10.0)):
             b = np.array([r[k] * scale if r is not None else np.nan for r in boot], dtype=float)
@@ -436,13 +441,17 @@ def _paired(
     return a, b, {k: np.array(v, dtype=float) for k, v in boot.items()}, info
 
 
+FRACTIONS = {"rate_pd_per_day": "doublings_gained", "B_per_100_days": "B", "C_per_100_days": "C"}
+
+
 def arrest_contrasts(
     scores: pl.DataFrame, group: str, rng: np.random.Generator, draws: int = DRAWS
 ) -> tuple[pl.DataFrame, dict[tuple, dict[str, np.ndarray]]]:
     """Arrested against the dividing arm of the same experiment and oxygen; one row per arrested arm, with the reason
-    when no contrast is possible. Per-day slopes come from the days both arms cover when each keeps ``MIN_SAMPLES``
-    there, and otherwise from each arm's own span against the shared reference (said in ``day_window``). The
-    dividing arm's drift per day must be ``MIN_T`` standard errors above zero for a fraction to be taken."""
+    when no contrast is possible. ``window`` is ``shared days`` when both arms keep ``MIN_SAMPLES`` on the days both
+    cover (the primary contrast) and ``own spans`` otherwise: each arm's slope over its own days against the shared
+    reference, descriptive only, since a concave drift makes a slope depend on its window. Each fraction needs its own
+    denominator (the dividing arm's slope of that measure on days) ``MIN_T`` standard errors above zero."""
     rows, kept = [], {}
     for (sub, donor), unit in scores.group_by("subexperiment", "donor", maintain_order=True):
         for arm in unit["arm"].unique(maintain_order=True).to_list():
@@ -453,23 +462,24 @@ def arrest_contrasts(
             row = {"subexperiment": sub, "donor": donor, "arrested_arm": arm, "dividing_arm": partner, "group": group}
             row |= {"samples_arrested": stop.height, "samples_dividing": go.height}
             if stop.height < MIN_SAMPLES or go.height < MIN_SAMPLES:
-                rows.append(row | {"reason": "no dividing arm with enough samples in this experiment"})
+                rows.append(row | {"window": "", "reason": "no dividing arm with enough samples in this experiment"})
                 continue
             day_a, day_b, _, _ = _shared(stop, go, "days")
             full = day_a.height < MIN_SAMPLES or day_b.height < MIN_SAMPLES
             a, b, boot, info = _paired(stop, go, group, rng, draws, full_days=full)
-            row |= info
+            row |= info | {"window": "own spans" if full else "shared days"}
             if not a:
                 rows.append(row | {"reason": "no window with enough samples"})
                 continue
             days_used = go if full else day_b
-            slope, se = _fit(days_used["days"].to_numpy(), days_used[f"C_{group}"].to_numpy())
-            identified = np.isfinite(se) and se > 0 and slope > MIN_T * se
-            row["reason"] = "" if identified else "dividing arm's drift per day under 2 SE"
+            row["reason"] = ""
             for k in ("rate_pd_per_day", "B_per_100_days", "C_per_100_days", "P_per_100_days", "Q_per_100_days"):
                 row |= {f"{k}_arrested": a[k], f"{k}_dividing": b[k]}
-            for k in ("rate_pd_per_day", "B_per_100_days", "C_per_100_days"):
-                ratio = a[k] / b[k] if (identified and b[k] > 0) else float("nan")
+            for k, column in FRACTIONS.items():
+                y = days_used[column if column == "doublings_gained" else f"{column}_{group}"].to_numpy()
+                slope, se = _fit(days_used["days"].to_numpy(), y)
+                identified = bool(np.isfinite(se) and se > 0 and slope > MIN_T * se)
+                ratio = a[k] / b[k] if identified else float("nan")
                 lo, hi, valid = _ci(boot[f"{k}_ratio"], ratio)
                 row |= {f"{k}_fraction": ratio, f"{k}_fraction_ci_low": lo, f"{k}_fraction_ci_high": hi}
                 row |= {f"{k}_fraction_valid_draws": valid}
@@ -478,45 +488,49 @@ def arrest_contrasts(
             lo, hi, _ = _ci(boot["excess_C_per_100_days"], excess)
             row |= {"excess_C_per_100_days": excess, "excess_ci_low": lo, "excess_ci_high": hi}
             rows.append(row)
-            if identified:
-                kept[(sub, donor, arm)] = boot
+            kept[(sub, donor, arm)] = boot
     return pl.DataFrame(rows), kept
 
 
 def arrest_summary(contrasts: pl.DataFrame, boots: dict) -> pl.DataFrame:
-    """Mean over the identified contrasts of the arrested arm's fraction of its dividing arm's rate and drift per
-    day, and of the excess drift (arrested drift per day minus the dividing arm's times the rate fraction; T2: 0)."""
-    if not boots:
+    """Per window kind (shared days primary, own spans descriptive) and measure: the mean over the contrasts whose
+    point estimate is defined, with an interval from draws in which every one of those contrasts is defined (the set
+    is held fixed; ``valid_draws`` says how many survive). Measures: the arrested arm's fraction of its dividing
+    arm's rate and drift per day, and the excess drift (arrested drift per day minus the dividing arm's times the rate
+    fraction; T2: 0)."""
+    if contrasts.height == 0 or "window" not in contrasts.columns:
         return pl.DataFrame()
-    keys = list(boots)
-    sel = pl.concat(
-        [
-            contrasts.filter((pl.col("subexperiment") == s) & (pl.col("donor") == d) & (pl.col("arrested_arm") == a))
-            for s, d, a in keys
-        ]
-    )
     rows = []
-    for k, draw_key in (
-        ("rate_pd_per_day_fraction", "rate_pd_per_day_ratio"),
-        ("B_per_100_days_fraction", "B_per_100_days_ratio"),
-        ("C_per_100_days_fraction", "C_per_100_days_ratio"),
-        ("excess_C_per_100_days", "excess_C_per_100_days"),
-    ):
-        per = np.vstack([boots[key][draw_key] for key in keys])
-        point = float(sel[k].mean())
-        lo, hi, valid = _ci(np.nanmean(per, axis=0) if np.isfinite(per).any() else per[0], point)
-        rows.append(
-            {
-                "measure": k,
-                "contrasts": len(keys),
-                "mean": point,
-                "min": float(sel[k].min()),
-                "max": float(sel[k].max()),
-                "ci_low": lo,
-                "ci_high": hi,
-                "valid_draws": valid,
-            }
-        )
+    usable = contrasts.filter(pl.col("reason") == "")
+    for window, sel in usable.group_by("window", maintain_order=True):
+        for k, draw_key in (
+            ("rate_pd_per_day_fraction", "rate_pd_per_day_ratio"),
+            ("B_per_100_days_fraction", "B_per_100_days_ratio"),
+            ("C_per_100_days_fraction", "C_per_100_days_ratio"),
+            ("excess_C_per_100_days", "excess_C_per_100_days"),
+        ):
+            defined = sel.filter(pl.col(k).is_finite())
+            if defined.height == 0:
+                continue
+            keys = [(r["subexperiment"], r["donor"], r["arrested_arm"]) for r in defined.iter_rows(named=True)]
+            per = np.vstack([boots[key][draw_key] for key in keys])
+            complete = np.isfinite(per).all(axis=0)
+            means = np.where(complete, per.mean(axis=0), np.nan)
+            point = float(defined[k].mean())
+            lo, hi, valid = _ci(means, point)
+            rows.append(
+                {
+                    "window": window[0] if isinstance(window, tuple) else window,
+                    "measure": k,
+                    "contrasts": defined.height,
+                    "mean": point,
+                    "min": float(defined[k].min()),
+                    "max": float(defined[k].max()),
+                    "ci_low": lo,
+                    "ci_high": hi,
+                    "valid_draws": valid,
+                }
+            )
     return pl.DataFrame(rows)
 
 
@@ -671,25 +685,27 @@ def _figure(ctx: Context, arms: pl.DataFrame, arrest: pl.DataFrame, pairs: pl.Da
     axes[0].legend(fontsize=6)
     ax = axes[2]
     r = (
-        arrest.filter((pl.col("source") == "rebuilt") & (pl.col("group") == "housekeeping"))
-        if arrest.height
-        else arrest
+        arrest.filter(
+            (pl.col("source") == "rebuilt")
+            & (pl.col("group") == "housekeeping")
+            & pl.col("C_per_100_days_fraction").is_finite()
+        )
+        if arrest.height and "C_per_100_days_fraction" in arrest.columns
+        else pl.DataFrame()
     )
     for i, row in enumerate(r.iter_rows(named=True)):
-        ax.errorbar(
+        lo, hi = row["C_per_100_days_fraction_ci_low"], row["C_per_100_days_fraction_ci_high"]
+        if lo is not None and hi is not None and np.isfinite(lo) and np.isfinite(hi):
+            ax.plot([lo, hi], [i, i], color=plots.PALETTE[0], lw=0.9)
+        ax.scatter(
             [row["C_per_100_days_fraction"]],
             [i],
-            xerr=[
-                [row["C_per_100_days_fraction"] - row["C_per_100_days_fraction_ci_low"]],
-                [row["C_per_100_days_fraction_ci_high"] - row["C_per_100_days_fraction"]],
-            ],
-            fmt="o",
-            ms=3,
+            s=12,
             color=plots.PALETTE[0],
             label="drift C per day" if i == 0 else None,
         )
         ax.scatter(
-            [row["rate_pd_per_day_fraction"]],
+            [row["rate_pd_per_day_fraction"] if row["rate_pd_per_day_fraction"] is not None else np.nan],
             [i],
             marker="s",
             s=14,
@@ -699,7 +715,7 @@ def _figure(ctx: Context, arms: pl.DataFrame, arrest: pl.DataFrame, pairs: pl.Da
     ax.set_yticks(
         range(r.height),
         [
-            f"{x['series']} {x['donor'][:12]} {x['arrested_arm'].replace('agent=', '')[:22]}"
+            f"{x['series']} {x['donor'][:12]} {x['arrested_arm'].replace('agent=', '')[:22]}, {x['window']}"
             for x in r.iter_rows(named=True)
         ],
         fontsize=5.5,

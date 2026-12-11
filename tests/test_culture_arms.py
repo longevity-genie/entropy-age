@@ -3,9 +3,11 @@ import polars as pl
 import pytest
 
 from entropy_age.experiments.culture_arms import (
+    _identified,
     _resample_lines,
     arm_table,
     arrest_contrasts,
+    arrest_summary,
     oxygen_of,
     oxygen_pairs,
     rate_effects,
@@ -56,7 +58,7 @@ def _scores(per_pd, per_day, share, seed, arms=ARMS, lines=5, oxygen_boost=1.0, 
 def test_division_only_drift_gives_elasticity_one_and_flat_per_doubling():
     arms = arm_table(_scores(per_pd=0.002, per_day=0.0, share=-0.3, seed=1), "hk")
     e = rate_effects(arms)
-    assert abs(e["elasticity_B_per_day"] - 1) < 0.05
+    assert abs(e["elasticity_C_per_day"] - 1) < 0.05 and abs(e["elasticity_B_per_day"] - 1) < 0.05
     assert abs(e["C_per_10_pd_per_doubled_rate"]) < 0.001
     assert abs(e["across_C_per_100_days_at_rate_0"]) < 0.005  # no drift without divisions
     assert abs(e["across_C_per_10_pd_from_rate"] - 0.02) < 0.002
@@ -68,7 +70,7 @@ def test_division_only_drift_gives_elasticity_one_and_flat_per_doubling():
 def test_time_only_drift_gives_elasticity_zero_and_more_drift_per_doubling_when_slow():
     arms = arm_table(_scores(per_pd=0.0, per_day=0.0005, share=-0.3, seed=2), "hk")
     e = rate_effects(arms)
-    assert abs(e["elasticity_B_per_day"]) < 0.05
+    assert abs(e["elasticity_C_per_day"]) < 0.05
     assert e["C_per_10_pd_per_doubled_rate"] < -0.005  # a doubled rate halves drift per doubling
     sel = arms.filter(pl.col("agent") == "Contact_Inhibition")
     assert np.allclose(sel["C_per_100_days"], 0.05, atol=0.005)
@@ -79,9 +81,9 @@ def test_within_experiment_fit_is_not_the_pooled_one():
     """Lines differ in level and in every arm's rate; per-day drift follows the rate within each line."""
     arms = arm_table(_scores(per_pd=0.002, per_day=0.0, share=-0.3, seed=5, unit_shift=0.8), "hk")
     arms = arms.with_columns(subexperiment=pl.col("donor"))
-    assert abs(rate_effects(arms)["elasticity_B_per_day"] - 1) < 0.05
+    assert abs(rate_effects(arms)["elasticity_C_per_day"] - 1) < 0.05
     one = arms.filter(pl.col("donor") == "L0")
-    assert np.isnan(rate_effects(one)["elasticity_B_per_day"])  # one experiment is under MIN_UNITS
+    assert np.isnan(rate_effects(one)["elasticity_C_per_day"])  # one experiment is under MIN_UNITS
 
 
 def test_excluded_agents_stay_in_the_table_and_out_of_the_fits():
@@ -104,9 +106,14 @@ def test_a_line_drawn_twice_enters_as_two_lines():
 
 def test_arrest_is_compared_with_its_own_dividing_arm():
     s = _scores(per_pd=0.002, per_day=0.0001, share=-0.3, seed=7)
-    table, _ = arrest_contrasts(s, "hk", np.random.default_rng(0), draws=50)
-    assert table.height == 5 and set(table["dividing_arm"]) == {"agent=control"}
+    table, boots = arrest_contrasts(s, "hk", np.random.default_rng(0), draws=50)
     want = 0.0001 / (0.0001 + 0.002 * 0.6)  # arrested drift per day over dividing drift per day
+    assert table.height == 5 and set(table["dividing_arm"]) == {"agent=control"}
+    assert set(table["window"]) == {"shared days"}
+    summary = arrest_summary(table, boots)
+    row = summary.filter(pl.col("measure") == "C_per_100_days_fraction")
+    assert row["contrasts"][0] == 5 and abs(row["mean"][0] - want) < 0.03
+    assert row["ci_low"][0] <= row["mean"][0] <= row["ci_high"][0]
     assert abs(float(table["C_per_100_days_fraction"].mean()) - want) < 0.03
     assert (table["rate_pd_per_day_fraction"].abs() < 0.02).all()
 
@@ -140,7 +147,7 @@ def test_bootstrap_copies_do_not_identify_a_within_experiment_fit():
     arms = arm_table(_scores(per_pd=0.002, per_day=0.0, share=-0.3, seed=8, lines=1), "hk")
     copies = pl.concat([arms.with_columns(subexperiment=pl.lit(f"x#{i}"), donor=pl.lit(f"L0#{i}")) for i in range(4)])
     e = rate_effects(copies)
-    assert np.isnan(e["elasticity_B_per_day"]) and e["elasticity_units"] == 1
+    assert np.isnan(e["elasticity_C_per_day"]) and e["elasticity_C_units"] == 1
 
 
 def test_verdict_and_reasons():
@@ -152,3 +159,11 @@ def test_verdict_and_reasons():
     table, boots = arrest_contrasts(s, "hk", np.random.default_rng(0), draws=20)
     assert table.height == 5 and not boots
     assert (table["reason"] == "no dividing arm with enough samples in this experiment").all()
+
+
+def test_joint_fit_refuses_aliased_terms():
+    s = _scores(per_pd=0.002, per_day=0.0, share=-0.3, seed=10).rename({"doublings_gained": "doublings"})
+    assert _identified(s, "C_hk")
+    assert not _identified(s.with_columns(days=pl.lit(30.0)), "C_hk")  # days constant: the day term is aliased
+    one_rate = s.with_columns(doublings=pl.col("days") * 0.5)  # doublings proportional to days everywhere
+    assert not _identified(one_rate, "C_hk")
