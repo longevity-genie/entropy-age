@@ -378,6 +378,54 @@ partial atlas not refused) were fixed before the numbers were read; its point th
 remove activity as well as composition is answered by the chromatin-state rows and the contrast, and remains a
 limit of the design.
 
+**Test 8: the read-level epiallele-entropy gap in post-mitotic and renewing cell types** (`figures
+read_entropy_classes`, R205, 2026-12-11). Sorted cells of the Loyfer atlas (GSE186458, whole-genome bisulfite reads),
+4-CpG windows at 450k promoter probes, Shannon entropy of the epialleles in bits per CpG; per class, the age slope of
+each window with the cell-type group as a fixed effect (only age differences within a cell type count), and the
+housekeeping windows against windows of the same island status and young-level decile, as in `read_entropy`. Each
+type has 3 to 10 samples, so types were pooled. The post-mitotic class (neurons 10, cardiomyocytes 6, pancreatic
+alpha, beta and delta cells 3 each, adipocytes 3) has 28 samples in 6 groups from 19 putative donors; the renewing
+class (colon epithelium 5, stomach antrum, body and fundus epithelium 3 each, palatine tonsil epithelium 3, three
+sorted T-cell types 3 each) has 26 samples in 8 groups from 15 putative donors; the islet, stomach and T-cell groups
+come from three donors each. A gap below zero means the housekeeping windows gain less entropy with age than their
+look-alikes. The gap is present in both classes and is the same size. Post-mitotic: -0.090 SD (-0.116 to -0.049),
+which is -1.6 x 10^-4 bits per CpG per year (-4.1 to -1.1 x 10^-4), with the matched windows gaining +1.9 x 10^-4
+(+0.3 to +8.3) and the housekeeping windows +0.3 x 10^-4 (-1.4 to +4.7); the housekeeping windows lack 83 % of the
+look-alikes' entropy gain (40 % to 379 %). Renewing: -0.090 SD (-0.113 to -0.045), -1.3 x 10^-4 (-3.2 to -1.3 x
+10^-4), matched +1.5 x 10^-4 (-0.2 to +4.1), housekeeping +0.1 x 10^-4. Post-mitotic minus renewing (below zero
+means a larger gap in post-mitotic cells) is -0.3 x 10^-4 bits per CpG per year (-2.4 to +1.5 x 10^-4) and -0.001 SD
+(-0.048 to +0.044); on the 30,461 windows both classes measure it is -0.2 x 10^-4 (-2.1 to +1.7 x 10^-4); rarefied
+to 10 fragments per window (neurons are read deeper than most types) -0.6 x 10^-4 (-3.4 to +1.3 x 10^-4), with
+class gaps of -0.109 SD (-0.141 to -0.068) and -0.094 (-0.126 to -0.054); resampling putative donors gives -0.090
+(-0.129 to -0.030) and -0.090 (-0.117 to -0.017). Leaving out each donor-sharing block keeps the gap between -0.086
+and -0.102 SD in the post-mitotic class (neurons, cardiomyocytes, islets, adipocytes each left out) and between
+-0.074 and -0.101 in the renewing class (colon, tonsil, the stomach sites together, the T-cell types together).
+Core-essential windows agree (-0.067 SD, -0.083 to -0.034, post-mitotic; -0.043, -0.066 to -0.017, renewing;
+difference -0.5 x 10^-4, -1.7 to +0.5 x 10^-4), and so does epipolymorphism (-0.101 and -0.094 SD). The depth checks
+show no gap (age slope of log depth, housekeeping minus matched, +0.007 and +0.023 SD, both intervals spanning zero).
+Read-level relative entropy cannot be judged in the renewing class, where most groups keep one young sample and the
+resamples leave no reference. Reading: the outcome T2 and T3 named (no gap in post-mitotic cells) is not seen; the gap
+is as large in neurons, cardiomyocytes, islet cells and adipocytes as in gut epithelium and T cells, and the slopes
+compare adults within a cell type, so the gap accrues during post-mitotic adult life and cannot be left over from
+divisions in development. This supports T1 and T4, which predicted the gap in both classes, and weakens T2 and T3 as
+the source of the shield. It agrees with test 3 (no selection signature in culture), test 6 (housekeeping drift
+flat across replication timing at fixed expression) and test 7 (the gap within one sorted cell type). T4 was
+weakened by test 5 for fibrotic lung, so of the live pair this test favours T1 over T2. It leaves T2 a role in the
+look-alikes' drift (test 6), though here the look-alike windows gain entropy at least as fast in the post-mitotic
+class as in the renewing one, so read-level drift also accrues without division in vivo, unlike arrested cultures,
+which neither drift nor open a gap. Caveats: few donors per class; age information is concentrated in neurons and
+cardiomyocytes on one side and colon and the T cells on the other (Codex counted 78 % and 73 %); ages differ between
+classes (cardiomyocytes 54-83, stomach and tonsil mostly under 45); all renewing samples come from one lab; adipocytes
+are slowly replaced (about a tenth a year) and adult beta cells divide rarely, so the class is low-turnover rather
+than strictly post-mitotic, though leaving out the adipocytes or the islet cells keeps the gap (-0.102 and -0.100 SD); with three samples per group,
+resampling within groups often collapses a group's age spread, so the intervals are wide and lopsided in raw units;
+the two classes are matched separately, so the difference compares two contrasts, each against its own
+look-alikes. Codex reviewed the code before the numbers were read; its findings (age leverage concentrated in a few
+groups and donors, so donor-sharing blocks left out together; the raw-unit difference made primary; a ratio
+interval that could be partly undefined; the figure failing when a mean over rarefaction draws sits outside one
+draw's interval; no test of the class setup) were fixed, and the leave-outs were run with a 12-sample floor, since
+leaving out the stomach or the T-cell block keeps 17 renewing samples.
+
 ## What the theories do not cover
 
 - Cancer and mortality: no theory predicts that drift at look-alike promoters forecasts disease, and the data agree

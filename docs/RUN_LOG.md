@@ -3,6 +3,23 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R205 — theory test 8, `figures read_entropy_classes` (theory/README.md, test 8), 2026-12-11
+
+- **Run:** `entropy-age figures read_entropy_classes --scale paper --seed 42`, 4 cores, 12 GB asked, compute partition
+  with nice 100, at e9077f2; job 6816159, 2 h 3 min, 6.4 GB peak (the next run fits in 10 GB). 200 resamples per
+  variant, 20 rarefaction draws; reads the count cache `read_entropy` wrote.
+- **Earlier passes:** job 6814769 (quick scale, 17 min 43 s, 5.2 GB) wrote its tables and then failed in the figure
+  (an error bar with a negative length), fixed before the paper run; job 6814966 (paper, at ab95848, 1 h 59 min,
+  6.4 GB) gave the same values in every table of the reported run except the leave-outs, where the stomach and T-cell
+  blocks fell under the 18-sample floor and wrote no rows; e9077f2 lowered the floor for the leave-outs only.
+- **Samples:** post-mitotic 28 (6 groups, 19 putative donors), renewing 26 (8 groups, 15 putative donors); about
+  30,800 and 31,500 housekeeping windows with a Shannon-entropy slope, 30,461 measured in both classes.
+- **Result, as measured (housekeeping, Shannon entropy, below 0 means less entropy gain with age):** post-mitotic
+  -0.090 SD (-0.116 to -0.049), renewing -0.090 SD (-0.113 to -0.045); post-mitotic minus renewing -0.3 x 10^-4 bits
+  per CpG per year (-2.4 to +1.5 x 10^-4). Tables in `data/output/read_entropy_classes/` (`classes.csv`,
+  `differences.csv`, `leave_one_block_out.csv`, `class_samples.csv`), figure `docs/figures/read_entropy_classes.png`;
+  the reading is in `theory/README.md`, test 8.
+
 ## R204 — theory test 7, `figures celltype_variability` (theory/README.md, test 7), 2026-12-11
 
 - **Run:** `entropy-age figures celltype_variability --scale paper --seed 42`, 200 resamples per cohort, 12 workers,

@@ -1,0 +1,55 @@
+class,sample,group,age,female,putative_donor
+post-mitotic,GSM5652231,Neuronal|Brain,19.0,false,19.0|false|KI|brain
+post-mitotic,GSM5652232,Neuronal|Brain,19.0,false,19.0|false|KI|brain
+post-mitotic,GSM5652227,Neuronal|Brain,25.0,false,25.0|false|KI|brain
+post-mitotic,GSM5652228,Neuronal|Brain,25.0,false,25.0|false|KI|brain
+post-mitotic,GSM5652230,Neuronal|Brain,25.0,false,25.0|false|KI|brain
+post-mitotic,GSM5652224,Neuronal|Brain,31.0,false,31.0|false|KI|brain
+post-mitotic,GSM5652177,Adipocytes|Abdominal Subcut.,35.0,true,35.0|true|KI|abdominal
+post-mitotic,GSM5652178,Adipocytes|Abdominal Subcut.,37.0,true,37.0|true|KI|abdominal
+post-mitotic,GSM5652223,Neuronal|Brain,38.0,false,38.0|false|KI|brain
+post-mitotic,GSM5652229,Neuronal|Brain,39.0,false,39.0|false|KI|brain
+post-mitotic,GSM5652248,Delta|Pancreas,43.0,true,43.0|true|UA|pancreas
+post-mitotic,GSM5652251,Beta|Pancreas,43.0,true,43.0|true|UA|pancreas
+post-mitotic,GSM5652254,Alpha|Pancreas,43.0,true,43.0|true|UA|pancreas
+post-mitotic,GSM5652176,Adipocytes|Abdominal Subcut.,53.0,true,53.0|true|KI|abdominal
+post-mitotic,GSM5652213,Cardiomyocyte|Heart,54.0,false,54.0|false|Had-HU|heart
+post-mitotic,GSM5652225,Neuronal|Brain,56.0,false,56.0|false|KI|brain
+post-mitotic,GSM5652247,Delta|Pancreas,58.0,true,58.0|true|UA|pancreas
+post-mitotic,GSM5652249,Delta|Pancreas,58.0,true,58.0|true|IIDP|pancreas
+post-mitotic,GSM5652250,Beta|Pancreas,58.0,true,58.0|true|UA|pancreas
+post-mitotic,GSM5652252,Beta|Pancreas,58.0,true,58.0|true|IIDP|pancreas
+post-mitotic,GSM5652253,Alpha|Pancreas,58.0,true,58.0|true|UA|pancreas
+post-mitotic,GSM5652255,Alpha|Pancreas,58.0,true,58.0|true|IIDP|pancreas
+post-mitotic,GSM5652214,Cardiomyocyte|Heart,59.0,false,59.0|false|Had-HU|heart
+post-mitotic,GSM5652226,Neuronal|Brain,65.0,true,65.0|true|KI|brain
+post-mitotic,GSM5652217,Cardiomyocyte|Heart,70.0,false,70.0|false|Had-HU|heart
+post-mitotic,GSM5652215,Cardiomyocyte|Heart,71.0,true,71.0|true|Had-HU|heart
+post-mitotic,GSM5652216,Cardiomyocyte|Heart,81.0,false,81.0|false|Had-HU|heart
+post-mitotic,GSM5652212,Cardiomyocyte|Heart,83.0,false,83.0|false|Had-HU|heart
+renewing,GSM5652324,Epithelium|Tonsil palatine,20.0,false,20.0|false|Had-HU|tonsil
+renewing,GSM5652322,Epithelium|Tonsil palatine,27.0,false,27.0|false|Had-HU|tonsil
+renewing,GSM5652359,Epithelium|Gastric fundus,27.0,true,27.0|true|Had-HU|gastric
+renewing,GSM5652360,Epithelium|Gastric fundus,28.0,true,28.0|true|Had-HU|gastric
+renewing,GSM5652363,Epithelium|Gastric body,28.0,true,28.0|true|Had-HU|gastric
+renewing,GSM5652366,Epithelium|Gastric antrum,28.0,true,28.0|true|Had-HU|gastric
+renewing,GSM5652286,T central memory CD4|Blood,29.0,true,29.0|true|Had-HU|blood
+renewing,GSM5652289,T effector cell CD8|Blood,29.0,true,29.0|true|Had-HU|blood
+renewing,GSM5652292,T effector memory CD4|Blood,29.0,true,29.0|true|Had-HU|blood
+renewing,GSM5652362,Epithelium|Gastric body,29.0,true,29.0|true|Had-HU|gastric
+renewing,GSM5652365,Epithelium|Gastric antrum,29.0,true,29.0|true|Had-HU|gastric
+renewing,GSM5652285,T central memory CD4|Blood,30.0,true,30.0|true|Had-HU|blood
+renewing,GSM5652288,T effector cell CD8|Blood,30.0,true,30.0|true|Had-HU|blood
+renewing,GSM5652291,T effector memory CD4|Blood,30.0,true,30.0|true|Had-HU|blood
+renewing,GSM5652323,Epithelium|Tonsil palatine,36.0,true,36.0|true|Had-HU|tonsil
+renewing,GSM5652361,Epithelium|Gastric fundus,44.0,true,44.0|true|Had-HU|gastric
+renewing,GSM5652364,Epithelium|Gastric body,44.0,true,44.0|true|Had-HU|gastric
+renewing,GSM5652367,Epithelium|Gastric antrum,44.0,true,44.0|true|Had-HU|gastric
+renewing,GSM5652373,Epithelium|Colon,51.0,false,51.0|false|Had-HU|colon
+renewing,GSM5652376,Epithelium|Colon,56.0,false,56.0|false|Had-HU|colon
+renewing,GSM5652377,Epithelium|Colon,56.0,true,56.0|true|Had-HU|colon
+renewing,GSM5652287,T central memory CD4|Blood,69.0,false,69.0|false|Had-HU|blood
+renewing,GSM5652290,T effector cell CD8|Blood,69.0,false,69.0|false|Had-HU|blood
+renewing,GSM5652293,T effector memory CD4|Blood,69.0,false,69.0|false|Had-HU|blood
+renewing,GSM5652371,Epithelium|Colon,72.0,true,72.0|true|Had-HU|colon
+renewing,GSM5652370,Epithelium|Colon,78.0,true,78.0|true|Had-HU|colon
