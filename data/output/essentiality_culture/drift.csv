@@ -1,0 +1,121 @@
+series,chip,fit,rate,metric,mean_rate_sd,mean_rate_raw
+Sturm dividing,false,per 10 doublings,per 10 doublings,entropy,-0.14882746860502113,-0.0021413804396161968
+Sturm dividing,false,per 10 doublings,per 10 doublings,kl,0.33238391003763285,0.003329362323928026
+Sturm dividing,false,per 10 doublings,per 10 doublings,dispersion,0.15551125857622078,0.0005895230623903846
+Sturm dividing,false,hinge,"early, per 10 doublings",entropy,-0.06284728637730773,-0.0009042682173711566
+Sturm dividing,false,hinge,"early, per 10 doublings",kl,0.03473564303407168,0.00034793363253340844
+Sturm dividing,false,hinge,"early, per 10 doublings",dispersion,-0.6817213419685614,-0.0025843174114445885
+Sturm dividing,false,hinge,"late, per 10 doublings",entropy,-0.20890026798966288,-0.0030057283907102173
+Sturm dividing,false,hinge,"late, per 10 doublings",kl,0.5403453747332371,0.00541243266661712
+Sturm dividing,false,hinge,"late, per 10 doublings",dispersion,0.7092218706783017,0.002688568357972519
+Sturm dividing,false,hinge,late minus early,entropy,-0.14605298161235514,-0.0021014601733390604
+Sturm dividing,false,hinge,late minus early,kl,0.5056097316991652,0.005064499034083711
+Sturm dividing,false,hinge,late minus early,dispersion,1.3909432126468628,0.005272885769417106
+Sturm dividing,true,per 10 doublings,per 10 doublings,entropy,-0.017589165666774487,-0.00025307892192912647
+Sturm dividing,true,per 10 doublings,per 10 doublings,kl,0.24812796232295234,0.0024854027656679815
+Sturm dividing,true,per 10 doublings,per 10 doublings,dispersion,0.04229157883126119,0.00016032190398426746
+Sturm dividing,true,hinge,"early, per 10 doublings",entropy,0.15508469823313156,0.002231411596212584
+Sturm dividing,true,hinge,"early, per 10 doublings",kl,-0.11773993383661478,-0.001179355822888723
+Sturm dividing,true,hinge,"early, per 10 doublings",dispersion,-0.11967717105099535,-0.0004536806725258465
+Sturm dividing,true,hinge,"late, per 10 doublings",entropy,-0.13928993462952863,-0.0020041511439174487
+Sturm dividing,true,hinge,"late, per 10 doublings",kl,0.5059921422042098,0.005068329493649655
+Sturm dividing,true,hinge,"late, per 10 doublings",dispersion,-0.020479652229358193,-0.00007763571209877293
+Sturm dividing,true,hinge,late minus early,entropy,-0.2943746328626602,-0.004235562740130033
+Sturm dividing,true,hinge,late minus early,kl,0.6237320760408246,0.006247685316538378
+Sturm dividing,true,hinge,late minus early,dispersion,0.09919751882163715,0.00037604496042707356
+Sturm contact inhibition,false,arrest,"dividing, per 100 days",entropy,0.1356381262544619,0.012863913685881063
+Sturm contact inhibition,false,arrest,"dividing, per 100 days",kl,0.2151822365403927,0.007886340651738615
+Sturm contact inhibition,false,arrest,"dividing, per 100 days",dispersion,0.19219784866068945,0.004830144157414371
+Sturm contact inhibition,false,arrest,"arrested, per 100 days",entropy,-0.014357509418230874,-0.0013616655360886836
+Sturm contact inhibition,false,arrest,"arrested, per 100 days",kl,0.07327576791281894,0.0026855268193559847
+Sturm contact inhibition,false,arrest,"arrested, per 100 days",dispersion,-0.05388674692279209,-0.0013542334507120148
+Sturm contact inhibition,false,arrest,arrested minus dividing,entropy,-0.14999563567269278,-0.014225579221969747
+Sturm contact inhibition,false,arrest,arrested minus dividing,kl,-0.14190646862757378,-0.00520081383238263
+Sturm contact inhibition,false,arrest,arrested minus dividing,dispersion,-0.24608459558348156,-0.0061843776081263865
+Sturm contact inhibition,true,arrest,"dividing, per 100 days",entropy,0.17910437403463486,0.016986250635923315
+Sturm contact inhibition,true,arrest,"dividing, per 100 days",kl,0.2384614781322084,0.008739515301555577
+Sturm contact inhibition,true,arrest,"dividing, per 100 days",dispersion,-0.2112615768704555,-0.0053092366970686426
+Sturm contact inhibition,true,arrest,"arrested, per 100 days",entropy,0.017060829854845427,0.0016180483225675254
+Sturm contact inhibition,true,arrest,"arrested, per 100 days",kl,0.07079637096165328,0.0025946579387172057
+Sturm contact inhibition,true,arrest,"arrested, per 100 days",dispersion,-0.05549772689660842,-0.0013947191562621206
+Sturm contact inhibition,true,arrest,arrested minus dividing,entropy,-0.16204354417978944,-0.01536820231335579
+Sturm contact inhibition,true,arrest,arrested minus dividing,kl,-0.1676651071705551,-0.006144857362838371
+Sturm contact inhibition,true,arrest,arrested minus dividing,dispersion,0.1557638499738471,0.003914517540806522
+"Sturm contact inhibition, shared window",false,arrest,"dividing, per 100 days",entropy,0.13573502488686495,0.012878465614172965
+"Sturm contact inhibition, shared window",false,arrest,"dividing, per 100 days",kl,0.211823636647869,0.007956931194576942
+"Sturm contact inhibition, shared window",false,arrest,"dividing, per 100 days",dispersion,0.19123717749099173,0.0048224288485066635
+"Sturm contact inhibition, shared window",false,arrest,"arrested, per 100 days",entropy,-0.20295676168911797,-0.019256427578333443
+"Sturm contact inhibition, shared window",false,arrest,"arrested, per 100 days",kl,0.2551587971068239,0.009584770729081149
+"Sturm contact inhibition, shared window",false,arrest,"arrested, per 100 days",dispersion,-0.20180596972815568,-0.005088942134506053
+"Sturm contact inhibition, shared window",false,arrest,arrested minus dividing,entropy,-0.33869178657598287,-0.032134893192506404
+"Sturm contact inhibition, shared window",false,arrest,arrested minus dividing,kl,0.043335160458954886,0.001627839534504207
+"Sturm contact inhibition, shared window",false,arrest,arrested minus dividing,dispersion,-0.39304314721914746,-0.009911370983012717
+"Sturm contact inhibition, shared window",true,arrest,"dividing, per 100 days",entropy,0.18956814295649702,0.01798612268751365
+"Sturm contact inhibition, shared window",true,arrest,"dividing, per 100 days",kl,0.10789261603911765,0.004052872171453225
+"Sturm contact inhibition, shared window",true,arrest,"dividing, per 100 days",dispersion,0.06474521475595436,0.0016326804000052829
+"Sturm contact inhibition, shared window",true,arrest,"arrested, per 100 days",entropy,-0.0061037329613425765,-0.0005791188761063191
+"Sturm contact inhibition, shared window",true,arrest,"arrested, per 100 days",kl,-0.03231738203445734,-0.0012139683243400732
+"Sturm contact inhibition, shared window",true,arrest,"arrested, per 100 days",dispersion,0.46886615566907025,0.011823400161265447
+"Sturm contact inhibition, shared window",true,arrest,arrested minus dividing,entropy,-0.1956718759178396,-0.01856524156361997
+"Sturm contact inhibition, shared window",true,arrest,arrested minus dividing,kl,-0.14020999807357498,-0.005266840495793298
+"Sturm contact inhibition, shared window",true,arrest,arrested minus dividing,dispersion,0.40412094091311596,0.010190719761260165
+"Sturm contact inhibition, own-arm expression",false,arrest,"dividing, per 100 days",entropy,0.1356381262544619,0.012863913685881063
+"Sturm contact inhibition, own-arm expression",false,arrest,"dividing, per 100 days",kl,0.2151822365403927,0.007886340651738615
+"Sturm contact inhibition, own-arm expression",false,arrest,"dividing, per 100 days",dispersion,0.19219784866068945,0.004830144157414371
+"Sturm contact inhibition, own-arm expression",false,arrest,"arrested, per 100 days",entropy,-0.014357509418230874,-0.0013616655360886836
+"Sturm contact inhibition, own-arm expression",false,arrest,"arrested, per 100 days",kl,0.07327576791281894,0.0026855268193559847
+"Sturm contact inhibition, own-arm expression",false,arrest,"arrested, per 100 days",dispersion,-0.05388674692279209,-0.0013542334507120148
+"Sturm contact inhibition, own-arm expression",false,arrest,arrested minus dividing,entropy,-0.14999563567269278,-0.014225579221969747
+"Sturm contact inhibition, own-arm expression",false,arrest,arrested minus dividing,kl,-0.14190646862757378,-0.00520081383238263
+"Sturm contact inhibition, own-arm expression",false,arrest,arrested minus dividing,dispersion,-0.24608459558348156,-0.0061843776081263865
+"Sturm contact inhibition, own-arm expression",true,arrest,"dividing, per 100 days",entropy,0.17910437403463486,0.016986250635923315
+"Sturm contact inhibition, own-arm expression",true,arrest,"dividing, per 100 days",kl,0.2384614781322084,0.008739515301555577
+"Sturm contact inhibition, own-arm expression",true,arrest,"dividing, per 100 days",dispersion,-0.2112615768704555,-0.0053092366970686426
+"Sturm contact inhibition, own-arm expression",true,arrest,"arrested, per 100 days",entropy,0.017060829854845427,0.0016180483225675254
+"Sturm contact inhibition, own-arm expression",true,arrest,"arrested, per 100 days",kl,0.07079637096165328,0.0025946579387172057
+"Sturm contact inhibition, own-arm expression",true,arrest,"arrested, per 100 days",dispersion,-0.05549772689660842,-0.0013947191562621206
+"Sturm contact inhibition, own-arm expression",true,arrest,arrested minus dividing,entropy,-0.16204354417978944,-0.01536820231335579
+"Sturm contact inhibition, own-arm expression",true,arrest,arrested minus dividing,kl,-0.1676651071705551,-0.006144857362838371
+"Sturm contact inhibition, own-arm expression",true,arrest,arrested minus dividing,dispersion,0.1557638499738471,0.003914517540806522
+Endicott fibroblasts dividing,false,per 10 doublings,per 10 doublings,entropy,-0.18592982383356724,-0.002940289326896606
+Endicott fibroblasts dividing,false,per 10 doublings,per 10 doublings,kl,0.3641624412173307,0.004091769266056213
+Endicott fibroblasts dividing,false,per 10 doublings,per 10 doublings,dispersion,0.4799599093340394,0.004386747556817045
+Endicott fibroblasts dividing,false,hinge,"early, per 10 doublings",entropy,0.22676800221599863,0.0035861032020027715
+Endicott fibroblasts dividing,false,hinge,"early, per 10 doublings",kl,0.022300850864102422,0.00025057481454596203
+Endicott fibroblasts dividing,false,hinge,"early, per 10 doublings",dispersion,-0.0934665339549289,-0.0008542673700389895
+Endicott fibroblasts dividing,false,hinge,"late, per 10 doublings",entropy,-0.37603772218172166,-0.0059466506138958364
+Endicott fibroblasts dividing,false,hinge,"late, per 10 doublings",kl,0.5216398602047734,0.005861202876388704
+Endicott fibroblasts dividing,false,hinge,"late, per 10 doublings",dispersion,0.6865466498585732,0.006274913342422428
+Endicott fibroblasts dividing,false,hinge,late minus early,entropy,-0.6028057243977202,-0.009532753815898607
+Endicott fibroblasts dividing,false,hinge,late minus early,kl,0.49933900934067094,0.005610628061842742
+Endicott fibroblasts dividing,false,hinge,late minus early,dispersion,0.7800131838135022,0.007129180712461419
+Endicott fibroblasts dividing,true,per 10 doublings,per 10 doublings,entropy,-1.0571746654680105,-0.016718132257918593
+Endicott fibroblasts dividing,true,per 10 doublings,per 10 doublings,kl,0.4864212043331692,0.005465482183157636
+Endicott fibroblasts dividing,true,per 10 doublings,per 10 doublings,dispersion,0.23461628460162043,0.0021443507952439277
+Endicott fibroblasts dividing,true,hinge,"early, per 10 doublings",entropy,-1.1667628629697948,-0.018451157120873155
+Endicott fibroblasts dividing,true,hinge,"early, per 10 doublings",kl,0.17860455467876254,0.002006820432028226
+Endicott fibroblasts dividing,true,hinge,"early, per 10 doublings",dispersion,0.5150001612175796,0.0047070091794047635
+Endicott fibroblasts dividing,true,hinge,"late, per 10 doublings",entropy,-0.972630820454971,-0.015381158124230618
+Endicott fibroblasts dividing,true,hinge,"late, per 10 doublings",kl,0.7238920608131407,0.008133730860535381
+Endicott fibroblasts dividing,true,hinge,"late, per 10 doublings",dispersion,0.03973202287239069,0.0003631435686049239
+Endicott fibroblasts dividing,true,hinge,late minus early,entropy,0.19413204251482427,0.003069998996642542
+Endicott fibroblasts dividing,true,hinge,late minus early,kl,0.5452875061343782,0.006126910428507155
+Endicott fibroblasts dividing,true,hinge,late minus early,dispersion,-0.475268138345189,-0.00434386561079984
+Endicott mitomycin C,false,arrest,"dividing, per 100 days",entropy,0.3132937910020685,0.07447310373420922
+Endicott mitomycin C,false,arrest,"dividing, per 100 days",kl,0.061072475430884156,0.010557169664260034
+Endicott mitomycin C,false,arrest,"dividing, per 100 days",dispersion,0.3139907119373287,0.03148390977600746
+Endicott mitomycin C,false,arrest,"arrested, per 100 days",entropy,0.4781407480911249,0.1136588932013263
+Endicott mitomycin C,false,arrest,"arrested, per 100 days",kl,0.01334006527745188,0.0023060033423034404
+Endicott mitomycin C,false,arrest,"arrested, per 100 days",dispersion,0.2193724677199451,0.021996520019399207
+Endicott mitomycin C,false,arrest,arrested minus dividing,entropy,0.16484695708905645,0.03918578946711709
+Endicott mitomycin C,false,arrest,arrested minus dividing,kl,-0.04773241015343228,-0.008251166321956594
+Endicott mitomycin C,false,arrest,arrested minus dividing,dispersion,-0.0946182442173836,-0.009487389756608252
+Endicott mitomycin C,true,arrest,"dividing, per 100 days",entropy,-2.4170480932126552,-0.574556785184454
+Endicott mitomycin C,true,arrest,"dividing, per 100 days",kl,0.3191827170437313,0.055174873360809354
+Endicott mitomycin C,true,arrest,"dividing, per 100 days",dispersion,4.677396685242977,0.4690034756638894
+Endicott mitomycin C,true,arrest,"arrested, per 100 days",entropy,-3.288674122310707,-0.7817511105964999
+Endicott mitomycin C,true,arrest,"arrested, per 100 days",kl,0.330468675240146,0.057125797646466255
+Endicott mitomycin C,true,arrest,"arrested, per 100 days",dispersion,4.436134190990118,0.4448120384251101
+Endicott mitomycin C,true,arrest,arrested minus dividing,entropy,-0.8716260290980519,-0.20719432541204594
+Endicott mitomycin C,true,arrest,arrested minus dividing,kl,0.011285958196414666,0.0019509242856568928
+Endicott mitomycin C,true,arrest,arrested minus dividing,dispersion,-0.24126249425285948,-0.024191437238779392

@@ -1,0 +1,41 @@
+series,chip,fit,rate,support,samples,units,chips,cpgs
+Sturm dividing,false,per 10 doublings,per 10 doublings,1.0,89,10,50,78948
+Sturm dividing,false,hinge,"early, per 10 doublings",1.0,89,10,50,78948
+Sturm dividing,false,hinge,"late, per 10 doublings",1.0,89,10,50,78948
+Sturm dividing,false,hinge,late minus early,1.0,89,10,50,78948
+Sturm dividing,true,per 10 doublings,per 10 doublings,0.315645059549075,89,10,50,78948
+Sturm dividing,true,hinge,"early, per 10 doublings",0.3948354391614625,89,10,50,78948
+Sturm dividing,true,hinge,"late, per 10 doublings",0.3762873519605156,89,10,50,78948
+Sturm dividing,true,hinge,late minus early,0.41282892560750906,89,10,50,78948
+Sturm contact inhibition,false,arrest,"dividing, per 100 days",1.0,88,12,49,79773
+Sturm contact inhibition,false,arrest,"arrested, per 100 days",1.0,88,12,49,79773
+Sturm contact inhibition,false,arrest,arrested minus dividing,1.0,88,12,49,79773
+Sturm contact inhibition,true,arrest,"dividing, per 100 days",0.3062276587343318,88,12,49,79773
+Sturm contact inhibition,true,arrest,"arrested, per 100 days",0.4187569289738967,88,12,49,79773
+Sturm contact inhibition,true,arrest,arrested minus dividing,0.3560594270925861,88,12,49,79773
+"Sturm contact inhibition, shared window",false,arrest,"dividing, per 100 days",1.0,64,12,43,80061
+"Sturm contact inhibition, shared window",false,arrest,"arrested, per 100 days",1.0,64,12,43,80061
+"Sturm contact inhibition, shared window",false,arrest,arrested minus dividing,1.0,64,12,43,80061
+"Sturm contact inhibition, shared window",true,arrest,"dividing, per 100 days",0.14824780640411228,64,12,43,80061
+"Sturm contact inhibition, shared window",true,arrest,"arrested, per 100 days",0.10666137880956644,64,12,43,80061
+"Sturm contact inhibition, shared window",true,arrest,arrested minus dividing,0.1436739521278006,64,12,43,80061
+"Sturm contact inhibition, own-arm expression",false,arrest,"dividing, per 100 days",1.0,88,12,49,79773
+"Sturm contact inhibition, own-arm expression",false,arrest,"arrested, per 100 days",1.0,88,12,49,79773
+"Sturm contact inhibition, own-arm expression",false,arrest,arrested minus dividing,1.0,88,12,49,79773
+"Sturm contact inhibition, own-arm expression",true,arrest,"dividing, per 100 days",0.3062276587343318,88,12,49,79773
+"Sturm contact inhibition, own-arm expression",true,arrest,"arrested, per 100 days",0.4187569289738967,88,12,49,79773
+"Sturm contact inhibition, own-arm expression",true,arrest,arrested minus dividing,0.3560594270925861,88,12,49,79773
+Endicott fibroblasts dividing,false,per 10 doublings,per 10 doublings,1.0,109,4,16,81838
+Endicott fibroblasts dividing,false,hinge,"early, per 10 doublings",1.0,109,4,16,81838
+Endicott fibroblasts dividing,false,hinge,"late, per 10 doublings",1.0,109,4,16,81838
+Endicott fibroblasts dividing,false,hinge,late minus early,1.0,109,4,16,81838
+Endicott fibroblasts dividing,true,per 10 doublings,per 10 doublings,0.11514315025624224,109,4,16,81838
+Endicott fibroblasts dividing,true,hinge,"early, per 10 doublings",0.3865181528184971,109,4,16,81838
+Endicott fibroblasts dividing,true,hinge,"late, per 10 doublings",0.1575604173229816,109,4,16,81838
+Endicott fibroblasts dividing,true,hinge,late minus early,0.40579439537610107,109,4,16,81838
+Endicott mitomycin C,false,arrest,"dividing, per 100 days",1.0,36,6,5,84354
+Endicott mitomycin C,false,arrest,"arrested, per 100 days",1.0,36,6,5,84354
+Endicott mitomycin C,false,arrest,arrested minus dividing,1.0,36,6,5,84354
+Endicott mitomycin C,true,arrest,"dividing, per 100 days",0.05297653351606302,36,6,5,84354
+Endicott mitomycin C,true,arrest,"arrested, per 100 days",0.07804508537678524,36,6,5,84354
+Endicott mitomycin C,true,arrest,arrested minus dividing,0.48598889750907703,36,6,5,84354

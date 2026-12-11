@@ -118,6 +118,32 @@ the run times recorded in the changelog for the closest existing analyses. No te
 Tests 1 to 4 are the best value: each takes an afternoon, runs on tables or arrays already rebuilt, and gives
 opposite answers under at least two theories. Test 11 is already paid for by R197.
 
+## Results of the tests
+
+**Test 3: essentiality beyond expression in dividing and arrested cultures** (`figures essentiality_culture`, 2026-12-11).
+Per promoter CpG of about 8,150 broadly expressed genes (71,000 to 76,000 CpGs per series), the rate of drift was
+regressed on the gene's DepMap essentiality with island status, starting level and the culture's own expression
+decile held; a coefficient above 0 means more essential genes drift less, in SD of the per-CpG rate per unit of
+DepMap gene effect. For the binary-entropy rate, more essential genes drift less beyond expression in every dividing
+series: +0.042 per 10 doublings in Sturm's fibroblasts (gene interval +0.028 to +0.058, lines +0.023 to +0.050;
++0.035 with chip intercepts) and +0.039 in Endicott's four fibroblast lines (+0.025 to +0.054; +0.016, -0.007 to
++0.036, with chip intercepts). The expression decile removes about half of the coefficient held only on island and
+level (+0.077 in Sturm), and expression as a continuous value with breadth leaves +0.030 (+0.012 to +0.045). The
+effect does not grow with doublings: the late-minus-early change at the median doubling is -0.002 in Sturm (-0.027 to
++0.025) and -0.002 in Endicott (-0.035 to +0.028). Under arrest it shrinks without vanishing where it can be judged:
+mitomycin-C arms carry -0.006 per 100 days (-0.021 to +0.011) beside +0.029 in their dividing sisters, a difference of
+-0.035 (-0.053 to -0.017; three lines of three cell types, expression from Sturm's fibroblasts); Sturm's
+contact-inhibited arms keep +0.015 per 100 days (+0.011 to +0.019) beside +0.038, and over the days both arms share
++0.027 beside +0.038 (difference -0.011, -0.029 to +0.006). The relative-entropy rate, the measure of distance moved
+from the early level, shows no essentiality effect beyond expression in either dividing series (Sturm -0.005, -0.022
+to +0.013; Endicott +0.005, -0.010 to +0.021), and the dispersion rate gives +0.016 and +0.021 that turn negative with
+chip intercepts. The selection signature T3 predicts (an effect beyond expression that grows with doublings and is
+absent in arrest) is therefore not seen: the one measure with an effect beyond expression shows no growth, and
+contact-inhibited cells keep part of it. This weakens T3 as a cause of the shield in culture. It mostly supports T1
+and T2, with a residual for binary entropy that expression held as a decile does not remove; that residual could be
+residual expression confounding (the RNA is a culture mean, not paired per array) or a sign artefact of entropy, whose
+slope falls when a CpG moves toward 0 or 1 as well as when it drifts less.
+
 ## What the theories do not cover
 
 - Cancer and mortality: no theory predicts that drift at look-alike promoters forecasts disease, and the data agree

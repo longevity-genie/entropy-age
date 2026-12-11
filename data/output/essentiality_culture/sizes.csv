@@ -1,0 +1,7 @@
+series,samples,units,lines,chips,t_min,t_max,cpgs
+Sturm dividing,89,10,6,50,0.0,78.65683644,78948
+Sturm contact inhibition,88,12,3,49,13.25,142.375,79773
+"Sturm contact inhibition, shared window",64,12,3,43,13.25,70.25,80061
+"Sturm contact inhibition, own-arm expression",88,12,3,49,13.25,142.375,79773
+Endicott fibroblasts dividing,109,4,4,16,7.24092391,91.81929305,81838
+Endicott mitomycin C,36,6,3,5,12.0,25.0,84354

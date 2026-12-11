@@ -1,0 +1,141 @@
+series,rate,decile,effect_median,residual_sd,cpgs
+Sturm dividing,per 10 doublings,1,-1.2085259304580518,-0.03720949612303242,7112
+Sturm dividing,per 10 doublings,2,-0.3899542464536328,-0.03901336129972246,7113
+Sturm dividing,per 10 doublings,3,-0.19118971273793908,-0.019998094946714874,7122
+Sturm dividing,per 10 doublings,4,-0.11944297410044356,0.00006069578217134717,7096
+Sturm dividing,per 10 doublings,5,-0.07263158224107871,-0.014960337895879658,7118
+Sturm dividing,per 10 doublings,6,-0.038561316840526126,0.008484393508825641,7108
+Sturm dividing,per 10 doublings,7,-0.009625541300696917,0.02408377200407221,7131
+Sturm dividing,per 10 doublings,8,0.020159171573404563,0.007799586253849415,7089
+Sturm dividing,per 10 doublings,9,0.055348928469717944,0.030313062194118518,7118
+Sturm dividing,per 10 doublings,10,0.10998232062089427,0.040505960067903156,7098
+Sturm contact inhibition,"dividing, per 100 days",1,-1.2085259304580518,-0.04194791312330279,7187
+Sturm contact inhibition,"dividing, per 100 days",2,-0.3899542464536328,-0.03385901942871277,7193
+Sturm contact inhibition,"dividing, per 100 days",3,-0.19118971273793908,-0.012326559148538025,7188
+Sturm contact inhibition,"dividing, per 100 days",4,-0.11944297410044356,0.020803207370858195,7183
+Sturm contact inhibition,"dividing, per 100 days",5,-0.07255401439396383,-0.017242094065475885,7178
+Sturm contact inhibition,"dividing, per 100 days",6,-0.03846222116297774,0.008976986130712624,7191
+Sturm contact inhibition,"dividing, per 100 days",7,-0.009610338678881161,0.019514463799712528,7181
+Sturm contact inhibition,"dividing, per 100 days",8,0.020176013153875624,-0.008648474380629191,7192
+Sturm contact inhibition,"dividing, per 100 days",9,0.05544199262096305,0.0401084115531027,7174
+Sturm contact inhibition,"dividing, per 100 days",10,0.10998232062089427,0.024741148334708647,7184
+Sturm contact inhibition,"arrested, per 100 days",1,-1.2085259304580518,-0.05446572624664273,7187
+Sturm contact inhibition,"arrested, per 100 days",2,-0.3899542464536328,-0.027121460712889654,7193
+Sturm contact inhibition,"arrested, per 100 days",3,-0.19118971273793908,-0.009562901537056474,7188
+Sturm contact inhibition,"arrested, per 100 days",4,-0.11944297410044356,-0.0006761437998849243,7183
+Sturm contact inhibition,"arrested, per 100 days",5,-0.07255401439396383,-0.0012439989176072515,7178
+Sturm contact inhibition,"arrested, per 100 days",6,-0.03846222116297774,0.016109937009059445,7191
+Sturm contact inhibition,"arrested, per 100 days",7,-0.009610338678881161,0.007382125311570982,7181
+Sturm contact inhibition,"arrested, per 100 days",8,0.020176013153875624,0.005541600179701219,7192
+Sturm contact inhibition,"arrested, per 100 days",9,0.05544199262096305,0.022508809976308032,7174
+Sturm contact inhibition,"arrested, per 100 days",10,0.10998232062089427,0.04160121835731825,7184
+Sturm contact inhibition,arrested minus dividing,1,-1.2085259304580518,0.027302315406239897,7187
+Sturm contact inhibition,arrested minus dividing,2,-0.3899542464536328,0.02726993601563138,7193
+Sturm contact inhibition,arrested minus dividing,3,-0.19118971273793908,0.010024331927020248,7188
+Sturm contact inhibition,arrested minus dividing,4,-0.11944297410044356,-0.02214199288679412,7183
+Sturm contact inhibition,arrested minus dividing,5,-0.07255401439396383,0.017791108982736344,7178
+Sturm contact inhibition,arrested minus dividing,6,-0.03846222116297774,-0.0044589698031679195,7191
+Sturm contact inhibition,arrested minus dividing,7,-0.009610338678881161,-0.018279760282512453,7181
+Sturm contact inhibition,arrested minus dividing,8,0.020176013153875624,0.010839394423142277,7192
+Sturm contact inhibition,arrested minus dividing,9,0.05544199262096305,-0.035291472594518106,7174
+Sturm contact inhibition,arrested minus dividing,10,0.10998232062089427,-0.013158744947606871,7184
+"Sturm contact inhibition, shared window","dividing, per 100 days",1,-1.2085259304580518,-0.04192331807522388,7212
+"Sturm contact inhibition, shared window","dividing, per 100 days",2,-0.39021349240860137,-0.03370258667843881,7217
+"Sturm contact inhibition, shared window","dividing, per 100 days",3,-0.19118971273793908,-0.01159302330119889,7214
+"Sturm contact inhibition, shared window","dividing, per 100 days",4,-0.11944297410044356,0.02007139555663218,7202
+"Sturm contact inhibition, shared window","dividing, per 100 days",5,-0.07242489845033694,-0.01732621958131479,7211
+"Sturm contact inhibition, shared window","dividing, per 100 days",6,-0.03842933246934076,0.00885935003950945,7207
+"Sturm contact inhibition, shared window","dividing, per 100 days",7,-0.009610338678881161,0.0199639627289603,7215
+"Sturm contact inhibition, shared window","dividing, per 100 days",8,0.020180288789803554,-0.009203453697892957,7211
+"Sturm contact inhibition, shared window","dividing, per 100 days",9,0.05559076509371381,0.040730136608312144,7220
+"Sturm contact inhibition, shared window","dividing, per 100 days",10,0.1103431545301948,0.02418415263279348,7195
+"Sturm contact inhibition, shared window","arrested, per 100 days",1,-1.2085259304580518,-0.0317026848766793,7212
+"Sturm contact inhibition, shared window","arrested, per 100 days",2,-0.39021349240860137,-0.018855006521947066,7217
+"Sturm contact inhibition, shared window","arrested, per 100 days",3,-0.19118971273793908,-0.0165967809045434,7214
+"Sturm contact inhibition, shared window","arrested, per 100 days",4,-0.11944297410044356,-0.011885243558282816,7202
+"Sturm contact inhibition, shared window","arrested, per 100 days",5,-0.07242489845033694,-0.011194482125567028,7211
+"Sturm contact inhibition, shared window","arrested, per 100 days",6,-0.03842933246934076,0.02615390762254906,7207
+"Sturm contact inhibition, shared window","arrested, per 100 days",7,-0.009610338678881161,0.014934639151352626,7215
+"Sturm contact inhibition, shared window","arrested, per 100 days",8,0.020180288789803554,-0.0030185480778684524,7211
+"Sturm contact inhibition, shared window","arrested, per 100 days",9,0.05559076509371381,0.006031001858192631,7220
+"Sturm contact inhibition, shared window","arrested, per 100 days",10,0.1103431545301948,0.046246663046523785,7195
+"Sturm contact inhibition, shared window",arrested minus dividing,1,-1.2085259304580518,0.013163821427716828,7212
+"Sturm contact inhibition, shared window",arrested minus dividing,2,-0.39021349240860137,0.015089212299929516,7217
+"Sturm contact inhibition, shared window",arrested minus dividing,3,-0.19118971273793908,-0.001681340646105935,7214
+"Sturm contact inhibition, shared window",arrested minus dividing,4,-0.11944297410044356,-0.024695365601265087,7202
+"Sturm contact inhibition, shared window",arrested minus dividing,5,-0.07242489845033694,0.006736927941684797,7211
+"Sturm contact inhibition, shared window",arrested minus dividing,6,-0.03842933246934076,0.010439929781134512,7207
+"Sturm contact inhibition, shared window",arrested minus dividing,7,-0.009610338678881161,-0.006378898400538528,7215
+"Sturm contact inhibition, shared window",arrested minus dividing,8,0.020180288789803554,0.0055683838561491955,7211
+"Sturm contact inhibition, shared window",arrested minus dividing,9,0.05559076509371381,-0.029623115530092347,7220
+"Sturm contact inhibition, shared window",arrested minus dividing,10,0.1103431545301948,0.011407554962664247,7195
+"Sturm contact inhibition, own-arm expression","dividing, per 100 days",1,-1.2085259304580518,-0.03787201515271691,7187
+"Sturm contact inhibition, own-arm expression","dividing, per 100 days",2,-0.3899542464536328,-0.030060776672675205,7193
+"Sturm contact inhibition, own-arm expression","dividing, per 100 days",3,-0.19118971273793908,-0.011906576848909544,7188
+"Sturm contact inhibition, own-arm expression","dividing, per 100 days",4,-0.11944297410044356,0.01945950150807697,7183
+"Sturm contact inhibition, own-arm expression","dividing, per 100 days",5,-0.07255401439396383,-0.017445550861887642,7178
+"Sturm contact inhibition, own-arm expression","dividing, per 100 days",6,-0.03846222116297774,0.008881952632022806,7191
+"Sturm contact inhibition, own-arm expression","dividing, per 100 days",7,-0.009610338678881161,0.01694584409758058,7181
+"Sturm contact inhibition, own-arm expression","dividing, per 100 days",8,0.020176013153875624,-0.010501275515396811,7192
+"Sturm contact inhibition, own-arm expression","dividing, per 100 days",9,0.05544199262096305,0.03509017809691381,7174
+"Sturm contact inhibition, own-arm expression","dividing, per 100 days",10,0.10998232062089427,0.027515922418022812,7184
+"Sturm contact inhibition, own-arm expression","arrested, per 100 days",1,-1.2085259304580518,-0.0564828261536413,7187
+"Sturm contact inhibition, own-arm expression","arrested, per 100 days",2,-0.3899542464536328,-0.028247452573624654,7193
+"Sturm contact inhibition, own-arm expression","arrested, per 100 days",3,-0.19118971273793908,-0.009496207997981416,7188
+"Sturm contact inhibition, own-arm expression","arrested, per 100 days",4,-0.11944297410044356,0.00044413406239914954,7183
+"Sturm contact inhibition, own-arm expression","arrested, per 100 days",5,-0.07255401439396383,-0.0004827887181224427,7178
+"Sturm contact inhibition, own-arm expression","arrested, per 100 days",6,-0.03846222116297774,0.01799068620433338,7191
+"Sturm contact inhibition, own-arm expression","arrested, per 100 days",7,-0.009610338678881161,0.006164538586605461,7181
+"Sturm contact inhibition, own-arm expression","arrested, per 100 days",8,0.020176013153875624,0.004997666254983552,7192
+"Sturm contact inhibition, own-arm expression","arrested, per 100 days",9,0.05544199262096305,0.023409977656537632,7174
+"Sturm contact inhibition, own-arm expression","arrested, per 100 days",10,0.10998232062089427,0.04177825890404308,7184
+"Sturm contact inhibition, own-arm expression",arrested minus dividing,1,-1.2085259304580518,0.027302315406239897,7187
+"Sturm contact inhibition, own-arm expression",arrested minus dividing,2,-0.3899542464536328,0.02726993601563138,7193
+"Sturm contact inhibition, own-arm expression",arrested minus dividing,3,-0.19118971273793908,0.010024331927020248,7188
+"Sturm contact inhibition, own-arm expression",arrested minus dividing,4,-0.11944297410044356,-0.02214199288679412,7183
+"Sturm contact inhibition, own-arm expression",arrested minus dividing,5,-0.07255401439396383,0.017791108982736344,7178
+"Sturm contact inhibition, own-arm expression",arrested minus dividing,6,-0.03846222116297774,-0.0044589698031679195,7191
+"Sturm contact inhibition, own-arm expression",arrested minus dividing,7,-0.009610338678881161,-0.018279760282512453,7181
+"Sturm contact inhibition, own-arm expression",arrested minus dividing,8,0.020176013153875624,0.010839394423142277,7192
+"Sturm contact inhibition, own-arm expression",arrested minus dividing,9,0.05544199262096305,-0.035291472594518106,7174
+"Sturm contact inhibition, own-arm expression",arrested minus dividing,10,0.10998232062089427,-0.013158744947606871,7184
+Endicott fibroblasts dividing,per 10 doublings,1,-1.2085259304580518,-0.03325797726403527,7373
+Endicott fibroblasts dividing,per 10 doublings,2,-0.39051542701493264,-0.03436072874515449,7374
+Endicott fibroblasts dividing,per 10 doublings,3,-0.19237297928660183,-0.02726700532565519,7364
+Endicott fibroblasts dividing,per 10 doublings,4,-0.1199492015207021,-0.007067283185441504,7372
+Endicott fibroblasts dividing,per 10 doublings,5,-0.07294920637523779,-0.01076393453881991,7369
+Endicott fibroblasts dividing,per 10 doublings,6,-0.03864607150743432,0.01190172411927915,7374
+Endicott fibroblasts dividing,per 10 doublings,7,-0.009625541300696917,0.011429402053420728,7398
+Endicott fibroblasts dividing,per 10 doublings,8,0.020176013153875624,0.0032452025476128426,7337
+Endicott fibroblasts dividing,per 10 doublings,9,0.05535812676513509,0.04656815905889549,7377
+Endicott fibroblasts dividing,per 10 doublings,10,0.10998232062089427,0.03954086134675901,7363
+Endicott mitomycin C,"dividing, per 100 days",1,-1.2030888714119985,-0.03038475422879981,7599
+Endicott mitomycin C,"dividing, per 100 days",2,-0.3892724706918809,0.0046193015820352205,7601
+Endicott mitomycin C,"dividing, per 100 days",3,-0.19104057583383696,0.012249476560544953,7597
+Endicott mitomycin C,"dividing, per 100 days",4,-0.11888980928020079,-0.004107112994463381,7598
+Endicott mitomycin C,"dividing, per 100 days",5,-0.07229339417931262,-0.013918323054265838,7597
+Endicott mitomycin C,"dividing, per 100 days",6,-0.03794665917181347,-0.014199258296521496,7608
+Endicott mitomycin C,"dividing, per 100 days",7,-0.009339117802600523,-0.013934934549306208,7583
+Endicott mitomycin C,"dividing, per 100 days",8,0.02041131671644309,0.03185665427292793,7602
+Endicott mitomycin C,"dividing, per 100 days",9,0.05568843951758789,0.013356324222094694,7592
+Endicott mitomycin C,"dividing, per 100 days",10,0.1108235395743646,0.01445143792743347,7597
+Endicott mitomycin C,"arrested, per 100 days",1,-1.2030888714119985,0.01807191161351156,7599
+Endicott mitomycin C,"arrested, per 100 days",2,-0.3892724706918809,-0.00719550154567,7601
+Endicott mitomycin C,"arrested, per 100 days",3,-0.19104057583383696,-0.026020062628693073,7597
+Endicott mitomycin C,"arrested, per 100 days",4,-0.11888980928020079,0.00007381433478995907,7598
+Endicott mitomycin C,"arrested, per 100 days",5,-0.07229339417931262,-0.012112106784148728,7597
+Endicott mitomycin C,"arrested, per 100 days",6,-0.03794665917181347,-0.014477311688585,7608
+Endicott mitomycin C,"arrested, per 100 days",7,-0.009339117802600523,0.01288703096554059,7583
+Endicott mitomycin C,"arrested, per 100 days",8,0.02041131671644309,0.020049731772630367,7602
+Endicott mitomycin C,"arrested, per 100 days",9,0.05568843951758789,-0.007303439922520526,7592
+Endicott mitomycin C,"arrested, per 100 days",10,0.1108235395743646,0.01605166343062923,7597
+Endicott mitomycin C,arrested minus dividing,1,-1.2030888714119985,0.03736346001560652,7599
+Endicott mitomycin C,arrested minus dividing,2,-0.3892724706918809,-0.008922574639438635,7601
+Endicott mitomycin C,arrested minus dividing,3,-0.19104057583383696,-0.028718930431245637,7597
+Endicott mitomycin C,arrested minus dividing,4,-0.11888980928020079,0.0033236238358956473,7598
+Endicott mitomycin C,arrested minus dividing,5,-0.07229339417931262,0.0022520486277384827,7597
+Endicott mitomycin C,arrested minus dividing,6,-0.03794665917181347,0.0007516530463316789,7608
+Endicott mitomycin C,arrested minus dividing,7,-0.009339117802600523,0.020487782075091707,7583
+Endicott mitomycin C,arrested minus dividing,8,0.02041131671644309,-0.01074745483003825,7602
+Endicott mitomycin C,arrested minus dividing,9,0.05568843951758789,-0.015957108048032874,7592
+Endicott mitomycin C,arrested minus dividing,10,0.1108235395743646,0.00019516287989890374,7597

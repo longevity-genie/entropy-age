@@ -4,6 +4,23 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-11: new analysis `essentiality_culture` (theory test 3, `theory/README.md`, "Results of the tests"): does
+  DepMap essentiality lower promoter drift in culture beyond the culture's own expression, does the difference grow
+  with doublings, and is it absent in arrest? Sturm GSE179847 (rebuilt; RNA GSE179848 of the same cultures) and
+  Endicott GSE197512 (rebuilt; expression from Sturm's fibroblasts), per-CpG rates with line-and-course intercepts and
+  again with chip intercepts, a hinge at the median doubling, contact-inhibited and mitomycin-C arms fitted jointly
+  with their dividing sisters. Coefficients in SD of the per-CpG rate per unit of DepMap effect, above 0 when more
+  essential genes drift less. Binary entropy, expression decile held: Sturm +0.042 per 10 doublings (genes +0.028 to
+  +0.058; +0.035 with chips), Endicott +0.039 (+0.025 to +0.054; +0.016, -0.007 to +0.036 with chips); no growth
+  (late minus early -0.002 in both, intervals about -0.03 to +0.03); mitomycin-C arrest -0.006 against +0.029
+  dividing; contact inhibition +0.015 against +0.038 (shared days +0.027 against +0.038). Relative entropy shows no
+  effect beyond expression (Sturm -0.005, Endicott +0.005). Reading: no selection signature; T3 weakened. Codex review
+  (high: a time-origin-dependent estimability rule that dropped Endicott's chip-held arrest fit, and arm contrasts on
+  different expression adjustments; medium: courses pooled under line intercepts, oxygen pairs resampled as if lines)
+  fixed before the numbers were read: estimability is now the precision chips leave a contrast, both arms and their
+  difference share the mean part-3 expression (own-arm expression kept as a variant), a shared-window arrest variant,
+  intercepts per line and course, lines resampled whole, unknown in place of a zero when a regression has no support.
+  Tables `data/output/essentiality_culture`; twelve tests. Paper job 6812958, 1 h 13 min, 7.4 GB.
 - 2026-12-11: RM13 item 3 (b) reads R197's first run (12.9 of the 79.5 Gb of the old fibroblast line's passage 2): 80 % mapped, 10.6 % duplicates, mean depth 1.95 at covered CpGs, so each full sample should reach about 10-15x. The culture test is planned per CpG: discordant-read share and level, change from passage 2, sets against matched CpGs, with the two passage-2 runs of the old line as the null. (Corrects the first version of this entry, which took run 1 for half the sample and ruled per-CpG measures out.)
 
 - 2026-12-11: new analysis `shield_split` (theory test 1, `theory/README.md`): the per-person shield share F split into its numerator A (the housekeeping or core-essential promoters' own deviation) and its denominator B (look-alike drift), each related to death in SJLIFE (GSE314261; `joint_rows`' design, alone, A and B together, and beside DunedinPACE) and to epiTOC2 (partial correlations, A at a given B), on deposited and rebuilt betas, and to epiTOC2 in EPIC-Italy on rebuilt arrays. The mitotic clocks' CpGs are kept out of A and B (91 of epiTOC2's 163 CpGs sit in the matched background otherwise). `figures shield_split`; tests on simulated people where only B, or only the numerator, carries the risk (three mutations of the code tried, each caught). Results follow in the entry of its run.

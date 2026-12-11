@@ -3,6 +3,22 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R198 — theory test 3, `figures essentiality_culture` (theory/README.md, test 3), 2026-12-11
+
+- **Run:** `entropy-age figures essentiality_culture --scale paper --seed 42`, 4 cores, 64 GB, compute partition
+  with nice 100; the module was uncommitted at submission and is committed with this entry, its code unchanged and
+  one docstring paragraph rewrapped (the clone was
+  at c287703).
+- **Smoke run:** job 6812091 at quick scale, 2 min 33 s, 7.7 GB peak, on the code before the Codex review's fixes;
+  its tables were overwritten.
+- **Paper run:** job 6812958, 1 h 12 min, 7.4 GB peak (the next run fits in 12 GB). 100,559 tested CpGs of 9,241
+  broad genes; Sturm 89 dividing cultures (6 lines, 10 line-and-course units, 50 chips), 88 part-3 arrays (3 lines,
+  both arms, both oxygen levels), 64 in the shared window; Endicott 109 fibroblast arrays (4 lines) and 36
+  mitomycin-C and control arrays (3 lines).
+- **Result, as measured** (binary entropy, expression decile held, plain fits): Sturm +0.042 per 10 doublings,
+  Endicott +0.039; late minus early -0.002 in both; arrest -0.006 (mitomycin C) and +0.015 (contact inhibition)
+  per 100 days. The lead's reading is in `theory/README.md`; tables in `data/output/essentiality_culture/`.
+
 ## R197 — GSE253985 enzymatic-conversion reads: fetch, reference, alignment (D6), 2026-12-10/11, in progress
 
 - **Input:** PRJNA1068062, 7 runs SRR27696460 to SRR27696466 (2x150, NovaSeq 6000), 205 GB of SRA files, about
