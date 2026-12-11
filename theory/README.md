@@ -429,6 +429,52 @@ interval that could be partly undefined; the figure failing when a mean over rar
 draw's interval; no test of the class setup) were fixed, and the leave-outs were run with a 12-sample floor, since
 leaving out the stomach or the T-cell block keeps 17 renewing samples.
 
+**Test 10: tissue-specific, highly expressed genes in their own tissue and where they are silent** (`figures
+own_tissue_genes`, R208, 2026-12-11). GTEx methylation (deposited EPIC values) of lung (223 donors), transverse
+colon (224), ovary (164) and prostate (123), with expression from GTEx v10 RNA-seq of the same donors and tissue
+(161, 98, 133 and 62 donors; the brief's 139 for colon counted sigmoid colon, mostly muscularis, which was not
+used). A gene is specific to a tissue when its median log2(CPM + 1) there is at least 4 and at least four-fold
+above each of the other three tissues: 265 lung, 111 colon, 137 ovary and 113 prostate genes outside the paper's
+sets, about 100 to 240 genes and 800 to 1,900 promoter CpGs per tissue on the 146,455 promoter CpGs measured in
+all four tissues. Gaps are the age slope of relative entropy in SD against background promoter CpGs of the same
+island x young-level stratum, below zero when the set drifts less, each set on the same CpGs in all four tissues;
+intervals from 200 resamples of donors (GTEx donors once for all tissues) and of genes. The housekeeping gap in the
+same run is negative in every tissue (colon -0.151, -0.244 to -0.059; lung -0.069; ovary -0.080; prostate -0.104),
+so the run sees the published shield. Tissue-specific genes do not show one in their own tissue: averaged over the
+four tissues their own-tissue gap is +0.111 SD (-0.085 to +0.402), and own minus elsewhere (the primary contrast,
+below zero if they are more shielded where expressed) is +0.009 (-0.178 to +0.293). Only lung leans the predicted
+way (own -0.163, -0.435 to +0.051; own minus elsewhere -0.218, -0.509 to +0.024); colon +0.039, ovary +0.215 and
+prostate +0.001, with wide intervals. Where they are low the same genes drift somewhat more than their look-alikes
+(elsewhere +0.102, +0.039 to +0.169). The stricter sets (eight-fold, at least 5) give +0.032 (-0.310 to +0.551),
+the genes at most 1 CPM in every other tissue (22 to 39 genes per tissue) +0.104 (-0.308 to +0.854), the donors
+with RNA only -0.024 (-0.198 to +0.196), and raw units agree in sign. In step with expression: the slope of
+a CpG's matched drift on its gene's log2(CPM + 1) across the four tissues, CpG and tissue held (below zero, a
+promoter drifts less where its gene is more expressed), is +0.004 SD per log2 unit for the tissue-specific genes
+(-0.043 to +0.079) and -0.008 for all background promoters (-0.040 to +0.032). Adding the own expression decile to
+the matching leaves the own-minus-elsewhere contrast where it was (+0.083, -0.095 to +0.346). Against housekeeping
+promoters in the same tissue the specific genes are less shielded: +0.212 (+0.001 to +0.527). Binary entropy leans
+slightly toward the prediction (own minus elsewhere -0.087, -0.182 to +0.002; gradient -0.025, -0.048 to -0.003)
+and dispersion does not (-0.066, -0.277 to +0.127). Reading: T1's prediction, a shield that follows a gene's
+own-tissue activity, is not seen; a promoter's drift against its look-alikes hardly changes between a tissue
+where its gene is among the most expressed and one where it is barely expressed. T3 predicted a weak shield at
+such dispensable genes, and that is what is seen, but tests 3, 8 and 12 found no selection signature, so this
+result does not by itself favour T3; it says the shield is not made by current activity in one tissue. It fits
+test 7 instead: the shield belongs to promoters unmethylated in every cell type, and tissue-specific promoters,
+whose methylation differs between cell types by definition, sit where test 7 found little gap. T1 survives only
+in the narrower form that test 7 already suggested, in which broad, constitutive activity (in every cell, from
+early development) keeps a promoter clean, and MESA's 82 % of the gap removed by same-cell expression reads
+as expression marking that constitutive class. T7 predicted these genes to look less shielded in bulk tissue,
+and they do, but test 7 showed that the gap tied to cell-type variability acts within sorted cells as well,
+so composition is not needed to explain it. Caveats: these promoters are mostly CpG-poor (27-44 % island CpGs,
+57 % for housekeeping) and partly methylated (mean young level 0.25-0.49 against 0.15-0.17), the range where the
+paper found no gap in blood at 20-80 % methylation, so a null here is weaker evidence than a null at unmethylated
+islands; four tissues and about 100 to 250 genes per set give wide intervals; GTEx ages are decade bins and ovary
+and prostate each carry one sex; the intervals hold the RNA medians and set calls fixed. Codex reviewed the code
+three times before the numbers were read; its findings (housekeeping CpGs lost through a missing identifier,
+no absolute silence threshold, units differing between tissues, tissue effects in the gradient, contrasts on
+different CpGs per tissue, background genes not redrawn, tests that missed swapped cells and unit weights, one
+gene drawn twice) were fixed.
+
 **Test 12: drift per day and per doubling under Sturm's agents and the oxygen arms** (`figures culture_arms`, R207,
 2026-12-11). Per-sample scores of the two culture series against each experiment's earliest day, from the R SeSAMe
 rebuilds (Sturm GSE179847: 56 arms of 9 lines once the 5-azacytidine and regrowth arms are left out; Endicott GSE197512

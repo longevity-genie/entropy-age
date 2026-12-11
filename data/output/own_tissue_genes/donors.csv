@@ -1,0 +1,5 @@
+tissue,rna_tissue,methylation_donors,with_rna,genes_tissue-specific,genes_tissue-specific_strict,genes_tissue-specific_silent_elsewhere
+lung,Lung,223,161,265,82,22
+colon,Colon - Transverse,224,98,111,53,39
+ovary,Ovary,164,133,137,41,21
+prostate,Prostate,123,62,113,42,26

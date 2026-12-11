@@ -4,6 +4,19 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-11: R208, theory test 10 (`own_tissue_genes`, new module with tests): tissue-specific, highly expressed
+  genes in GTEx lung, transverse colon, ovary and prostate (deposited methylation; expression from GTEx v10 RNA of the
+  same donors and tissue), each set against island x young-level look-alikes on the same CpGs in all four tissues, 200
+  resamples of donors and genes. In their own tissue they show no shield: own-tissue gap +0.111 SD (-0.085 to
+  +0.402; below 0 would mean less drift than look-alikes), own minus elsewhere +0.009 (-0.178 to +0.293), with only lung
+  leaning negative (-0.218, -0.509 to +0.024); a CpG's matched drift does not follow its gene's expression across the
+  four tissues (+0.004 SD per log2 unit, -0.043 to +0.079; background promoters -0.008), and the same genes are less
+  shielded than housekeeping genes in their own tissue (+0.212, +0.001 to +0.527), while housekeeping keeps its gap in
+  every tissue (colon -0.151, lung -0.069, ovary -0.080, prostate -0.104). Stricter and silent-elsewhere sets, raw units,
+  same-tissue RNA donors only and the own expression decile in the matching agree. Reading in `theory/README.md`,
+  "Results of the tests". Three Codex reviews before the numbers were read (housekeeping identifiers, a silence
+  threshold, units, tissue effects, the same CpGs across tissues, background draws, tests) fixed in d7d52ab, 7baf75f,
+  28e0e55 and 98a89a2; 291fbf3 took two sibling registrations out of a commit that had swept them in.
 - 2026-12-11: R207, theory test 12 (`culture_arms`, new module with tests): drift per day and per doubling under
   Sturm's agents (GSE179847) and the oxygen arms of both culture series (GSE197512), from the saved per-sample scores,
   rebuilt arrays primary. Within an experiment, look-alike drift per day follows the division rate with elasticity

@@ -3,6 +3,25 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R208 — theory test 10, `figures own_tissue_genes` (theory/README.md, test 10), 2026-12-11
+
+- **Run:** `entropy-age figures own_tissue_genes --scale paper --seed 42`, 8 cores and 32 GB asked, compute partition
+  with nice 100, from a detached worktree at 98a89a2 (siblings' uncommitted modules sat in the main clone); job 6817919,
+  27 min 50 s, 16.7 GB peak by Slurm (the next run fits in 24 GB). 200 resamples of GTEx donors (jointly over the four
+  tissues) and of genes within each set and the background. GTEx v10 RNA read from the external parsed copy named by
+  `ENTROPY_AGE_GTEX_RNA` and `ENTROPY_AGE_GTEX_ATTRIBUTES` (the R43 settings).
+- **Earlier passes:** quick-scale smoke jobs 6817785 (at 291fbf3; found no housekeeping CpG, fixed in d7d52ab) and
+  6817852 (at 7baf75f); paper job 6817917 (at 28e0e55) cancelled after 3 min for the third Codex review. Their tables
+  were overwritten; none was read beyond the CpG counts.
+- **Inputs:** 146,455 promoter CpGs measured in all four tissues with one gene and its expression; methylation donors
+  lung 223, colon 224, ovary 164, prostate 123, of whom 161, 98, 133 and 62 have same-tissue RNA; tissue-specific
+  genes (four-fold above each other tissue, log2(CPM + 1) of 4 or more) 265, 111, 137, 113.
+- **Result, as measured (relative entropy, SD, island x level, below 0 means less drift than look-alikes):** own-tissue
+  gap of the specific genes +0.111 (-0.085 to +0.402), own minus elsewhere +0.009 (-0.178 to +0.293), elsewhere +0.102
+  (+0.039 to +0.169); within-CpG expression gradient +0.004 per log2 unit (-0.043 to +0.079); housekeeping gap colon
+  -0.151, lung -0.069, ovary -0.080, prostate -0.104. Tables in `data/output/own_tissue_genes/` (`effects.csv`,
+  `sets.csv`, `donors.csv`, `genes_<tissue>.csv`); no figure. The reading is in `theory/README.md`, test 10.
+
 ## R207 — theory test 12, `figures culture_arms` (theory/README.md, test 12), 2026-12-11
 
 - **Run:** `entropy-age figures culture_arms --scale paper --seed 42`, 2 cores and 8 GB asked, compute partition with
