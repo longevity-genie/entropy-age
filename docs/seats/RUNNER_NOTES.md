@@ -90,3 +90,12 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
   SRR27696463 (one sample, two runs), P5 SRR27696461, P8 SRR27696460.
 - 21:37: first run (SRR27696462, 4.46 GB) fetched in 3 min; the fetch loop runs in herdr tab `r197-fetch` (w1:t3), log `r197_fetch.log` beside the job logs. Index job at 39 min, 11.5 GB so far.
 - 23:50: trial done, directional kept. Per-run script `r197_align.sbatch` (RUN=..., resumable by `.done` markers per step under `gse253985/runs/<run>/`). First run job 6809900, watcher armed.
+
+## 2026-12-11
+
+- 01:33: fetch loop ended "R197 FETCH DONE", 7 of 7 validated (184 GB). The herdr tab `r197-fetch` can close.
+- 02:25: run 1 (6809900) done in 2 h 40 min and sent to the lead. The log's "Chromosomal sequence could not be
+  extracted ... chrM" lines are pairs at the ends of chrM, not an error.
+- 02:30: runs 2 to 7 queued in two `afterany` chains (A 6811722-24, B 6811725-27), 8 cores and 40 GB each,
+  `--time` 1.5 times the estimate. Never delete SRA files before the BAMs are checked (the brief). The extractor
+  writes CHG/CHH split files (~5 GB per 43 M pairs); asked the lead whether to keep them.

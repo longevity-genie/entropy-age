@@ -3,6 +3,33 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R197 — GSE253985 enzymatic-conversion reads: fetch, reference, alignment (D6), 2026-12-10/11, in progress
+
+- **Input:** PRJNA1068062, 7 runs SRR27696460 to SRR27696466 (2x150, NovaSeq 6000), 205 GB of SRA files, about
+  1.99 billion pairs; fetched one at a time and each checked with `vdb-validate` (all 7 by 01:23 on 12-11).
+  Everything lives under the account's datasets folder `gse253985/`, never in the repository.
+- **Reference:** GRCh38 no-alt analysis set (GCA_000001405.15), md5 a08035b6a6e31780e96a34008ff21bd6, matching
+  NCBI's `md5checksums.txt`. Bismark bowtie2 index: job 6808106, 46 min, 5.9 GB peak.
+- **Tools:** Bismark Rust suite 3.6.0, Bowtie 2 2.5.5, samtools 1.25, Trim Galore 2.7.0, cutadapt 5.2,
+  sra-tools 3.4.1, in a micromamba env outside the repository.
+- **Trial** (job 6808127, 1M pairs of SRR27696462): directional 80.0 %, non-directional 80.0 % with 0.26 % of
+  pairs on the complementary strands and twice the time. Directional kept.
+- **Run 1, SRR27696462** (OLD P2, part 1 of 2; job 6809900, 8 cores, 2 h 40 min, 10.3 GB peak in sacct):
+  - 43,070,411 pairs in. Adapters in 58.3 % (R1) and 67.7 % (R2); bases kept 89.6 % and 89.2 %; 0.06 % of pairs
+    dropped as too short.
+  - Mapping efficiency 80.3 %; duplicates 10.56 %.
+  - 60.6 % of 58.6 M CpG sites covered; mean depth 1.18 over all and 1.95 over covered.
+  - Methylation: CpG 65.9 %, CHG 0.6 %, CHH 0.7 %.
+  - Step times (peak): fasterq-dump 1 min 18 s (0.7 GB), trim 58 s (0.2 GB), align 2 h 15 min (3.5 GB), dedup
+    12 min (1.8 GB), extract 10 min (3.8 GB).
+  - Measured rate: 223 s per million pairs, end to end, at 8 cores.
+  - Disk: deduplicated BAM 7.6 GB; CpG report 271 MB; CHG/CHH split files 5.1 GB. The extractor has no switch to
+    skip the CHG/CHH files.
+- **Runs 2 to 7:** submitted 02:30 on 12-11. Each has 8 cores, 40 GB, and a time limit of 1.5 times its estimate
+  from the rate above. They run in two chains of three (`afterany`), 16 cores in all:
+  - chain A: 6811722 (SRR27696463), 6811723 (SRR27696466), 6811724 (SRR27696465);
+  - chain B: 6811725 (SRR27696460), 6811726 (SRR27696461), 6811727 (SRR27696464).
+
 ## R196 — three figures after the row-order batches: what moves, and the time (RM44), 2026-12-08
 
 - Each `figures NAME --scale paper --seed 42`, started 08:48 CET at 13a5dd8 (source clean), at the cores and
