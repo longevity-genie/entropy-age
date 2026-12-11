@@ -268,7 +268,9 @@ def _sjlife(ctx: Context, coef: dict[str, pl.DataFrame]) -> dict | None:
     ids = people["sample"].to_list()
     col = {c: j for j, c in enumerate(cpgs)}
     have = [c for c in e2 if c in col]  # epiTOC2 on the betas before any fill (its own rule fills a gap)
-    frame = pl.DataFrame({"cpg": have, **{s: x_all[i, [col[c] for c in have]] for i, s in enumerate(ids)}})
+    frame = pl.DataFrame(
+        {"cpg": pl.Series(have, dtype=pl.String), **{s: x_all[i, [col[c] for c in have]] for i, s in enumerate(ids)}}
+    )
     clock, cover = _epitoc2(frame, ids, coef)
     missing = np.isnan(x_all).mean(axis=0)
     mean_beta = np.nanmean(x_all[:, [col[c] for c in cpgs if c in mean_cpgs]], axis=1)
@@ -428,7 +430,8 @@ def run(ctx: Context) -> list[Path]:
                 cols |= {f"{k} {g}": v for k, v in parts(s["scores"][f"P_{g}"], s["scores"][f"B_{g}"]).items()}
         per.with_columns(**{k: pl.Series(v) for k, v in cols.items()}).write_parquet(out / "per_person.parquet")
     links += _epic_italy(ctx, coef, coverage)
-    write_table(pl.DataFrame(coverage), out / "coverage")
+    if coverage:
+        write_table(pl.DataFrame(coverage), out / "coverage")
     (out / "epitoc2.csv").unlink(missing_ok=True)  # an earlier run's rows must not stand for this one's
     (out / "epitoc2.parquet").unlink(missing_ok=True)
     if links:
