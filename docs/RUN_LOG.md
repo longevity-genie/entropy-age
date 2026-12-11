@@ -3,6 +3,19 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R200 — theory test 5, `figures ipf_shield` (theory/README.md, test 5), 2026-12-11
+
+- **Run:** `entropy-age figures ipf_shield --scale quick --seed 42` at 906b2ae's code (source not yet committed,
+  identical to it), 8 cores, 64 GB asked; job 6813025: 44 min 31 s, 10.3 GB at peak (6.2 cores busy on average).
+  An earlier quick job (6812092) was cancelled while pending, before the review's fixes.
+- **Scale:** quick differs from paper only in the donor resamples of the gaps (10 against 200); the person-level
+  contrasts carry analytic (HC3) intervals and are final. The paper run, job 6814188 (8 cores, 24 GB), started from
+  906b2ae; its time is estimated from the quick run's resample count at about 11 h.
+- **Result, as measured (housekeeping):** S IPF minus control -0.017 (-0.021 to -0.014); P -0.014; B +0.017; F -0.18
+  (-0.21 to -0.14); within groups P -0.0032, F -0.07; gaps -0.25 SD (controls) and -0.08 (IPF), difference +0.17;
+  ten array components explain 72 % of IPF status. Tables in `data/output/ipf_shield/` (CSV committed after the
+  paper run).
+
 ## R199 — theory test 1, `figures shield_split` on deposited and rebuilt SJLIFE (theory/README.md, test 1), 2026-12-11
 
 - **Run:** `entropy-age figures shield_split --scale paper --seed 42`, without and with `ENTROPY_AGE_BETAS=sesame`, 4

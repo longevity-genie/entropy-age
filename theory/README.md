@@ -173,6 +173,38 @@ and T2, with a residual for binary entropy that expression held as a decile does
 residual expression confounding (the RNA is a culture mean, not paired per array) or a sign artefact of entropy, whose
 slope falls when a CpG moves toward 0 or 1 as well as when it drifts less.
 
+**Test 5: the weaker shield in fibrotic lung** (`figures ipf_shield`, R200, 2026-12-11). GSE175458, rebuilt EPIC
+arrays: 344 lungs with idiopathic pulmonary fibrosis and 143 without lung disease; each IPF lung scored against all
+disease-free lungs, each control leave-one-out against the others; IPF minus control by OLS with age, sex and
+collection centre, 95 % HC3 intervals, housekeeping set. (a) The signed shift S (above 0 when housekeeping promoter
+CpGs gained methylation relative to their look-alikes) is below zero in IPF: -0.017 (-0.021 to -0.014), -1.9 SD of
+the controls; the same with chip held (-0.016) and in the three centres that sent both kinds of lung (-0.017); near
+zero with five reference components removed before scoring (-0.0011, -0.0021 to -0.0001). It does not grow faster with
+age in IPF (interaction +0.00005 per year, -0.00015 to +0.00025). Core-essential promoters agree (-0.011, -0.013 to
+-0.009). (b) Spread at housekeeping promoters is lower in IPF, and look-alike drift higher: against the controls P
+-0.014 (-0.017 to -0.011; above 0 would mean set CpGs moved further than look-alikes), B +0.017 (+0.012 to +0.021),
+so the per-person shield share F is more negative, a stronger shield, -0.18 (-0.21 to -0.14). Scored within each
+group, where a shift common to the group cancels, P is still lower in IPF (-0.0032, -0.0047 to -0.0018), B does not
+differ (+0.001, -0.002 to +0.004) and F is -0.07 (-0.09 to -0.05). (c) Composition. Ten reference-free principal
+components of the 10,000 CpGs most variable among controls (outside the gene sets and their matched background; no
+lung cell reference is on disk) explain 72 % of the variance of IPF status, and holding them removes every
+person-level difference (F -0.02, -0.05 to +0.01; S +0.001, -0.001 to +0.002); they carry the disease and the cell
+mix alike, so this shrinkage cannot tell T7 from a disease effect. The cohort-level gap of the age slope of relative
+entropy (below 0 means the set drifts less) is -0.25 SD in controls and -0.08 in IPF, a difference of +0.17 (+0.04 to
++0.25), and +0.15 against the 120 controls within the IPF age range (-0.08 to +0.29). Components held within each
+group remove the gap in the controls too (-0.25 to +0.04 with five), because there they explain 41-53 % of the
+variance of age, so the gap test of (c) is uninformative; the same holds in tumour-adjacent lung (GSE314841 450k -0.15
+to +0.02, TCGA-LUSC -0.07 to 0.00, TCGA-LUAD -0.09 to -0.05; components explain 29-73 % of age). Reading: S is below
+zero, so a directed gain at housekeeping promoters does not explain the weaker cohort gap, and T4 is weakened here.
+IPF lungs are less spread at housekeeping promoters, and per person their shield is stronger, with higher look-alike
+drift and lower set-CpG deviation, which T2 (more repair divisions) and T1 can both accommodate. The weaker cohort gap
+therefore sits in the age slopes of a narrow-aged, disease-dominated group (IPF ages 29-81, SD 7.8 years, against
+14-88, SD 17 in controls) rather than in a person-level loss of the shield; T7 is neither supported nor excluded,
+because reference-free components cannot separate cell mix from disease. Caveats: centre is confounded with diagnosis
+(110 of 143 controls from one donor-lung programme); the gap intervals above come from 10 donor resamples (the
+200-resample run, job 6814188, replaces them); the independent review was by a Claude subagent, the Codex CLI being
+refused by this session's permissions.
+
 ## What the theories do not cover
 
 - Cancer and mortality: no theory predicts that drift at look-alike promoters forecasts disease, and the data agree
