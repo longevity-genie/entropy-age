@@ -244,6 +244,16 @@ commit it ran, its job ids, its scale and seed, and its result or its failure wi
   from the rate above. They run in two chains of three (`afterany`), 16 cores in all:
   - chain A: 6811722 (SRR27696463), 6811723 (SRR27696466), 6811724 (SRR27696465);
   - chain B: 6811725 (SRR27696460), 6811726 (SRR27696461), 6811727 (SRR27696464).
+- **Run 2, SRR27696463** (OLD P2, part 2 of 2; job 6811722, 8 cores, 13 h 12 min, 10.3 GB peak in sacct):
+  - 221,992,851 pairs in. Adapters in 58.9 % (R1) and 65.7 % (R2); bases kept 89.5 % and 89.4 %; 0.07 % of pairs
+    dropped as too short.
+  - Mapping efficiency 82.2 %; duplicates 14.04 %.
+  - 92.9 % of 58.6 M CpG sites covered; mean depth 6.10 over all and 6.57 over covered.
+  - Methylation: CpG 66.0 %, CHG 0.6 %, CHH 0.6 %.
+  - Step times (peak): fasterq-dump 6 min 51 s (0.8 GB), trim 5 min 03 s (0.2 GB), align 11 h 26 min (3.5 GB),
+    dedup 1 h 03 min (7.0 GB), extract 31 min (4.2 GB).
+  - Rate 214 s per million pairs, end to end; the later etas use it.
+  - Disk: deduplicated BAM 38.2 GB; CpG report 309 MB.
 
 ## R196 — three figures after the row-order batches: what moves, and the time (RM44), 2026-12-08
 
