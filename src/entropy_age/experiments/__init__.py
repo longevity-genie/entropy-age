@@ -138,6 +138,7 @@ from entropy_age.experiments import (
     tms_cell_noise,
     wgbs_nuclei,
     within_person,
+    within_person_split,
     wreath_classes,
 )
 from entropy_age.experiments.common import Context, Scale, ScaleName
@@ -212,6 +213,7 @@ FIGURES: dict[str, Callable[[Context], list[Path]]] = {
     "read_entropy_classes": read_entropy_classes.run,
     "within_person": within_person.run,
     "within_person_450k": within_person.run_450k,
+    "within_person_split": within_person_split.run,
     "marrow_anomaly": marrow_anomaly.run,
     "cr_chromatin": cr_chromatin.run,
     "cr_blood_replication": cr_blood_replication.run,
