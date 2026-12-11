@@ -197,6 +197,12 @@ class Plan:
     in_set: np.ndarray
     strata: np.ndarray
 
+    def __post_init__(self) -> None:
+        # string strata cost ~160 bytes per CpG and plan; every bootstrap worker holds all plans (R203's first job
+        # ran out of 100 GB), so they are kept as the integer codes ``matched_scores`` reduces them to anyway
+        codes = np.unique(self.strata, return_inverse=True)[1].astype(np.int32) if self.strata.size else self.strata
+        object.__setattr__(self, "strata", codes)
+
 
 def _join(*parts: np.ndarray) -> np.ndarray:
     out = np.asarray(parts[0]).astype(str)
