@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-11: `theory/`: explanatory theories of the results with asta-theorizer, run 01, Workflow 5 (records and theories written by hand, no model calls). Evidence: 13 of the project's own documents (107 records) and 19 papers (24 records; 4 abstract only). Seven theories: activity-coupled maintenance, replication-coupled restoration, selection among dividing cells, removal-dominated kinetics, the Polycomb programme mirror, the per-person shield as a readout of proliferative history, and technical and compositional artefacts. `theory/README.md` ranks 12 tests on data already on disk by how sharply they separate the theories; the first is the SJLIFE shield share split into numerator and denominator against death and epiTOC2. No result or manuscript text changed.
+
 - 2026-12-11: CLAUDE.md §8 gains Anton's rule of 2026-12-11: everything named to him carries its clickable URL, never a bare `#N` or commit hash.
 
 - 2026-12-10: D6, Anton chose to align GSE253985 (two fibroblast lines at passages 2, 5 and 8) for the culture test of the shield with read depth and epialleles (RM13 item 3); run R197 in `docs/RUNS.md`. The level tracks, read first, show essential and housekeeping promoters changing less from passage 2 than matched CpGs (relative entropy -0.06 to -0.11 SD in both lines) but carry no depth, so they decide nothing.
