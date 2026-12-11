@@ -29,9 +29,10 @@ design and common-PMD status (``+ expression decile, breadth, context``).
 **Fit.** Per CpG, the drift measure (in SD over the analysed CpGs of the full sample; ``sd`` gives the raw scale)
 regressed on lateness, with island x young-level decile strata (the published matching) as fixed effects. Within the
 housekeeping CpGs the coefficient says how much more a later-replicating housekeeping promoter drifts than an earlier
-one of the same island status, young level and expression: above zero, the later one drifts more, a weaker shield
-there against the published look-alikes. The same fit on the background CpGs (outside every gene set) says whether
-lateness raises drift at promoters generally. ``housekeeping minus background`` is the lateness x housekeeping
+one of the same island status, young level and expression: above zero, the later one drifts more. That alone is not
+a weaker shield, since background drift may rise with lateness as much. The same fit on the background CpGs
+(outside every gene set) says whether lateness raises drift at promoters generally. ``housekeeping minus background``
+is the lateness x housekeeping
 interaction of one fit over both groups (each group with its own strata and covariate slopes): above zero, lateness
 raises drift more at housekeeping promoters than at background promoters of the same expression bin. A fit whose
 lateness has no variation left after the strata and covariates is unknown (NaN), with no interval.
@@ -149,7 +150,7 @@ def weighted_slope(y, x, covariates, strata, weights) -> float:
     covariates are removed."""
     keep = weights > 0
     idx = np.repeat(np.flatnonzero(keep), weights[keep].astype(int))
-    if idx.size < 3:
+    if idx.size < 3 or np.ptp(x[idx]) <= 1e-12 * max(1.0, float(np.abs(x[idx]).max())):
         return float("nan")
     cov = covariates[idx] if covariates.size else np.empty((idx.size, 0))
     design = demean(np.column_stack([x[idx], cov]), strata[idx])
@@ -299,17 +300,20 @@ def cpg_frame(p: Prepared, ann: pl.DataFrame, blocks: list[str], members: dict[s
     )
 
 
-def measures(p: Prepared, cf: CpgFrame, rows: np.ndarray | None, sd: dict[str, float] | None):
+def measures(p: Prepared, cf: CpgFrame, rows: np.ndarray | None, sd: dict[str, float] | None, strict: bool = True):
     """Drift measures of ``cf``'s CpGs from donors ``rows``, in SD (the given ``sd``, or their own spread), the young
-    level, and the SDs used."""
+    level, and the SDs used. A measure with no spread refuses with ``strict``; otherwise (a resample) it becomes NaN,
+    so that resample counts as failed for it alone."""
     m = _lifespan_metrics(p, rows)
     raw = {k: m[k].to_numpy().astype(float)[cf.columns] for k in METRICS}
     if sd is None:
         sd = {k: float(np.nanstd(v)) for k, v in raw.items()}
-    bad = [k for k, v in sd.items() if not np.isfinite(v) or v <= 0]
-    if bad:
+    size = {k: float(np.nanmax(np.abs(v))) if np.isfinite(v).any() else 0.0 for k, v in raw.items()}
+    bad = [k for k, v in sd.items() if not np.isfinite(v) or v <= 1e-12 * size[k] or v <= 0]  # float noise: no spread
+    if bad and strict:
         raise ValueError(f"timing_tissues: {p.label}: no spread of {bad}")
-    return {k: raw[k] / sd[k] for k in METRICS}, m["baseline"].to_numpy().astype(float)[cf.columns], sd
+    values = {k: np.full(cf.features.size, np.nan) if k in bad else raw[k] / sd[k] for k in METRICS}
+    return values, m["baseline"].to_numpy().astype(float)[cf.columns], sd
 
 
 def donor_rows(donors: np.ndarray, drawn: np.ndarray) -> np.ndarray:
@@ -364,7 +368,7 @@ def _boot(seed: int) -> list[dict]:
             sub = first_donors(p.donors, gtex_order, SUBSAMPLE)
         else:
             sub = np.sort(rng.choice(p.x.shape[0], SUBSAMPLE, replace=False))
-        values, baseline, _ = measures(p, cf, sub, None)
+        values, baseline, _ = measures(p, cf, sub, None, strict=False)
         out += [
             {"sampling": SIZED, "boot": seed, "tissue": label, **r}
             for r in effects(cf, values, baseline, counts[cf.block])
@@ -404,8 +408,9 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame, n_boot: int) -> pl.DataFr
     take the median of their resamples as the estimate. Interval and p are unknown (null) when the estimate is not
     finite or fewer than ``MIN_RESAMPLES`` of the ``n_boot`` attempted resamples are; a size-matched estimate is then
     unknown too."""
+    finite = pl.when(pl.col("estimate").is_finite()).then(pl.col("estimate")).otherwise(None).alias("estimate")
     if not boot.height or n_boot <= 0:
-        return point.with_columns(low=None, high=None, p_boot=None, resamples=0)
+        return point.with_columns(finite, low=None, high=None, p_boot=None, resamples=0)
     stats = (
         boot.group_by(KEYS)
         .agg(
@@ -434,7 +439,7 @@ def summarise(point: pl.DataFrame, boot: pl.DataFrame, n_boot: int) -> pl.DataFr
     ok = enough & pl.col("estimate").is_finite()
     return out.with_columns(
         [pl.when(ok).then(pl.col(c)).otherwise(None).alias(c) for c in ("low", "high", "p_boot")]
-    ).with_columns(pl.when(pl.col("estimate").is_finite()).then(pl.col("estimate")).otherwise(None).alias("estimate"))
+    ).with_columns(finite)
 
 
 # ----------------------------------------------------------------------------- run

@@ -123,6 +123,7 @@ def test_unidentified_fits_are_unknown():
     assert np.isnan(weighted_slope(y, per_stratum, np.empty((n, 0)), strata, ones))  # constant within strata
     odd = np.array([0.1, 0.2, 0.7])[np.arange(n) % 3]  # non-integer constants leave float noise after demeaning
     assert np.isnan(weighted_slope(y, odd, np.empty((n, 0)), strata, ones))
+    assert np.isnan(weighted_slope(y[:20], np.full(20, 0.1), np.empty((20, 0)), strata[:20], ones[:20]))  # constant
 
 
 def test_tertiles_split_in_thirds_with_higher_signal_earlier():
@@ -178,6 +179,11 @@ def test_cpg_frame_keeps_matrix_columns_aligned_through_a_shuffled_annotation():
     values, baseline, sd = measures(p, cf, None, None)
     assert baseline == pytest.approx(x[ages <= np.quantile(ages, 0.2)].mean(axis=0)[cf.columns], rel=0.2)
     assert np.nanstd(values["kl_slope"]) == pytest.approx(1.0)
+    flat = Prepared("flat", np.full_like(x, 0.5), ages, None, features, np.arange(n_donor), None)
+    with pytest.raises(ValueError, match="no spread"):
+        measures(flat, cf, None, None)
+    lenient, _, _ = measures(flat, cf, None, None, strict=False)
+    assert all(np.isnan(v).all() for v in lenient.values())
 
 
 def test_donor_rows_follow_the_drawn_donors():
@@ -225,3 +231,4 @@ def test_contrasts_subtract_per_resample_and_summary_covers_them():
     assert full["low"].null_count() == full.height and full["estimate"].null_count() == 0
     assert short.filter(pl.col("sampling") == SIZED)["estimate"].null_count() == 3  # both tissues and their contrast
     assert summarise(point, boot.head(0), 50)["low"].null_count() == point.height  # no resample at all
+    assert summarise(nan_point, boot.head(0), 50)["estimate"].null_count() == point.height
