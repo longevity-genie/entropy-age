@@ -23,6 +23,11 @@ and the adjustments' mean beta (over ``sjlife_deaths``' own CpGs) as in ``sjlife
 - ``epitoc2``: partial correlations with epiTOC2 over everyone scored (survivors and controls), age, sex, survivor
   status and chip held (``adjusted`` adds mean beta and the cell fractions): A, B, P and F each, A at a given B and
   B at a given A. Above 0: a higher value goes with more estimated stem-cell divisions.
+- ``b_checks``: where B's link to death comes from, per set: B alone and beside DunedinPACE and beside PhenoAge
+  (accelerations; GrimAge has no local coefficients), with no adjustment, cell fractions only, mean beta only and
+  both, the chip once centred as above and once conditioned on (``clogit``: conditional logistic regression with the
+  chip as stratum, which holds each chip's own death rate); then B alone within each treatment group (alkylating
+  agents, anthracyclines, chest and brain radiation, exposed and not), chip centred, unadjusted and adjusted.
 - ``exposures``: among survivors, each exposure's partial correlation with A at a given B and with B, age, sex,
   chip and the other exposures held.
 
@@ -44,7 +49,7 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
-from scipy import stats
+from scipy import optimize, stats
 
 from entropy_age.data import reprocessed
 from entropy_age.data.clocks import ClockLayout, read_clock
@@ -76,6 +81,7 @@ from entropy_age.experiments.tissue_contrast import _features
 GROUPS = ("housekeeping", "core_essential")
 CLOCK = "epiTOC2"
 BESIDE = "DunedinPACE"
+SECOND = "PhenoAge"  # the other mortality clock scored on SJLIFE (GrimAge has no local coefficients)
 EPIC_ITALY = "GSE51032"
 EPIC_ITALY_CLOCK_TRACK = Path("clocks/GSE51032_cpgs_unmasked.parquet")  # under the interim folder
 
@@ -142,6 +148,154 @@ def death_models(people: pl.DataFrame, terms: dict[str, np.ndarray], extra: np.n
         }
         for i, name in enumerate(names, start=1)
     ]
+
+
+def _sym_poly(w: np.ndarray, d: int) -> np.ndarray:
+    """Elementary symmetric polynomials e_0..e_d of each row of ``w`` (groups x members)."""
+    e = np.zeros((w.shape[0], d + 1))
+    e[:, 0] = 1.0
+    for j in range(w.shape[1]):
+        e[:, 1:] = e[:, 1:] + w[:, j : j + 1] * e[:, :-1]
+    return e
+
+
+def clogit(y: np.ndarray, x: np.ndarray, strata: np.ndarray) -> tuple[np.ndarray, np.ndarray, int]:
+    """Conditional logistic regression with one stratum per value of ``strata`` (no intercept: each stratum's own
+    baseline is conditioned away, so a chip's death rate cannot enter). Coefficients, SEs (inverse of the numerical
+    Hessian of the exact log-likelihood) and the number of people in strata with both outcomes (the others carry no
+    information). Raises when no stratum has both outcomes."""
+    groups: dict[tuple[int, int], tuple[list, list]] = {}
+    for g in np.unique(strata):
+        idx = np.flatnonzero(strata == g)
+        d = int(y[idx].sum())
+        if 0 < d < idx.size:
+            xs, cases = groups.setdefault((idx.size, d), ([], []))
+            xs.append(x[idx])
+            cases.append(x[idx][y[idx] == 1].sum(axis=0))
+    if not groups:
+        raise ValueError("no stratum holds both outcomes")
+    blocks = [(np.array(xs), np.array(cases), d) for (_, d), (xs, cases) in groups.items()]
+    used = sum(b[0].shape[0] * b[0].shape[1] for b in blocks)
+
+    def nll_grad(beta: np.ndarray) -> tuple[float, np.ndarray]:
+        ll, grad = 0.0, np.zeros_like(beta)
+        for xs, cases, d in blocks:
+            eta = xs @ beta  # groups x members
+            m = eta.max(axis=1, keepdims=True)
+            w = np.exp(eta - m)
+            e = _sym_poly(w, d)
+            ll += float((cases @ beta).sum() - (np.log(e[:, d]) + d * m[:, 0]).sum())
+            # P(member i among the cases) = w_i e_{d-1}(w without i) / e_d(w)
+            prob = np.zeros_like(w)
+            for i in range(w.shape[1]):
+                rest = _sym_poly(np.delete(w, i, axis=1), d - 1)[:, d - 1]
+                prob[:, i] = w[:, i] * rest / e[:, d]
+            grad += cases.sum(axis=0) - np.einsum("gi,gip->p", prob, xs)
+        return -ll, -grad
+
+    fit = optimize.minimize(nll_grad, np.zeros(x.shape[1]), jac=True, method="BFGS", options={"gtol": 1e-7})
+    beta, h = fit.x, 1e-4
+    hess = np.zeros((beta.size, beta.size))
+    for j in range(beta.size):
+        step = np.zeros_like(beta)
+        step[j] = h
+        hess[:, j] = (nll_grad(beta + step)[1] - nll_grad(beta - step)[1]) / (2 * h)
+    hess = (hess + hess.T) / 2
+    return beta, np.sqrt(np.diag(np.linalg.pinv(hess))), used
+
+
+def death_fit(
+    people: pl.DataFrame,
+    terms: dict[str, np.ndarray],
+    extra: np.ndarray | None = None,
+    *,
+    chip_mode: str = "centred",
+    subset: np.ndarray | None = None,
+) -> list[dict]:
+    """``death_models`` with two choices: ``chip_mode`` ``centred`` (each term centred within its chip, as
+    ``joint_rows``) or ``conditional`` (conditional logistic regression with the chip as stratum, so a chip's own
+    death rate is held whatever the terms do), and ``subset`` (a mask over ``people``, within survivors). Terms are
+    scaled to SD 1 over everyone before the subset is taken; constant covariates in the subset are dropped."""
+    keep = people["survivor"].to_numpy().astype(bool)
+    if subset is not None:
+        keep = keep & subset
+    y = people["age_at_death"].is_not_null().to_numpy()[keep].astype(float)
+    chip = _chip(people)
+    if chip_mode not in ("centred", "conditional") or (chip_mode == "conditional" and chip is None):
+        raise ValueError(f"chip_mode {chip_mode!r} needs a chip per person")
+    diag = dummies(people["diagnosis"].to_numpy()[keep])
+    held = np.column_stack(
+        [
+            people["age"].to_numpy()[keep],
+            people["female"].to_numpy().astype(float)[keep],
+            *(people[e].to_numpy()[keep] for e in EXPOSURES if e in people.columns),
+            diag,
+            *([] if extra is None else [extra[keep]]),
+        ]
+    )
+    held = held[:, held.std(axis=0) > 0]
+    names = list(terms)
+    if chip_mode == "centred":
+        z = [chip_scaled(terms[n], chip)[keep] for n in names]
+        design = np.column_stack([np.ones(len(y)), *z, held])
+        beta, se = logit(y, design)
+        first, used = 1, int(len(y))
+    else:
+        z = [((terms[n] - terms[n].mean()) / terms[n].std(ddof=1))[keep] for n in names]
+        held = (held - held.mean(axis=0)) / held.std(axis=0)  # scaled for the optimiser; terms keep SD units
+        beta, se, used = clogit(y, np.column_stack([*z, held]), chip[keep])
+        first = 0
+    return [
+        {
+            "model": " + ".join(names),
+            "term": name,
+            "chip": chip_mode,
+            "deaths": int(y.sum()),
+            "alive": int((1 - y).sum()),
+            "informative": used,
+            "odds_ratio": float(np.exp(beta[first + i])),
+            "low": float(np.exp(beta[first + i] - 1.96 * se[first + i])),
+            "high": float(np.exp(beta[first + i] + 1.96 * se[first + i])),
+            "p": float(2 * stats.norm.sf(abs(beta[first + i] / se[first + i]))),
+        }
+        for i, name in enumerate(names)
+    ]
+
+
+#: the adjustments of ``b_checks``: which columns of ``extra`` (mean beta first, then the cell fractions) enter
+ADJUSTMENTS = {"none": None, "cells": slice(1, None), "mean beta": slice(0, 1), "cells and mean beta": slice(0, None)}
+#: treatment groups of ``b_checks``: the exposure column and its plain name (exposed means a value above 0)
+GROUPS_TREATED = {
+    "treatment_alkylating_classic_5": "alkylating agents",
+    "treatment_anthracyclines_5": "anthracyclines",
+    "treatment_potential_chest_5": "chest radiation",
+    "treatment_potential_brain_5": "brain radiation",
+}
+
+
+def b_checks(people: pl.DataFrame, b: np.ndarray, extra: np.ndarray, clocks: dict[str, np.ndarray]) -> list[dict]:
+    """Where B's link to death comes from: every adjustment of ``ADJUSTMENTS`` with the chip centred and conditioned
+    on, B alone and beside each clock of ``clocks``; then B alone within each treatment group of ``GROUPS_TREATED``
+    (exposed and not), chip centred, with no adjustment and with cells and mean beta."""
+    rows = []
+    for label, cols in ADJUSTMENTS.items():
+        e = None if cols is None else extra[:, cols]
+        for chip_mode in ("centred", "conditional"):
+            for beside in (None, *clocks):
+                terms = {"B": b} | ({} if beside is None else {beside: clocks[beside]})
+                for r in death_fit(people, terms, e, chip_mode=chip_mode):
+                    rows.append({"adjustment": label, "group": "all survivors", **r})
+    for column, name in GROUPS_TREATED.items():
+        if column not in people.columns:
+            continue
+        exposed = people[column].to_numpy() > 0
+        for label in ("none", "cells and mean beta"):
+            cols = ADJUSTMENTS[label]
+            e = None if cols is None else extra[:, cols]
+            for flag, mask in ((f"{name}: yes", exposed), (f"{name}: no", ~exposed)):
+                for r in death_fit(people, {"B": b}, e, subset=mask):
+                    rows.append({"adjustment": label, "group": flag, **r})
+    return rows
 
 
 def partial(a: np.ndarray, b: np.ndarray, design: np.ndarray) -> dict:
@@ -290,6 +444,14 @@ def _sjlife(ctx: Context, coef: dict[str, pl.DataFrame]) -> dict | None:
     if not used or not np.isfinite(score).all():
         raise ValueError(f"shield_split: {BESIDE} not scored on SJLIFE")
     pace_acc = residual(score, np.column_stack([np.ones(age.size), age]))
+    pheno = age_clocks.get(SECOND)
+    if pheno is None:
+        raise FileNotFoundError(f"shield_split: no {SECOND} coefficients")
+    present = [c for c in pheno["cpg"].to_list() if c in col]
+    score, used = linear_score(x_all[:, [col[c] for c in present]], present, pheno)
+    if not used or not np.isfinite(score).all():
+        raise ValueError(f"shield_split: {SECOND} not scored on SJLIFE")
+    pheno_acc = residual(score, np.column_stack([np.ones(age.size), age]))
     keep_ref = [i for i, c in enumerate(ref_cpgs) if c in col]
     xr = x_all[:, [col[ref_cpgs[i]] for i in keep_ref]]
     xr = np.where(np.isnan(xr), np.nanmean(xr, axis=0), xr)
@@ -309,6 +471,7 @@ def _sjlife(ctx: Context, coef: dict[str, pl.DataFrame]) -> dict | None:
         "clock": clock,
         "coverage": cover,
         "pace": pace_acc,
+        "pheno": pheno_acc,
         "extra": extra,
         "label": f"SJLIFE ({'rebuilt' if rebuilt else 'deposited'} betas)",
         "drift_cpgs": len(kept),
@@ -316,10 +479,10 @@ def _sjlife(ctx: Context, coef: dict[str, pl.DataFrame]) -> dict | None:
     }
 
 
-def sjlife_tables(s: dict) -> tuple[list[dict], list[dict], list[dict]]:
+def sjlife_tables(s: dict) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
     people, scores, extra = s["people"], s["scores"], s["extra"]
     chip = _chip(people)
-    death, links, expo = [], [], []
+    death, links, expo, checks = [], [], [], []
     for g in GROUPS:
         if f"P_{g}" not in scores:
             continue
@@ -339,7 +502,9 @@ def sjlife_tables(s: dict) -> tuple[list[dict], list[dict], list[dict]]:
             ]
         base_s = _design(people["age"].to_numpy(), people["female"].to_numpy(), chip)
         expo += [{"cohort": s["label"], "set": g, **r} for r in exposure_links(people, split, base_s)]
-    return death, links, expo
+        clocks = {BESIDE: s["pace"], SECOND: s["pheno"]}
+        checks += [{"cohort": s["label"], "set": g, **r} for r in b_checks(people, split["B"], extra, clocks)]
+    return death, links, expo, checks
 
 
 # ----------------------------------------------------------------------------- EPIC-Italy
@@ -417,12 +582,13 @@ def run(ctx: Context) -> list[Path]:
     s = _sjlife(ctx, coef)
     if s is not None:
         coverage.append({"cohort": s["label"], **s["coverage"]})
-        death, sj_links, expo = sjlife_tables(s)
+        death, sj_links, expo, checks = sjlife_tables(s)
         links += sj_links
         write_table(pl.DataFrame(death), out / "death")
+        write_table(pl.DataFrame(checks), out / "b_checks")
         write_table(pl.DataFrame(expo), out / "exposures")
         per = s["people"].select("sample", "age", "survivor", "age_at_death")
-        cols = {f"{BESIDE} acceleration": s["pace"]}
+        cols = {f"{BESIDE} acceleration": s["pace"], f"{SECOND} acceleration": s["pheno"]}
         if s["clock"] is not None:
             cols[CLOCK] = s["clock"]
         for g in GROUPS:

@@ -135,3 +135,62 @@ def test_epitoc2_under_coverage_is_unknown_not_scored():
     short = full.head(16)  # 80 % of the weight measured
     scores, row = _epitoc2(short, samples, coef)
     assert scores is None and not row["passed"]
+
+
+def test_clogit_matches_brute_force_and_recovers_a_within_stratum_effect():
+    from itertools import combinations
+
+    from scipy import optimize
+
+    from entropy_age.experiments.shield_split import clogit
+
+    rng = np.random.default_rng(10)
+    strata = np.repeat(np.arange(60), 6)
+    x = rng.normal(size=(strata.size, 2))
+    base = rng.normal(scale=2.0, size=60)[strata]  # strong stratum effects
+    y = (rng.uniform(size=strata.size) < 1 / (1 + np.exp(-(base - 1 + 0.8 * x[:, 0])))).astype(float)
+    beta, se, used = clogit(y, x, strata)
+
+    def nll(b):  # the conditional likelihood by enumerating every case set
+        total = 0.0
+        for g in np.unique(strata):
+            i = np.flatnonzero(strata == g)
+            d = int(y[i].sum())
+            if 0 < d < i.size:
+                eta = x[i] @ b
+                denom = sum(np.exp(eta[list(c)].sum()) for c in combinations(range(i.size), d))
+                total += eta[y[i] == 1].sum() - np.log(denom)
+        return -total
+
+    ref = optimize.minimize(nll, np.zeros(2), method="Nelder-Mead", options={"xatol": 1e-8, "fatol": 1e-10}).x
+    assert np.allclose(beta, ref, atol=1e-3)
+    assert used == sum(6 for g in range(60) if 0 < y[strata == g].sum() < 6)
+    assert 0.4 < beta[0] < 1.2 and abs(beta[1]) < 3 * se[1]
+
+
+def test_conditional_chip_removes_a_chip_level_confounder():
+    from entropy_age.experiments.shield_split import death_fit
+
+    rng = np.random.default_rng(11)
+    n = 4000
+    chip = rng.integers(0, 500, n)
+    chip_risk = rng.normal(scale=1.0, size=500)
+    marker = chip_risk[chip] + 0.3 * rng.normal(size=n)  # follows the chip, no effect within it
+    age = rng.uniform(20, 60, n)
+    died = rng.uniform(size=n) < 1 / (1 + np.exp(-(-3 + 1.5 * chip_risk[chip])))
+    people = pl.DataFrame(
+        {
+            "age": age,
+            "female": rng.uniform(size=n) < 0.5,
+            "survivor": np.ones(n, dtype=bool),
+            "diagnosis": rng.choice(["ALL", "HL"], n),
+            **{e: rng.integers(0, 2, n).astype(float) for e in EXPOSURES},
+            "age_at_death": np.where(died, age + 1.0, np.nan),
+            "barcode": [f"{c}_R01C01" for c in chip],
+        }
+    ).with_columns(pl.col("age_at_death").fill_nan(None))
+    cond = death_fit(people, {"m": marker}, chip_mode="conditional")[0]
+    assert cond["low"] < 1 < cond["high"]
+    assert cond["informative"] < n
+    with pytest.raises(ValueError):
+        death_fit(people.drop("barcode"), {"m": marker}, chip_mode="conditional")
