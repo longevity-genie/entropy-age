@@ -193,3 +193,17 @@ def test_summarise_refuses_intervals_from_too_few_resamples():
     assert out["low"][0] is None and out["resamples"][0] == 2
     out = summarise(point, boot.filter(pl.col("estimate").is_finite()), n_boot=2)
     assert out["low"][0] is not None and out["low"][0] <= -0.1 and out["p_boot"][0] == 0.5
+
+
+def test_build_frame_keeps_set_cpgs_out_of_specific_sets_and_background():
+    from entropy_age.experiments.own_tissue_genes import build_frame
+
+    ann = pl.DataFrame({"cpg": ["a", "b", "c", "d", "e"], "entrez": [1, 1, 2, 3, 9], "cpg_island": [True] * 5})
+    expr = pl.DataFrame({"entrez": [1, 2, 3], **{t: [1.0, 2.0, 3.0] for t in T}})
+    sets = {T[0]: {1}, T[1]: set(), T[2]: set(), T[3]: set()}
+    strict = {T[0]: {1}, T[1]: set(), T[2]: set(), T[3]: set()}
+    members = {HK: {"c"}, "any set": {"b", "c"}}
+    cf = build_frame(["a", "b", "c", "d", "e"], ann, expr, sets, strict, members)
+    assert cf.features == ["a", "b", "c", "d"]  # e has no expression
+    assert list(cf.group) == [specific(T[0]), "", HK, BACKGROUND]
+    assert list(cf.strict) == [True, False, False, False]

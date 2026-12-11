@@ -18,10 +18,12 @@ methylation donor of a tissue (``all donors``, primary) and, as a check, on the 
 
 **Genes.** A gene is specific to tissue T when its expression in T is at least ``HIGH`` (log2(CPM + 1) of 4, about 15
 CPM) and at least ``FOLD`` (2 in log2, four-fold) above its expression in each of the three other tissues
-(``specific_sets``); a ``strict`` version asks for 5 and eight-fold. Genes of the paper's three sets are left out of
-these sets, so they do not overlap with housekeeping. CpGs are the autosomal promoter CpGs of the 450k annotation
-measured in all four tissues and linked to exactly one gene (``essentiality_gradient.cpg_entrez``), with that gene's
-expression known. Look-alikes (``background``) are the promoter CpGs of genes in no set and in no tissue-specific set.
+(``specific_sets``); a ``strict`` version asks for 5 and eight-fold. Genes of the paper's three sets (by symbol through
+HGNC, and the genes of the sets' CpGs) are left out of these sets. CpGs are the autosomal promoter CpGs of the 450k
+annotation measured in all four tissues and linked to exactly one gene (``essentiality_gradient.cpg_entrez``), with that
+gene's expression known; set membership of a CpG is the paper's (``link_membership``: RefSeq, then symbol), and a CpG of
+any set is never a tissue-specific or background CpG. Look-alikes (``background``) are the remaining CpGs of genes
+in no tissue-specific set.
 
 **Gaps.** Per CpG the drift measure (``kl_slope``, relative entropy, the paper's measure; binary entropy and dispersion
 too) in SD over the tissue's analysed CpGs. A set's gap in a tissue is the mean over its CpGs of the CpG's value minus
@@ -65,7 +67,7 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
-from entropy_age.data.annotation import AnnotationLayout
+from entropy_age.data.annotation import AnnotationLayout, link_membership, symbol_ensembl
 from entropy_age.data.cohorts import layout as cohort_layout
 from entropy_age.data.gtex_rna import GtexRnaMissing, GtexRnaSource, read_counts, read_genes, read_samples
 from entropy_age.experiments.common import Context, write_table
@@ -423,10 +425,11 @@ def build_frame(
     expr: pl.DataFrame,
     sets: dict,
     strict_sets: dict,
-    members: dict[str, set[int]],
+    members: dict[str, set[str]],
 ) -> CpgFrame:
     """The analysed CpGs: ``features`` with one gene (``ann``: cpg, entrez, cpg_island) whose expression is known in
-    every tissue."""
+    every tissue. ``members`` holds CpG ids (the paper's membership, ``link_membership``): ``HK`` and ``any set``. A
+    CpG in any of the paper's sets is never put in a tissue-specific set or the background."""
     frame = (
         pl.DataFrame({"cpg": features})
         .join(ann, on="cpg", how="inner", maintain_order="left")
@@ -434,12 +437,14 @@ def build_frame(
         .filter(pl.all_horizontal([pl.col(t).is_finite() for t in TISSUES]))
     )
     entrez = frame["entrez"].to_numpy()
+    cpgs = frame["cpg"]
+    in_set = cpgs.is_in(sorted(members["any set"])).to_numpy()
     group = np.full(entrez.size, BACKGROUND, dtype=object)
-    group[np.isin(entrez, sorted(members["any set"]))] = ""
-    group[np.isin(entrez, sorted(members[HK]))] = HK
     for t, genes in sets.items():
         group[np.isin(entrez, sorted(genes))] = specific(t)
-    strict = np.isin(entrez, sorted(set().union(*strict_sets.values())))
+    group[in_set] = ""
+    group[cpgs.is_in(sorted(members[HK])).to_numpy()] = HK
+    strict = np.isin(entrez, sorted(set().union(*strict_sets.values()))) & ~in_set
     return CpgFrame(
         features=frame["cpg"].to_list(),
         entrez=entrez,
@@ -493,18 +498,24 @@ def run(ctx: Context) -> list[Path]:
     meth = pl.read_parquet(cohort_layout("gtex", paths).samples)
     expr, rna_donors = same_donor_expression(source, meth, hgnc)
     gene_sets = pl.read_parquet(lay.gene_sets)
+    links = pl.read_parquet(lay.links_450k)
+    membership = link_membership(links, gene_sets).filter(pl.col("group").is_in(SETS))
     members = {
-        HK: set(gene_sets.filter(pl.col("gene_set") == HK)["entrez"].drop_nulls().to_list()),
-        "any set": set(gene_sets.filter(pl.col("gene_set").is_in(SETS))["entrez"].drop_nulls().to_list()),
+        HK: set(membership.filter(pl.col("group") == HK)["feature"].to_list()),
+        "any set": set(membership["feature"].to_list()),
     }
+    probes = pl.read_parquet(lay.probes_450k).filter(pl.col("promoter") & ~pl.col("chr").is_in(["X", "Y"]))
+    ann = cpg_entrez(links, hgnc).join(probes.select("cpg", "cpg_island"), on="cpg", how="inner")
+    # genes of the paper's sets, left out of the tissue-specific sets: by symbol, and the genes of member CpGs
+    set_genes = set(
+        symbol_ensembl(gene_sets.filter(pl.col("gene_set").is_in(SETS))["symbol"].drop_nulls().to_list(), hgnc)
+        .join(hgnc.select("ensembl", "entrez").drop_nulls(), on="ensembl", how="inner")["entrez"]
+        .to_list()
+    ) | set(ann.filter(pl.col("cpg").is_in(sorted(members["any set"])))["entrez"].to_list())
     coding = set(hgnc.filter(pl.col("protein_coding"))["entrez"].drop_nulls().to_list())
     expr_coding = expr.filter(pl.col("entrez").is_in(sorted(coding)))
-    sets = specific_sets(expr_coding, list(TISSUES), HIGH, FOLD, members["any set"])
-    strict_sets = specific_sets(expr_coding, list(TISSUES), *STRICT, members["any set"])
-    probes = pl.read_parquet(lay.probes_450k).filter(pl.col("promoter") & ~pl.col("chr").is_in(["X", "Y"]))
-    ann = cpg_entrez(pl.read_parquet(lay.links_450k), hgnc).join(
-        probes.select("cpg", "cpg_island"), on="cpg", how="inner"
-    )
+    sets = specific_sets(expr_coding, list(TISSUES), HIGH, FOLD, set_genes)
+    strict_sets = specific_sets(expr_coding, list(TISSUES), *STRICT, set_genes)
     features = sorted(ann["cpg"].to_list())
     prepared = {}
     for tissue in TISSUES:
