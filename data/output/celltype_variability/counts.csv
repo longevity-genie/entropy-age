@@ -1,0 +1,5 @@
+tissue,donors,cpgs_measured,cpgs_finite,cpgs_with_variability,cpgs_common,own_panel,chromatin_map,no_state,set_core_essential,set_housekeeping,set_non_essential,set_core_essential_with_variability,set_housekeeping_with_variability,set_non_essential_with_variability
+blood (Hannum),656,108989,108989,88926,88926,blood types,E062,0,6884,42133,4935,6446,37525,3036
+cortex (Jaffe),213,109137,109137,89027,88926,brain types,E073,0,6891,42173,4945,6451,37562,3041
+"cortex (Jaffe), neuron fraction not held",213,109137,109137,89027,88926,brain types,E073,0,6891,42173,4945,6451,37562,3041
+CD14+ monocytes (MESA),1202,109137,109137,89027,88926,blood types,E062,0,6891,42173,4945,6451,37562,3041

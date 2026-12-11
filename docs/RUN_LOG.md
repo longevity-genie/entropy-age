@@ -3,6 +3,25 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R204 — theory test 7, `figures celltype_variability` (theory/README.md, test 7), 2026-12-11
+
+- **Run:** `entropy-age figures celltype_variability --scale paper --seed 42`, 200 resamples per cohort, 12 workers,
+  12 cores and 128 GB asked, compute partition with nice 100, from a detached worktree at d237c71 holding the module
+  and registry line of 2ff2424 (byte-identical to it), with the main clone's environment and data. Job 6815318,
+  31 min 54 s, 91.7 GB peak over all workers.
+- **Earlier jobs:** 6814771 (cancelled after 4 min for the first Codex review's fixes); smoke runs 6814837
+  (cancelled) and 6814901 (3 resamples, 9 min 45 s, 54.8 GB) on code before the second and third reviews; 6814967
+  ran out of 100 GB after 36 min with 12 workers, since every worker held every matching's string strata; 2ff2424
+  keeps them as integer codes. Their tables were overwritten.
+- **Inputs:** the Loyfer atlas counts cached by `read_entropy` (119 samples, 33 groups, 109,068 windows; no PAT file
+  recounted); all-types variability at 89,027 windows, blood types 87,729, brain types 90,916. Deposited betas:
+  Hannum 656 donors (88,926 of 108,989 CpGs with a variability), Jaffe 213 (89,027 of 109,137; also run without the
+  neuron fraction), MESA CD14+ monocytes GSE56046 1,202 (89,027 of 109,137). Every resample valid.
+- **Result, as measured (housekeeping, relative entropy, plain matching to + variability quintile):** Hannum -0.168
+  to -0.059 (65 % removed), Jaffe -0.060 to -0.019 (69 %), monocytes -0.109 to -0.025 (77 %); bulk-minus-monocyte
+  share removed -0.12 (-0.19 to -0.02) in Hannum and -0.08 (-0.24 to +0.39) in Jaffe. The lead's reading is in
+  `theory/README.md`; tables in `data/output/celltype_variability/`.
+
 ## R203 — theory test 6, `figures timing_tissues` (theory/README.md, test 6), 2026-12-11
 
 - **Run:** `entropy-age figures timing_tissues --scale paper --seed 42`, 200 resamples, 8 workers, 8 cores and 40 GB

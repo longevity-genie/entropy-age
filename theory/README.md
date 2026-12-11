@@ -330,6 +330,54 @@ Codex's second review, after the smoke run's point estimates had been seen. Code
 before the full run was read; its findings (unequal donor counts, GTEx donor pairing, group-specific expression bins,
 genomic-block resampling, context strata, identification guards, intervals from too few resamples) were fixed.
 
+**Test 7: between-cell-type variability added to the matching** (`figures celltype_variability`, R204, 2026-12-11).
+Each promoter CpG's variability is the SD of its methylation across the 33 sorted cell-type groups of the Loyfer
+atlas (GSE186458: 101 samples of 27 groups and 18 of six blood types; reads pooled per group, the probe's own CpG on
+the 4-CpG windows `read_entropy` had counted). It was added as a quintile (fixed atlas cut points) to the island x
+young-level matching in Hannum blood (656 donors), Jaffe cortex (213) and MESA CD14+ monocytes (1,202), on the 89,027
+of 109,137 promoter CpGs the atlas measures. Gaps are age slopes of relative entropy in SD, below zero when the set
+drifts less; each is paired with the plain matching on the same set CpGs, and intervals come from 200 donor
+resamples. Housekeeping promoters are far less variable between cell types than their look-alikes (median SD 0.017
+against 0.038 for promoters in no set; -0.169 SD against matched CpGs, -0.015 once the quintile is matched). Matching
+on variability removes most of the gap in all three cohorts, and about as much in the sorted monocytes as in bulk
+tissue: Hannum -0.168 (-0.237 to -0.104) to -0.059 (-0.090 to -0.028), 65 % removed (60 to 74 %); Jaffe -0.060
+(-0.085 to -0.016) to -0.019 (-0.036 to +0.006), 69 % (53 to 115 %); MESA monocytes -0.109 (-0.130 to -0.091) to
+-0.025 (-0.034 to -0.019), 77 % (73 to 82 %). The bulk-minus-monocyte share removed, which T7 predicts to be well above
+zero, is -0.12 in Hannum (-0.19 to -0.02) and -0.08 in Jaffe (-0.24 to +0.39); in absolute terms the matching takes
++0.109 SD off the Hannum gap and +0.083 off the monocytes' (difference +0.026, -0.012 to +0.069), and +0.041 off
+Jaffe's (difference -0.042, -0.070 to -0.026). Inside the lowest variability quintile the gap is near zero in every
+cohort (Hannum -0.007, Jaffe -0.001, monocytes -0.004, against -0.227, -0.085 and -0.136 for the same set CpGs under
+the plain matching). The decile, a 20-bin young level, the CpGs common to all cohorts and Jaffe without its neuron
+fraction give the same picture (Jaffe without it -0.065 to -0.021, 68 %); the four-CpG window mean removes a little
+more (Hannum 83 %, Jaffe 80 %, monocytes 88 %); the blood-type panel alone removes 61 % in Hannum and 67 % in
+monocytes, and the neuron-oligodendrocyte panel only 13 % in Jaffe. The chromatin state of the tissue (Roadmap E062
+for blood and monocytes, E073 for cortex) already removes 87 % in Hannum, 94 % in monocytes and 30 % in Jaffe, and
+variability added beyond the state moves each remainder by a similar small amount (+0.025 in Hannum, +0.020 in
+monocytes, +0.027 in Jaffe), leaving Hannum +0.005, monocytes +0.015 and Jaffe -0.014. Core-essential promoters agree
+in blood (Hannum -0.094 to -0.020; monocytes -0.045 to +0.014) and keep more of the gap in cortex (-0.074 to -0.043).
+Reading: variability between cell types does carry most of the gap, but it does so equally in a sorted cell type,
+where a change of cell mix cannot act, so what it measures acts within cells. The outcome T7 named (bulk gaps
+shrinking much more than the monocyte gap) is not seen, and T7 is weakened as the source of the cohort gap, as test 4
+weakened it for the clock link. What the matching does remove is the difference between promoters unmethylated in
+every cell type and promoters whose methylation is cell-type specific; within one cell type the first drift less.
+That fits T1, broad activity keeping promoters clean wherever they are used, and agrees with test 2 (the gap closes
+only against active chromatin), test 6 (housekeeping drift flat across timing at fixed expression) and R122 (the
+monocytes' own expression removing 82 %). It also means the shield, measured this way, is largely a property of
+constitutively unmethylated promoters, in which the gene sets are rich; the other theories (T2, T3, T4) do not
+predict that, and none of them is separated by this test. Caveats: variability and activity are entangled, so
+matching on it partly over-matches the quantity of interest, which is why only the bulk-against-sorted contrast was
+named as decisive; the 33 groups weigh every cell type equally, whatever its share of blood or cortex, and cortex
+has only two (neurons, oligodendrocytes); the atlas values come from 4-CpG windows of WGBS reads of other donors and
+leave 18 % of the promoter CpGs unmeasured (the plain Hannum gap is -0.149 on every measured CpG and -0.168 on the
+subset); MESA is CD14+ sorted with contamination scores held and no chip term, its subtypes unmeasured; intervals hold
+the atlas fixed. Codex reviewed the code three times before the full run was read; its findings (the lowest-quintile
+row and its twin using different set CpGs, the cortex own-panel contrast dropped by a label join, the window mean in
+place of the probe's own CpG, per-cohort bin edges, share intervals with no shield to remove, failed refits dropped
+from the count, a fine-level check changing two variables at once, the bulk-monocyte contrast on unequal CpGs, a
+partial atlas not refused) were fixed before the numbers were read; its point that matching on variability can
+remove activity as well as composition is answered by the chromatin-state rows and the contrast, and remains a
+limit of the design.
+
 ## What the theories do not cover
 
 - Cancer and mortality: no theory predicts that drift at look-alike promoters forecasts disease, and the data agree
