@@ -15,6 +15,7 @@ from entropy_age.experiments.own_tissue_genes import (
     CpgFrame,
     build_frame,
     contrasts,
+    gap_rows,
     gene_weights,
     gradient_rows,
     panel_slope,
@@ -23,7 +24,7 @@ from entropy_age.experiments.own_tissue_genes import (
     specific,
     specific_sets,
     summarise,
-    tissue_gaps,
+    tissue_residuals,
 )
 
 T = list(TISSUES)
@@ -77,7 +78,7 @@ def test_residuals_against_own_stratum_background():
     assert np.isnan(residuals(y, strata, bg, min_background=3)[4])  # two background CpGs are too few
 
 
-def test_tissue_gaps_recover_a_set_shift_and_the_expression_matching_removes_it():
+def test_gaps_recover_a_set_shift_and_the_expression_matching_removes_it():
     cf, rng = _frame()
     n = len(cf.features)
     baseline = rng.uniform(0, 1, size=n)
@@ -86,14 +87,31 @@ def test_tissue_gaps_recover_a_set_shift_and_the_expression_matching_removes_it(
     is_set = cf.group == specific(T[0])
     cf.expression[T[0]][:] = np.where(is_set, rng.uniform(5, 8, size=n), rng.uniform(0, 8, size=n))  # fine deciles
     y = 2.0 * baseline + 0.5 * cf.island - 0.1 * cf.expression[T[0]] + rng.normal(scale=0.02, size=n)
-    rows, resid = tissue_gaps(cf, T[0], {"kl_slope": y}, baseline, np.ones(n), "SD")
-    get = {(r["matching"], r["set"]): r for r in rows}
+    resid = {t: tissue_residuals(cf, T[0], {"kl_slope": y}, baseline, np.ones(n)) for t in T}
+    rows = gap_rows(cf, resid, np.ones(n), "SD")
+    get = {(r["matching"], r["set"]): r for r in rows if r["tissue"] == T[0]}
     assert get[(MATCHINGS[0], specific(T[0]))]["estimate"] < -0.2  # 0.1 x (6.5 - 4.0)
     assert abs(get[(MATCHINGS[1], specific(T[0]))]["estimate"]) < 0.1
     assert abs(get[(MATCHINGS[0], specific(T[1]))]["estimate"]) < 0.1
     assert get[(MATCHINGS[0], specific(T[0]))]["cpgs"] == 40
     assert get[(MATCHINGS[0], specific(T[0], "strict"))]["cpgs"] == 20
-    assert resid["kl_slope"].shape == (n,)
+
+
+def test_gaps_weight_the_background_and_compare_the_same_cpgs_in_every_tissue():
+    cf, rng = _frame()
+    n = len(cf.features)
+    strata = np.zeros(n)
+    bg = cf.group == BACKGROUND
+    y = np.where(bg, np.where(np.arange(n) % 2 == 0, 0.0, 1.0), 1.0)
+    w = np.where(bg & (np.arange(n) % 2 == 1), 3.0, 1.0)  # odd background CpGs (value 1) drawn three times
+    assert np.isclose(residuals(y, strata, bg, 1, w)[~bg][0], 1.0 - 0.75)
+    # a lung-set CpG with no background in its stratum in one tissue leaves every tissue's lung gap
+    resid = {t: {("kl_slope", MATCHINGS[0]): np.where(bg, 0.0, 1.0)} for t in T}
+    first = np.flatnonzero(cf.group == specific(T[0]))[0]
+    resid[T[1]][("kl_slope", MATCHINGS[0])][first] = np.nan
+    rows = gap_rows(cf, resid, np.ones(n), "SD")
+    counts = {r["tissue"]: r["cpgs"] for r in rows if r["set"] == specific(T[0])}
+    assert set(counts.values()) == {39}
 
 
 def test_panel_slope_ignores_cpg_and_tissue_offsets():
@@ -111,7 +129,7 @@ def test_panel_slope_ignores_cpg_and_tissue_offsets():
 def test_gradient_rows_find_drift_falling_with_own_expression():
     cf, rng = _frame()
     n = len(cf.features)
-    resid = {t: {"kl_slope": -0.1 * cf.expression[t] + rng.normal(scale=0.01, size=n)} for t in T}
+    resid = {t: {("kl_slope", MATCHINGS[0]): -0.1 * cf.expression[t] + rng.normal(scale=0.01, size=n)} for t in T}
     rows = gradient_rows(cf, resid, np.ones(n), "SD")
     got = {(r["kind"], r["set"]): r["estimate"] for r in rows}
     assert abs(got[("gradient", pooled())] + 0.1) < 0.01
