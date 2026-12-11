@@ -39,7 +39,6 @@ from entropy_age.experiments import (
     cr_blood_replication,
     cr_chromatin,
     cross_tissue,
-    culture_arms,
     culture_rates,
     dnmt3a_gain,
     drift_hotspots,
@@ -138,7 +137,6 @@ from entropy_age.experiments import (
     tms_cell_noise,
     wgbs_nuclei,
     within_person,
-    within_person_split,
     wreath_classes,
 )
 from entropy_age.experiments.common import Context, Scale, ScaleName
@@ -183,7 +181,6 @@ FIGURES: dict[str, Callable[[Context], list[Path]]] = {
     "passage_sturm": passaged_cells.run_sturm,
     "passage_pipelines": passaged_cells.run_pipelines,
     "culture_rates": culture_rates.run,
-    "culture_arms": culture_arms.run,
     "chromatin": chromatin_match.run,
     "chromatin_clocks": chromatin_clocks.run,
     "interventions": interventions.run,
@@ -213,7 +210,6 @@ FIGURES: dict[str, Callable[[Context], list[Path]]] = {
     "read_entropy_classes": read_entropy_classes.run,
     "within_person": within_person.run,
     "within_person_450k": within_person.run_450k,
-    "within_person_split": within_person_split.run,
     "marrow_anomaly": marrow_anomaly.run,
     "cr_chromatin": cr_chromatin.run,
     "cr_blood_replication": cr_blood_replication.run,
