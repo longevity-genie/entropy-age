@@ -9,6 +9,7 @@ from entropy_age.experiments.culture_arms import (
     oxygen_of,
     oxygen_pairs,
     rate_effects,
+    verdict,
     without_oxygen,
 )
 
@@ -133,3 +134,21 @@ def test_labels():
     assert without_oxygen("oxygen=3%, agent=DEX") == "agent=DEX" and without_oxygen("oxygen=Low 3% O2") == "standard"
     with pytest.raises(ValueError):
         oxygen_of("oxygen=10%, agent=control")
+
+
+def test_bootstrap_copies_do_not_identify_a_within_experiment_fit():
+    arms = arm_table(_scores(per_pd=0.002, per_day=0.0, share=-0.3, seed=8, lines=1), "hk")
+    copies = pl.concat([arms.with_columns(subexperiment=pl.lit(f"x#{i}"), donor=pl.lit(f"L0#{i}")) for i in range(4)])
+    e = rate_effects(copies)
+    assert np.isnan(e["elasticity_B_per_day"]) and e["elasticity_units"] == 1
+
+
+def test_verdict_and_reasons():
+    assert verdict(-0.05, 0.08, 0.1) == "within margin"
+    assert verdict(0.12, 0.3, 0.1) == "outside margin"
+    assert verdict(-0.05, 0.2, 0.1) == "undecided"
+    assert verdict(float("nan"), 0.2, 0.1) == "not estimable"
+    s = _scores(per_pd=0.002, per_day=0.0001, share=-0.3, seed=9).filter(pl.col("arm") != "agent=control")
+    table, boots = arrest_contrasts(s, "hk", np.random.default_rng(0), draws=20)
+    assert table.height == 5 and not boots
+    assert (table["reason"] == "no dividing arm with enough samples in this experiment").all()

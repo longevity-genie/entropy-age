@@ -164,7 +164,7 @@ def arm_table(scores: pl.DataFrame, group: str) -> pl.DataFrame:
                 "samples": sel.height,
                 "days_span": float(np.ptp(sel["days"].to_numpy())),
                 "pd_span": float(np.ptp(sel["doublings_gained"].to_numpy())),
-                "excluded": any(agent.startswith(e) for e in EXCLUDED),
+                "excluded": excluded(agent),
                 **arm_measures(sel, group),
             }
         )
@@ -172,23 +172,35 @@ def arm_table(scores: pl.DataFrame, group: str) -> pl.DataFrame:
 
 
 # ----------------------------------------------------------------------------- agents across arms
+def excluded(agent: str) -> bool:
+    """The one exclusion rule of the agent fits (module docstring), shared by the arm table and the joint fit."""
+    return any(agent.startswith(e) for e in EXCLUDED)
+
+
+def _original(unit: str) -> str:
+    """The experiment a bootstrap copy came from (copies carry ``#i``)."""
+    return "|".join(part.split("#", 1)[0] for part in unit.split("|"))
+
+
 def _within(units: np.ndarray, x: np.ndarray, y: np.ndarray) -> tuple[float, int, int]:
-    """Slope of ``y`` on ``x`` with one intercept per unit; also how many units and arms carry it."""
+    """Slope of ``y`` on ``x`` with one intercept per unit; also how many distinct experiments and arms carry it.
+
+    A bootstrap copy of an experiment counts once toward ``MIN_UNITS``: copies add weight, never identification."""
     ok = np.isfinite(x) & np.isfinite(y)
     units, x, y = units[ok], x[ok].astype(float), y[ok].astype(float)
     xs, ys = x.copy(), y.copy()
-    carrying, arms = 0, 0
+    carrying, arms = set(), 0
     for u in np.unique(units):
         m = units == u
         xs[m] -= xs[m].mean()
         ys[m] -= ys[m].mean()
         if m.sum() >= 2 and np.ptp(x[m]) > 0:
-            carrying += 1
+            carrying.add(_original(str(u)))
             arms += int(m.sum())
     den = xs @ xs
-    if carrying < MIN_UNITS or den <= 0:
-        return float("nan"), carrying, arms
-    return float(xs @ ys / den), carrying, arms
+    if len(carrying) < MIN_UNITS or den <= 0:
+        return float("nan"), len(carrying), arms
+    return float(xs @ ys / den), len(carrying), arms
 
 
 def rate_effects(arms: pl.DataFrame) -> dict[str, float]:
@@ -245,54 +257,111 @@ def _resample_lines(frame: pl.DataFrame, rng: np.random.Generator) -> pl.DataFra
     )
 
 
-def _interval(point: dict[str, float], draws: list[dict[str, float]]) -> pl.DataFrame:
+def _ci(d: np.ndarray, point: float = 0.0) -> tuple[float, float, int]:
+    """95 % percentile interval of the finite draws; none when the point is undefined or under 20 draws are valid."""
+    ok = np.isfinite(d)
+    if not np.isfinite(point) or ok.sum() < 20:
+        return float("nan"), float("nan"), int(ok.sum())
+    return float(np.quantile(d[ok], 0.025)), float(np.quantile(d[ok], 0.975)), int(ok.sum())
+
+
+def verdict(low: float, high: float, margin: float) -> str:
+    """``within margin`` when the interval sits inside +/-margin, ``outside`` when it excludes the band, else
+    ``undecided``; ``not estimable`` without an interval."""
+    if not (np.isfinite(low) and np.isfinite(high) and np.isfinite(margin)):
+        return "not estimable"
+    if -margin <= low and high <= margin:
+        return "within margin"
+    if high < -margin or low > margin:
+        return "outside margin"
+    return "undecided"
+
+
+def agent_effects(arms: pl.DataFrame, rng: np.random.Generator, draws: int = DRAWS) -> pl.DataFrame:
+    """``rate_effects`` with 95 % intervals from resampling lines, the range over leave-one-line-out fits, and the
+    equivalence verdicts for the share and the gap per doubling."""
+    point = rate_effects(arms)
+    boot = [rate_effects(_resample_lines(arms, rng)) for _ in range(draws)]
+    lines = arms["donor"].unique().sort().to_list()
+    loo = [rate_effects(arms.filter(pl.col("donor") != line)) for line in lines]
+    gap_margin = GAP_MARGIN * abs(point["mean_P_per_10_pd_dividing"])
+    margins = {
+        "share_PB_per_doubled_rate": SHARE_MARGIN,
+        "share_QC_per_doubled_rate": SHARE_MARGIN,
+        "P_per_10_pd_per_doubled_rate": gap_margin,
+    }
     rows = []
     for k, v in point.items():
-        b = np.array([d.get(k, np.nan) for d in draws], dtype=float)
-        ok = np.isfinite(b)
-        lo, hi = np.quantile(b[ok], [0.025, 0.975]) if ok.sum() >= 20 else (np.nan, np.nan)
+        lo, hi, valid = _ci(np.array([d[k] for d in boot], dtype=float), v)
+        finite = [d[k] for d in loo if np.isfinite(d[k])]
+        margin = margins.get(k, float("nan"))
         rows.append(
-            {"quantity": k, "estimate": v, "ci_low": float(lo), "ci_high": float(hi), "valid_draws": int(ok.sum())}
+            {
+                "quantity": k,
+                "estimate": v,
+                "ci_low": lo,
+                "ci_high": hi,
+                "valid_draws": valid,
+                "loo_low": float(min(finite)) if finite else float("nan"),
+                "loo_high": float(max(finite)) if finite else float("nan"),
+                "loo_defined": len(finite),
+                "lines": len(lines),
+                "margin": margin,
+                "verdict": verdict(lo, hi, margin) if k in margins else "",
+            }
         )
     return pl.DataFrame(rows)
 
 
-def agent_effects(arms: pl.DataFrame, rng: np.random.Generator, draws: int = DRAWS) -> pl.DataFrame:
-    """``rate_effects`` with 95 % intervals from resampling lines, and the range over leave-one-line-out fits."""
-    point = rate_effects(arms)
-    table = _interval(point, [rate_effects(_resample_lines(arms, rng)) for _ in range(draws)])
-    lines = arms["donor"].unique().sort().to_list()
-    loo = [rate_effects(arms.filter(pl.col("donor") != line)) for line in lines]
-    low = {k: float(np.nanmin([d[k] for d in loo])) if any(np.isfinite(d[k]) for d in loo) else np.nan for k in point}
-    high = {k: float(np.nanmax([d[k] for d in loo])) if any(np.isfinite(d[k]) for d in loo) else np.nan for k in point}
-    return table.with_columns(
-        loo_low=pl.col("quantity").replace_strict(low, return_dtype=pl.Float64),
-        loo_high=pl.col("quantity").replace_strict(high, return_dtype=pl.Float64),
-        lines=pl.lit(len(lines)),
-    )
+def _identified(frame: pl.DataFrame) -> bool:
+    """Doublings and days separable with one intercept per experiment: doublings keep variance after days and the
+    experiment intercepts are removed, and residual degrees of freedom remain."""
+    units = (frame["subexperiment"] + "|" + frame["donor"]).to_numpy()
+    levels = np.unique(units)
+    d = frame["doublings"].to_numpy().astype(float)
+    design = np.column_stack([frame["days"].to_numpy(), *((units == u).astype(float) for u in levels)])
+    if not np.isfinite(design).all() or not np.isfinite(d).all() or frame.height <= design.shape[1] + 1:
+        return False
+    resid = d - design @ np.linalg.lstsq(design, d, rcond=None)[0]
+    return bool(resid @ resid > 1e-6 * ((d - d.mean()) @ (d - d.mean())))
 
 
 def joint_effects(scores: pl.DataFrame, group: str, rng: np.random.Generator, draws: int = DRAWS) -> pl.DataFrame:
-    """R89's joint fit (each score on doublings and days, one intercept per experiment) on the kept arms."""
-    kept = scores.filter(~pl.col("arm").map_elements(agent_of, return_dtype=pl.String).str.contains_any(list(EXCLUDED)))
+    """R89's joint fit (each score on doublings and days, one intercept per experiment) on the arms the agent fits
+    keep: the same exclusion rule and the same per-arm sample floor."""
+    sizes = scores.group_by("subexperiment", "donor", "arm").agg(pl.len().alias("n"))
+    kept = (
+        scores.join(sizes, on=["subexperiment", "donor", "arm"])
+        .filter(pl.col("n") >= MIN_SAMPLES)
+        .filter(~pl.col("arm").map_elements(lambda a: excluded(agent_of(a)), return_dtype=pl.Boolean))
+        .drop("n")
+        .filter(pl.col("doublings").is_finite() & pl.col("days").is_finite())
+    )
+    if not _identified(kept):
+        return pl.DataFrame()
     rows = []
     for s in SCORES:
         y = f"{s}_{group}"
         point = joint_rates(kept, y)
         if point is None:
             continue
-        boot = [joint_rates(_resample_lines(kept, rng), y) for _ in range(draws)]
+        boot = []
+        for _ in range(draws):
+            sample = _resample_lines(kept, rng)
+            r = joint_rates(sample, y) if _identified(sample) else None
+            boot.append(r)
         for k, scale in (("per_10_doublings", 1.0), ("per_10_days", 10.0)):
-            b = np.array([r[k] * scale for r in boot if r is not None], dtype=float)
-            name = "per_10_pd" if k == "per_10_doublings" else "per_100_days"
+            b = np.array([r[k] * scale if r is not None else np.nan for r in boot], dtype=float)
+            lo, hi, valid = _ci(b, point[k])
             rows.append(
                 {
                     "score": s,
-                    "term": name,
+                    "term": "per_10_pd" if k == "per_10_doublings" else "per_100_days",
                     "estimate": point[k] * scale,
                     "ols_se": point[f"{k}_se"] * scale,
-                    "ci_low": float(np.quantile(b, 0.025)),
-                    "ci_high": float(np.quantile(b, 0.975)),
+                    "ci_low": lo,
+                    "ci_high": hi,
+                    "valid_draws": valid,
                     "samples": point["samples"],
                     "experiments": point["experiments"],
                     "r_doublings_days": point["r_doublings_days"],
@@ -302,59 +371,78 @@ def joint_effects(scores: pl.DataFrame, group: str, rng: np.random.Generator, dr
 
 
 # ----------------------------------------------------------------------------- arms against arms
-def _window(a: pl.DataFrame, b: pl.DataFrame, column: str) -> tuple[pl.DataFrame, pl.DataFrame]:
-    cap = min(a[column].max(), b[column].max())
-    return a.filter(pl.col(column) <= cap), b.filter(pl.col(column) <= cap)
+def _shared(a: pl.DataFrame, b: pl.DataFrame, column: str) -> tuple[pl.DataFrame, pl.DataFrame, float, float]:
+    """Both arms cut to the range both cover on ``column`` (both ends)."""
+    lo = max(a[column].min(), b[column].min())
+    hi = min(a[column].max(), b[column].max())
+    keep = pl.col(column).is_between(lo, hi)
+    return a.filter(keep), b.filter(keep), float(lo), float(hi)
+
+
+PER_DOUBLING = ("_per_10_pd", "share_")
+
+
+def _per_doubling(key: str) -> bool:
+    return key.endswith(PER_DOUBLING[0]) or key.startswith(PER_DOUBLING[1])
 
 
 def _paired(
-    first: pl.DataFrame, second: pl.DataFrame, group: str, rng: np.random.Generator, draws: int
-) -> tuple[dict, dict, dict[str, np.ndarray]]:
-    """Per-day measures on the days both arms cover, per-doubling ones on the doublings both cover; draws of the
-    difference ``first - second`` with samples resampled within each arm."""
-    day_a, day_b = _window(first, second, "days")
-    pd_a, pd_b = _window(first, second, "doublings_gained")
+    first: pl.DataFrame, second: pl.DataFrame, group: str, rng: np.random.Generator, draws: int, *, full_days=False
+) -> tuple[dict, dict, dict[str, np.ndarray], dict]:
+    """Per-day measures on the days both arms cover (or, with ``full_days``, each arm's own span), per-doubling ones
+    on the doublings both cover; draws of ``first - second`` (and of ``first / second`` for the per-day drift and
+    the rate) with samples resampled within each arm. Each window is used only if both arms keep ``MIN_SAMPLES``."""
+    if full_days:
+        day_a, day_b = first, second
+        day_lo, day_hi = float("nan"), float("nan")
+    else:
+        day_a, day_b, day_lo, day_hi = _shared(first, second, "days")
+    pd_a, pd_b, pd_lo, pd_hi = _shared(first, second, "doublings_gained")
+    use_day = day_a.height >= MIN_SAMPLES and day_b.height >= MIN_SAMPLES
+    use_pd = pd_a.height >= MIN_SAMPLES and pd_b.height >= MIN_SAMPLES
+    info = {
+        "day_window": "each arm's own span" if full_days else f"{day_lo:g}-{day_hi:g}",
+        "samples_day_window": f"{day_a.height}/{day_b.height}",
+        "pd_window": f"{pd_lo:.1f}-{pd_hi:.1f}",
+        "samples_pd_window": f"{pd_a.height}/{pd_b.height}",
+    }
+    if not (use_day or use_pd):
+        return {}, {}, {}, info
 
     def measures(da, db, pa, pb):
-        x, y = arm_measures(da, group), arm_measures(db, group)
-        if pa.height >= MIN_SAMPLES and pb.height >= MIN_SAMPLES:
-            xp, yp = arm_measures(pa, group), arm_measures(pb, group)
-            for k in x:
-                if k.endswith("_per_10_pd") or k.startswith("share"):
-                    x[k], y[k] = xp[k], yp[k]
-        else:
-            for k in x:
-                if k.endswith("_per_10_pd") or k.startswith("share"):
-                    x[k] = y[k] = float("nan")
+        nan_row = {k: float("nan") for k in arm_measures(first, group)}
+        x, y = (arm_measures(da, group), arm_measures(db, group)) if use_day else (dict(nan_row), dict(nan_row))
+        xp, yp = (arm_measures(pa, group), arm_measures(pb, group)) if use_pd else (nan_row, nan_row)
+        for k in x:
+            if _per_doubling(k):
+                x[k], y[k] = xp[k], yp[k]
         return x, y
 
-    if day_a.height < MIN_SAMPLES or day_b.height < MIN_SAMPLES:
-        return {}, {}, {}
+    def pick(f):
+        return f[rng.integers(0, f.height, f.height)]
+
     a, b = measures(day_a, day_b, pd_a, pd_b)
-    boot: dict[str, list[float]] = {k: [] for k in a}
-    boot |= {f"{k}_ratio": [] for k in ("B_per_100_days", "C_per_100_days", "rate_pd_per_day")}
+    ratios = ("B_per_100_days", "C_per_100_days", "rate_pd_per_day")
+    boot: dict[str, list[float]] = {k: [] for k in a} | {f"{k}_ratio": [] for k in ratios}
+    boot["excess_C_per_100_days"] = []
     for _ in range(draws):
-
-        def pick(f):
-            return f[rng.integers(0, f.height, f.height)]
-
         x, y = measures(pick(day_a), pick(day_b), pick(pd_a), pick(pd_b))
         for k in a:
             boot[k].append(x[k] - y[k])
-        for k in ("B_per_100_days", "C_per_100_days", "rate_pd_per_day"):
+        for k in ratios:
             boot[f"{k}_ratio"].append(x[k] / y[k] if y[k] > 0 else np.nan)
-    return a, b, {k: np.array(v, dtype=float) for k, v in boot.items()}
-
-
-def _ci(d: np.ndarray) -> tuple[float, float]:
-    ok = np.isfinite(d)
-    return (float(np.quantile(d[ok], 0.025)), float(np.quantile(d[ok], 0.975))) if ok.sum() >= 20 else (np.nan, np.nan)
+        frac = x["rate_pd_per_day"] / y["rate_pd_per_day"] if y["rate_pd_per_day"] > 0 else np.nan
+        boot["excess_C_per_100_days"].append(x["C_per_100_days"] - frac * y["C_per_100_days"])
+    return a, b, {k: np.array(v, dtype=float) for k, v in boot.items()}, info
 
 
 def arrest_contrasts(
     scores: pl.DataFrame, group: str, rng: np.random.Generator, draws: int = DRAWS
 ) -> tuple[pl.DataFrame, dict[tuple, dict[str, np.ndarray]]]:
-    """Arrested against dividing arm of the same experiment and oxygen, on the days both cover."""
+    """Arrested against the dividing arm of the same experiment and oxygen; one row per arrested arm, with the reason
+    when no contrast is possible. Per-day slopes come from the days both arms cover when each keeps ``MIN_SAMPLES``
+    there, and otherwise from each arm's own span against the shared reference (said in ``day_window``). The
+    dividing arm's drift per day must be ``MIN_T`` standard errors above zero for a fraction to be taken."""
     rows, kept = [], {}
     for (sub, donor), unit in scores.group_by("subexperiment", "donor", maintain_order=True):
         for arm in unit["arm"].unique(maintain_order=True).to_list():
@@ -362,42 +450,71 @@ def arrest_contrasts(
                 continue
             partner = arm.replace(f"agent={agent_of(arm)}", "agent=control")
             stop, go = unit.filter(pl.col("arm") == arm), unit.filter(pl.col("arm") == partner)
-            if stop.height < MIN_SAMPLES or go.height < MIN_SAMPLES:
-                continue
-            a, b, boot = _paired(stop, go, group, rng, draws)
-            if not a:
-                continue
             row = {"subexperiment": sub, "donor": donor, "arrested_arm": arm, "dividing_arm": partner, "group": group}
             row |= {"samples_arrested": stop.height, "samples_dividing": go.height}
-            row |= {"days_window": float(min(stop["days"].max(), go["days"].max()))}
+            if stop.height < MIN_SAMPLES or go.height < MIN_SAMPLES:
+                rows.append(row | {"reason": "no dividing arm with enough samples in this experiment"})
+                continue
+            day_a, day_b, _, _ = _shared(stop, go, "days")
+            full = day_a.height < MIN_SAMPLES or day_b.height < MIN_SAMPLES
+            a, b, boot, info = _paired(stop, go, group, rng, draws, full_days=full)
+            row |= info
+            if not a:
+                rows.append(row | {"reason": "no window with enough samples"})
+                continue
+            days_used = go if full else day_b
+            slope, se = _fit(days_used["days"].to_numpy(), days_used[f"C_{group}"].to_numpy())
+            identified = np.isfinite(se) and se > 0 and slope > MIN_T * se
+            row["reason"] = "" if identified else "dividing arm's drift per day under 2 SE"
             for k in ("rate_pd_per_day", "B_per_100_days", "C_per_100_days", "P_per_100_days", "Q_per_100_days"):
                 row |= {f"{k}_arrested": a[k], f"{k}_dividing": b[k]}
             for k in ("rate_pd_per_day", "B_per_100_days", "C_per_100_days"):
-                ratio = a[k] / b[k] if b[k] > 0 else float("nan")
-                lo, hi = _ci(boot[f"{k}_ratio"])
+                ratio = a[k] / b[k] if (identified and b[k] > 0) else float("nan")
+                lo, hi, valid = _ci(boot[f"{k}_ratio"], ratio)
                 row |= {f"{k}_fraction": ratio, f"{k}_fraction_ci_low": lo, f"{k}_fraction_ci_high": hi}
+                row |= {f"{k}_fraction_valid_draws": valid}
+            frac = a["rate_pd_per_day"] / b["rate_pd_per_day"] if b["rate_pd_per_day"] > 0 else float("nan")
+            excess = a["C_per_100_days"] - frac * b["C_per_100_days"]
+            lo, hi, _ = _ci(boot["excess_C_per_100_days"], excess)
+            row |= {"excess_C_per_100_days": excess, "excess_ci_low": lo, "excess_ci_high": hi}
             rows.append(row)
-            kept[(sub, donor, arm)] = boot
+            if identified:
+                kept[(sub, donor, arm)] = boot
     return pl.DataFrame(rows), kept
 
 
 def arrest_summary(contrasts: pl.DataFrame, boots: dict) -> pl.DataFrame:
-    """Mean over contrasts of the arrested arm's fraction of the dividing arm's rate and drift per day."""
-    if contrasts.height == 0:
+    """Mean over the identified contrasts of the arrested arm's fraction of its dividing arm's rate and drift per
+    day, and of the excess drift (arrested drift per day minus the dividing arm's times the rate fraction; T2: 0)."""
+    if not boots:
         return pl.DataFrame()
+    keys = list(boots)
+    sel = pl.concat(
+        [
+            contrasts.filter((pl.col("subexperiment") == s) & (pl.col("donor") == d) & (pl.col("arrested_arm") == a))
+            for s, d, a in keys
+        ]
+    )
     rows = []
-    for k in ("rate_pd_per_day", "B_per_100_days", "C_per_100_days"):
-        per = np.vstack([b[f"{k}_ratio"] for b in boots.values()])
-        lo, hi = _ci(per.mean(axis=0))
+    for k, draw_key in (
+        ("rate_pd_per_day_fraction", "rate_pd_per_day_ratio"),
+        ("B_per_100_days_fraction", "B_per_100_days_ratio"),
+        ("C_per_100_days_fraction", "C_per_100_days_ratio"),
+        ("excess_C_per_100_days", "excess_C_per_100_days"),
+    ):
+        per = np.vstack([boots[key][draw_key] for key in keys])
+        point = float(sel[k].mean())
+        lo, hi, valid = _ci(np.nanmean(per, axis=0) if np.isfinite(per).any() else per[0], point)
         rows.append(
             {
-                "measure": f"{k}_fraction",
-                "contrasts": contrasts.height,
-                "mean": float(contrasts[f"{k}_fraction"].mean()),
-                "min": float(contrasts[f"{k}_fraction"].min()),
-                "max": float(contrasts[f"{k}_fraction"].max()),
+                "measure": k,
+                "contrasts": len(keys),
+                "mean": point,
+                "min": float(sel[k].min()),
+                "max": float(sel[k].max()),
                 "ci_low": lo,
                 "ci_high": hi,
+                "valid_draws": valid,
             }
         )
     return pl.DataFrame(rows)
@@ -406,6 +523,7 @@ def arrest_summary(contrasts: pl.DataFrame, boots: dict) -> pl.DataFrame:
 OXYGEN_MEASURES = (
     "rate_pd_per_day",
     "B_per_100_days",
+    "C_per_100_days",
     "B_per_10_pd",
     "C_per_10_pd",
     "P_per_10_pd",
@@ -418,7 +536,7 @@ OXYGEN_MEASURES = (
 def oxygen_pairs(
     scores: pl.DataFrame, group: str, rng: np.random.Generator, draws: int = DRAWS
 ) -> tuple[pl.DataFrame, dict[tuple, dict[str, np.ndarray]]]:
-    """Arms of one experiment whose labels differ only in oxygen: ambient minus 3 %."""
+    """Arms of one experiment whose labels differ only in oxygen: ambient minus 3 %, on shared windows."""
     frame = scores.with_columns(
         oxygen=pl.col("arm").map_elements(oxygen_of, return_dtype=pl.String),
         pair=pl.col("arm").map_elements(without_oxygen, return_dtype=pl.String),
@@ -428,24 +546,29 @@ def oxygen_pairs(
         amb, low = sel.filter(pl.col("oxygen") == "ambient"), sel.filter(pl.col("oxygen") == "3%")
         if amb.height < MIN_SAMPLES or low.height < MIN_SAMPLES:
             continue
-        a, b, boot = _paired(amb, low, group, rng, draws)
-        if not a:
-            continue
+        a, b, boot, info = _paired(amb, low, group, rng, draws)
         row = {"subexperiment": sub, "donor": donor, "pair": pair, "agent": agent_of(pair), "group": group}
-        row |= {"samples_ambient": amb.height, "samples_3pct": low.height}
+        row |= {"samples_ambient": amb.height, "samples_3pct": low.height} | info
+        if not a:
+            rows.append(row | {"reason": "no shared window with enough samples"})
+            continue
         for k in OXYGEN_MEASURES:
-            lo, hi = _ci(boot[k])
+            lo, hi, _ = _ci(boot[k], a[k] - b[k])
             row |= {f"{k}_ambient": a[k], f"{k}_3pct": b[k], f"{k}_diff": a[k] - b[k]}
             row |= {f"{k}_diff_ci_low": lo, f"{k}_diff_ci_high": hi}
-        rows.append(row)
+        for k in ("share_PB", "share_QC"):
+            row[f"{k}_verdict"] = verdict(row[f"{k}_diff_ci_low"], row[f"{k}_diff_ci_high"], SHARE_MARGIN)
+        rows.append(row | {"reason": ""})
         kept[(sub, donor, pair)] = boot
     return pl.DataFrame(rows), kept
 
 
 def oxygen_summary(pairs: pl.DataFrame, boots: dict) -> pl.DataFrame:
-    """Per agent: the mean ambient-minus-3 % difference over pairs, its interval, and how many pairs are above 0."""
+    """Per agent: the mean ambient-minus-3 % difference over the pairs that define it, its interval, and how many
+    pairs are above 0; the shares carry the equivalence verdict."""
     rows = []
-    for agent, sel in pairs.group_by("agent", maintain_order=True):
+    usable = pairs.filter(pl.col("reason") == "")
+    for agent, sel in usable.group_by("agent", maintain_order=True):
         keys = [(r["subexperiment"], r["donor"], r["pair"]) for r in sel.iter_rows(named=True)]
         for k in OXYGEN_MEASURES:
             d = sel[f"{k}_diff"].to_numpy()
@@ -453,17 +576,20 @@ def oxygen_summary(pairs: pl.DataFrame, boots: dict) -> pl.DataFrame:
             if not ok.any():
                 continue
             per = np.vstack([boots[key][k] for key, good in zip(keys, ok, strict=True) if good])
-            lo, hi = _ci(per.mean(axis=0))
+            point = float(d[ok].mean())
+            lo, hi, valid = _ci(per.mean(axis=0), point)
             rows.append(
                 {
                     "agent": agent[0] if isinstance(agent, tuple) else agent,
                     "measure": k,
                     "pairs": int(ok.sum()),
-                    "mean_diff": float(d[ok].mean()),
+                    "mean_diff": point,
                     "ci_low": lo,
                     "ci_high": hi,
+                    "valid_draws": valid,
                     "above_zero": int((d[ok] > 0).sum()),
                     "mean_3pct": float(sel[f"{k}_3pct"].to_numpy()[ok].mean()),
+                    "verdict": verdict(lo, hi, SHARE_MARGIN) if k.startswith("share") else "",
                 }
             )
     return pl.DataFrame(rows)
