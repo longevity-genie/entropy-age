@@ -3,6 +3,28 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R206 — theory test 2, `figures polycomb_match` (theory/README.md, test 2), 2026-12-11
+
+- **Run:** `entropy-age figures polycomb_match --scale paper --seed 42`, 200 donor resamples, 8 workers, 8 cores and
+  96 GB asked, compute partition with nice 100, from a worktree at be94281 holding the module, its tests and the
+  registry line uncommitted (committed afterwards in c1050e2; the worktree has since been removed, so the identity of
+  the two cannot be checked), with the main clone's environment and data. Job 6813752, 1 h 14 min 45 s, 9.4 GB peak
+  in the main process (54.7 GB summed over the workers by the scheduler).
+- **Earlier passes (point estimates, `ENTROPY_AGE_BOOT=0`):** job 6811948 stopped after 9 s on a circular import of
+  the figure registry; job 6812040 (35 s, 5.2 GB) drew look-alikes from the paper's CpGs only (108,992 in blood,
+  109,137 in cortex), before Codex's review; job 6813024 (1 min 28 s, 9.3 GB) ran after the review's fixes, with every
+  other autosomal island CpG of the array added to the candidate pools. Their tables were overwritten.
+- **Inputs:** deposited betas. Hannum blood 656 donors, Jaffe cortex 213; candidate CpGs 201,268 and 201,552, of which
+  108,992 and 109,137 are the paper's reference CpGs. Roadmap chromHMM maps E062 (mononuclear cells), E030
+  (neutrophils), both jointly, and E073 (cortex). Housekeeping 42,133 set CpGs in blood and 42,173 in cortex,
+  core-essential 6,884 and 6,891; under 4 % of housekeeping CpGs sit in inactive non-Polycomb chromatin in any map.
+  Every one of the 656 rows has 200 valid resamples.
+- **Result, as measured (housekeeping, relative-entropy age slope in SD, below 0 means the set drifts less):** blood
+  E062 -0.147 (-0.225 to -0.088) against all look-alikes, -0.257 (-0.438 to -0.124) against inactive non-Polycomb
+  (paired change -0.110, -0.229 to -0.028), -0.511 (-0.764 to -0.324) against Polycomb only; E030 -0.285 and -0.452;
+  cortex E073 -0.058 (-0.088 to -0.025), -0.067 (-0.198 to +0.024) and -0.154 (-0.210 to -0.098). Tables in
+  `data/output/polycomb_match/` (`gaps_main.csv`, `composition.csv`); the reading is in `theory/README.md`, test 2.
+
 ## R205 — theory test 8, `figures read_entropy_classes` (theory/README.md, test 8), 2026-12-11
 
 - **Run:** `entropy-age figures read_entropy_classes --scale paper --seed 42`, 4 cores, 12 GB asked, compute partition
@@ -88,16 +110,23 @@ commit it ran, its job ids, its scale and seed, and its result or its failure wi
 
 ## R200 — theory test 5, `figures ipf_shield` (theory/README.md, test 5), 2026-12-11
 
-- **Run:** `entropy-age figures ipf_shield --scale quick --seed 42` at 906b2ae's code (source not yet committed,
-  identical to it), 8 cores, 64 GB asked; job 6813025: 44 min 31 s, 10.3 GB at peak (6.2 cores busy on average).
-  An earlier quick job (6812092) was cancelled while pending, before the review's fixes.
-- **Scale:** quick differs from paper only in the donor resamples of the gaps (10 against 200); the person-level
-  contrasts carry analytic (HC3) intervals and are final. The paper run, job 6814188 (8 cores, 24 GB), started from
-  906b2ae; its time is estimated from the quick run's resample count at about 11 h.
-- **Result, as measured (housekeeping):** S IPF minus control -0.017 (-0.021 to -0.014); P -0.014; B +0.017; F -0.18
-  (-0.21 to -0.14); within groups P -0.0032, F -0.07; gaps -0.25 SD (controls) and -0.08 (IPF), difference +0.17;
-  ten array components explain 72 % of IPF status. Tables in `data/output/ipf_shield/` (CSV committed after the
-  paper run).
+- **Run:** `entropy-age figures ipf_shield --scale paper --seed 42` at 906b2ae (three uncommitted source files of
+  other modules in the clone; `ipf_shield.py` unchanged since 906b2ae), 8 cores, 24 GB asked, compute partition with
+  nice 100; job 6814188, 2 h 37 min, 10.6 GB peak (5.5 cores busy on average). 200 donor resamples per gap.
+- **Quick pass:** job 6813025 (`--scale quick`, 10 resamples, same code; 44 min 31 s, 10.3 GB peak) gave the first
+  reading; quick differs from paper only in the donor resamples of the gaps, so the person-level contrasts (analytic
+  HC3 intervals) are the same in both. An earlier quick job (6812092) was cancelled while pending, before the review's
+  fixes. Its tables were overwritten.
+- **Resamples:** every gap row has 200 valid resamples except five settings with components held: GSE314841 EPIC
+  with five (198) and ten (20), TCGA-LUAD with five (191) and ten (21), TCGA-LUSC with ten (198). The module gives no
+  interval when fewer than half the resamples are valid, so the two settings with ten components and 20 or 21 valid
+  resamples have none.
+- **Result, as measured (housekeeping, relative-entropy age slope, below 0 means the set drifts less):** S IPF minus
+  control -0.017 (-0.021 to -0.014); P -0.014; B +0.017; F -0.18 (-0.21 to -0.14); within groups P -0.0032, F -0.07;
+  gaps -0.25 SD in controls (-0.39 to -0.13) and -0.08 in IPF (-0.22 to +0.04), difference +0.17 (-0.01 to +0.35;
+  quick run +0.04 to +0.25); against the 120 controls in the IPF age range +0.15 (-0.09 to +0.34; quick -0.08 to
+  +0.29); ten array components explain 72 % of IPF status. Tables in `data/output/ipf_shield/` (`gaps.csv`,
+  `gap_differences.csv`, `contrasts.csv`, `components.csv`).
 
 ## R199 — theory test 1, `figures shield_split` on deposited and rebuilt SJLIFE (theory/README.md, test 1), 2026-12-11
 

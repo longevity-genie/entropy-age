@@ -1,0 +1,17 @@
+series,use,components,r2_ipf_on_components,r2_age_on_components
+lung_smoking,person contrast (all arrays; CpGs chosen among controls),5,0.6548597176163061,0.2291736963699832
+lung_smoking,person contrast (all arrays; CpGs chosen among controls),10,0.7156674056426418,0.2751233562760226
+lung_smoking,"age-slope gaps within lung, no lung disease",5,NaN,0.41188036607163125
+lung_smoking,"age-slope gaps within lung, no lung disease",10,NaN,0.5284682755648646
+lung_smoking,"age-slope gaps within lung, pulmonary fibrosis",5,NaN,0.03771929330166357
+lung_smoking,"age-slope gaps within lung, pulmonary fibrosis",10,NaN,0.05586573586914678
+lung_smoking,"age-slope gaps within lung, no lung disease, IPF age range",5,NaN,0.2720522045075605
+lung_smoking,"age-slope gaps within lung, no lung disease, IPF age range",10,NaN,0.3153550443365576
+lung_450k,age-slope gaps within lung,5,NaN,0.3015315479486015
+lung_450k,age-slope gaps within lung,10,NaN,0.4283147960223411
+lung_epic,age-slope gaps within lung,5,NaN,0.10233704460908377
+lung_epic,age-slope gaps within lung,10,NaN,0.6013738749801941
+tcga_luad_adjacent,"age-slope gaps within lung, next to a tumour (TCGA-LUAD)",5,NaN,0.4177764021374183
+tcga_luad_adjacent,"age-slope gaps within lung, next to a tumour (TCGA-LUAD)",10,NaN,0.7264729940884254
+tcga_lusc_adjacent,"age-slope gaps within lung, next to a tumour (TCGA-LUSC)",5,NaN,0.28583573126847284
+tcga_lusc_adjacent,"age-slope gaps within lung, next to a tumour (TCGA-LUSC)",10,NaN,0.3643155831384003

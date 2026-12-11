@@ -274,20 +274,23 @@ components of the 10,000 CpGs most variable among controls (outside the gene set
 lung cell reference is on disk) explain 72 % of the variance of IPF status, and holding them removes every
 person-level difference (F -0.02, -0.05 to +0.01; S +0.001, -0.001 to +0.002); they carry the disease and the cell
 mix alike, so this shrinkage cannot tell T7 from a disease effect. The cohort-level gap of the age slope of relative
-entropy (below 0 means the set drifts less) is -0.25 SD in controls and -0.08 in IPF, a difference of +0.17 (+0.04 to
-+0.25), and +0.15 against the 120 controls within the IPF age range (-0.08 to +0.29). Components held within each
-group remove the gap in the controls too (-0.25 to +0.04 with five), because there they explain 41-53 % of the
+entropy (below 0 means the set drifts less; 95 % intervals from 200 donor resamples) is -0.25 SD in controls (-0.39
+to -0.13) and -0.08 in IPF (-0.22 to +0.04). The IPF gap is smaller by +0.17 (-0.01 to +0.35), and by +0.15 against
+the 120 controls within the IPF age range (-0.09 to +0.34); both intervals reach zero, so this cohort cannot show
+that the gap is weaker in IPF at all. Components held within each group remove the gap in the controls too (-0.25 to
++0.04 with five, interval -0.08 to +0.18), because there they explain 41-53 % of the
 variance of age, so the gap test of (c) is uninformative; the same holds in tumour-adjacent lung (GSE314841 450k -0.15
 to +0.02, TCGA-LUSC -0.07 to 0.00, TCGA-LUAD -0.09 to -0.05; components explain 29-73 % of age). Reading: S is below
-zero, so a directed gain at housekeeping promoters does not explain the weaker cohort gap, and T4 is weakened here.
+zero, so housekeeping promoters gain no methylation in IPF, and T4 is weakened here.
 IPF lungs are less spread at housekeeping promoters, and per person their shield is stronger, with higher look-alike
-drift and lower set-CpG deviation, which T2 (more repair divisions) and T1 can both accommodate. The weaker cohort gap
-therefore sits in the age slopes of a narrow-aged, disease-dominated group (IPF ages 29-81, SD 7.8 years, against
-14-88, SD 17 in controls) rather than in a person-level loss of the shield; T7 is neither supported nor excluded,
-because reference-free components cannot separate cell mix from disease. Caveats: centre is confounded with diagnosis
-(110 of 143 controls from one donor-lung programme); the gap intervals above come from 10 donor resamples (the
-200-resample run, job 6814188, replaces them); the independent review was by a Claude subagent, the Codex CLI being
-refused by this session's permissions.
+drift and lower set-CpG deviation, which T2 (more repair divisions) and T1 can both accommodate. The smaller cohort
+gap in IPF lies within resampling error of the controls' gap, and what there is of it comes from the age slopes of a
+narrow-aged, disease-dominated group (IPF ages 29-81, SD 7.8 years, against 14-88, SD 17 in controls); no
+person-level measure shows the shield lost. T7 is neither supported nor excluded, because reference-free components
+cannot separate cell mix from disease. Caveats: centre is confounded with diagnosis (110 of 143 controls from one
+donor-lung programme); with ten components the 31 GSE314841 EPIC lungs and the 32 TCGA-LUAD normals leave too few
+valid resamples for an interval (20 and 21 of 200); the independent review was by a Claude subagent, the Codex CLI
+being refused by this session's permissions.
 
 **Test 6: replication timing and the shield at fixed expression** (`figures timing_tissues`, R203, 2026-12-11). Per
 promoter CpG of the paper's set (each with one gene), the age slope of relative entropy in SD was regressed on
