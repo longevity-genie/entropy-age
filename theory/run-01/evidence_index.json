@@ -1,0 +1,562 @@
+{
+ "records": 131,
+ "papers": 32,
+ "papers_with_records": 32,
+ "theories": [
+  "theory-1",
+  "theory-2",
+  "theory-3",
+  "theory-4",
+  "theory-5",
+  "theory-6",
+  "theory-7"
+ ],
+ "uncited_tags": [
+  "B_gtexrna",
+  "B_jaffefetal",
+  "B_multitissue",
+  "B_sturmagents",
+  "C_c3status",
+  "E_diag",
+  "G_recent",
+  "L15_entropy",
+  "L5_replitali",
+  "L_gse253985",
+  "L_rm44",
+  "N_prior",
+  "N_remainder",
+  "P_bounds",
+  "P_turnover",
+  "S_rna",
+  "S_youngliver",
+  "T_open",
+  "U_oskm",
+  "X_methexpr"
+ ],
+ "tags": {
+  "B_gtexrna": {
+   "uuid": "e7.1",
+   "paper": "own_beyond_shield"
+  },
+  "B_jaffefetal": {
+   "uuid": "e7.3",
+   "paper": "own_beyond_shield"
+  },
+  "B_multitissue": {
+   "uuid": "e7.0",
+   "paper": "own_beyond_shield"
+  },
+  "B_sturmagents": {
+   "uuid": "e7.2",
+   "paper": "own_beyond_shield"
+  },
+  "C_c11": {
+   "uuid": "e4.2",
+   "paper": "own_claims"
+  },
+  "C_c3status": {
+   "uuid": "e4.4",
+   "paper": "own_claims"
+  },
+  "C_c4alt": {
+   "uuid": "e4.5",
+   "paper": "own_claims"
+  },
+  "C_c8": {
+   "uuid": "e4.0",
+   "paper": "own_claims"
+  },
+  "C_c9": {
+   "uuid": "e4.1",
+   "paper": "own_claims"
+  },
+  "C_metric": {
+   "uuid": "e4.3",
+   "paper": "own_claims"
+  },
+  "E_diag": {
+   "uuid": "e10.0",
+   "paper": "own_evidence_matrix"
+  },
+  "F_platform": {
+   "uuid": "e11.0",
+   "paper": "own_forest_series"
+  },
+  "G_recent": {
+   "uuid": "e13.0",
+   "paper": "own_git_log"
+  },
+  "L10_outliers": {
+   "uuid": "e23.0",
+   "paper": "seeboth2020_outliers"
+  },
+  "L11_epitoc": {
+   "uuid": "e24.0",
+   "paper": "yang2016_epitoc"
+  },
+  "L12_pmd": {
+   "uuid": "e25.0",
+   "paper": "zhou2018_solo_wcgw"
+  },
+  "L13_epitoc2": {
+   "uuid": "e26.0",
+   "paper": "teschendorff2020_epitoc2"
+  },
+  "L14_pcgt": {
+   "uuid": "e27.0",
+   "paper": "teschendorff2010_polycomb"
+  },
+  "L15_entropy": {
+   "uuid": "e28.0",
+   "paper": "jenkinson2017_entropy"
+  },
+  "L16_tet": {
+   "uuid": "e29.0",
+   "paper": "krepelova2025_tet_iron"
+  },
+  "L17_chip": {
+   "uuid": "e30.0",
+   "paper": "nachun2021_chip_clocks"
+  },
+  "L18_epipoly": {
+   "uuid": "e31.0",
+   "paper": "landan2012_epipolymorphism"
+  },
+  "L19_scarlet": {
+   "uuid": "e32.0",
+   "paper": "crofts2026_scarlet"
+  },
+  "L1_cancer": {
+   "uuid": "e14.1",
+   "paper": "teschendorff2013_thrift"
+  },
+  "L1_thrift": {
+   "uuid": "e14.0",
+   "paper": "teschendorff2013_thrift"
+  },
+  "L2_periphery": {
+   "uuid": "e15.0",
+   "paper": "west2013_connectivity"
+  },
+  "L3_chromatin": {
+   "uuid": "e16.1",
+   "paper": "day2013_tissue_drift"
+  },
+  "L3_expressed": {
+   "uuid": "e16.0",
+   "paper": "day2013_tissue_drift"
+  },
+  "L4_avmp": {
+   "uuid": "e17.0",
+   "paper": "slieker2016_variability"
+  },
+  "L5_replitali": {
+   "uuid": "e18.1",
+   "paper": "endicott2022_replitali"
+  },
+  "L5_solo": {
+   "uuid": "e18.0",
+   "paper": "endicott2022_replitali"
+  },
+  "L6_stem": {
+   "uuid": "e19.0",
+   "paper": "vaidya2023_entropy_division"
+  },
+  "L6_turnover": {
+   "uuid": "e19.1",
+   "paper": "vaidya2023_entropy_division"
+  },
+  "L7_covid": {
+   "uuid": "e20.1",
+   "paper": "tong2024_stochastic_clocks"
+  },
+  "L7_stoch": {
+   "uuid": "e20.0",
+   "paper": "tong2024_stochastic_clocks"
+  },
+  "L8_sim": {
+   "uuid": "e21.0",
+   "paper": "meyer2024_stochastic_variation"
+  },
+  "L9_clonal": {
+   "uuid": "e22.0",
+   "paper": "hollmann2020_clonal_culture"
+  },
+  "L_gse253985": {
+   "uuid": "e5.1",
+   "paper": "own_changelog"
+  },
+  "L_rm44": {
+   "uuid": "e5.6",
+   "paper": "own_changelog"
+  },
+  "L_sjlife_joint": {
+   "uuid": "e5.3",
+   "paper": "own_changelog"
+  },
+  "L_sjlife_rebuild": {
+   "uuid": "e5.2",
+   "paper": "own_changelog"
+  },
+  "L_sturmchip": {
+   "uuid": "e5.4",
+   "paper": "own_changelog"
+  },
+  "L_wreath": {
+   "uuid": "e5.0",
+   "paper": "own_changelog"
+  },
+  "L_youngsd": {
+   "uuid": "e5.5",
+   "paper": "own_changelog"
+  },
+  "M_bound": {
+   "uuid": "e9.1",
+   "paper": "own_model"
+  },
+  "M_selection": {
+   "uuid": "e9.0",
+   "paper": "own_model"
+  },
+  "N_contra": {
+   "uuid": "e8.1",
+   "paper": "own_novelty_review"
+  },
+  "N_prior": {
+   "uuid": "e8.0",
+   "paper": "own_novelty_review"
+  },
+  "N_remainder": {
+   "uuid": "e8.2",
+   "paper": "own_novelty_review"
+  },
+  "P_blood": {
+   "uuid": "e1.0",
+   "paper": "own_paper"
+  },
+  "P_bounds": {
+   "uuid": "e1.31",
+   "paper": "own_paper"
+  },
+  "P_brain3": {
+   "uuid": "e1.4",
+   "paper": "own_paper"
+  },
+  "P_breast": {
+   "uuid": "e1.32",
+   "paper": "own_paper"
+  },
+  "P_chromatin": {
+   "uuid": "e1.14",
+   "paper": "own_paper"
+  },
+  "P_colonhippo": {
+   "uuid": "e1.20",
+   "paper": "own_paper"
+  },
+  "P_composition": {
+   "uuid": "e1.6",
+   "paper": "own_paper"
+  },
+  "P_cortex": {
+   "uuid": "e1.1",
+   "paper": "own_paper"
+  },
+  "P_culture": {
+   "uuid": "e1.23",
+   "paper": "own_paper"
+  },
+  "P_depmap": {
+   "uuid": "e1.15",
+   "paper": "own_paper"
+  },
+  "P_deviation": {
+   "uuid": "e1.28",
+   "paper": "own_paper"
+  },
+  "P_expression": {
+   "uuid": "e1.17",
+   "paper": "own_paper"
+  },
+  "P_floor": {
+   "uuid": "e1.2",
+   "paper": "own_paper"
+  },
+  "P_glia": {
+   "uuid": "e1.21",
+   "paper": "own_paper"
+  },
+  "P_gradient": {
+   "uuid": "e1.18",
+   "paper": "own_paper"
+  },
+  "P_gtex": {
+   "uuid": "e1.10",
+   "paper": "own_paper"
+  },
+  "P_hotspots": {
+   "uuid": "e1.16",
+   "paper": "own_paper"
+  },
+  "P_kinetics": {
+   "uuid": "e1.19",
+   "paper": "own_paper"
+  },
+  "P_limits": {
+   "uuid": "e1.33",
+   "paper": "own_paper"
+  },
+  "P_lung": {
+   "uuid": "e1.11",
+   "paper": "own_paper"
+  },
+  "P_mitotic": {
+   "uuid": "e1.27",
+   "paper": "own_paper"
+  },
+  "P_mouse": {
+   "uuid": "e1.12",
+   "paper": "own_paper"
+  },
+  "P_neurons": {
+   "uuid": "e1.22",
+   "paper": "own_paper"
+  },
+  "P_pace": {
+   "uuid": "e1.29",
+   "paper": "own_paper"
+  },
+  "P_placebo": {
+   "uuid": "e1.5",
+   "paper": "own_paper"
+  },
+  "P_probes": {
+   "uuid": "e1.7",
+   "paper": "own_paper"
+  },
+  "P_reads": {
+   "uuid": "e1.8",
+   "paper": "own_paper"
+  },
+  "P_satsa": {
+   "uuid": "e1.26",
+   "paper": "own_paper"
+  },
+  "P_series": {
+   "uuid": "e1.9",
+   "paper": "own_paper"
+  },
+  "P_solo": {
+   "uuid": "e1.24",
+   "paper": "own_paper"
+  },
+  "P_species": {
+   "uuid": "e1.13",
+   "paper": "own_paper"
+  },
+  "P_tet3": {
+   "uuid": "e1.30",
+   "paper": "own_paper"
+  },
+  "P_turnover": {
+   "uuid": "e1.25",
+   "paper": "own_paper"
+  },
+  "P_youngspread": {
+   "uuid": "e1.3",
+   "paper": "own_paper"
+  },
+  "S_adjacent": {
+   "uuid": "e2.2",
+   "paper": "own_supplement_results"
+  },
+  "S_clockagree": {
+   "uuid": "e2.19",
+   "paper": "own_supplement_results"
+  },
+  "S_clockchecks": {
+   "uuid": "e2.20",
+   "paper": "own_supplement_results"
+  },
+  "S_clones": {
+   "uuid": "e2.23",
+   "paper": "own_supplement_results"
+  },
+  "S_colonfloor": {
+   "uuid": "e2.12",
+   "paper": "own_supplement_results"
+  },
+  "S_consortiummouse": {
+   "uuid": "e2.5",
+   "paper": "own_supplement_results"
+  },
+  "S_dnmt3a": {
+   "uuid": "e2.22",
+   "paper": "own_supplement_results"
+  },
+  "S_epiallele": {
+   "uuid": "e2.27",
+   "paper": "own_supplement_results"
+  },
+  "S_epicitaly": {
+   "uuid": "e2.29",
+   "paper": "own_supplement_results"
+  },
+  "S_fibro": {
+   "uuid": "e2.9",
+   "paper": "own_supplement_results"
+  },
+  "S_htert": {
+   "uuid": "e2.15",
+   "paper": "own_supplement_results"
+  },
+  "S_huangpost": {
+   "uuid": "e2.6",
+   "paper": "own_supplement_results"
+  },
+  "S_kinetics": {
+   "uuid": "e2.11",
+   "paper": "own_supplement_results"
+  },
+  "S_lifespan": {
+   "uuid": "e2.25",
+   "paper": "own_supplement_results"
+  },
+  "S_lungsmoke": {
+   "uuid": "e2.1",
+   "paper": "own_supplement_results"
+  },
+  "S_lungtcga": {
+   "uuid": "e2.0",
+   "paper": "own_supplement_results"
+  },
+  "S_lunnonstate": {
+   "uuid": "e2.7",
+   "paper": "own_supplement_results"
+  },
+  "S_mesa": {
+   "uuid": "e2.8",
+   "paper": "own_supplement_results"
+  },
+  "S_musc": {
+   "uuid": "e2.10",
+   "paper": "own_supplement_results"
+  },
+  "S_nuclei": {
+   "uuid": "e2.13",
+   "paper": "own_supplement_results"
+  },
+  "S_reprog": {
+   "uuid": "e2.26",
+   "paper": "own_supplement_results"
+  },
+  "S_rna": {
+   "uuid": "e2.28",
+   "paper": "own_supplement_results"
+  },
+  "S_satsaF": {
+   "uuid": "e2.18",
+   "paper": "own_supplement_results"
+  },
+  "S_selection": {
+   "uuid": "e2.24",
+   "paper": "own_supplement_results"
+  },
+  "S_senes2": {
+   "uuid": "e2.14",
+   "paper": "own_supplement_results"
+  },
+  "S_sjlife": {
+   "uuid": "e2.30",
+   "paper": "own_supplement_results"
+  },
+  "S_slow": {
+   "uuid": "e2.3",
+   "paper": "own_supplement_results"
+  },
+  "S_solorates": {
+   "uuid": "e2.16",
+   "paper": "own_supplement_results"
+  },
+  "S_solotiming": {
+   "uuid": "e2.17",
+   "paper": "own_supplement_results"
+  },
+  "S_tet": {
+   "uuid": "e2.21",
+   "paper": "own_supplement_results"
+  },
+  "S_youngliver": {
+   "uuid": "e2.4",
+   "paper": "own_supplement_results"
+  },
+  "T_open": {
+   "uuid": "e12.0",
+   "paper": "own_planned_tests"
+  },
+  "U_atac": {
+   "uuid": "e3.9",
+   "paper": "own_supplement"
+  },
+  "U_chemo": {
+   "uuid": "e3.5",
+   "paper": "own_supplement"
+  },
+  "U_cr": {
+   "uuid": "e3.3",
+   "paper": "own_supplement"
+  },
+  "U_equaldrift": {
+   "uuid": "e3.1",
+   "paper": "own_supplement"
+  },
+  "U_mesadetail": {
+   "uuid": "e3.10",
+   "paper": "own_supplement"
+  },
+  "U_mouseage": {
+   "uuid": "e3.4",
+   "paper": "own_supplement"
+  },
+  "U_onset": {
+   "uuid": "e3.7",
+   "paper": "own_supplement"
+  },
+  "U_oskm": {
+   "uuid": "e3.6",
+   "paper": "own_supplement"
+  },
+  "U_simclock": {
+   "uuid": "e3.0",
+   "paper": "own_supplement"
+  },
+  "U_solo_blood": {
+   "uuid": "e3.8",
+   "paper": "own_supplement"
+  },
+  "U_syndromes": {
+   "uuid": "e3.2",
+   "paper": "own_supplement"
+  },
+  "X_methexpr": {
+   "uuid": "e6.4",
+   "paper": "own_extension"
+  },
+  "X_organ": {
+   "uuid": "e6.3",
+   "paper": "own_extension"
+  },
+  "X_rapa": {
+   "uuid": "e6.1",
+   "paper": "own_extension"
+  },
+  "X_sjlife_alone": {
+   "uuid": "e6.0",
+   "paper": "own_extension"
+  },
+  "X_v90": {
+   "uuid": "e6.2",
+   "paper": "own_extension"
+  }
+ }
+}

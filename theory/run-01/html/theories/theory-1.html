@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T1 Activity-coupled maintenance - Theorizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="header">
+        <a href="../index.html"><i class="fas fa-flask"></i> Theorizer</a>
+    </div>
+
+    <div class="content">
+        <h1>Theory Details for theory-1</h1>
+
+        <div class="section">
+            <h2>Theory (General Information)</h2>
+            <div class="info-section">
+                <p><strong>ID:</strong> theory-1</p>
+                <p><strong>Name:</strong> T1 Activity-coupled maintenance</p>
+                <p><strong>Type:</strong> general</p>
+                <p><strong>Theory Query:</strong> Build explanatory theories of why, with age, the promoters of essential and housekeeping genes drift less than CpGs of the same CpG-island status and starting methylation level (the 'shield'), and of where this shield holds and where it weakens: its link to promoter expression and chromatin, to cell division and replication, to TET activity, to array chip and processing, to tissue, cell type and species, to lung disease, to mitotic and other epigenetic clocks, to single-molecule entropy, and to cancer and mortality.</p>
+                <p><strong>Description:</strong> The machinery of an active promoter (H3K4 methylation, CXXC proteins that bind unmethylated CpG, transcription itself and TET-mediated removal recruited there) erases methylation errors in place, cell by cell, so a promoter drifts less the more strongly it is used. Essential and housekeeping genes are shielded because they are broadly and highly expressed, and a gene outside these sets is shielded to the degree it is expressed in that cell type. Explains: the expression gradient outside the gene sets, the 71-82 % of the gap removed by same-sample expression, chromatin matching removing most of the blood gap, the shield in sorted monocytes, within single molecules and in 65 mammals, its persistence through reprogramming and in writer syndromes, the small remainder for essentiality. Does not explain on its own: why non-dividing cultures show no drift at all, why the gap is larger in colon than hippocampus or in one glial fraction than neurons, why CD4+ T cells have almost no gap, why testis and muscle have none, or the person-level link to mitotic clocks.</p>
+                <p><strong>Name (plain language):</strong> Promoters that are in use are kept clean in every cell, in proportion to how much they are used</p>
+                
+                
+                
+                
+                
+                
+                
+                <p><strong>Knowledge Cutoff Year:</strong> None</p>
+                <p><strong>Knowledge Cutoff Month:</strong> None</p>
+                <p><strong>Base Model:</strong> written</p>
+            </div>
+        </div>
+        </div>
+
+        <div class="section">
+            <h2>Theory (Statement/Laws)</h2>
+
+            <h3>Theory Statements/Laws</h3>
+            <hr/>
+            <h3>Statement 0: Expression sets the protection</h3>
+            <p><strong>Statement:</strong> Within a cell type, a promoter CpG's drift relative to matched CpGs falls monotonically with the gene's expression in that cell type; once expression is matched, gene-set membership and essentiality add little.</p>
+            <p><strong>Domain/Scope:</strong> Island promoter CpGs on arrays and bisulfite sequencing, in cell types or tissues where expression is measured in the same samples.</p>
+            <h4>Special Cases</h4>
+            <ol>
+                <li>CD4+ T cells are the exception: no gradient on relative entropy, though one appears on the entropy slope.</li>
+            </ol>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Same-sample expression removes 71-82 % of the housekeeping gap and all of the core-essential gap in monocytes, fibroblasts and epidermis. <a href="../results/extraction-result-1.html#e1.17" class="evidence-link">[e1.17]</a> <a href="../results/extraction-result-2.html#e2.8" class="evidence-link">[e2.8]</a> <a href="../results/extraction-result-2.html#e2.9" class="evidence-link">[e2.9]</a> </li>
+    <li>Genes outside every set are shielded in step with expression: +0.07 SD in the lowest decile to -0.20 in the highest (monocytes). <a href="../results/extraction-result-1.html#e1.18" class="evidence-link">[e1.18]</a> <a href="../results/extraction-result-3.html#e3.10" class="evidence-link">[e3.10]</a> </li>
+    <li>DepMap essentiality leaves -0.007 SD per unit in blood once chromatin and expression are held. <a href="../results/extraction-result-1.html#e1.15" class="evidence-link">[e1.15]</a> </li>
+    <li>Single-cell muscle stem cells: about half the housekeeping single-cell gap goes with expression. <a href="../results/extraction-result-2.html#e2.10" class="evidence-link">[e2.10]</a> </li>
+    <li>Prior work: age CGs fall on poorly expressed genes; expression may protect; resistance to methylation tracks histone marks. <a href="../results/extraction-result-16.html#e16.0" class="evidence-link">[e16.0]</a> <a href="../results/extraction-result-31.html#e31.0" class="evidence-link">[e31.0]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+            <h3>Statement 1: Chromatin state is a proxy of activity</h3>
+            <p><strong>Statement:</strong> Matching on a reference active-chromatin state removes most of the gap where the reference matches the cell mix (blood) and less where it does not (bulk cortex), where any tissue's map acts as a generic activity label.</p>
+            <p><strong>Domain/Scope:</strong> Bulk tissues with Roadmap reference epigenomes.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Own chromatin state removes 83-91 % in blood, 25 % in cortex; state, accessibility and expression together 77 % in cortex. <a href="../results/extraction-result-1.html#e1.14" class="evidence-link">[e1.14]</a> </li>
+    <li>In cortex blood's state removes as much as cortex's own (29 % vs 25 %). <a href="../results/extraction-result-2.html#e2.7" class="evidence-link">[e2.7]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+            <h3>Statement 2: Activity protection does not need selection</h3>
+            <p><strong>Statement:</strong> Because the correction happens inside each cell, the shield is present inside lineages, survives a reset of the methylome and does not depend on clonal dynamics or bottlenecks.</p>
+            <p><strong>Domain/Scope:</strong> Cultured clones, reprogrammed fibroblasts, transplant and clonal-haematopoiesis blood.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Fibroblast clones keep housekeeping promoters closer to the starting culture (-0.08, -0.06 SD). <a href="../results/extraction-result-2.html#e2.23" class="evidence-link">[e2.23]</a> </li>
+    <li>Transient OSKM doubles drift with the share unchanged (F -0.016, p 0.25). <a href="../results/extraction-result-2.html#e2.26" class="evidence-link">[e2.26]</a> </li>
+    <li>Clonal haematopoiesis and a transplant bottleneck do not move the shield specifically. <a href="../results/extraction-result-2.html#e2.24" class="evidence-link">[e2.24]</a> </li>
+    <li>Writer syndromes raise drift and keep or strengthen the share (Sotos F -0.043). <a href="../results/extraction-result-3.html#e3.2" class="evidence-link">[e3.2]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+            <h3>Statement 3: A conserved, lifelong property of active promoters</h3>
+            <p><strong>Statement:</strong> Because promoter activity is conserved, the shield is present in most tissues and mammals from early life and is not tuned to lifespan.</p>
+            <p><strong>Domain/Scope:</strong> Human and mouse tissues; 65 mammal species.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Blood -0.15, three brain regions about -0.07 to -0.08, 45 of 56 series negative. <a href="../results/extraction-result-1.html#e1.0" class="evidence-link">[e1.0]</a> <a href="../results/extraction-result-1.html#e1.4" class="evidence-link">[e1.4]</a> <a href="../results/extraction-result-1.html#e1.9" class="evidence-link">[e1.9]</a> </li>
+    <li>88 % of 139 species-tissue groups negative, 73 % off the floor; no lifespan slope off the floor. <a href="../results/extraction-result-1.html#e1.13" class="evidence-link">[e1.13]</a> <a href="../results/extraction-result-2.html#e2.25" class="evidence-link">[e2.25]</a> </li>
+    <li>Housekeeping CpGs gain noise more slowly from early life (0.14 vs 0.28). <a href="../results/extraction-result-3.html#e3.7" class="evidence-link">[e3.7]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+        </div>
+        <div class="section">
+            <h2>Theory (Additional Details)</h2>
+                        <h3>New Predictions (Likely outcome)</h3>
+            <ol>
+                <li>[Data in hand] GTEx lung, colon, ovary and prostate with same-donor RNA (161, 139, 133, 62 donors): tissue-specific genes highly expressed in one tissue are shielded in that tissue and not in tissues where they are silent, with the gap following the gene's own-tissue expression decile (rna_gtex + gtex_tissues + the expression-decile matching of mesa_expression).</li>
+                <li>[Data in hand] Sturm fibroblasts with same-culture RNA: at fixed expression decile, DepMap essentiality adds no drift reduction per doubling (essentiality_gradient on the sturm_expression strata).</li>
+                <li>[Data in hand] Loyfer read-level atlas (GSE186458): the epiallele-entropy gap of each sorted cell type scales with the expression of the housekeeping genes in that cell type, and is present in post-mitotic cell types in the atlas as well as dividing ones (read_entropy per cell type).</li>
+            </ol>
+            <h3>New Predictions (Unknown outcome/high-entropy)</h3>
+            <ol>
+                <li>Whether genes silenced in a disease (for example epithelial genes lost in fibrotic lung) lose their shield in step with their expression loss.</li>
+                <li>Whether CD4+ T cells lack the shield because their housekeeping promoters are already at the floor or because their activity coupling differs.</li>
+            </ol>
+            <h3>Negative Experiments</h3>
+            <ol>
+                <li>At matched expression decile, a residual essentiality effect that grows with population doublings would argue for selection over activity coupling.</li>
+                <li>A tissue-specific highly expressed gene set with no shield in its own tissue (same-donor expression) would refute expression as the driver.</li>
+            </ol>
+            <h3>Unaccounted for Evidence</h3>
+<ol>
+    <li>No drift and no gap in arrested cultures over six months: activity is present but nothing to correct accumulates. <a href="../results/extraction-result-1.html#e1.23" class="evidence-link">[e1.23]</a> </li>
+    <li>Colon more shielded than hippocampus, glia than neurons, testis and muscle unshielded. <a href="../results/extraction-result-1.html#e1.20" class="evidence-link">[e1.20]</a> <a href="../results/extraction-result-1.html#e1.21" class="evidence-link">[e1.21]</a> <a href="../results/extraction-result-1.html#e1.10" class="evidence-link">[e1.10]</a> </li>
+    <li>Against the law 'Expression sets the protection': CD4+ T cells: almost no gap (-0.015 SD) and no gradient with expression on relative entropy. <a href="../results/extraction-result-2.html#e2.8" class="evidence-link">[e2.8]</a> </li>
+    <li>Against the law 'Expression sets the protection': Vaidya 2023: ageing changes in intestinal stem cells correlate weakly with expression. <a href="../results/extraction-result-19.html#e19.0" class="evidence-link">[e19.0]</a> </li>
+    <li>Against the law 'Chromatin state is a proxy of activity': Chromatin and expression matching may be circular: an unmethylated active promoter and its state can both be outcomes of protection. <a href="../results/extraction-result-1.html#e1.14" class="evidence-link">[e1.14]</a> <a href="../results/extraction-result-1.html#e1.33" class="evidence-link">[e1.33]</a> </li>
+    <li>Against the law 'A conserved, lifelong property of active promoters': Tissues with no gap: testis, muscle, retina, airway, myometrium. <a href="../results/extraction-result-1.html#e1.10" class="evidence-link">[e1.10]</a> <a href="../results/extraction-result-2.html#e2.3" class="evidence-link">[e2.3]</a> </li>
+    <li>Against the law 'A conserved, lifelong property of active promoters': Accessibility gives no readout of the shield (cortical snATAC +0.07 to +0.23). <a href="../results/extraction-result-3.html#e3.9" class="evidence-link">[e3.9]</a> <a href="../results/extraction-result-4.html#e4.2" class="evidence-link">[e4.2]</a> </li>
+</ol>        </div>        <div style="height: 30px;"></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1361 @@
+{
+    "theory-1": {
+        "id": "theory-1",
+        "name": "T1 Activity-coupled maintenance",
+        "description": "The machinery of an active promoter (H3K4 methylation, CXXC proteins that bind unmethylated CpG, transcription itself and TET-mediated removal recruited there) erases methylation errors in place, cell by cell, so a promoter drifts less the more strongly it is used. Essential and housekeeping genes are shielded because they are broadly and highly expressed, and a gene outside these sets is shielded to the degree it is expressed in that cell type. Explains: the expression gradient outside the gene sets, the 71-82 % of the gap removed by same-sample expression, chromatin matching removing most of the blood gap, the shield in sorted monocytes, within single molecules and in 65 mammals, its persistence through reprogramming and in writer syndromes, the small remainder for essentiality. Does not explain on its own: why non-dividing cultures show no drift at all, why the gap is larger in colon than hippocampus or in one glial fraction than neurons, why CD4+ T cells have almost no gap, why testis and muscle have none, or the person-level link to mitotic clocks.",
+        "type": "general",
+        "theory_query": "Build explanatory theories of why, with age, the promoters of essential and housekeeping genes drift less than CpGs of the same CpG-island status and starting methylation level (the 'shield'), and of where this shield holds and where it weakens: its link to promoter expression and chromatin, to cell division and replication, to TET activity, to array chip and processing, to tissue, cell type and species, to lung disease, to mitotic and other epigenetic clocks, to single-molecule entropy, and to cancer and mortality.",
+        "derived_from": [],
+        "theory_evaluation_ids": [],
+        "components": {
+            "theory_name": "T1 Activity-coupled maintenance",
+            "theory_name_plain_language": "Promoters that are in use are kept clean in every cell, in proportion to how much they are used",
+            "theory_description": "The machinery of an active promoter (H3K4 methylation, CXXC proteins that bind unmethylated CpG, transcription itself and TET-mediated removal recruited there) erases methylation errors in place, cell by cell, so a promoter drifts less the more strongly it is used. Essential and housekeeping genes are shielded because they are broadly and highly expressed, and a gene outside these sets is shielded to the degree it is expressed in that cell type. Explains: the expression gradient outside the gene sets, the 71-82 % of the gap removed by same-sample expression, chromatin matching removing most of the blood gap, the shield in sorted monocytes, within single molecules and in 65 mammals, its persistence through reprogramming and in writer syndromes, the small remainder for essentiality. Does not explain on its own: why non-dividing cultures show no drift at all, why the gap is larger in colon than hippocampus or in one glial fraction than neurons, why CD4+ T cells have almost no gap, why testis and muscle have none, or the person-level link to mitotic clocks.",
+            "theory_statements": [
+                {
+                    "law": {
+                        "statement_name": "Expression sets the protection",
+                        "theory_statement": "Within a cell type, a promoter CpG's drift relative to matched CpGs falls monotonically with the gene's expression in that cell type; once expression is matched, gene-set membership and essentiality add little.",
+                        "domain_scope": "Island promoter CpGs on arrays and bisulfite sequencing, in cell types or tissues where expression is measured in the same samples.",
+                        "special_cases": [
+                            "CD4+ T cells are the exception: no gradient on relative entropy, though one appears on the entropy slope."
+                        ],
+                        "supporting_evidence": [
+                            {
+                                "text": "Same-sample expression removes 71-82 % of the housekeeping gap and all of the core-essential gap in monocytes, fibroblasts and epidermis.",
+                                "uuids": [
+                                    "e1.17",
+                                    "e2.8",
+                                    "e2.9"
+                                ]
+                            },
+                            {
+                                "text": "Genes outside every set are shielded in step with expression: +0.07 SD in the lowest decile to -0.20 in the highest (monocytes).",
+                                "uuids": [
+                                    "e1.18",
+                                    "e3.10"
+                                ]
+                            },
+                            {
+                                "text": "DepMap essentiality leaves -0.007 SD per unit in blood once chromatin and expression are held.",
+                                "uuids": [
+                                    "e1.15"
+                                ]
+                            },
+                            {
+                                "text": "Single-cell muscle stem cells: about half the housekeeping single-cell gap goes with expression.",
+                                "uuids": [
+                                    "e2.10"
+                                ]
+                            },
+                            {
+                                "text": "Prior work: age CGs fall on poorly expressed genes; expression may protect; resistance to methylation tracks histone marks.",
+                                "uuids": [
+                                    "e16.0",
+                                    "e31.0"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "mixed",
+                        "contradicting_evidence": [
+                            {
+                                "text": "CD4+ T cells: almost no gap (-0.015 SD) and no gradient with expression on relative entropy.",
+                                "uuids": [
+                                    "e2.8"
+                                ]
+                            },
+                            {
+                                "text": "Vaidya 2023: ageing changes in intestinal stem cells correlate weakly with expression.",
+                                "uuids": [
+                                    "e19.0"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "Chromatin state is a proxy of activity",
+                        "theory_statement": "Matching on a reference active-chromatin state removes most of the gap where the reference matches the cell mix (blood) and less where it does not (bulk cortex), where any tissue's map acts as a generic activity label.",
+                        "domain_scope": "Bulk tissues with Roadmap reference epigenomes.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Own chromatin state removes 83-91 % in blood, 25 % in cortex; state, accessibility and expression together 77 % in cortex.",
+                                "uuids": [
+                                    "e1.14"
+                                ]
+                            },
+                            {
+                                "text": "In cortex blood's state removes as much as cortex's own (29 % vs 25 %).",
+                                "uuids": [
+                                    "e2.7"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "Chromatin and expression matching may be circular: an unmethylated active promoter and its state can both be outcomes of protection.",
+                                "uuids": [
+                                    "e1.14",
+                                    "e1.33"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "Activity protection does not need selection",
+                        "theory_statement": "Because the correction happens inside each cell, the shield is present inside lineages, survives a reset of the methylome and does not depend on clonal dynamics or bottlenecks.",
+                        "domain_scope": "Cultured clones, reprogrammed fibroblasts, transplant and clonal-haematopoiesis blood.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Fibroblast clones keep housekeeping promoters closer to the starting culture (-0.08, -0.06 SD).",
+                                "uuids": [
+                                    "e2.23"
+                                ]
+                            },
+                            {
+                                "text": "Transient OSKM doubles drift with the share unchanged (F -0.016, p 0.25).",
+                                "uuids": [
+                                    "e2.26"
+                                ]
+                            },
+                            {
+                                "text": "Clonal haematopoiesis and a transplant bottleneck do not move the shield specifically.",
+                                "uuids": [
+                                    "e2.24"
+                                ]
+                            },
+                            {
+                                "text": "Writer syndromes raise drift and keep or strengthen the share (Sotos F -0.043).",
+                                "uuids": [
+                                    "e3.2"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative"
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "A conserved, lifelong property of active promoters",
+                        "theory_statement": "Because promoter activity is conserved, the shield is present in most tissues and mammals from early life and is not tuned to lifespan.",
+                        "domain_scope": "Human and mouse tissues; 65 mammal species.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Blood -0.15, three brain regions about -0.07 to -0.08, 45 of 56 series negative.",
+                                "uuids": [
+                                    "e1.0",
+                                    "e1.4",
+                                    "e1.9"
+                                ]
+                            },
+                            {
+                                "text": "88 % of 139 species-tissue groups negative, 73 % off the floor; no lifespan slope off the floor.",
+                                "uuids": [
+                                    "e1.13",
+                                    "e2.25"
+                                ]
+                            },
+                            {
+                                "text": "Housekeeping CpGs gain noise more slowly from early life (0.14 vs 0.28).",
+                                "uuids": [
+                                    "e3.7"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "Tissues with no gap: testis, muscle, retina, airway, myometrium.",
+                                "uuids": [
+                                    "e1.10",
+                                    "e2.3"
+                                ]
+                            },
+                            {
+                                "text": "Accessibility gives no readout of the shield (cortical snATAC +0.07 to +0.23).",
+                                "uuids": [
+                                    "e3.9",
+                                    "e4.2"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ],
+            "new_predictions_likely": [
+                "[Data in hand] GTEx lung, colon, ovary and prostate with same-donor RNA (161, 139, 133, 62 donors): tissue-specific genes highly expressed in one tissue are shielded in that tissue and not in tissues where they are silent, with the gap following the gene's own-tissue expression decile (rna_gtex + gtex_tissues + the expression-decile matching of mesa_expression).",
+                "[Data in hand] Sturm fibroblasts with same-culture RNA: at fixed expression decile, DepMap essentiality adds no drift reduction per doubling (essentiality_gradient on the sturm_expression strata).",
+                "[Data in hand] Loyfer read-level atlas (GSE186458): the epiallele-entropy gap of each sorted cell type scales with the expression of the housekeeping genes in that cell type, and is present in post-mitotic cell types in the atlas as well as dividing ones (read_entropy per cell type)."
+            ],
+            "new_predictions_unknown": [
+                "Whether genes silenced in a disease (for example epithelial genes lost in fibrotic lung) lose their shield in step with their expression loss.",
+                "Whether CD4+ T cells lack the shield because their housekeeping promoters are already at the floor or because their activity coupling differs."
+            ],
+            "negative_experiments": [
+                "At matched expression decile, a residual essentiality effect that grows with population doublings would argue for selection over activity coupling.",
+                "A tissue-specific highly expressed gene set with no shield in its own tissue (same-donor expression) would refute expression as the driver."
+            ],
+            "unaccounted_for": [
+                {
+                    "text": "No drift and no gap in arrested cultures over six months: activity is present but nothing to correct accumulates.",
+                    "uuids": [
+                        "e1.23"
+                    ]
+                },
+                {
+                    "text": "Colon more shielded than hippocampus, glia than neurons, testis and muscle unshielded.",
+                    "uuids": [
+                        "e1.20",
+                        "e1.21",
+                        "e1.10"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Expression sets the protection': CD4+ T cells: almost no gap (-0.015 SD) and no gradient with expression on relative entropy.",
+                    "uuids": [
+                        "e2.8"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Expression sets the protection': Vaidya 2023: ageing changes in intestinal stem cells correlate weakly with expression.",
+                    "uuids": [
+                        "e19.0"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Chromatin state is a proxy of activity': Chromatin and expression matching may be circular: an unmethylated active promoter and its state can both be outcomes of protection.",
+                    "uuids": [
+                        "e1.14",
+                        "e1.33"
+                    ]
+                },
+                {
+                    "text": "Against the law 'A conserved, lifelong property of active promoters': Tissues with no gap: testis, muscle, retina, airway, myometrium.",
+                    "uuids": [
+                        "e1.10",
+                        "e2.3"
+                    ]
+                },
+                {
+                    "text": "Against the law 'A conserved, lifelong property of active promoters': Accessibility gives no readout of the shield (cortical snATAC +0.07 to +0.23).",
+                    "uuids": [
+                        "e3.9",
+                        "e4.2"
+                    ]
+                }
+            ],
+            "special_cases": [
+                "Tissues whose bulk mix lacks a matching reference map (cortex) show the weakest chromatin share."
+            ],
+            "method": "written (Workflow 5)"
+        },
+        "knowledge_cutoff_year": null,
+        "knowledge_cutoff_month": null,
+        "change_log": [],
+        "model_str": "written",
+        "id_numerical": 1
+    },
+    "theory-2": {
+        "id": "theory-2",
+        "name": "T2 Replication-coupled restoration",
+        "description": "Drift is generated mostly at DNA replication (incomplete maintenance by DNMT1/UHRF1 behind the fork, and late-replicating loss), so cells that do not divide hardly drift. Active, early-replicating promoters are restored after each S phase (by de novo or removal activity that needs the replication window), so the gap per doubling is roughly constant and the shield is largest where division is frequent. Explains: no drift and no shield in arrested or confluent cultures, a gap per doubling in telomerase lines and astrocytes, solo-WCGW loss per doubling that spares housekeeping promoters partly by early replication, colon over hippocampus, glia over neurons, the per-person link between mitotic clocks and a stronger shield. Does not explain: testis and muscle without a gap, the Huang ordering that vanishes within chip, consortium heart and kidney near brain values, Tet3's effect in brain, the weaker shield in diseased lung, where repair divisions should strengthen it.",
+        "type": "general",
+        "theory_query": "Build explanatory theories of why, with age, the promoters of essential and housekeeping genes drift less than CpGs of the same CpG-island status and starting methylation level (the 'shield'), and of where this shield holds and where it weakens: its link to promoter expression and chromatin, to cell division and replication, to TET activity, to array chip and processing, to tissue, cell type and species, to lung disease, to mitotic and other epigenetic clocks, to single-molecule entropy, and to cancer and mortality.",
+        "derived_from": [],
+        "theory_evaluation_ids": [],
+        "components": {
+            "theory_name": "T2 Replication-coupled restoration",
+            "theory_name_plain_language": "Methylation errors are made when DNA is copied, and active promoters are put right after each copy",
+            "theory_description": "Drift is generated mostly at DNA replication (incomplete maintenance by DNMT1/UHRF1 behind the fork, and late-replicating loss), so cells that do not divide hardly drift. Active, early-replicating promoters are restored after each S phase (by de novo or removal activity that needs the replication window), so the gap per doubling is roughly constant and the shield is largest where division is frequent. Explains: no drift and no shield in arrested or confluent cultures, a gap per doubling in telomerase lines and astrocytes, solo-WCGW loss per doubling that spares housekeeping promoters partly by early replication, colon over hippocampus, glia over neurons, the per-person link between mitotic clocks and a stronger shield. Does not explain: testis and muscle without a gap, the Huang ordering that vanishes within chip, consortium heart and kidney near brain values, Tet3's effect in brain, the weaker shield in diseased lung, where repair divisions should strengthen it.",
+            "theory_statements": [
+                {
+                    "law": {
+                        "statement_name": "No division, no drift",
+                        "theory_statement": "Drift at look-alike promoter CpGs accrues per cell division; cells kept from dividing neither drift nor open a gap.",
+                        "domain_scope": "Cultured human cells; renewing versus post-mitotic tissues of the same animals on shared batches.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Confluent fibroblasts over six months: no drift, no gap above 0.02 SD; irradiation and doxorubicin arrest: drift 0.0006 or none vs 0.014 in replicative senescence.",
+                                "uuids": [
+                                    "e1.23",
+                                    "e2.14"
+                                ]
+                            },
+                            {
+                                "text": "Solo-WCGW loss rises per doubling in six series and not in 13 arrested arms; replication drives PMD loss (Endicott 2022).",
+                                "uuids": [
+                                    "e1.24",
+                                    "e2.16",
+                                    "e18.0"
+                                ]
+                            },
+                            {
+                                "text": "Entropy change follows stem-cell division rate across mouse tissues (Vaidya 2023); solo-WCGW loss tracks mitotic history (Zhou 2018).",
+                                "uuids": [
+                                    "e19.1",
+                                    "e25.0"
+                                ]
+                            },
+                            {
+                                "text": "Slow or non-renewing tissues show no gap (retina, airway, myometrium, parietal neurons); colon keeps -0.30 off the floor where hippocampus has +0.00; solo-WCGW loss in blood and not cortex.",
+                                "uuids": [
+                                    "e2.3",
+                                    "e2.12",
+                                    "e1.22",
+                                    "e3.8"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "Krepelova 2025: intestinal TET-driven drift is cell-intrinsic and non-mitotic.",
+                                "uuids": [
+                                    "e29.0"
+                                ]
+                            },
+                            {
+                                "text": "Rapamycin narrows the noisy part in hippocampus as in colon (5 mice per tissue).",
+                                "uuids": [
+                                    "e6.1"
+                                ]
+                            },
+                            {
+                                "text": "Bulk cortex and purified neurons still carry small gaps.",
+                                "uuids": [
+                                    "e1.1",
+                                    "e2.13"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "Restoration per S phase is constant",
+                        "theory_statement": "Active promoters are restored after each replication, so the shield is a constant fraction of drift per doubling and favours early-replicating promoters.",
+                        "domain_scope": "Dividing cells; promoter CpGs grouped by replication timing.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Gap per doubling -0.134 (hTERT BJ), -0.102 (astrocytes), -0.083 (hTERT astrocytes).",
+                                "uuids": [
+                                    "e2.15"
+                                ]
+                            },
+                            {
+                                "text": "Housekeeping solo-WCGWs replicate early; timing matching shrinks their gap from -0.51 to -0.35, but the late third keeps -0.82.",
+                                "uuids": [
+                                    "e1.24",
+                                    "e2.17"
+                                ]
+                            },
+                            {
+                                "text": "Share change per 10 doublings not distinguishable from zero (-0.14, -0.33 to +0.06).",
+                                "uuids": [
+                                    "e2.24"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "The Sturm solo-WCGW housekeeping gap is lost with chip intercepts (+0.11).",
+                                "uuids": [
+                                    "e5.4"
+                                ]
+                            },
+                            {
+                                "text": "Mortal BJ cells carry only -0.029 against -0.134 in their telomerase counterparts.",
+                                "uuids": [
+                                    "e2.15"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "Division history reads as a stronger shield",
+                        "theory_statement": "People whose cells divided more carry more look-alike drift with promoters still held, so mitotic clocks call people with a stronger shield older.",
+                        "domain_scope": "Non-neural human tissue groups with mitotic clock scores.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "epiTOC2 in 34 of 35 groups (median r -0.51), HypoClock likewise, robust to intensity, chip, mean level and compression.",
+                                "uuids": [
+                                    "e1.27",
+                                    "e2.20"
+                                ]
+                            },
+                            {
+                                "text": "epiTOC2 tracks stem-cell division rates (r 0.92).",
+                                "uuids": [
+                                    "e26.0",
+                                    "e24.0"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "Sorted neurons, which do not divide, give opposite answers in two series.",
+                                "uuids": [
+                                    "e2.20"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ],
+            "new_predictions_likely": [
+                "[Data in hand] Hannum, Jaffe, GTEx colon and blood: among housekeeping promoters matched on expression, late-replicating ones (Repli-seq timing already joined in solo_wcgw_culture.timing_shield) carry a weaker shield in renewing tissues and no timing difference in cortex.",
+                "[Data in hand] Sturm arms (19 agents): agents that slow division (contact inhibition, dexamethasone) lower drift per day and keep the gap per doubling unchanged (culture_rates + passaged_cells_sturm).",
+                "[Data in hand] Endicott 3 % versus ambient oxygen: higher oxygen raises look-alike drift per doubling without changing the housekeeping share."
+            ],
+            "new_predictions_unknown": [
+                "Whether early-replicating but lowly expressed promoters are shielded as much as early, highly expressed ones."
+            ],
+            "negative_experiments": [
+                "A clear housekeeping gap growing over months in non-dividing cells (read-level, so free of chip) would refute division as the source.",
+                "No timing effect among expression-matched housekeeping promoters in blood or colon would weaken the replication-coupled part."
+            ],
+            "unaccounted_for": [
+                {
+                    "text": "Testis renews fastest and has no gap; GTEx muscle none; consortium heart and kidney near brain.",
+                    "uuids": [
+                        "e1.10",
+                        "e2.5"
+                    ]
+                },
+                {
+                    "text": "Tet3 heterozygosity weakens the shield in bulk brain.",
+                    "uuids": [
+                        "e1.30"
+                    ]
+                },
+                {
+                    "text": "Diseased lung, where repair divisions are frequent, carries a weaker shield (IPF -0.08 vs -0.26), where this theory expects a stronger one.",
+                    "uuids": [
+                        "e1.11",
+                        "e2.1"
+                    ]
+                },
+                {
+                    "text": "Against the law 'No division, no drift': Krepelova 2025: intestinal TET-driven drift is cell-intrinsic and non-mitotic.",
+                    "uuids": [
+                        "e29.0"
+                    ]
+                },
+                {
+                    "text": "Against the law 'No division, no drift': Rapamycin narrows the noisy part in hippocampus as in colon (5 mice per tissue).",
+                    "uuids": [
+                        "e6.1"
+                    ]
+                },
+                {
+                    "text": "Against the law 'No division, no drift': Bulk cortex and purified neurons still carry small gaps.",
+                    "uuids": [
+                        "e1.1",
+                        "e2.13"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Restoration per S phase is constant': The Sturm solo-WCGW housekeeping gap is lost with chip intercepts (+0.11).",
+                    "uuids": [
+                        "e5.4"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Restoration per S phase is constant': Mortal BJ cells carry only -0.029 against -0.134 in their telomerase counterparts.",
+                    "uuids": [
+                        "e2.15"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Division history reads as a stronger shield': Sorted neurons, which do not divide, give opposite answers in two series.",
+                    "uuids": [
+                        "e2.20"
+                    ]
+                }
+            ],
+            "special_cases": [
+                "Within one renewing tissue (buccal, blood spots, mononuclear cells) no ordering is resolved once chip is held."
+            ],
+            "method": "written (Workflow 5)"
+        },
+        "knowledge_cutoff_year": null,
+        "knowledge_cutoff_month": null,
+        "change_log": [],
+        "model_str": "written",
+        "id_numerical": 2
+    },
+    "theory-3": {
+        "id": "theory-3",
+        "name": "T3 Purifying selection among dividing cells",
+        "description": "Drift is generated uniformly, but cells whose essential or highly used promoters gain methylation lose fitness and are removed from dividing populations, so the shield grows with divisions and depends on clonal competition. Explains: the larger gap in renewing tissues of shared-batch contrasts (colon, one glial fraction), the gap in dividing cultures, the absence of drift and gap in arrest (no competition), the mitotic-clock link. Does not explain: the expression gradient among non-essential genes, the shield inside single-cell clones, the unchanged shield in clonal haematopoiesis and across a transplant bottleneck, the near-zero essentiality remainder, the per-doubling share that does not grow, and the gap in neurons and in post-mitotic mouse tissues on RRBS. It remains the main competitor of T2 because the culture data cannot separate a constant per-doubling selection from replication-coupled repair.",
+        "type": "general",
+        "theory_query": "Build explanatory theories of why, with age, the promoters of essential and housekeeping genes drift less than CpGs of the same CpG-island status and starting methylation level (the 'shield'), and of where this shield holds and where it weakens: its link to promoter expression and chromatin, to cell division and replication, to TET activity, to array chip and processing, to tissue, cell type and species, to lung disease, to mitotic and other epigenetic clocks, to single-molecule entropy, and to cancer and mortality.",
+        "derived_from": [],
+        "theory_evaluation_ids": [],
+        "components": {
+            "theory_name": "T3 Purifying selection among dividing cells",
+            "theory_name_plain_language": "Cells that scramble an essential promoter grow worse and are outcompeted",
+            "theory_description": "Drift is generated uniformly, but cells whose essential or highly used promoters gain methylation lose fitness and are removed from dividing populations, so the shield grows with divisions and depends on clonal competition. Explains: the larger gap in renewing tissues of shared-batch contrasts (colon, one glial fraction), the gap in dividing cultures, the absence of drift and gap in arrest (no competition), the mitotic-clock link. Does not explain: the expression gradient among non-essential genes, the shield inside single-cell clones, the unchanged shield in clonal haematopoiesis and across a transplant bottleneck, the near-zero essentiality remainder, the per-doubling share that does not grow, and the gap in neurons and in post-mitotic mouse tissues on RRBS. It remains the main competitor of T2 because the culture data cannot separate a constant per-doubling selection from replication-coupled repair.",
+            "theory_statements": [
+                {
+                    "law": {
+                        "statement_name": "Protection grows with divisions",
+                        "theory_statement": "The shield share becomes more negative as divisions accumulate, and selection sets a mutation-selection balance (order mu/(s x turnover)) at constrained promoters.",
+                        "domain_scope": "Dividing cell populations with clonal competition.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Model: a constrained site settles at a mutation-selection balance with small change.",
+                                "uuids": [
+                                    "e9.0"
+                                ]
+                            },
+                            {
+                                "text": "Rebuilt Endicott share change -0.18 per 10 doublings (-0.39 to +0.04), the direction selection predicts.",
+                                "uuids": [
+                                    "e2.24"
+                                ]
+                            },
+                            {
+                                "text": "Long-term cultures lose clonal diversity (Hollmann 2020).",
+                                "uuids": [
+                                    "e22.0",
+                                    "e8.1"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "No detectable growth of the share in either culture study; Sturm -0.025 rebuilt.",
+                                "uuids": [
+                                    "e2.24"
+                                ]
+                            },
+                            {
+                                "text": "No lifespan tuning of the gap; SCARLET attributes lifespan scaling to stem-cell dynamics.",
+                                "uuids": [
+                                    "e2.25",
+                                    "e32.0"
+                                ]
+                            },
+                            {
+                                "text": "Caloric restriction, which slows proliferation, weakened the shield in one blood series only (F +0.025), mostly with openness, and not in liver.",
+                                "uuids": [
+                                    "e3.3"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "Fitness sets the target",
+                        "theory_statement": "Selection protects promoters of genes needed for cell fitness more than equally expressed dispensable genes.",
+                        "domain_scope": "Proliferating cells.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Drift falls on low-connectivity network genes (West 2013).",
+                                "uuids": [
+                                    "e15.0"
+                                ]
+                            },
+                            {
+                                "text": "Cortex keeps a small essentiality remainder (+0.022 per unit).",
+                                "uuids": [
+                                    "e1.15"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "Expression gradient outside the essential sets; essentiality adds nothing in blood.",
+                                "uuids": [
+                                    "e1.18",
+                                    "e1.15"
+                                ]
+                            },
+                            {
+                                "text": "Clonal haematopoiesis and a bottleneck leave the shield; clones carry the gap inside lineages.",
+                                "uuids": [
+                                    "e2.24",
+                                    "e2.23"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ],
+            "new_predictions_likely": [
+                "[Data in hand] GSE253985 reads (R197 aligning): at look-alike promoters epiallele diversity falls between passages 2 and 8 as clones sweep, while housekeeping promoters lose discordant epialleles faster than matched ones (read_entropy on the aligned reads)."
+            ],
+            "new_predictions_unknown": [
+                "[Data in hand] Sturm and Endicott with same-culture RNA: whether, at fixed expression, DepMap-essential promoters drift less per doubling than non-essential ones, and whether that difference grows with doublings (selection) or is constant."
+            ],
+            "negative_experiments": [
+                "A shield of equal size in arrested-then-released cells before any competition, or in non-dividing neurons by read-level data, would remove the need for selection.",
+                "No growth of the share over 100+ doublings with tight intervals would refute selection that accumulates."
+            ],
+            "unaccounted_for": [
+                {
+                    "text": "Expression gradient among genes no screen calls essential.",
+                    "uuids": [
+                        "e1.18"
+                    ]
+                },
+                {
+                    "text": "Small gaps in neurons and post-mitotic mouse tissues on RRBS.",
+                    "uuids": [
+                        "e2.13",
+                        "e1.20"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Protection grows with divisions': No detectable growth of the share in either culture study; Sturm -0.025 rebuilt.",
+                    "uuids": [
+                        "e2.24"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Protection grows with divisions': No lifespan tuning of the gap; SCARLET attributes lifespan scaling to stem-cell dynamics.",
+                    "uuids": [
+                        "e2.25",
+                        "e32.0"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Protection grows with divisions': Caloric restriction, which slows proliferation, weakened the shield in one blood series only (F +0.025), mostly with openness, and not in liver.",
+                    "uuids": [
+                        "e3.3"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Fitness sets the target': Expression gradient outside the essential sets; essentiality adds nothing in blood.",
+                    "uuids": [
+                        "e1.18",
+                        "e1.15"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Fitness sets the target': Clonal haematopoiesis and a bottleneck leave the shield; clones carry the gap inside lineages.",
+                    "uuids": [
+                        "e2.24",
+                        "e2.23"
+                    ]
+                }
+            ],
+            "special_cases": [
+                "Caloric restriction weakened the shield in one blood series only (F +0.025), mostly explained by openness."
+            ],
+            "method": "written (Workflow 5)"
+        },
+        "knowledge_cutoff_year": null,
+        "knowledge_cutoff_month": null,
+        "change_log": [],
+        "model_str": "written",
+        "id_numerical": 3
+    },
+    "theory-4": {
+        "id": "theory-4",
+        "name": "T4 Removal-dominated kinetics at active promoters",
+        "description": "The shield is a kinetic equilibrium: at essential island promoters the loss rate (TET-driven oxidation and passive dilution) exceeds the gain rate, so they rest near 0 % and any gain is pulled back. Drift there is mostly a directed gain that removal counters, and the shield weakens when removal is impaired: TET loss, iron dysregulation or inflammation. Explains: faster loss rates at essential promoters also within active-TSS chromatin, Tet3 heterozygotes gaining methylation at essential promoters and losing the shield, the opposite Tet1 result as isoform specificity, the within-person shield lying in directed change (-0.14) more than divergence (-0.014), the large gap in variably methylated promoter class C17 and the small one in constant C41, the weaker shield in diseased lung if inflammation lowers TET activity. Does not explain: why a reset by reprogramming keeps the share, or the division dependence in culture unless removal itself is replication-dependent (passive dilution).",
+        "type": "general",
+        "theory_query": "Build explanatory theories of why, with age, the promoters of essential and housekeeping genes drift less than CpGs of the same CpG-island status and starting methylation level (the 'shield'), and of where this shield holds and where it weakens: its link to promoter expression and chromatin, to cell division and replication, to TET activity, to array chip and processing, to tissue, cell type and species, to lung disease, to mitotic and other epigenetic clocks, to single-molecule entropy, and to cancer and mortality.",
+        "derived_from": [],
+        "theory_evaluation_ids": [],
+        "components": {
+            "theory_name": "T4 Removal-dominated kinetics at active promoters",
+            "theory_name_plain_language": "Active promoters sit low because methylation is actively removed there faster than it is added",
+            "theory_description": "The shield is a kinetic equilibrium: at essential island promoters the loss rate (TET-driven oxidation and passive dilution) exceeds the gain rate, so they rest near 0 % and any gain is pulled back. Drift there is mostly a directed gain that removal counters, and the shield weakens when removal is impaired: TET loss, iron dysregulation or inflammation. Explains: faster loss rates at essential promoters also within active-TSS chromatin, Tet3 heterozygotes gaining methylation at essential promoters and losing the shield, the opposite Tet1 result as isoform specificity, the within-person shield lying in directed change (-0.14) more than divergence (-0.014), the large gap in variably methylated promoter class C17 and the small one in constant C41, the weaker shield in diseased lung if inflammation lowers TET activity. Does not explain: why a reset by reprogramming keeps the share, or the division dependence in culture unless removal itself is replication-dependent (passive dilution).",
+            "theory_statements": [
+                {
+                    "law": {
+                        "statement_name": "Faster removal holds the promoter",
+                        "theory_statement": "Essential island promoters lose methylation faster than look-alikes and rest lower; their age drift is pulled back toward the floor.",
+                        "domain_scope": "Island promoter CpGs in blood and cortex; two-state kinetic fits.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Loss rate +0.0018 (blood), +0.0042 (cortex) per decade; faster loss within active TSS (+0.0063, +0.0070 core-essential).",
+                                "uuids": [
+                                    "e1.19",
+                                    "e2.11"
+                                ]
+                            },
+                            {
+                                "text": "In blood and plasma housekeeping epiallele entropy fell with age while matched windows rose.",
+                                "uuids": [
+                                    "e2.27"
+                                ]
+                            },
+                            {
+                                "text": "The gap is largest in the variably hypomethylated class C17 (-0.232 blood) and small in constant C41 (-0.034).",
+                                "uuids": [
+                                    "e5.0"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "quantitative"
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "Impaired removal breaks the shield",
+                        "theory_statement": "Reducing TET activity makes essential promoters gain methylation and the shield weaken, in dividing and non-dividing cells.",
+                        "domain_scope": "Mouse brain with Tet3 haploinsufficiency; intestine with impaired TET; possibly inflamed or fibrotic tissue.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Tet3+/- F +0.17 cortex, +0.25 striatum; core-essential S +0.012, +0.014, holding with compression held.",
+                                "uuids": [
+                                    "e1.30",
+                                    "e2.21",
+                                    "e4.5"
+                                ]
+                            },
+                            {
+                                "text": "Krepelova 2025: inflammation and low Wnt impair TET via iron and drive intestinal drift.",
+                                "uuids": [
+                                    "e29.0"
+                                ]
+                            },
+                            {
+                                "text": "Diseased lung (IPF -0.08; tumour-adjacent -0.07 to -0.11) is less shielded than disease-free lung (-0.26), and smoking does not account for it; tumour-adjacent breast, colon and kidney keep their gap.",
+                                "uuids": [
+                                    "e1.11",
+                                    "e2.1",
+                                    "e2.0",
+                                    "e2.2"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "Tet1 knockout strengthens the shield (F -0.11 to -0.17).",
+                                "uuids": [
+                                    "e2.21"
+                                ]
+                            },
+                            {
+                                "text": "The lung weakening is not yet shown to be a gain of methylation; it is only a smaller gap.",
+                                "uuids": [
+                                    "e2.1"
+                                ]
+                            },
+                            {
+                                "text": "Part of the Tet3 F rise is the denominator (B rose too).",
+                                "uuids": [
+                                    "e2.21"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "The shield is in directed change",
+                        "theory_statement": "Within a person the shield shows mainly as less directed change, and only slightly as less divergence.",
+                        "domain_scope": "Longitudinal blood.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "SATSA within-person directed gap -0.14 SD; divergence -0.014.",
+                                "uuids": [
+                                    "e1.26",
+                                    "e2.18"
+                                ]
+                            },
+                            {
+                                "text": "Post-mitotic mouse tissues: essential promoters shift their mean less but scatter more.",
+                                "uuids": [
+                                    "e2.6"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative"
+                    }
+                }
+            ],
+            "new_predictions_likely": [
+                "[Data in hand] GSE175458 lungs: in IPF against disease-free lungs, housekeeping promoters show a positive signed shift S (gain of methylation relative to look-alikes) in addition to any rise in spread (series_lung_* with per_person S).",
+                "[Data in hand] SJLIFE people with 2-5 draws: within-person change at housekeeping promoters is smaller mainly in the directed component, as in SATSA (within_person / satsa_idats methods on GSE314261)."
+            ],
+            "new_predictions_unknown": [
+                "Whether chronic inflammation markers (CRP is not on disk) or iron indices would track the shield across people."
+            ],
+            "negative_experiments": [
+                "IPF lungs with a weaker shield and no gain of methylation at housekeeping promoters (S near zero) would remove TET impairment as the lung explanation.",
+                "A Tet3 knockout on the same platform with no essential-promoter gain."
+            ],
+            "unaccounted_for": [
+                {
+                    "text": "Shield share unchanged through transient reprogramming.",
+                    "uuids": [
+                        "e2.26"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Impaired removal breaks the shield': Tet1 knockout strengthens the shield (F -0.11 to -0.17).",
+                    "uuids": [
+                        "e2.21"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Impaired removal breaks the shield': The lung weakening is not yet shown to be a gain of methylation; it is only a smaller gap.",
+                    "uuids": [
+                        "e2.1"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Impaired removal breaks the shield': Part of the Tet3 F rise is the denominator (B rose too).",
+                    "uuids": [
+                        "e2.21"
+                    ]
+                }
+            ],
+            "special_cases": [
+                "Arrays read 5hmC as methylation, so TET effects in brain mix 5mC and 5hmC."
+            ],
+            "method": "written (Workflow 5)"
+        },
+        "knowledge_cutoff_year": null,
+        "knowledge_cutoff_month": null,
+        "change_log": [],
+        "model_str": "written",
+        "id_numerical": 4
+    },
+    "theory-5": {
+        "id": "theory-5",
+        "name": "T5 Polycomb programme mirror",
+        "description": "Age-related change at island promoters is dominated by a directed hypermethylation programme at Polycomb (PRC2, bivalent) targets, the programme epiTOC reads as divisions. Matched look-alikes of essential promoters are drawn partly from these islands, so the gap is mostly the absence of that programme at active promoters. Explains: drift hotspots at Polycomb in blood (2.1x) and the deficit at housekeeping promoters (0.42x), the large blood chromatin share, non-essential promoters drifting more, the dominance of directed change within a person, epiTOC's link to the shield (epiTOC CpGs are PRC2 targets gaining per division), Dnmt3a W326R moving look-alikes, cortex being closer to uniform. Does not explain: the gradient among active promoters (top decile -0.20 vs middle deciles near -0.10), HypoClock (a solo-WCGW loss clock with no Polycomb CpGs) also tracking the shield, or the single-molecule entropy gap within sorted cells.",
+        "type": "general",
+        "theory_query": "Build explanatory theories of why, with age, the promoters of essential and housekeeping genes drift less than CpGs of the same CpG-island status and starting methylation level (the 'shield'), and of where this shield holds and where it weakens: its link to promoter expression and chromatin, to cell division and replication, to TET activity, to array chip and processing, to tissue, cell type and species, to lung disease, to mitotic and other epigenetic clocks, to single-molecule entropy, and to cancer and mortality.",
+        "derived_from": [],
+        "theory_evaluation_ids": [],
+        "components": {
+            "theory_name": "T5 Polycomb programme mirror",
+            "theory_name_plain_language": "Most 'drift' is a directed gain at Polycomb promoters, and active promoters simply sit outside that programme",
+            "theory_description": "Age-related change at island promoters is dominated by a directed hypermethylation programme at Polycomb (PRC2, bivalent) targets, the programme epiTOC reads as divisions. Matched look-alikes of essential promoters are drawn partly from these islands, so the gap is mostly the absence of that programme at active promoters. Explains: drift hotspots at Polycomb in blood (2.1x) and the deficit at housekeeping promoters (0.42x), the large blood chromatin share, non-essential promoters drifting more, the dominance of directed change within a person, epiTOC's link to the shield (epiTOC CpGs are PRC2 targets gaining per division), Dnmt3a W326R moving look-alikes, cortex being closer to uniform. Does not explain: the gradient among active promoters (top decile -0.20 vs middle deciles near -0.10), HypoClock (a solo-WCGW loss clock with no Polycomb CpGs) also tracking the shield, or the single-molecule entropy gap within sorted cells.",
+            "theory_statements": [
+                {
+                    "law": {
+                        "statement_name": "Look-alikes carry the Polycomb gain",
+                        "theory_statement": "The gap equals the difference between a housekeeping promoter's small drift and the directed Polycomb gain present among its look-alikes; matching look-alikes to non-Polycomb inactive islands removes most of it in blood.",
+                        "domain_scope": "Island promoter CpGs in blood; less so in cortex.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Polycomb 2.1x and housekeeping 0.42x among the fastest-spreading CpGs in blood; cortex near even.",
+                                "uuids": [
+                                    "e1.16"
+                                ]
+                            },
+                            {
+                                "text": "Polycomb targets gain methylation with age (OR 5.3); aVMPs at PRC2 islands; age gains target developmental genes.",
+                                "uuids": [
+                                    "e27.0",
+                                    "e17.0",
+                                    "e14.0",
+                                    "e16.1"
+                                ]
+                            },
+                            {
+                                "text": "Dnmt3a W326R retargets methylation to Polycomb regions and moves the look-alikes (F about -0.6).",
+                                "uuids": [
+                                    "e2.22"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "Expression gradient among active promoters outside the sets.",
+                                "uuids": [
+                                    "e1.18"
+                                ]
+                            },
+                            {
+                                "text": "Epiallele entropy gap within 27 sorted cell types (-0.17).",
+                                "uuids": [
+                                    "e2.27"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "Clocks read the programme",
+                        "theory_statement": "Mitotic clocks built on Polycomb-target gains rise with the directed programme, so they correlate with a stronger shield because the denominator grows.",
+                        "domain_scope": "Human tissue groups.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "epiTOC is built on Polycomb-target promoter CpGs.",
+                                "uuids": [
+                                    "e24.0"
+                                ]
+                            },
+                            {
+                                "text": "Clocks read each CpG's direction (0.70-0.80 of R2) and keep almost none from undirected noise; stochastic simulations make clocks only with a bounded ground state.",
+                                "uuids": [
+                                    "e3.0",
+                                    "e4.0",
+                                    "e21.0",
+                                    "e9.1",
+                                    "e20.0"
+                                ]
+                            },
+                            {
+                                "text": "Clock acceleration is shared across a donor's organs while B and F are not; pace clocks barely track the shield (DunedinPACE -0.07); clocks agree only partly (median 0.48).",
+                                "uuids": [
+                                    "e6.3",
+                                    "e1.29",
+                                    "e2.19",
+                                    "e3.1"
+                                ]
+                            },
+                            {
+                                "text": "Age gains at developmental genes are aggravated in cancer and precursors.",
+                                "uuids": [
+                                    "e14.1"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "HypoClock, a solo-WCGW loss clock sharing no CpG with epiTOC, also tracks the shield (24 of 28 groups).",
+                                "uuids": [
+                                    "e1.27"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ],
+            "new_predictions_likely": [
+                "[Data in hand] Hannum and Jaffe: with look-alikes restricted to quiescent or heterochromatin islands (no ReprPC, TssBiv, EnhBiv states in E062/E073), the blood housekeeping gap shrinks to a fraction of -0.15 SD, while against Polycomb-only look-alikes it grows; in cortex both change little (chromatin_match + drift_hotspots strata)."
+            ],
+            "new_predictions_unknown": [
+                "Whether the HypoClock-shield link survives once Polycomb-gain CpGs are removed from B and F."
+            ],
+            "negative_experiments": [
+                "A blood housekeeping gap undiminished against non-Polycomb inactive look-alikes would refute the mirror as the main source."
+            ],
+            "unaccounted_for": [
+                {
+                    "text": "Gap inside the constant-hypomethylated class C41 (-0.034, interval below zero).",
+                    "uuids": [
+                        "e5.0"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Look-alikes carry the Polycomb gain': Expression gradient among active promoters outside the sets.",
+                    "uuids": [
+                        "e1.18"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Look-alikes carry the Polycomb gain': Epiallele entropy gap within 27 sorted cell types (-0.17).",
+                    "uuids": [
+                        "e2.27"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Clocks read the programme': HypoClock, a solo-WCGW loss clock sharing no CpG with epiTOC, also tracks the shield (24 of 28 groups).",
+                    "uuids": [
+                        "e1.27"
+                    ]
+                }
+            ],
+            "special_cases": [
+                "Cortex: rising spread is near uniform across classes, so the mirror should matter little there."
+            ],
+            "method": "written (Workflow 5)"
+        },
+        "knowledge_cutoff_year": null,
+        "knowledge_cutoff_month": null,
+        "change_log": [],
+        "model_str": "written",
+        "id_numerical": 5
+    },
+    "theory-6": {
+        "id": "theory-6",
+        "name": "T6 Per-person shield as a proliferative-history readout",
+        "description": "The per-person shield share F is a ratio whose denominator is look-alike drift B. Whatever raises B in a person (cumulative stem-cell divisions, regenerative stress after chemotherapy, clonal expansion) makes F more negative while the housekeeping numerator changes little. Person-level associations of F therefore read proliferative history. Explains: mitotic clocks calling people with a stronger shield older, F's paradoxical association with death in SJLIFE (OR 0.76; stronger shield, more deaths) that vanishes beside DunedinPACE, alkylating agents raising B and lowering F while anthracyclines do the opposite, F being partly B's mirror (r -0.45), the per-mouse shield share growing with age, and the null of F for breast cancer. Does not explain: the clocks' association with the housekeeping class at a given background deviation (partial r -0.49), unless the numerator also moves, nor the cohort-level gaps, which compare CpG slopes and contain no ratio.",
+        "type": "general",
+        "theory_query": "Build explanatory theories of why, with age, the promoters of essential and housekeeping genes drift less than CpGs of the same CpG-island status and starting methylation level (the 'shield'), and of where this shield holds and where it weakens: its link to promoter expression and chromatin, to cell division and replication, to TET activity, to array chip and processing, to tissue, cell type and species, to lung disease, to mitotic and other epigenetic clocks, to single-molecule entropy, and to cancer and mortality.",
+        "derived_from": [],
+        "theory_evaluation_ids": [],
+        "components": {
+            "theory_name": "T6 Per-person shield as a proliferative-history readout",
+            "theory_name_plain_language": "A person's 'stronger shield' mostly means more drift elsewhere from more cell divisions",
+            "theory_description": "The per-person shield share F is a ratio whose denominator is look-alike drift B. Whatever raises B in a person (cumulative stem-cell divisions, regenerative stress after chemotherapy, clonal expansion) makes F more negative while the housekeeping numerator changes little. Person-level associations of F therefore read proliferative history. Explains: mitotic clocks calling people with a stronger shield older, F's paradoxical association with death in SJLIFE (OR 0.76; stronger shield, more deaths) that vanishes beside DunedinPACE, alkylating agents raising B and lowering F while anthracyclines do the opposite, F being partly B's mirror (r -0.45), the per-mouse shield share growing with age, and the null of F for breast cancer. Does not explain: the clocks' association with the housekeeping class at a given background deviation (partial r -0.49), unless the numerator also moves, nor the cohort-level gaps, which compare CpG slopes and contain no ratio.",
+            "theory_statements": [
+                {
+                    "law": {
+                        "statement_name": "F follows its denominator",
+                        "theory_statement": "Across people, variation in F is driven mainly by variation in B, so F and B move in opposite directions under exposures that change division.",
+                        "domain_scope": "Per-person scores in cross-sectional cohorts and interventions.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "F is partly B's mirror (r -0.45); B tracks DunedinPACE (r 0.31).",
+                                "uuids": [
+                                    "e6.0"
+                                ]
+                            },
+                            {
+                                "text": "Alkylating agents B +0.15, F -0.16; anthracyclines B -0.22, F +0.21.",
+                                "uuids": [
+                                    "e3.5"
+                                ]
+                            },
+                            {
+                                "text": "Tet3: part of the F rise comes from B; Dnmt3a W326R moves F through look-alikes.",
+                                "uuids": [
+                                    "e2.21",
+                                    "e2.22"
+                                ]
+                            },
+                            {
+                                "text": "The per-mouse share grows with age (-0.052 per 10 months) and much of it goes with composition components in BXD (-0.28 to -0.055).",
+                                "uuids": [
+                                    "e3.4"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative"
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "Stronger shield marks more divisions and more risk",
+                        "theory_statement": "Because division history raises B, a stronger F shows up with older mitotic age and higher mortality, and adds nothing beyond a pace-of-ageing clock.",
+                        "domain_scope": "Blood of adults and childhood-cancer survivors; non-neural tissues.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "SJLIFE: F alone OR 0.76 for death; rebuilt core-essential F 0.83 (0.73-0.95), B 1.22; beside DunedinPACE B 1.01, F 1.00.",
+                                "uuids": [
+                                    "e6.0",
+                                    "e5.2",
+                                    "e2.30"
+                                ]
+                            },
+                            {
+                                "text": "Mitotic clocks go with a stronger shield in nearly every non-brain tissue.",
+                                "uuids": [
+                                    "e1.27"
+                                ]
+                            },
+                            {
+                                "text": "CHIP accelerates clocks and goes with mortality (Nachun 2021); SCARLET ties acceleration to stem-cell pool over division rate.",
+                                "uuids": [
+                                    "e30.0",
+                                    "e32.0"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "Mitotic clocks also relate to the housekeeping class itself at a given background deviation (partial r -0.49), so the numerator moves too.",
+                                "uuids": [
+                                    "e1.28"
+                                ]
+                            },
+                            {
+                                "text": "On rebuilt SJLIFE arrays F beside PhenoAge is null (1.02).",
+                                "uuids": [
+                                    "e5.3"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ],
+            "new_predictions_likely": [
+                "[Data in hand] SJLIFE per_person table: replacing F by the absolute housekeeping deviation (numerator) and B (denominator) separately, death and epiTOC2 associate with B, and the numerator carries no independent association once B is held (sjlife_deaths.joint_rows + clock_drift_controls scoring).",
+                "[Data in hand] SJLIFE 378 people with 2-5 draws: people who received alkylating agents show a within-person rise in B between draws with an unchanged numerator."
+            ],
+            "new_predictions_unknown": [
+                "Whether the numerator itself falls with mitotic age (which would mean protection that improves with divisions, as T3 predicts)."
+            ],
+            "negative_experiments": [
+                "A numerator (housekeeping deviation) that predicts death or mitotic age with B held would show the person-level shield carries its own information."
+            ],
+            "unaccounted_for": [
+                {
+                    "text": "Cohort-level gaps compare CpG slopes, contain no ratio and are untouched by this argument.",
+                    "uuids": [
+                        "e1.9"
+                    ]
+                },
+                {
+                    "text": "In nonagenarians neither F nor the mortality clocks predicted death, so that cohort cannot test it.",
+                    "uuids": [
+                        "e6.2"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Stronger shield marks more divisions and more risk': Mitotic clocks also relate to the housekeeping class itself at a given background deviation (partial r -0.49), so the numerator moves too.",
+                    "uuids": [
+                        "e1.28"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Stronger shield marks more divisions and more risk': On rebuilt SJLIFE arrays F beside PhenoAge is null (1.02).",
+                    "uuids": [
+                        "e5.3"
+                    ]
+                }
+            ],
+            "special_cases": [
+                "In sorted neurons the clock-shield signs disagree between two series."
+            ],
+            "method": "written (Workflow 5)"
+        },
+        "knowledge_cutoff_year": null,
+        "knowledge_cutoff_month": null,
+        "change_log": [],
+        "model_str": "written",
+        "id_numerical": 6
+    },
+    "theory-7": {
+        "id": "theory-7",
+        "name": "T7 Deflationary: technical and compositional artefacts",
+        "description": "A promoter that is unmethylated in every cell type cannot move when the cell mix shifts, and sits where array compression, the 0 % floor and probe design act; look-alikes matched only on island status and mean level include cell-type-variable CpGs that do move. Chip, batch and preprocessing add +/-0.05 SD. On this reading the shield's size, its tissue ordering and its person-level links are partly measurement and composition. Honest scorecard: this theory explains the CD4+ T-cell near-null, the absence at 20-80 % methylation in blood, the third to two thirds removed by matching the young spread, the quarter removed by Wreath class, the Endicott shield lost on rebuild, the Sturm solo-WCGW gap lost with chip, the Huang turnover order lost with chip, the EPIC-Italy breast signal made by failed arrays, and the open possibility that composition drives the mitotic-clock link. It fails to explain the gap within sorted monocytes, within 27 sorted cell types on single molecules (composition mixtures give 13 %), in clonal cultures and single-cell clones, in read-level WGBS free of arrays, its survival of 11 blood fractions, placebo sets, probe masks and chip intercepts in 65 mammals, and the same-sample expression gradient.",
+        "type": "general",
+        "theory_query": "Build explanatory theories of why, with age, the promoters of essential and housekeeping genes drift less than CpGs of the same CpG-island status and starting methylation level (the 'shield'), and of where this shield holds and where it weakens: its link to promoter expression and chromatin, to cell division and replication, to TET activity, to array chip and processing, to tissue, cell type and species, to lung disease, to mitotic and other epigenetic clocks, to single-molecule entropy, and to cancer and mortality.",
+        "derived_from": [],
+        "theory_evaluation_ids": [],
+        "components": {
+            "theory_name": "T7 Deflationary: technical and compositional artefacts",
+            "theory_name_plain_language": "Part of the shield, and most of the small differences between tissues, come from how arrays measure and from cell mix",
+            "theory_description": "A promoter that is unmethylated in every cell type cannot move when the cell mix shifts, and sits where array compression, the 0 % floor and probe design act; look-alikes matched only on island status and mean level include cell-type-variable CpGs that do move. Chip, batch and preprocessing add +/-0.05 SD. On this reading the shield's size, its tissue ordering and its person-level links are partly measurement and composition. Honest scorecard: this theory explains the CD4+ T-cell near-null, the absence at 20-80 % methylation in blood, the third to two thirds removed by matching the young spread, the quarter removed by Wreath class, the Endicott shield lost on rebuild, the Sturm solo-WCGW gap lost with chip, the Huang turnover order lost with chip, the EPIC-Italy breast signal made by failed arrays, and the open possibility that composition drives the mitotic-clock link. It fails to explain the gap within sorted monocytes, within 27 sorted cell types on single molecules (composition mixtures give 13 %), in clonal cultures and single-cell clones, in read-level WGBS free of arrays, its survival of 11 blood fractions, placebo sets, probe masks and chip intercepts in 65 mammals, and the same-sample expression gradient.",
+            "theory_statements": [
+                {
+                    "law": {
+                        "statement_name": "Cell-type-variable look-alikes",
+                        "theory_statement": "In bulk tissue, look-alikes that differ between cell types move with age-related composition shifts while ubiquitously unmethylated promoters do not, inflating the gap.",
+                        "domain_scope": "Bulk tissues with changing cell mix; arrays and bisulfite sequencing.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "CD4+ T cells: -0.015; the gap varies between sorted cell types.",
+                                "uuids": [
+                                    "e1.6",
+                                    "e2.8"
+                                ]
+                            },
+                            {
+                                "text": "About a quarter of the gap goes with the Wreath methylation class.",
+                                "uuids": [
+                                    "e5.0"
+                                ]
+                            },
+                            {
+                                "text": "Composition confounds outlier burden (Seeboth 2020); PhenoAge's COVID-19 acceleration is non-stochastic and in Hannum 11 fractions explain 15.5 % of it.",
+                                "uuids": [
+                                    "e23.0",
+                                    "e20.1",
+                                    "e4.1"
+                                ]
+                            },
+                            {
+                                "text": "Fibrotic and tumour-adjacent lung change their cell mix, and only lung loses the gap among tumour-adjacent tissues.",
+                                "uuids": [
+                                    "e2.1",
+                                    "e2.2"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "11 of 12 fractions held: -0.15 unchanged; mixtures of sorted types give 13 % of the read-level gap; the gap holds within sorted cells and clones.",
+                                "uuids": [
+                                    "e1.6",
+                                    "e2.27",
+                                    "e2.23"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "Floor, compression and processing",
+                        "theory_statement": "Near-0 % CpGs and preprocessing choices move gaps by a few hundredths of an SD, enough to make or remove effects of 0.02 to 0.1.",
+                        "domain_scope": "Array data, especially series not rebuilt from raw files.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Absent at 20-80 % in blood; young-spread matching removes a third to two thirds.",
+                                "uuids": [
+                                    "e1.2",
+                                    "e1.3",
+                                    "e5.5"
+                                ]
+                            },
+                            {
+                                "text": "Endicott shield on deposited values, none rebuilt; +/-0.05 SD preprocessing uncertainty.",
+                                "uuids": [
+                                    "e1.33"
+                                ]
+                            },
+                            {
+                                "text": "Binary entropy overstated gaps 1.7-3.6x.",
+                                "uuids": [
+                                    "e4.3"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "Read-level WGBS discordance and epiallele entropy show the gap with no array.",
+                                "uuids": [
+                                    "e1.8",
+                                    "e2.27"
+                                ]
+                            },
+                            {
+                                "text": "Probe masking moved no gap by more than 0.012; placebo sets sit at +0.01 to +0.05.",
+                                "uuids": [
+                                    "e1.7",
+                                    "e1.5"
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "law": {
+                        "statement_name": "Chip makes contrasts",
+                        "theory_statement": "Where age or tissue is confounded with array chip, contrasts of the gap are not identifiable, and several division contrasts are of this kind.",
+                        "domain_scope": "Multi-tissue array series and cultures with few shared chips.",
+                        "special_cases": [],
+                        "supporting_evidence": [
+                            {
+                                "text": "Huang ordering vanishes with chip; Sturm solo-WCGW gap +0.11 with chip; buccal vs blood difference vanishes with chip.",
+                                "uuids": [
+                                    "e1.12",
+                                    "e5.4",
+                                    "e2.6"
+                                ]
+                            },
+                            {
+                                "text": "EPIC-Italy breast association driven by 127 failed arrays; SJLIFE's B beside PhenoAge moves from 1.13 deposited to 1.06 rebuilt.",
+                                "uuids": [
+                                    "e2.29",
+                                    "e1.32",
+                                    "e5.3"
+                                ]
+                            },
+                            {
+                                "text": "Human tissues on the mammalian 40k array resolve no tissue; platform changes which promoter CpGs are read.",
+                                "uuids": [
+                                    "e11.0"
+                                ]
+                            }
+                        ],
+                        "qual_or_quant": "qualitative",
+                        "contradicting_evidence": [
+                            {
+                                "text": "Species shield unchanged by chip intercepts (86 % of 122 groups); colon vs hippocampus on shared flowcells.",
+                                "uuids": [
+                                    "e1.13",
+                                    "e1.20"
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ],
+            "new_predictions_likely": [
+                "[Data in hand] Hannum, Jaffe and GTEx: adding between-cell-type variability of each CpG (from the Loyfer sorted atlas already summarised in read_entropy windows_atlas) to the matching shrinks bulk-tissue gaps more than gaps in sorted monocytes (wreath_classes as the template for an added matching variable).",
+                "[Data in hand] GSE175458 lungs: the weaker IPF gap moves toward the disease-free value once epithelial, fibroblast and immune proportions are held (a lung reference is not on disk; blood EpiDISH reference only, so components or a reference fetch are needed).",
+                "[Data in hand] Clock-shield link in blood groups with EpiDISH fractions held: epiTOC2-F correlation shrinks but stays negative."
+            ],
+            "new_predictions_unknown": [
+                "How much of the glia-neuron difference is chip once a third sorted series exists."
+            ],
+            "negative_experiments": [
+                "A gap unchanged by cell-type-variability matching in bulk tissue would leave composition with a minor share."
+            ],
+            "unaccounted_for": [
+                {
+                    "text": "Shield within single molecules of sorted cell types and within clonal cultures.",
+                    "uuids": [
+                        "e2.27",
+                        "e2.23"
+                    ]
+                },
+                {
+                    "text": "Same-sample expression gradient outside the sets.",
+                    "uuids": [
+                        "e1.18"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Cell-type-variable look-alikes': 11 of 12 fractions held: -0.15 unchanged; mixtures of sorted types give 13 % of the read-level gap; the gap holds within sorted cells and clones.",
+                    "uuids": [
+                        "e1.6",
+                        "e2.27",
+                        "e2.23"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Floor, compression and processing': Read-level WGBS discordance and epiallele entropy show the gap with no array.",
+                    "uuids": [
+                        "e1.8",
+                        "e2.27"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Floor, compression and processing': Probe masking moved no gap by more than 0.012; placebo sets sit at +0.01 to +0.05.",
+                    "uuids": [
+                        "e1.7",
+                        "e1.5"
+                    ]
+                },
+                {
+                    "text": "Against the law 'Chip makes contrasts': Species shield unchanged by chip intercepts (86 % of 122 groups); colon vs hippocampus on shared flowcells.",
+                    "uuids": [
+                        "e1.13",
+                        "e1.20"
+                    ]
+                }
+            ],
+            "special_cases": [
+                "Series on deposited values (Hannum, Lunnon, GTEx, MESA, consortium) cannot be rebuilt and carry this risk permanently."
+            ],
+            "method": "written (Workflow 5)"
+        },
+        "knowledge_cutoff_year": null,
+        "knowledge_cutoff_month": null,
+        "change_log": [],
+        "model_str": "written",
+        "id_numerical": 7
+    }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extraction Schema schema-1 - Theorizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="header">
+        <a href="../index.html"><i class="fas fa-flask"></i> Theorizer</a>
+    </div>
+
+    <div class="content">
+        <h1>Extraction Schema Details for schema-1</h1>
+
+        <div class="section">
+            <h2>Extraction Schema (General Information)</h2>
+            <div class="info-section">
+                <p><strong>Schema ID:</strong> schema-1</p>
+                <p><strong>Extraction Query:</strong> Extract each distinct quantitative result that bears on age-related DNA methylation drift, its protection at active or essential promoters, and the mechanisms proposed for either. Copy every number from the document and state its direction (which sign means more drift or less protection).</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Extraction Schema (Details)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Field Name</th>
+                        <th style="width: 15%;">Type</th>
+                        <th style="width: 65%;">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>system</strong></td>
+                        <td>str</td>
+                        <td>Species, tissue, cell type or culture system in which the result was measured.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>data_source</strong></td>
+                        <td>str</td>
+                        <td>Study, accession, platform (450k, EPIC, mammalian array, RRBS, WGBS, RNA-seq) and processing (deposited values or rebuilt from raw files).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>measure</strong></td>
+                        <td>str</td>
+                        <td>What was measured: e.g. housekeeping gap on the relative-entropy age slope in SD, shield share F, look-alike drift B, signed shift S, odds ratio, correlation, loss rate.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>comparison</strong></td>
+                        <td>str</td>
+                        <td>The contrast: set against matched CpGs, tissue against tissue, mutant against wild type, with and without a covariate in the matching, and so on.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>effect</strong></td>
+                        <td>str</td>
+                        <td>The effect size with its sign and interval, copied from the document.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>direction_meaning</strong></td>
+                        <td>str</td>
+                        <td>Which sign means more drift, less protection, higher risk, etc.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>n</strong></td>
+                        <td>str</td>
+                        <td>Sample size: donors, animals, cultures, groups, species.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>mitotic_context</strong></td>
+                        <td>str</td>
+                        <td>Mitotic history of the cells: renewing tissue, post-mitotic, dividing culture with doublings, arrested culture, mixed, or not applicable.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>activity_context</strong></td>
+                        <td>str</td>
+                        <td>Chromatin state, expression or accessibility information held or measured, if any.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>robustness</strong></td>
+                        <td>str</td>
+                        <td>Checks the result survived or failed: chip intercepts, rebuild from raw files, off-floor CpGs, composition, placebo sets, resampling.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>caveats</strong></td>
+                        <td>str</td>
+                        <td>Limits stated by the document.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>bears_on</strong></td>
+                        <td>str</td>
+                        <td>Which question the result bears on: shield presence, activity coupling, division/replication, selection, TET/removal kinetics, Polycomb programme, clocks, outcomes, technical artefact, composition, species, data availability.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>

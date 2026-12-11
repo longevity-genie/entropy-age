@@ -1,0 +1,300 @@
+# Own recent git history (subjects of commits since 2026-11-20)
+
+*entropy-age repository, `git log --since=2026-11-20 --format='%h %ad %s' --date=short` at a09f850.*
+
+- a09f850 2026-12-11 CLAUDE.md §8: Anton's rule, a clickable URL beside everything named to him
+- 7679be7 2026-12-10 Run status: R197 trial done, first run submitted
+- eb07e24 2026-12-10 Runner notes: R197 fetch loop running
+- 9f1cd07 2026-12-10 Run status: R197 started (environment, reference, index, trial)
+- 5481057 2026-12-10 D6: align GSE253985 for the culture test of the shield; run brief R197
+- d9ff19a 2026-12-10 Roadmap RM13: passage tracks of GSE253985 read; depth must come from the reads before any claim
+- 9407b00 2026-12-10 Roadmap RM13: a read-level culture series found (GSE253985), and the cheap step first
+- 9a486d7 2026-12-10 RM45: the shield holds against Wreath's methylation classes; a paragraph in Supplementary Note 6
+- cee0469 2026-12-10 Roadmap RM45: a state the plan watcher reads
+- 8199a6e 2026-12-10 wreath_classes: point estimates read, RM45 for the intervals and the paper
+- 56d68b5 2026-12-10 wreath_classes: the shield against CpGs of the same Wreath methylation class (not yet run on data)
+- 7a71703 2026-12-08 Run status: R196 closed by the lead
+- e256139 2026-12-08 RM44 done: mouse rerun identical but for one table's row order; the item leaves the roadmap
+- d6b73fe 2026-12-08 Run log: R196, three figures after the row-order batches
+- ad6304f 2026-12-08 R196: jena_rrbs tables in the order the code now fixes; reprocessed_jaffe unchanged (RM44)
+- 162d81e 2026-12-08 Lead notes: the wait-quota fault was the clone's old pin, not the kit
+- 8edeb02 2026-12-08 RM41 leaves the roadmap: the last series with IDATs is rebuilt
+- e63b4c5 2026-12-08 Lead notes: seating leftovers settled; per-person tables already public
+- 4bcfa51 2026-12-08 Untracked outputs of the November runs sorted: aggregates and matching figures tracked, per-person human tables ignored
+- bc39edd 2026-12-08 Lint clean over the whole repository: scripts reformatted, long prose lines in scripts excused
+- 4a05b7d 2026-12-08 Run status: R196 submitted, three figures after the row-order changes
+- 13a5dd8 2026-12-08 State post refreshed to 2026-12-08
+- 6895581 2026-12-08 Lead notes: SJLIFE closed, RM44 reading done, R196 out
+- 7310752 2026-12-08 Run brief R196: three figures rerun after the row-order batches (RM44)
+- 82089be 2026-12-08 Rebuilt-series reader returns probes in a fixed order; unique calls that set a loop or column order keep theirs (RM44, fourth batch)
+- 98a1d3d 2026-12-08 Run status: R195 closed by the lead
+- 1bc4275 2026-12-08 R195: SJLIFE joint tables on deposited and rebuilt arrays; the supplement gives the rebuild beside the deposited estimate
+- 2b623c8 2026-12-08 Run log: R195, figures sjlife on deposited betas and on the rebuild
+- b461939 2026-12-08 Every group_by not sorted in its chain keeps its order (RM44, third batch)
+- b21b565 2026-12-08 figures sjlife writes the joint models of each drift measure beside a clock (RM41)
+- 55ea1ec 2026-12-08 Run status: R194 closed; the changelog is the record for R93 to R192
+- 385db4f 2026-12-08 R194: SJLIFE deaths on arrays rebuilt from IDATs; RM41 item 1 rewritten to what is left
+- fe2a2e2 2026-12-08 Run log: R194, SJLIFE rebuilt from IDATs and the figure on the rebuild
+- ce2e040 2026-12-08 Runner notes: R194 retry read all seven arrays, figure rerun submitted
+- 0b4ba1d 2026-12-08 Lead notes: R194 rebuild done, RM44 after two batches
+- cbba33d 2026-12-08 Run status: R194 rebuild done, figure running
+- 4efda72 2026-12-08 Iterated group_by and frame-level unique calls keep their order (RM44, second batch)
+- dcd3064 2026-12-08 Roadmap: RM42 blocked on desk #154 (the results page cannot be updated from this account); lead notes
+- 3ada3c2 2026-12-08 Roadmap RM44: the counted numbers of unique and group_by calls
+- 3c61b42 2026-12-08 Every inner, left and semi join keeps its left side's row order (RM44)
+- e260bc8 2026-12-08 R193 mouse tissues on rebuilt arrays: results identical; the stale per-tissue table now matches the run
+- 33f233a 2026-12-08 Run log: R193, five figures rerun; current code reproduces the uncommitted tables
+- 7080a44 2026-12-08 Run status: R194 rebuild relaunched in fresh processes (MAX_CHUNKS)
+- 5baa4ec 2026-12-08 sesame_preprocess.R: MAX_CHUNKS stops the process after N new chunks (exit 75); a chunk with every array failed stops the run
+- 01bbcdf 2026-12-08 Run status: R194 stopped, waits on the lead
+- a26ff66 2026-12-08 Run status: R194 rebuild stopped after running out of memory twice
+- 7bbcc62 2026-12-08 Run status: R194 rebuild relaunched with 8 workers after running out of memory
+- fbe2977 2026-12-08 Lead notes: what waits to land and where R193 and R194 stand
+- 3fbc86e 2026-12-08 figures sjlife reads the rebuilt arrays under ENTROPY_AGE_BETAS=sesame (RM41 item 1, R194)
+- b28e760 2026-12-08 Run status: R193 four of five done, R194 rebuild running
+- 9d576ba 2026-12-08 R193 RRBS and neuron reruns: interval helper keeps row order; neuron table on 200 donor resamples, as the supplement quotes; RM44 join-order audit planned
+- 159ab87 2026-12-07 R193 Jaffe rerun on current code: relative-entropy rows of Fig. S12 move by at most 0.004 SD, quoted numbers stand; paired table keeps its row order
+- 510cc05 2026-12-07 Run status: R193 running (three jobs), R194 fetch started
+- a0fb4bd 2026-12-07 Runs brief: R194, SJLIFE rebuilt from raw IDATs (RM41 item 1); roadmap says what is on disk
+- 20535d4 2026-12-07 Supplement: cross-array comparisons said as they are, not as to be redone (RM41 item 9 c, d)
+- 99bbdf7 2026-12-07 Roadmap RM40 to RM43 rewritten to what is left; RM43 done and out of the plan; lead notes
+- 8dfd7ac 2026-12-07 Runs brief: R193, five figures rerun on current code to settle the uncommitted output tables (RM37)
+- 7cc8544 2026-12-07 Plan read against what landed at seating: RM37 is the submission, blocked on desk #48; R43 leaves the runs brief; lead notes to the present
+- b6ff30a 2026-12-07 Run status: nothing runs; R43 in the brief is already done (2026-11-12)
+- 73007a6 2026-12-02 Paper: title and division claim narrowed to the evidence; novelty and composition caveat (desk #132 default; PR-1, PR-2, PR-6, PR-13)
+- 70be02e 2026-12-02 Supplementary figures: legible, consistent with their text (figure review follow-up)
+- 6c89b4d 2026-12-02 Figures: legible at print size (figure review of the 2 Dec improve run)
+- 8afc546 2026-12-02 Paper: numbers brought in line with the outputs (D1 of the 2 Dec improve run)
+- aab3cc1 2026-12-02 Changelog: manuscript-improve run of 2026-12-02
+- 0095db6 2026-12-02 Paper: manuscript-improve run (manuscript-skills 0.75.0): Results one claim per paragraph, detail to supplement_results.md
+- f6dbf0c 2026-12-02 Paper: concise Results and Discussion (numbers moved to supplement_results.md)
+- 8196cca 2026-12-02 Paper: data availability names the public atlas dataset
+- eefdc32 2026-12-02 Atlas validator: input pins are checked in the build's private record
+- 15acf1d 2026-12-02 Atlas export: privacy pass for public release (5-year ages capped at 90, binned ranges, no per-person clock predictions, private input pins)
+- de483c0 2026-11-30 Test: chip offset on housekeeping CpGs alone does not cancel in the gap; chip intercepts recover it (Codex review 20)
+- 630785c 2026-11-29 Paper: Sturm chip-adjusted loss and the chip design behind the unresolved gap (Codex review 20)
+- 7920484 2026-11-29 P10 Sturm chip effect: loss and housekeeping gap refitted with chip, plate and extraction-batch intercepts
+- da171ab 2026-11-28 Ruff clean: wrap six long lines, fix one import block
+- 60bc8b5 2026-11-28 P6 cohort tables: finite_cpgs column regenerated; finite filter removes no CpG
+- 4b43884 2026-11-28 level_match_reference: finite-filter CpG count per drift cohort; subsample draws of their own (Codex review 19)
+- 7806f88 2026-11-28 P6 young-SD question: GSE152027 (IoPPN) has no IDATs; no third rebuilt reference
+- f8f5d91 2026-11-28 Tests for today's P6 and P10 analyses; E-Risk cache hardening (Codex review 19)
+- 427c26b 2026-11-28 experiments: register pseudobulk_clocks as a figure
+- a4b8a07 2026-11-28 P6 young-SD question: both young-adult cohorts rebuilt from IDATs
+- 6329ae2 2026-11-28 P6 young-SD question: E-Risk (GSE105018) as a second young-adult reference
+- 78234a0 2026-11-28 P6 young-SD question: young-adult blood reference (GSE73103, 18-30 y)
+- 8e43218 2026-11-28 read_entropy: 20 rarefaction draws, depth-only and composition-only mixtures, raw-unit share
+- df2a55b 2026-11-28 P6 young-SD question: matching variables from another blood cohort; non-essential solo-WCGW contrast with replication timing
+- 222891d 2026-11-28 paper: housekeeping solo-WCGWs escape mitotic loss partly by early replication
+- 0735701 2026-11-28 solo_wcgw_culture: replication timing in the shield's matching, leave-one-line-out, gene blocks, non-solo comparator
+- fcd3edd 2026-11-28 planned_tests: P5 done (read_entropy, 26 Nov)
+- a34f1b9 2026-11-28 P6 done: finer level matching leaves the shield; the floor inside the lowest decile does not make it
+- a3ccdf1 2026-11-28 solo_wcgw_culture (P10): mitotic solo-WCGW loss per doubling in rebuilt cultures, and the housekeeping shield
+- 07ac573 2026-11-28 pseudobulk_clocks: published mouse clocks on single-cell data pooled per mouse
+- 9d25798 2026-11-28 identity_loss: held-out markers, purity, leave-one-out, housekeeping vs matched sides
+- 080d0bb 2026-11-28 level_match (P6): finer level matching in the lowest decile, held-out young reference, non-set controls
+- d3bb80c 2026-11-27 tms_cell_noise: review-8 sensitivities (power, orthology, depth, leave-one-mouse-out, age and sex contrasts)
+- 2ca1331 2026-11-26 R192: clock_drift with the Hertfordshire muscle series
+- c4ea5bb 2026-11-26 Atlas export and validator (tables kept out of git)
+- 8d8402b 2026-11-26 shield_breach: exploratory test of the breach model (no consistent support)
+- 3e5cca3 2026-11-26 LEAD_NOTES: retro on the 2026-11-25 quota hold
+- edb9289 2026-11-26 identity_loss: no loss of methylation cell identity with age (GSE186458)
+- dc614d2 2026-11-26 Paper: per-cell noise null stated as read-count variability (Codex review 8)
+- 212c470 2026-11-26 tms_cell_noise: no per-cell transcriptional noise shield (93 cell types)
+- a0577ee 2026-11-26 tms_cell_noise: per-cell transcriptional noise shield test (Tabula Muris Senis FACS)
+- 3791743 2026-11-26 Paper: read-level epiallele entropy and muscle identity paragraphs
+- fe2ecbb 2026-11-26 read_entropy and muscle_identity: Codex review 7 fixes (depth, composition, donors; shared axis, cross-fitted KL)
+- 3fc7d78 2026-11-26 Paper: clock section from the corrected three-class analysis (most at housekeeping promoters)
+- 2360fe9 2026-11-26 clock_drift_controls/classes: Codex review 6 fixes; housekeeping margin for epiTOC clocks resolved
+- cceb95b 2026-11-26 CHANGELOG: read_entropy and muscle_identity stated as Codex review 7 reads them
+- 24b9570 2026-11-26 read_entropy: molecule-level shield in epiallele entropy (GSE186458 WGBS)
+- 9f35d52 2026-11-26 muscle_identity: no drift toward adipocytes with age; identity-gene CpGs drift more in two cohorts
+- d75a8a4 2026-11-26 Paper and forest with the 10 new series; clock counts over 57 groups (R189)
+- b0d99e7 2026-11-26 R185: breast GSE225845 gaps
+- 415150b 2026-11-26 Paper: mitotic clocks track overall deviation; shield margin small and uncertain (classes analysis, Codex review 6)
+- 3c9590f 2026-11-26 clock_drift_controls review 5 fixes; new clock_drift_classes (housekeeping vs other promoters vs non-promoter CpGs)
+- 8b359ad 2026-11-26 R186: mitotic clocks replicate in new dividing tissues; neuron reversal does not replicate (paper corrected)
+- 7bf8a83 2026-11-26 R185: housekeeping gap in 9 new series (dividing tissues carry it; second neuron series none)
+- 3d5fcc3 2026-11-25 Series descriptions for 10 new datasets (search 2026-11-25)
+- 6cbf911 2026-11-25 Paper: clock claims narrowed to what the matched controls show (Codex review 5)
+- a9b1524 2026-11-25 Paper: mitotic clocks read promoter protection as a class (fair placebo control, review 4 rerun)
+- 482b1ef 2026-11-25 clock_drift_controls: Codex review 4 fixes (fair placebo: shared pool and weights, quota-matched housekeeping subset, SD and probe-type matching; full gallery exclusion; primary groups per accession; degenerate r guard; physical-array check)
+- f482a52 2026-11-25 Paper: clock disagreement and drift by adjustment
+- eee83ab 2026-11-25 Clock disagreement and preprocessing: Codex review 3 fixes and rerun
+- 9ee0cb3 2026-11-25 Paper: controls paragraph states the chip coverage and placebo rule as computed (Codex review 4)
+- d4bf952 2026-11-25 clock_drift_controls (R182): clock-shield link under shared adjustment, A given B, matched placebos
+- 94a5760 2026-11-25 R180/R181 written up: rebuilt mixed-platform series, lung reversal gone, six mitotic clocks in the paper
+- 1d7d292 2026-11-25 Mitotic clocks: per-array coverage, clock-track QC, required coefficient cache (Codex review 2 items 4-5)
+- 75fe24f 2026-11-25 sesame_preprocess.R: bind betas by probe name (mixed-platform chunks were misaligned)
+- a8731c4 2026-11-25 clock_disagreement, clock_preprocessing: Codex review items (selection, panel, quality, chip models, SJLIFE label, common-array coverage)
+- 3409121 2026-11-25 R179: mitotic clocks against the shield after the Codex fixes
+- f4de6df 2026-11-25 Clock analyses: fixes from the Codex review (epiTOC2 table, per-group coverage, clock CpGs out of B/F, shared selection)
+- b6c2d12 2026-11-25 R178: epiTOC2, RepliTali, epiCMIT against the per-person shield
+- a2202d7 2026-11-25 clock_disagreement: spread of clocks vs drift and risk (idea 4)
+- 2a6d99c 2026-11-25 clocks_biolearn: coverage summary named after the final file
+- dd69a17 2026-11-25 clock_preprocessing: clocks on the masked rebuild vs the clock track (idea 5)
+- 530166c 2026-11-25 Mitotic clocks epiTOC2, RepliTali, epiCMIT in clock_drift (idea 3)
+- 4881c93 2026-11-25 Paper: drop the 'X, not Y' construction (Anton: an AI writing pattern)
+- c6ff745 2026-11-25 Shorter Results heading for the clock section
+- 3c23366 2026-11-25 Clock analyses on the unmasked clock track: division clock reads the shield in dividing tissues, not neurons (R175-R177)
+- ec88ce8 2026-11-25 Clock analyses read the unmasked clock track for every series (protocol change 4)
+- add5107 2026-11-24 Clocks across 34 tissues: a cell-division clock reads the shield everywhere; generation claim rewritten (R174, Figure 11)
+- f4647e0 2026-11-24 clock_drift: what each clock generation reads of drift, tissue by tissue
+- 67995ba 2026-11-24 Shield weakens in diseased lung, not in smokers' lungs (R170, R172, R173); paper paragraph
+- 6556d16 2026-11-24 TCGA-KIRC normal-adjacent kidney (R172)
+- f964de3 2026-11-24 Lung smoking control config (never vs ever smoked, fibrosis)
+- a15646b 2026-11-24 TCGA normal-adjacent tissues: gaps, clock parts and atlas (R170)
+- a04c8e8 2026-11-24 TCGA fetch: retry a truncated batch archive
+- b05d4fa 2026-11-24 Series from a samples CSV (TCGA normal-adjacent): series_table, eight configs
+- 42f7dea 2026-11-24 Fetch TCGA normal-adjacent 450k arrays with ages (field-cancerisation test)
+- 78484b1 2026-11-24 clock_parts: shielded and other CpGs of five clocks, tissue by tissue
+- 6139e08 2026-11-24 Story and deslop pass: one headline per Results section, clocks by generation as their own section
+- c25673e 2026-11-24 Abstract rewritten as a summary with a graphical abstract; contribution reframed around clock generations
+- e8f7b1f 2026-11-24 Figure 10: clocks of four generations against drift and in the breast-cancer models (R167)
+- 5890840 2026-11-24 Paper: every clock on every rebuilt series (clock atlas, Supplementary Fig. S23)
+- 6adb353 2026-11-23 Cancer section rewritten: no robust drift-breast cancer association once failed arrays are out (R168)
+- 09e6332 2026-11-23 Clock atlas, first run: every scored clock in 24 human tissue groups
+- 938eb79 2026-11-23 Figures 1, 2, 4, 6 redrawn with cohorts named by accession
+- 6cc7b9a 2026-11-23 Failed-signal arrays leave the deposited-beta analyses too; EPIC-Italy rebuilt cancer tables without them
+- 5a5d91b 2026-11-23 Clock models read the unmasked clock track: DunedinPACE and GrimAge now scored
+- f1074af 2026-11-23 shield_clocks: cohorts by accession on the figure; correlations kept as CSV
+- 95d6b7a 2026-11-23 QC: arrays with failed signal are dropped (protocol change 4); exact-chip review
+- 8667256 2026-11-23 R162: nested clock models at paper scale, both designs
+- dff5b67 2026-11-23 clock_atlas: every scored clock in every rebuilt series group, with agreement between valid clocks
+- 6b74343 2026-11-23 Brain regions at paper scale: donor intervals in the supplement; off-floor gap resolved in amygdala only
+- 0fbf576 2026-11-23 Research plan: ideas to pivot to, led by a clock atlas over every rebuilt series
+- 9c96d4b 2026-11-23 clock_panel figure: every scored clock by generation, against drift and in the cancer models
+- 2e53afe 2026-11-23 Figures name cohorts by tissue and accession, not by author (Hannum is a clock too)
+- 6c97ad4 2026-11-23 Clock models by generation, age-tracking disagreement panel; Fable figures review
+- 6efb309 2026-11-23 Clock panel: GrimAge with age and sex; clock-track rebuild without the design-flag mask
+- c41bc77 2026-11-23 Figure 3: per-tissue view with share below zero, histogram of all groups, lifespan coefficients
+- 1ff16c7 2026-11-23 Shared runner: per-series guards table (QC counts, platform, chip confounding, identifiability)
+- 8fd8b19 2026-11-23 Box 1 figure: from one CpG's drift to the gap, schematic
+- bb03738 2026-11-23 Introduction explains the drift measure and the gap; every caption says how to read it
+- 81e4846 2026-11-23 P1 complete: monocyte and T-cell donor intervals in the paper
+- 047e0f9 2026-11-23 Box 1: the drift measures and the gap explained for readers without the background
+- cdf254a 2026-11-23 Script: each figure with its legend underneath, for Drive
+- d623d2a 2026-11-23 Paper: donor and culture intervals for the expression-matching shares (P1)
+- a51c6b9 2026-11-23 P4 fixes after Codex review: panel-only clock columns, exact-chip sensitivity, failed fits, P check, adult-blood disagreement, coverage
+- 9cb6e07 2026-11-23 Protocol P4: nested clock models with the clock panel and disagreement
+- 5e5d64a 2026-11-23 R161 fibroblast clones: gap inside clones; reported as not separating maintenance from selection (review)
+- 32e97fe 2026-11-23 Protocol P5: fibroblast clones module (maintenance vs selection), technical floor included
+- fca975e 2026-11-23 Analysis protocol made living (recompute affected results on change); clock panel scoring
+- 6f9308a 2026-11-23 Protocol P4: clocks scored with pinned biolearn and its imputation; export script
+- 8d1a25b 2026-11-23 Lineage dataset search; protocol amendment 1 (single-cell clones, maintenance vs selection) before download
+- d1ecfb0 2026-11-23 Protocol P3: forest plot of every series on one measure; S22
+- f3148fc 2026-11-23 Protocol P2: division contrasts on donor/animal resampling; text to current tables
+- d451184 2026-11-23 Protocol P1: donor and culture resampling for the expression-matched gaps
+- d5bb161 2026-11-23 Frozen analysis protocol for the Aging Cell analyses; study-wide FDR wording removed
+- 11e0ab3 2026-11-23 Aging Cell plan and its Codex review; revised order
+- a9a823e 2026-11-23 R158 final series numbers: healthy lung, kidney, mouse hearts with islands, field liver, BXD control
+- af95e23 2026-11-23 P-value audit applied: set-label p-values replaced by donor intervals or marked; stale numbers updated
+- 8ec4f4d 2026-11-23 Shared runner: identifiability by design rank, in the fit and every resample
+- 98e71f0 2026-11-23 Universal pipeline plan, revised after Codex's review; today's three reviews kept
+- 2c1549c 2026-11-23 Reviews: claims on donor intervals, not set-label p-values; lung and liver passages corrected; Figure 3 units
+- bba31bd 2026-11-23 Reviews: MM285 annotation with UCSC islands; 40k probe ids; no silent empty series; QC on the kept array
+- 267752f 2026-11-23 Methods: one subsection stating every analysis practice; interval sentence corrected
+- 665457e 2026-11-23 Preprocessing practice: a light path for epigenetic clocks (no masking, no imputed clock CpGs)
+- 84522bd 2026-11-23 Positive control config: BXD liver through the shared runner's mouse path
+- 5808368 2026-11-23 Rebuild and reader: one array per sample when a GSM holds repeated arrays
+- 5f162a7 2026-11-23 R154 healthy breast from raw arrays: little gap, as in GTEx
+- 3b31dd1 2026-11-23 Series configs: normal kidney (GSE79100) and healthy lung (GSE175458) for the raw-array checks
+- dd2ad16 2026-11-23 R152 mouse hearts and livers (no resolved gap); R153 lung reversal partly the tumour field
+- 42c7ff2 2026-11-23 Series configs: two healthy breast cohorts (GSE88883, GSE101961) for the raw-array check of GTEx breast
+- 3ad99d8 2026-11-23 Lung tumour-field test: TCGA-LUAD tumour-changed CpG lists (ids only) and two excluded-CpG lung configs
+- 7347a4b 2026-11-23 Dataset search: IDAT series for the GTEx tissues (healthy lung, breast, colon, kidney, thyroid)
+- bcb2fe5 2026-11-23 Shared runner: optional list of CpGs to leave out (for the tumour-field test)
+- e552b95 2026-11-23 Series config: GSE269932 mouse liver (field and laboratory)
+- 1832274 2026-11-23 Shared runner: mouse arrays and age-group labels; GSE280472 hearts config
+- 49d07fa 2026-11-23 Paper: GTEx deposited values named; lung reversal framed as tumour-adjacent, under test
+- c9d0d4e 2026-11-23 Figures 1, 6, 8, 9 in the house style; Figure 8 plain labels
+- 984a157 2026-11-23 Figure 9: readable ticks, measure names and legend
+- a23fdd9 2026-11-23 Figure 1: plain measure names, statement titles, legends off the data; caption
+- e1c9e64 2026-11-23 R150 complete: GTEx rerun, numbers rewritten
+- 64547a9 2026-11-23 R148 brain regions tables (resample counts; values unchanged)
+- 22c00b1 2026-11-23 CLAIMS: species share 88 %
+- f769d8c 2026-11-23 CLAIMS: species share 88 %
+- 825e8a9 2026-11-23 R149 species (88 %, Figure 3 on relative entropy) and R151 SATSA deposited p
+- f1fc029 2026-11-23 SATSA within-person p on genes
+- d5bd609 2026-11-23 R150 part 3: Meer and species floor reruns
+- 48c5085 2026-11-23 R146 gene-level p in the headline; R150 part 2: mouse RRBS tissue numbers rewritten
+- 1b2274d 2026-11-23 R150 part 1: eight analyses rerun after the relative-entropy fix; two numbers in the text
+- 651d8f3 2026-11-23 write_table removes superseded CSVs; two stale tables dropped; Figure 3 on relative entropy
+- a915723 2026-11-23 Figure 6 on relative entropy; distinct matchings in the legend; caption
+- 68a6a22 2026-11-23 R148 series tables (donor resample counts) and R147 myometrium tables
+- 2308a75 2026-11-23 R147/R148: myometrium shows no gap; series reruns unchanged; S5 row
+- c4aaaf5 2026-11-23 test_series: donor_intervals returns the kept count
+- 54f22cb 2026-11-23 Shared runner: no donor interval from a minority of usable resamples; count reported
+- a7ffb20 2026-11-23 myometrium series: donor is the patient id at the end of the title
+- cbaaf37 2026-11-23 Shared runner: columns from titles; myometrium series (GSE296589) on two platforms
+- 614f00b 2026-11-23 Gene-level p for matched set contrasts (genes, not CpGs, as units); global FDR prefers it
+- 20c452e 2026-11-23 Figure 5: donor and culture intervals, sequencing rows, glial fraction named; caption
+- f0a46b9 2026-11-23 R145: training barely moves promoter methylation; no training-specific shield pattern
+- 9e2a6d1 2026-11-23 arm_effects: refuse only treatments not separable from donor and chip
+- 19fb2d4 2026-11-23 muscle_training: second intervention as its own block; titles by named groups
+- d9a634e 2026-11-23 figures muscle_training: training and unloading in human muscle (R145)
+- 264214d 2026-11-23 R144 neurons vs oligodendrocytes by WGBS: no difference; R140b single cells depth-matched
+- 2b41d4c 2026-11-23 musc_single_cell: depth-matched estimates (old cells thinned to young depth, R140b)
+- 3c917b9 2026-11-23 Review items: detection check raises without its column; senescence design refuses unknown labels and lost rank
+- 5b1d6c4 2026-11-23 figures wgbs_nuclei: neurons against oligodendrocytes by sequencing (GSE107729, R144)
+- 692a199 2026-11-23 Lung reversal: same sign, unresolved, in the study's EPIC part
+- 932c41f 2026-11-23 Lung series: EPIC and EPIC v2 parts described for replication
+- 874b6cb 2026-11-23 R143: colon mucosa keeps the gap; lung next to cancer reverses it; mammal-array tissues unresolved
+- ed1052a 2026-11-23 Three brain regions: donor-resampling intervals exclude zero with chip held
+- 5369026 2026-11-23 Supplementary Table S5: which analysis was run in which series
+- 92ba9b4 2026-11-23 Claims ledger: C2, C3, C4, C6, C11, C12 rewritten to the evidence after the reviews
+- f5ba8d6 2026-11-23 Shared runner: source names and split matrices; four new tissue series described
+- 640190e 2026-11-23 Mouse tissues off the 0 % floor: colon keeps its gap, hippocampus does not
+- 74a00d0 2026-11-23 Independent reviews (Claude, Codex) and the search for more samples, as received
+- a23daac 2026-11-23 Paper: division, kinetics, Tet3 and expression claims narrowed after two independent reviews
+- 5c4d5a8 2026-11-22 Paper: corrections from the independent review of claims (first run)
+- 3060c3f 2026-11-22 Off-the-floor gaps for the mouse sequencing tissues
+- c7eae23 2026-11-22 R141b: mouse tissues on complete CpGs; paper corrected
+- 3ec7b03 2026-11-22 mouse_atlas_rrbs: docstring line length
+- 57b2c4a 2026-11-22 mouse_atlas_rrbs: only CpGs covered in every library, nothing filled (review)
+- b750df1 2026-11-22 Corrected resampling intervals in the paper and run log (neurons, cultures, single cells)
+- 991f93d 2026-11-22 Review fixes: resampling intervals scaled by the full-sample SD; runner guards
+- 648835c 2026-11-22 R141 mouse tissues; R142 shared runner: neuronal gap unresolved with chip held under donor resampling
+- 6a3bc03 2026-11-22 figures series_<name>: one description-driven runner for array age series (R142)
+- 4866852 2026-11-22 RRBS coverage readers: percentage column as float
+- 83d0444 2026-11-22 figures mouse_atlas_rrbs: tissues of the same mice at three ages (GSE225166, R141)
+- c263d44 2026-11-22 R140: single muscle stem cells, run log
+- 10dc2d6 2026-11-22 R139: accessibility in excess of counting noise shows no gap; written up
+- d5fb833 2026-11-22 musc_single_cell: docstring line length
+- a43afca 2026-11-22 musc_single_cell: plain between-cell variance matched on coverage (reads in one cell are not binomial)
+- 304388a 2026-11-22 figures musc_single_cell: between-cell drift in muscle stem cells (GSE121437, R140)
+- 16492c1 2026-11-22 atac_cortex: accessibility variation in excess of counting noise (R139)
+- 30e0d21 2026-11-22 R137: three brain regions of GSE349373 written up
+- 06729f5 2026-11-22 R138: culture-bootstrap intervals in the paper; result tables of R134-R136
+- 33e6e60 2026-11-22 Culture bootstrap for the per-doubling gaps (R138)
+- 90f59f5 2026-11-22 figures brain_regions: three brain regions of GSE349373 (R137)
+- 0b004fc 2026-11-22 Paper: referee fixes; neurons per donor (R134b); blood gap off the floor
+- 54ca722 2026-11-22 Paper: reference check fixes; epidermis counts
+- 5f7a7e1 2026-11-22 neuron_series: one array per donor (the series holds technical replicates)
+- e1f8493 2026-11-22 Paper: fixes from the integrity and reporting checks; Figures 5 and 7; study-wide BH rerun
+- bd7c310 2026-11-22 R136 senescence in six donors written up; figures headline (expression, division)
+- 42cf982 2026-11-22 R134 sorted neurons and R135 hTERT astrocytes written up
+- 287ec10 2026-11-22 Paper title to the current results; figures senescence_donors (GSE227160, R136)
+- 6342724 2026-11-22 Paper: story, prose and deslop pass for readers without the project's history
+- 0fa3257 2026-11-22 figures astrocyte_htert: hTERT astrocytes of GSE226079 (R135)
+- d0abc68 2026-11-22 figures neuron_series: sorted cortical neurons of GSE112179 (R134)
+- 1d2a25d 2026-11-20 Paper: Discussion rewritten to the post-audit findings; second breast series in Results
+- f637c37 2026-11-20 Paper: new datasets in abstract, Results and Methods (R129-R133)
+- 92adcb2 2026-11-20 Paper: the passage on hTERT fibroblasts and astrocytes (text missing from 55256d8)
+- 55256d8 2026-11-20 Paper: hTERT fibroblasts and astrocytes in the division paragraph
+- 3f28d18 2026-11-20 R133: passaged astrocytes carry the fibroblast-sized gap per doubling
+- 82e3311 2026-11-20 astrocyte_passage: gap per doubling in passaged astrocytes (GSE202554, RM40)
+- 828992b 2026-11-20 R132: a third cortex series, small housekeeping gap as in the others
+- b79d37c 2026-11-20 orbitofrontal: a third cortex series (GSE254293, RM40)
+- e2b60b8 2026-11-20 R131: tissues of the same adults on shared chips: the gap in each, no tissue difference with chip held
+- 9464bd5 2026-11-20 cross_tissue: same-donor tissue differences on shared chips (GSE280465, RM40)
+- f14f833 2026-11-20 R130: BJ fibroblasts with and without hTERT: shield per doubling in hTERT cells; mortal arms give no clear reading
+- 6f8815c 2026-11-20 bj_telomerase: the culture group is its own column (was overwritten by the gene set's)
+- c82b42a 2026-11-20 bj_telomerase: shield per doubling with and without hTERT (GSE268145, RM40)
+- 1d540fd 2026-11-20 R129: epidermis of 117 women, drift against expression of the same women (two array groups, chip held)
+- 5f04674 2026-11-20 epidermis_expression: methylation and RNA-seq of the same women (RM40); chip from IDAT headers
+- 19679e2 2026-11-20 R127 in the text: Lunnon tissues normalised together (paper, supplement, provenance)
+- b342af1 2026-11-20 R127: Lunnon normalised jointly from raw intensities; the blood-brain difference holds
+- e79add3 2026-11-20 R128: the human species groups agree under the human annotation
+- fc6f308 2026-11-20 lunnon_joint: read every intensity column as a number (a detection column parsed as integer)
+- 0ccea8d 2026-11-20 figures species: the human groups with the human annotation, by switch (RM43 item 5)

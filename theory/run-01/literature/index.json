@@ -1,0 +1,135 @@
+{
+ "teschendorff2013_thrift": {
+  "pmid": "23918660",
+  "pmcid": "PMC3782071",
+  "citation": "Teschendorff, West & Beck 2013, Hum Mol Genet",
+  "full_text": true,
+  "chars": 34542
+ },
+ "west2013_connectivity": {
+  "pmid": "23940324",
+  "pmcid": "PMC3761591",
+  "citation": "West, Widschwendter & Teschendorff 2013, PNAS",
+  "full_text": false,
+  "chars": 1416
+ },
+ "day2013_tissue_drift": {
+  "pmid": "24034465",
+  "pmcid": "PMC4053985",
+  "citation": "Day et al. 2013, Genome Biol",
+  "full_text": true,
+  "chars": 56288
+ },
+ "slieker2016_variability": {
+  "pmid": "27654999",
+  "pmcid": "PMC5032245",
+  "citation": "Slieker et al. 2016, Genome Biol",
+  "full_text": true,
+  "chars": 39783
+ },
+ "endicott2022_replitali": {
+  "pmid": "36347867",
+  "pmcid": "PMC9643452",
+  "citation": "Endicott et al. 2022, Nat Commun",
+  "full_text": true,
+  "chars": 43800
+ },
+ "vaidya2023_entropy_division": {
+  "pmid": "36797759",
+  "pmcid": "PMC9933260",
+  "citation": "Vaidya et al. 2023, Genome Biol",
+  "full_text": true,
+  "chars": 43088
+ },
+ "tong2024_stochastic_clocks": {
+  "pmid": "38724732",
+  "pmcid": "PMC11186785",
+  "citation": "Tong et al. 2024, Nat Aging",
+  "full_text": true,
+  "chars": 75349
+ },
+ "meyer2024_stochastic_variation": {
+  "pmid": "38724736",
+  "pmcid": "PMC11186771",
+  "citation": "Meyer & Schumacher 2024, Nat Aging",
+  "full_text": true,
+  "chars": 74660
+ },
+ "hollmann2020_clonal_culture": {
+  "pmid": "32138773",
+  "pmcid": "PMC7059393",
+  "citation": "Hollmann et al. 2020, Stem Cell Res Ther",
+  "full_text": true,
+  "chars": 35569
+ },
+ "seeboth2020_outliers": {
+  "pmid": "32216821",
+  "pmcid": "PMC7098133",
+  "citation": "Seeboth et al. 2020, Clin Epigenetics",
+  "full_text": true,
+  "chars": 44903
+ },
+ "yang2016_epitoc": {
+  "pmid": "27716309",
+  "pmcid": "PMC5046977",
+  "citation": "Yang et al. 2016, Genome Biol",
+  "full_text": true,
+  "chars": 65164
+ },
+ "zhou2018_solo_wcgw": {
+  "pmid": "29610480",
+  "pmcid": "PMC5893360",
+  "citation": "Zhou, Dinh et al. 2018, Nat Genet",
+  "full_text": true,
+  "chars": 42539
+ },
+ "teschendorff2020_epitoc2": {
+  "pmid": "32580750",
+  "pmcid": "PMC7315560",
+  "citation": "Teschendorff 2020, Genome Med",
+  "full_text": true,
+  "chars": 64166
+ },
+ "teschendorff2010_polycomb": {
+  "pmid": "20219944",
+  "pmcid": "PMC2847747",
+  "citation": "Teschendorff et al. 2010, Genome Res",
+  "full_text": false,
+  "chars": 1739
+ },
+ "jenkinson2017_entropy": {
+  "pmid": "28346445",
+  "pmcid": "PMC5565269",
+  "citation": "Jenkinson et al. 2017, Nat Genet",
+  "full_text": true,
+  "chars": 57516
+ },
+ "krepelova2025_tet_iron": {
+  "pmid": "41299091",
+  "pmcid": "PMC12705458",
+  "citation": "Krepelova et al. 2025, Nat Aging",
+  "full_text": true,
+  "chars": 76896
+ },
+ "nachun2021_chip_clocks": {
+  "pmid": "34050697",
+  "pmcid": "PMC8208788",
+  "citation": "Nachun et al. 2021, Aging Cell",
+  "full_text": true,
+  "chars": 38658
+ },
+ "landan2012_epipolymorphism": {
+  "pmid": "23064413",
+  "pmcid": null,
+  "citation": "Landan et al. 2012, Nat Genet",
+  "full_text": false,
+  "chars": 1409
+ },
+ "crofts2026_scarlet": {
+  "pmid": "42156953",
+  "pmcid": null,
+  "citation": "Crofts et al. 2026, Nat Aging",
+  "full_text": false,
+  "chars": 1430
+ }
+}
