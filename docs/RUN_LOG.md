@@ -24,7 +24,8 @@ commit it ran, its job ids, its scale and seed, and its result or its failure wi
     12 min (1.8 GB), extract 10 min (3.8 GB).
   - Measured rate: 223 s per million pairs, end to end, at 8 cores.
   - Disk: deduplicated BAM 7.6 GB; CpG report 271 MB; CHG/CHH split files 5.1 GB. The extractor has no switch to
-    skip the CHG/CHH files.
+    skip the CHG/CHH files. On the lead's word (12-11), each run's CHG/CHH files are deleted once its numbers are
+    in this log (re-extraction takes about 10 min); run 1's went at 04:20.
 - **Runs 2 to 7:** submitted 02:30 on 12-11. Each has 8 cores, 40 GB, and a time limit of 1.5 times its estimate
   from the rate above. They run in two chains of three (`afterany`), 16 cores in all:
   - chain A: 6811722 (SRR27696463), 6811723 (SRR27696466), 6811724 (SRR27696465);

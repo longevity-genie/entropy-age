@@ -99,3 +99,6 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
 - 02:30: runs 2 to 7 queued in two `afterany` chains (A 6811722-24, B 6811725-27), 8 cores and 40 GB each,
   `--time` 1.5 times the estimate. Never delete SRA files before the BAMs are checked (the brief). The extractor
   writes CHG/CHH split files (~5 GB per 43 M pairs); asked the lead whether to keep them.
+- 04:20: the lead (649109222): delete each run's CHG/CHH split files (`meth/CH[GH]_*.txt.gz`) once its numbers are
+  in the log; the next test needs only the deduplicated BAMs. Queued jobs keep the script as submitted, so the
+  files are deleted by hand after each run is logged. Run 1's are gone (meth/ is 1.2 GB now).
