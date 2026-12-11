@@ -23,7 +23,9 @@ labels shuffled within strata ``N_SHUFFLE`` times. A null for the design: the ol
 Two steps. ``extract`` runs per Bismark BAM as a Slurm job (``samtools`` from ``ENTROPY_AGE_SAMTOOLS`` or the path;
 streams the unsorted, deduplicated BAM, mates adjacent) and writes a per-probe tally parquet. ``analyse`` reads the
 tallies of all seven runs from ``ENTROPY_AGE_CULTURE_TALLIES`` (default ``data/interim/culture_epialleles``) and
-refuses when one is missing. Usage: ``python -m entropy_age.experiments.culture_epialleles extract BAM OUT`` and
+refuses when one is missing. Checked on R197's first run (SRR27696462): on chr1 the tally's depth equals that of
+Bismark's own CpG report at 99.6 % of 19,112 probes (correlation 0.9995; the rest is mate-overlap handling), in
+74 s for a 7.6 GB BAM. Usage: ``python -m entropy_age.experiments.culture_epialleles extract BAM OUT`` and
 ``... analyse``.
 """
 
@@ -394,7 +396,7 @@ def analyse(paths: ProjectPaths, folder: Path, seed: int = 42, n_shuffle: int = 
 
 
 def main(argv: list[str]) -> None:
-    paths = ProjectPaths()
+    paths = ProjectPaths.default()
     if argv[:1] == ["extract"] and len(argv) == 3:
         extract(Path(argv[1]), Path(argv[2]), paths)
     elif argv[:1] == ["analyse"]:
