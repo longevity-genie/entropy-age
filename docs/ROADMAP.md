@@ -79,7 +79,10 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
   NEO P2 SRR27696466, P5 SRR27696465, P8 SRR27696464). Test: per 450k promoter CpG, the share of reads (pairs
   with 4+ CpGs) with discordant CpGs (PDR) and the level, change from passage 2, sets against island-by-level
   matched CpGs with depth as a stratum; the old line's two passage-2 runs against each other as the null.
-  The other six runs end about 2026-12-13 to 2026-12-14 (two chains, 61 h).
+  The other six runs end about 2026-12-13 to 2026-12-14 (two chains, 61 h). `culture_epialleles` (84b1497) does
+  the test; its tally of run 1 matches Bismark's CpG report (99.6 % of chr1 probes at equal depth). Queued: one
+  extraction per run after its alignment job (6813815-6813820, `afterok`), then `analyse` (6813821), all from
+  `/data/uq2347/datasets/gse253985/tallies/*.sbatch`; a resubmitted alignment needs its extraction resubmitted.
 - (5) done (R60): slide batch explains 36 % of B against 13 % by chance, 20-23 % of F and S; smoking moves only S;
   chemotherapy moves F against B (alkylating F −0.16, anthracyclines +0.21). Batch must be held in every use.
 
