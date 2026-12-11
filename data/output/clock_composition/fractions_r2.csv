@@ -1,0 +1,74 @@
+cohort,variable,r2_cells
+Hannum (deposited),F,0.1827390767739282
+Hannum (deposited),B,0.2141312324976664
+Hannum (deposited),epiTOC2,0.7198608021749027
+Hannum (deposited),epiTOC3,0.7553230005339253
+Hannum (deposited),HypoClock,0.4988944117922466
+Hannum (deposited),epiCMIT,0.8074612076072127
+Hannum (deposited),mean CD4Tnv,0.0339231977293737
+Hannum (deposited),mean Baso,0.026086973686375824
+Hannum (deposited),mean CD4Tmem,0.06422346043794057
+Hannum (deposited),mean Bmem,0.0285599267353717
+Hannum (deposited),mean Bnv,0.039007001868349406
+Hannum (deposited),mean Treg,0.021672745521355816
+Hannum (deposited),mean CD8Tmem,0.07708810895170108
+Hannum (deposited),mean CD8Tnv,0.006477385306466429
+Hannum (deposited),mean Eos,0.023638878646516658
+Hannum (deposited),mean NK,0.07100151428001823
+Hannum (deposited),mean Neu,0.5336835697990497
+Hannum (deposited),mean Mono,0.07463723703748094
+Hannum (deposited),reference CpGs,591.0
+EPIC-Italy (rebuilt),F,0.22361636379078764
+EPIC-Italy (rebuilt),B,0.14962585331077394
+EPIC-Italy (rebuilt),epiTOC2,0.5929092850990842
+EPIC-Italy (rebuilt),epiTOC3,0.6306233689028102
+EPIC-Italy (rebuilt),HypoClock,0.4898729317534697
+EPIC-Italy (rebuilt),epiCMIT,0.8320467264169938
+EPIC-Italy (rebuilt),mean CD4Tnv,0.04543920849881531
+EPIC-Italy (rebuilt),mean Baso,0.06198121715754903
+EPIC-Italy (rebuilt),mean CD4Tmem,0.029263076272910013
+EPIC-Italy (rebuilt),mean Bmem,0.04539084769069855
+EPIC-Italy (rebuilt),mean Bnv,0.032372229530920386
+EPIC-Italy (rebuilt),mean Treg,0.04589290152337884
+EPIC-Italy (rebuilt),mean CD8Tmem,0.06309489505191834
+EPIC-Italy (rebuilt),mean CD8Tnv,0.018122606862866722
+EPIC-Italy (rebuilt),mean Eos,0.026341872518794975
+EPIC-Italy (rebuilt),mean NK,0.07284554898569562
+EPIC-Italy (rebuilt),mean Neu,0.5053494419454692
+EPIC-Italy (rebuilt),mean Mono,0.053906153960983055
+EPIC-Italy (rebuilt),reference CpGs,563.0
+"SJLIFE (rebuilt, first PBMC draws)",F,0.20838573271277228
+"SJLIFE (rebuilt, first PBMC draws)",B,0.20197221174876467
+"SJLIFE (rebuilt, first PBMC draws)",epiTOC2,0.5920087815074372
+"SJLIFE (rebuilt, first PBMC draws)",epiTOC3,0.6132898335372624
+"SJLIFE (rebuilt, first PBMC draws)",RepliTali,0.877607148950613
+"SJLIFE (rebuilt, first PBMC draws)",mean CD4Tnv,0.1276581134941054
+"SJLIFE (rebuilt, first PBMC draws)",mean Baso,0.04797644269044266
+"SJLIFE (rebuilt, first PBMC draws)",mean CD4Tmem,0.1363425274099437
+"SJLIFE (rebuilt, first PBMC draws)",mean Bmem,0.04215962945359401
+"SJLIFE (rebuilt, first PBMC draws)",mean Bnv,0.08274147082788959
+"SJLIFE (rebuilt, first PBMC draws)",mean Treg,0.027235810264043803
+"SJLIFE (rebuilt, first PBMC draws)",mean CD8Tmem,0.11190451122657606
+"SJLIFE (rebuilt, first PBMC draws)",mean CD8Tnv,0.1000771588429155
+"SJLIFE (rebuilt, first PBMC draws)",mean Eos,0.03440379793715019
+"SJLIFE (rebuilt, first PBMC draws)",mean NK,0.10468422913294748
+"SJLIFE (rebuilt, first PBMC draws)",mean Neu,0.0511554157797215
+"SJLIFE (rebuilt, first PBMC draws)",mean Mono,0.13366089294067013
+"SJLIFE (rebuilt, first PBMC draws)",reference CpGs,592.0
+"SATSA (rebuilt, first draws)",F,0.3566668305355767
+"SATSA (rebuilt, first draws)",B,0.3283383376329093
+"SATSA (rebuilt, first draws)",epiTOC2,0.6597302822597761
+"SATSA (rebuilt, first draws)",epiTOC3,0.6588541380549744
+"SATSA (rebuilt, first draws)",mean CD4Tnv,0.03921740754999044
+"SATSA (rebuilt, first draws)",mean Baso,0.037236073944775835
+"SATSA (rebuilt, first draws)",mean CD4Tmem,0.06246001844680839
+"SATSA (rebuilt, first draws)",mean Bmem,0.03117920275278198
+"SATSA (rebuilt, first draws)",mean Bnv,0.03456716249670899
+"SATSA (rebuilt, first draws)",mean Treg,0.0035295402483565717
+"SATSA (rebuilt, first draws)",mean CD8Tmem,0.07746590497394079
+"SATSA (rebuilt, first draws)",mean CD8Tnv,0.013842187904746216
+"SATSA (rebuilt, first draws)",mean Eos,0.012940306117501415
+"SATSA (rebuilt, first draws)",mean NK,0.0897374480864222
+"SATSA (rebuilt, first draws)",mean Neu,0.5371526222026223
+"SATSA (rebuilt, first draws)",mean Mono,0.0606721252753449
+"SATSA (rebuilt, first draws)",reference CpGs,249.0

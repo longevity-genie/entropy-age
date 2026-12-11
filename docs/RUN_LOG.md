@@ -3,6 +3,22 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R201 — theory test 4, `figures clock_composition` (theory/README.md, test 4), 2026-12-11
+
+- **Run:** `entropy-age figures clock_composition --scale paper --seed 42` on the clone at 42d7104 with the module not
+  yet committed (the commit that adds it carries the same file), 4 cores, 56 GB asked, compute partition with nice 100.
+- **Earlier passes, superseded:** job 6811959 (38 min 8 s, 40.1 GB peak) ran the first version, before Codex's review;
+  job 6813087 (32 min 58 s, 43.5 GB) ran after the review's fixes but required each array to measure 90 % of every
+  EpiDISH CpG, which left 85 of 444 SATSA people because that rebuild masks some marker probes in most arrays.
+- **Reported run:** job 6814065, 45 min 36 s. Hannum 656 people, 108,431 drift CpGs, 591 marker CpGs; EPIC-Italy 712
+  of 845 arrays (133 fail the rebuild's QC), 94,603 drift CpGs, 563 marker CpGs; SJLIFE 4,511 first PBMC draws (8
+  saliva arrays left out, 6 fail QC), 90,886 drift CpGs, 592 marker CpGs; SATSA 434 of 444 first draws (10 under 90 %
+  of the 249 marker CpGs used), 80,949 drift CpGs. HypoClock and epiCMIT fail coverage in SJLIFE and SATSA, RepliTali
+  scores in SJLIFE only.
+- **Result, as measured:** epiTOC2 with F, age, sex and chip held, without and with fractions: Hannum -0.47 / -0.38,
+  EPIC-Italy -0.68 / -0.62, SJLIFE -0.65 / -0.54, SATSA -0.70 / -0.46. Tables in `data/output/clock_composition/`
+  (`partial.csv`, `fractions_r2.csv`, `coverage.csv`).
+
 ## R200 — theory test 5, `figures ipf_shield` (theory/README.md, test 5), 2026-12-11
 
 - **Run:** `entropy-age figures ipf_shield --scale quick --seed 42` at 906b2ae's code (source not yet committed,

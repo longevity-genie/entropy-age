@@ -209,6 +209,40 @@ and T2, with a residual for binary entropy that expression held as a decile does
 residual expression confounding (the RNA is a culture mean, not paired per array) or a sign artefact of entropy, whose
 slope falls when a CpG moves toward 0 or 1 as well as when it drifts less.
 
+**Test 4: the mitotic-clock link to F with blood-cell fractions held** (`figures clock_composition`, R201,
+2026-12-11). Four blood cohorts: Hannum (deposited betas, 656 people; no raw arrays exist), EPIC-Italy (rebuilt, 712),
+SJLIFE (rebuilt, first PBMC draws, 4,511) and SATSA (rebuilt from raw arrays, first draws, 434; the deposited SATSA
+tables already have cell counts removed). Per person, F and B of the housekeeping set with every mitotic-clock CpG and
+every EpiDISH marker CpG kept out, 12 EpiDISH fractions (cent12CT450k) of which 11 enter, and the partial correlation
+of the clock with F; a negative r means people the clock calls further divided have a stronger shield. With age, sex
+and chip held, epiTOC2's link with F is -0.47 in Hannum, -0.68 in EPIC-Italy, -0.65 in SJLIFE and -0.70 in SATSA.
+With the fractions added it is -0.38 (-0.44 to -0.31), -0.62 (-0.66 to -0.56), -0.54 (-0.56 to -0.52) and -0.46
+(-0.55 to -0.37): it moves toward zero by +0.10, +0.06, +0.11 and +0.23 (bootstrap intervals of the change all above
+zero) and stays clearly negative. Squared fractions added as well leave it at -0.38, -0.65, -0.53 and -0.48, and
+without chip the values are alike (-0.37, -0.60, -0.46, -0.43). The fractions explain 59 % to 72 % of epiTOC2's
+variance at a given age and sex but only 18 % to 36 % of F's, so the clock is far more composition-laden than the
+shield share, and most of the link survives. epiTOC3 repeats epiTOC2; RepliTali, scored in SJLIFE only, falls from
+-0.46 to -0.25. Two other mitotic clocks behave differently. HypoClock, whose value falls with division (above zero
+here means a stronger shield in people the clock calls further divided), goes from +0.23 to +0.05 (-0.03 to +0.12) in
+Hannum and from +0.38 to +0.10 (+0.02 to +0.18) in EPIC-Italy, and epiCMIT from -0.31 to -0.07 (-0.15 to +0.01) in
+Hannum while keeping -0.43 in EPIC-Italy; in blood their link with F is mostly cell mix. For B (higher is more
+look-alike drift), epiTOC2's positive link shrinks with the fractions and stays positive: +0.41 to +0.23 in Hannum,
++0.31 to +0.19 in EPIC-Italy, +0.55 to +0.45 in SJLIFE, +0.35 to +0.23 in SATSA. Reading: the outcome T7 named,
+epiTOC2's correlation with F falling toward zero once fractions are held, is not seen; the link loses a tenth to a
+third of its size and stays between -0.38 and -0.62. This weakens T7 as the source of the epiTOC link and keeps T2 and
+T6 standing; it does not separate them (test 1 bears on that). It does narrow the evidence for the clocks: in blood the
+HypoClock link, which the paper uses because HypoClock shares no CpG with epiTOC and runs in the opposite direction, is
+largely composition, so the cross-clock argument rests on epiTOC2, epiTOC3 and (in SJLIFE) RepliTali. Caveats: the
+fractions are estimated from the same arrays with a whole-blood reference (applied to PBMC in SJLIFE), and their
+estimation error leaves some composition unremoved, so the surviving link is an upper bound on what is free of cell
+mix; chip is held by centring within chip; the bootstrap intervals of the change hold the per-person scores fixed; in
+the SATSA rebuild pOOBAH masks many marker probes, so its fractions rest on 249 of the 600 reference CpGs (10 arrays
+left out for measuring under 90 % of them); HypoClock and epiCMIT fail the 90 % coverage rule in the SJLIFE and SATSA
+rebuilds, so they have no rows there. Codex reviewed the code before the numbers were read; its findings (8 saliva
+arrays in SJLIFE, no chip term, a linear-only fraction adjustment, marker CpGs shared with the drift measures, inputs
+that could go missing without a refusal, Fisher degrees of freedom by column count) were fixed before this run. The 8
+saliva arrays also sit in `sjlife_deaths`' SJLIFE selection, which this test leaves unchanged.
+
 **Test 5: the weaker shield in fibrotic lung** (`figures ipf_shield`, R200, 2026-12-11). GSE175458, rebuilt EPIC
 arrays: 344 lungs with idiopathic pulmonary fibrosis and 143 without lung disease; each IPF lung scored against all
 disease-free lungs, each control leave-one-out against the others; IPF minus control by OLS with age, sex and

@@ -1,0 +1,21 @@
+clock,passed,arrays_meeting,median_weight_share,cpgs_used,hyper_arm_share,cohort
+epiTOC2,true,1.0,1.0,163,NaN,Hannum (deposited)
+epiTOC3,true,1.0,1.0,170,NaN,Hannum (deposited)
+HypoClock,true,1.0,1.0,678,NaN,Hannum (deposited)
+RepliTali,false,0.0,0.46135898072542114,30,NaN,Hannum (deposited)
+epiCMIT,true,1.0,1.0,1348,0.006097560975609756,Hannum (deposited)
+epiTOC2,true,1.0,0.9934031435966706,161,NaN,EPIC-Italy (rebuilt)
+epiTOC3,true,1.0,0.9676641986919824,160,NaN,EPIC-Italy (rebuilt)
+HypoClock,true,0.9438202247191011,0.9070796460176991,616,NaN,EPIC-Italy (rebuilt)
+RepliTali,false,0.0,0.46135898072542114,30,NaN,EPIC-Italy (rebuilt)
+epiCMIT,true,1.0,0.929553264604811,1259,0.0800561797752809,EPIC-Italy (rebuilt)
+epiTOC2,true,0.9997783196630459,0.91315842847642,149,NaN,"SJLIFE (rebuilt, first PBMC draws)"
+epiTOC3,true,1.0,0.9676641986919824,160,NaN,"SJLIFE (rebuilt, first PBMC draws)"
+HypoClock,false,0.0,0.8657817109144543,587,NaN,"SJLIFE (rebuilt, first PBMC draws)"
+RepliTali,true,1.0,1.0,87,NaN,"SJLIFE (rebuilt, first PBMC draws)"
+epiCMIT,false,0.0,0.8685567010309279,1178,0.004433606739082243,"SJLIFE (rebuilt, first PBMC draws)"
+epiTOC2,true,1.0,0.9934031435966706,161,NaN,"SATSA (rebuilt, first draws)"
+epiTOC3,true,1.0,0.9575856372649544,160,NaN,"SATSA (rebuilt, first draws)"
+HypoClock,false,0.10829493087557604,0.4845132743362832,616,NaN,"SATSA (rebuilt, first draws)"
+RepliTali,false,0.0,0.43828292045573525,30,NaN,"SATSA (rebuilt, first draws)"
+epiCMIT,false,0.2695852534562212,0.7878006872852233,1259,0.06221198156682028,"SATSA (rebuilt, first draws)"
