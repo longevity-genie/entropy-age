@@ -102,3 +102,7 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
 - 04:13: the lead (649109222): delete each run's CHG/CHH split files (`meth/CH[GH]_*.txt.gz`) once its numbers are
   in the log; the next test needs only the deduplicated BAMs. Queued jobs keep the script as submitted, so the
   files are deleted by hand after each run is logged. Run 1's are gone (meth/ is 1.2 GB now).
+- 05:51: the lead (649126822) queued one read-tally job per run, `afterok` on each alignment: 6811722->6813815,
+  6811723->6813816, 6811724->6813817, 6811725->6813818, 6811726->6813819, 6811727->6813820, then the analysis
+  6813821. These are the lead's jobs: never touch them. If an alignment is resubmitted or cancelled, tell the lead
+  the new job id at once; otherwise its tally waits forever.
