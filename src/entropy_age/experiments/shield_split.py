@@ -310,13 +310,13 @@ def death_fit(
         if not centred.std() > 0:
             raise ValueError(f"{n} does not vary within chips; it has no within-chip unit")
     z = [chip_scaled(terms[n], chip)[keep] for n in names]  # per SD of within-chip deviation in both modes
+    held = (held - held.mean(axis=0)) / held.std(axis=0)  # SD units, so the run-off rule below means one thing
     if chip_mode == "centred":
         design = np.column_stack([np.ones(len(y)), *z, held])
         beta, se = logit(y, design)
         finite = np.isfinite(se).all() and (se > 0).all() and np.isfinite(beta).all()
         first, used, converged = 1, int(len(y)), bool(finite and np.abs(beta[1:]).max() < 15)
     else:
-        held = (held - held.mean(axis=0)) / held.std(axis=0)  # scaled for the optimiser only
         beta, se, used, converged = clogit(y, np.column_stack([*z, held]), chip[keep])
         first = 0
     return [
