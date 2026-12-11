@@ -227,3 +227,22 @@ def test_conditional_separation_is_found_within_chips():
     assert conditionally_separable(x, y, strata)
     assert not conditionally_separable(np.array([1.0, 0, 0, 1, 1, 1, 0, 0]), y, strata)
     assert conditionally_separable(np.array([1.0, 1, 0, 0, 1, 1, 0, 0]), y, strata)  # constant within each chip
+
+
+def test_b_checks_repeat_on_blood_draws_only():
+    from entropy_age.experiments.shield_split import b_checks
+
+    rng = np.random.default_rng(13)
+    people, split = _people(rng, 3000, lambda a, b: 4.0 * (b - 1))
+    source = np.where(rng.uniform(size=people.height) < 0.1, "saliva", "blood")
+    chips = [f"{i % 400}_R01C01" for i in range(people.height)]
+    people = people.with_columns(source=pl.Series(source), barcode=pl.Series(chips))
+    rows = b_checks(people, split["B"], rng.normal(size=(people.height, 3)), {})
+    groups = {r["group"] for r in rows}
+    assert {"all survivors", "blood draws only"} <= groups
+    alive = {r["group"]: r["alive"] + r["deaths"] for r in rows if r["chip"] == "centred" and r["adjustment"] == "none"}
+    kept = int((people["survivor"].to_numpy() & (source == "blood")).sum())
+    assert alive["blood draws only"] == kept < alive["all survivors"]
+    assert not {r["group"] for r in b_checks(people.drop("source"), split["B"], np.zeros((people.height, 3)), {})} & {
+        "blood draws only"
+    }

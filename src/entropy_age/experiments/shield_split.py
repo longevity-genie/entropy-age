@@ -352,15 +352,21 @@ GROUPS_TREATED = {
 def b_checks(people: pl.DataFrame, b: np.ndarray, extra: np.ndarray, clocks: dict[str, np.ndarray]) -> list[dict]:
     """Where B's link to death comes from: every adjustment of ``ADJUSTMENTS`` with the chip centred and conditioned
     on, B alone and beside each clock of ``clocks``; then B alone within each treatment group of ``GROUPS_TREATED``
-    (exposed and not), chip centred, with no adjustment and with cells and mean beta."""
+    (exposed and not), chip centred, with no adjustment and with cells and mean beta. When ``people`` carries
+    ``source``, the first block is repeated on blood draws alone (``group`` ``blood draws only``): a person whose first
+    draw is not blood is left out, with no later draw put in its place, and B keeps the reference fitted on all."""
     rows = []
-    for label, cols in ADJUSTMENTS.items():
-        e = None if cols is None else extra[:, cols]
-        for chip_mode in ("centred", "conditional"):
-            for beside in (None, *clocks):
-                terms = {"B": b} | ({} if beside is None else {beside: clocks[beside]})
-                for r in death_fit(people, terms, e, chip_mode=chip_mode):
-                    rows.append({"adjustment": label, "group": "all survivors", **r})
+    subsets = {"all survivors": None}
+    if "source" in people.columns:
+        subsets["blood draws only"] = (people["source"] == "blood").to_numpy()
+    for group, mask in subsets.items():
+        for label, cols in ADJUSTMENTS.items():
+            e = None if cols is None else extra[:, cols]
+            for chip_mode in ("centred", "conditional"):
+                for beside in (None, *clocks):
+                    terms = {"B": b} | ({} if beside is None else {beside: clocks[beside]})
+                    for r in death_fit(people, terms, e, chip_mode=chip_mode, subset=mask):
+                        rows.append({"adjustment": label, "group": group, **r})
     for column, name in GROUPS_TREATED.items():
         if column not in people.columns:
             continue
@@ -467,6 +473,12 @@ def _sjlife(ctx: Context, coef: dict[str, pl.DataFrame]) -> dict | None:
         print(f"shield_split: {matrix.name} or {TABLE} missing; SJLIFE not run.", file=sys.stderr)
         return None
     people = first_draws(read_people(matrix).drop_nulls("age"))
+    from entropy_age.data.cohorts import _characteristics
+
+    source = _characteristics(matrix).select("sample", "source")  # 8 arrays of the series are saliva
+    people = people.join(source, on="sample", how="left", maintain_order="left")
+    if people["source"].is_null().any():
+        raise ValueError(f"shield_split: {people['source'].is_null().sum()} first draws without a source")
     features, probes, membership = _features(ctx.paths, ctx.rng(140_000))  # sjlife_deaths' stream: the same CpGs
     mitotic = mitotic_clocks.cpgs(coef)
     out_of_drift = sorted(set(features) & mitotic)
