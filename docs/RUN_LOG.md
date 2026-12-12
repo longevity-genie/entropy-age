@@ -278,6 +278,15 @@ commit it ran, its job ids, its scale and seed, and its result or its failure wi
     dedup 1 h 46 min (7.0 GB), extract 54 min (4.2 GB).
   - Rate 248 s per million pairs end to end (alignment 217).
   - Disk: deduplicated BAM 65.2 GB; CpG report 322 MB.
+- **Run 5, SRR27696461** (OLD P5; job 6811726, 8 cores, 19 h 15 min of its 28 h limit, 10.3 GB peak in sacct):
+  - 296,903,446 pairs in. Adapters in 41.6 % (R1) and 51.6 % (R2); bases kept 97.7 % and 97.5 %.
+  - Mapping efficiency 75.3 %; duplicates 14.54 %.
+  - 95.5 % of 58.6 M CpG sites covered; mean depth 8.73 over all and 9.14 over covered.
+  - Methylation: CpG 70.2 %, CHG 0.3 %, CHH 0.3 %.
+  - Step times (peak): fasterq-dump 11 min 25 s (0.8 GB), trim 6 min 20 s (0.2 GB), align 16 h 41 min (3.6 GB),
+    dedup 1 h 30 min (7.0 GB), extract 45 min (4.3 GB).
+  - Rate 233 s per million pairs end to end (alignment 202).
+  - Disk: deduplicated BAM 56.5 GB; CpG report 317 MB.
 
 ## R196 — three figures after the row-order batches: what moves, and the time (RM44), 2026-12-08
 
