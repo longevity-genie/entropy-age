@@ -154,7 +154,7 @@ application; links in the survey.
   cross-sectional shield reappears. Next: the mortality cohorts (waits on Anton).
 ## RM14 — Natural experiments in chromatin: broken writers, knockouts, edits
 
-**State:** waits until 2026-12-13 (search again for a cohort meeting the rule) · **Owner:** lead
+**State:** waits until 2027-01-13 (search again for a cohort meeting the rule) · **Owner:** lead
 
 Progress: asked by antonkulaga (2026-11-11): cell lines tell little about clocks; can public data show what
 happens when chromatin is changed? Three sources, in order:
@@ -172,6 +172,9 @@ Rule: a cohort with at least 10 carriers and matched controls on one platform.
   carriers, 1 person with the gain-of-function dwarfism and 2 controls (its fibroblasts are replicates of one
   patient); GSE128801 is one family, 5 TBRS carriers against 7 relatives. A gain arm of one cannot be read.
 - Waits until a TET2, TET3 or DNMT3A cohort meeting the rule (10+ carriers, matched controls) is found.
+- Searched 2026-12-13 (GEO series since 2025-11: DNMT3A or Tatton-Brown with a methylation array; TET2 or TET3
+  germline; episignature): no cohort meets the rule. GSE297435 is single-locus dCas9 editing in HEK293T, a cell
+  line, not used.
 
 ## RM3 — Interventions: replicate the CR result
 
