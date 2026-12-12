@@ -751,7 +751,7 @@ def _figure(ctx: Context, arms: pl.DataFrame, arrest: pl.DataFrame, pairs: pl.Da
     for ax, letter in zip(axes, "abcd", strict=True):
         plots.label_panel(ax, letter)
     fig.suptitle(
-        "Drift per day and per doubling under agents and oxygen (theory test 12)",
+        "Drift per day and per doubling under agents and oxygen",
         x=0.02,
         ha="left",
         fontsize=11,

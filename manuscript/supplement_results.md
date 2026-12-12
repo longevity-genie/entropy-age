@@ -289,7 +289,7 @@ it by about four fifths in blood (housekeeping −0.335 → −0.060 SD; core-es
 (blue) and non-island (orange) promoter CpGs of each set and of look-alikes. Rates are fitted estimates and can fall below zero; the text compares each set with its look-alikes. Per decade; 95 % intervals from 200
 donor resamples. How to read: a gain rate is how fast unmethylated copies of a CpG become methylated, a loss rate the reverse, per decade from the fitted two-state model; a set is compared with its matched CpGs, and a higher loss rate with a lower gain rate keeps a promoter nearer 0 % (Box 1).
 
-## Supplementary Note 11. The shield goes with cell division
+## Supplementary Note 11. Division paces drift at matched CpGs, and the shield holds without it
 
 **Where batch cannot make the contrast, the shield goes with division: the housekeeping gap is larger in colon than
 in hippocampus of one mouse cohort and in one glial fraction than in paired neurons of one human cohort, and a gap
