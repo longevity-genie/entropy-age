@@ -268,6 +268,16 @@ commit it ran, its job ids, its scale and seed, and its result or its failure wi
     running 6811723 (33 h) and 6811726 (28 h) cannot be raised by the account. A timed-out run resumes from its last
     finished step (`.done` markers).
   - Disk: deduplicated BAM 57.5 GB; CpG report 316 MB.
+- **Run 4, SRR27696466** (NEO P2; job 6811723, 8 cores, 23 h 58 min of its 33 h limit, 10.3 GB peak in sacct):
+  - 348,359,645 pairs in. Adapters in 41.6 % (R1) and 52.3 % (R2); bases kept 97.8 % and 97.7 %; 0.06 % of pairs
+    dropped as too short.
+  - Mapping efficiency 75.5 %; duplicates 15.16 %.
+  - 96.0 % of 58.6 M CpG sites covered; mean depth 9.94 over all and 10.35 over covered.
+  - Methylation: CpG 66.2 %, CHG 0.2 %, CHH 0.2 %.
+  - Step times (peak): fasterq-dump 12 min 52 s (0.8 GB), trim 8 min 13 s (0.1 GB), align 20 h 57 min (3.5 GB),
+    dedup 1 h 46 min (7.0 GB), extract 54 min (4.2 GB).
+  - Rate 248 s per million pairs end to end (alignment 217).
+  - Disk: deduplicated BAM 65.2 GB; CpG report 322 MB.
 
 ## R196 — three figures after the row-order batches: what moves, and the time (RM44), 2026-12-08
 
