@@ -4,6 +4,18 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-12: Manuscript: the mechanism tests (R198, R201, R203-R209) enter the paper and a new Supplementary Note 17,
+  "Tests of what keeps essential promoters clean", one paragraph per test with its numbers, intervals, metric
+  directions and caveats, and Supplementary Figs. S28 (`read_entropy_classes.png`) and S29 (`culture_arms.png`). The
+  paper's Abstract, Results (Polycomb-restricted matching, cell-type variability and tissue-specific genes, a rewritten
+  division section, SJLIFE within-person replication, the clock link with blood-cell fractions held), Discussion,
+  Limitations, Conclusions and Methods now say that the shield belongs to promoters unmethylated in every cell type,
+  holds in post-mitotic sorted cells, shows no selection signature in culture, and does not follow replication timing
+  at a given expression, while division paces drift at the look-alikes. Supplementary Notes 11 and 15 point to Note 17
+  for selection and replication; Note 11 also says that about a fifth of culture drift accrues with time. Table S3
+  lists the nine tests with their runs and output tables. Fixed in the paper draft: the variability matching uses
+  quintiles (it said deciles), and the culture-agent fit spans 44 dividing arms in 12 experiments (it said 19 agents).
+
 - 2026-12-11: R209, theory test 9 (`within_person_split`, new module with tests): the within-person shield split into
   directed and divergent change in SJLIFE (rebuilt EPIC, PBMC, 372 people with 2-5 arrays) and, with the same code, in
   SATSA (rebuilt 450k, 287 people), with a noise-free squared directed slope (independent halves of the people) and a

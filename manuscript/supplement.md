@@ -494,6 +494,15 @@ Source: `docs/PROVENANCE.md`, `docs/extension.md`.
 | Clocks read direction | C8, C9 | R38, R33, R29, R64 | `data/output/stochastic_component/`, `own_clocks/`, `shield_clocks/correlations`, `clock_weights/summary` |
 | Breast cancer over 2 years, look-alike drift B (adjusted 1.14 on processed data, age-matched 1.49; 1.01 on rebuilt arrays) | C12 | R168, R166 | `data/output/incident_cancer/effects.csv`, `data/output/cancer_matched/odds_ratios.csv`, `data/output/incident_cancer_rsesame/effects.csv` |
 | B beside DunedinPACE/PhenoAge (1.44), SJLIFE (1.01) | C12 | R48, R48b | `data/output/sjlife_deaths/joint.csv` (rebuilt arrays: `data/output/sjlife_deaths_rsesame/joint.csv`), `data/output/incident_cancer/per_person.csv` (the EPIC-Italy joint model fitted ad hoc from the per-person table; not in a module) |
+| Look-alikes from inactive non-Polycomb and Polycomb-only chromatin (blood −0.257, −0.511; Supplementary Note 17) | — | R206 | `data/output/polycomb_match/gaps_main.csv`, `composition.csv` |
+| Between-cell-type variability in the matching (65 %, 69 %, 77 % removed; Supplementary Note 17) | — | R204 | `data/output/celltype_variability/gaps_main.csv`, `contrast.csv` |
+| Tissue-specific genes in their own GTEx tissue (+0.111; own minus elsewhere +0.009; Supplementary Note 17) | — | R208 | `data/output/own_tissue_genes/effects.csv`, `sets.csv` |
+| Replication timing at fixed expression (housekeeping +0.018, background +0.062 in Hannum; Supplementary Note 17) | — | R203 | `data/output/timing_tissues/effects_main.csv`, `tertiles.csv` |
+| Culture agents and oxygen (elasticity 1.00, share +0.07; Supplementary Note 17) | — | R207 | `data/output/culture_arms/agent_effects.csv`, `arrest_summary.csv`, `oxygen_summary.csv`, `joint_rates.csv` |
+| Essentiality beyond expression in dividing and arrested cultures (+0.042, late minus early −0.002; Supplementary Note 17) | — | R198 | `data/output/essentiality_culture/essentiality.csv` |
+| Read-level gap in post-mitotic and renewing cell types (−0.090 and −0.090; Supplementary Note 17) | — | R205 | `data/output/read_entropy_classes/classes.csv`, `differences.csv`, `leave_one_block_out.csv` |
+| Within-person directed and divergent change, SJLIFE and SATSA (SJLIFE with chip held −0.132; Supplementary Note 17) | — | R209 | `data/output/within_person_split/gaps.csv`, `differences.csv`, `shares.csv` |
+| Mitotic-clock link to F with 11 blood-cell fractions held (epiTOC2 −0.38 to −0.62; Supplementary Note 17) | — | R201 | `data/output/clock_composition/partial.csv`, `fractions_r2.csv` |
 
 ## Supplementary Table S4. Provenance of every comparison
 

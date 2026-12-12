@@ -397,12 +397,15 @@ between-person dispersion of −0.04 to −0.11 SD. Without chip in the model, t
 +0.039, every interval including zero; 32 to 43 donors per pair). Swabs mix epithelial cells and leukocytes in
 proportions that were not held.
 
-In these series promoter drift in culture follows division and not time, and where there is drift the shield is
-there. It was larger in the dividing member of each contrast, but across all tissue series of this paper its size
+In these series promoter drift in culture follows division more than time (about a fifth of it accrues with time at
+a fixed number of doublings; Supplementary Note 17), and where there is drift the shield is there. It was larger in the dividing member of each contrast, but across all tissue series of this paper its size
 does not order by turnover (testis and muscle in GTEx, muscle and blood in Thompson's series, Huang's tissues
 within chip). Each has limits (two tissues of one strain; one glial fraction of two
 separating from neurons; replicative and arrested cultures from different experiments, with donors and doublings
-not recorded; one immortalised line and two astrocyte donors), and none separates selection among dividing cells from maintenance that is coupled to replication.
+not recorded; one immortalised line and two astrocyte donors). The tests of Supplementary Note 17 find no signature of
+selection among dividing cells, a shield as large in post-mitotic as in renewing sorted cell types, and housekeeping
+drift that does not follow replication timing at a given expression: division paces drift at the look-alikes, and the
+shield does not need it.
 
 *Figure 6, series and intervals.* Mouse colon and hippocampus of one cohort (mice resampled);
 NeuN−/SOX10− glia and neurons sorted from the same human cortices (donors resampled together) and neurons of a
@@ -551,7 +554,9 @@ were not processed alike; the effects do not change when the index is held (Supp
 ## Supplementary Note 15. Further tests that bound what the shield is
 
 **The shield is not reset by transient reprogramming, has no clear counterpart in RNA and shows no resolved relation
-to species lifespan; the tests of selection among cells in this section are inconclusive.**
+to species lifespan. The selection tests in this section detect no selection among cells, and the tests of
+Supplementary Note 17 agree: culture shows no selection signature, the shield holds in post-mitotic cells, and
+replication timing does not move housekeeping drift at a given expression.**
 
 *Single-cell clones.* In two strains of human fetal fibroblasts cloned from single cells and grown about 20
 doublings each (Flunkert et al. 2018; GSE112812, GSE112873; rebuilt), housekeeping promoter CpGs of the untreated
@@ -699,3 +704,251 @@ odds ratios on a log scale; clocks in the order of Fig. 8. b, per woman, how far
 their standardised accelerations) against look-alike drift B and the shield share F. How to read: an odds ratio above
 1 means women with a higher value (per SD) were more often later diagnosed with breast cancer; a more negative F is a
 stronger shield.
+
+## Supplementary Note 17. Tests of what keeps essential promoters clean
+
+**Nine tests on data already in hand asked where the shield comes from: from Polycomb targets among the matched
+CpGs, from cell composition, from a gene's current activity in one tissue, from replication, or from selection among
+dividing cells. The shield belongs to promoters unmethylated in every cell type, holds in cells that do not divide,
+shows no signature of selection, and sits in the directed part of change within a person.** Unless a paragraph says
+otherwise, a gap is the age slope of relative entropy at set CpGs minus that at look-alikes of the same CpG-island
+status and young-level decile, in SD of the slope over the paper's CpGs; below zero, the set drifts less (Box 1).
+
+**Look-alikes drawn only from inactive chromatin without a Polycomb mark nearly double the blood gap.** In Hannum
+blood (GSE40279) and Jaffe cortex (GSE74193), both on deposited betas, each set CpG kept its island × young-level
+stratum, and its look-alikes were drawn only from CpGs of that stratum in one Roadmap chromHMM pool: inactive without
+a Polycomb mark (quiescent, heterochromatin, ZNF/repeats), Polycomb only (Polycomb repressed and weak Polycomb
+repressed), or every state without H3K27me3. Unmethylated inactive islands are rare among promoter CpGs, so a pool
+could also draw on other autosomal island CpGs of the array. Intervals come from 200 donor resamples. With the blood
+map (E062), the housekeeping gap was −0.147 SD (−0.225 to −0.088) against all look-alikes and −0.257 (−0.438 to
+−0.124) against inactive non-Polycomb look-alikes, a paired change of −0.110 (−0.229 to −0.028); it stayed there with
+at least 20 look-alikes per stratum (−0.260) and with the lowest decile cut into five level bins (−0.288, −0.502 to
+−0.145). Against Polycomb-only look-alikes it grew to −0.511 (−0.764 to −0.324). The neutrophil map (E030) gave the
+same order (inactive non-Polycomb −0.285, −0.468 to −0.156; Polycomb only −0.452), and so did core-essential promoters
+(−0.085 against all look-alikes, −0.247 against inactive non-Polycomb, −0.536 against Polycomb only). The gap closed
+only against the pool of every state without H3K27me3 (housekeeping −0.021, −0.050 to −0.000; core-essential −0.013,
+−0.042 to +0.011), which is mostly active promoter chromatin and so repeats the chromatin matching of Supplementary
+Note 8. In cortex (E073) the housekeeping gap was −0.058 (−0.088 to −0.025) against all look-alikes, −0.067 (−0.198 to
++0.024) against inactive non-Polycomb ones, −0.082 (−0.176 to −0.014) with at least 20 per stratum, and −0.154 (−0.210
+to −0.098) against Polycomb only. On the signed age slope of methylation (above zero, a gain), Polycomb-only
+look-alikes gained 0.47 SD more than the plain look-alikes in blood and 0.52 SD more in cortex, while inactive
+non-Polycomb look-alikes gained about as much as the plain ones in blood (−0.03). The Polycomb programme is real and
+widens the gap where its targets are among the look-alikes, and inactive islands without it still drift more than
+essential promoters. Caveats: in the lowest decile the inactive pool is thin (3 to 7 look-alikes in the stratum that
+holds most set CpGs); with both blood maps jointly, the rule of at least 20 per stratum keeps 13,525 of 42,133
+housekeeping CpGs and gives −0.199 (−0.349 to −0.083); donor resampling keeps the look-alike CpGs fixed; chromHMM states
+come from reference epigenomes of other donors, and "inactive" means without a TSS, enhancer or Polycomb state.
+
+**Matching on how much a CpG varies between cell types removes most of the gap, as much in sorted monocytes as in
+bulk tissue.** Each promoter CpG's variability was the SD of its methylation across the 33 sorted cell-type groups of
+the Loyfer atlas (GSE186458; reads pooled per group, the probe's own CpG), added as a quintile with fixed atlas cut
+points to the island × young-level matching in Hannum blood (656 donors), Jaffe cortex (213) and MESA CD14+ monocytes
+(GSE56046, 1,202), on the 89,027 of 109,137 promoter CpGs the atlas measures. Each gap is paired with the plain
+matching on the same set CpGs; intervals come from 200 donor resamples. Housekeeping promoters vary far less between
+cell types than other promoters (median SD 0.017 against 0.038). The gap fell from −0.168 (−0.237 to −0.104) to −0.059
+(−0.090 to −0.028) in Hannum, 65 % removed (60 to 74 %); from −0.060 (−0.085 to −0.016) to −0.019 (−0.036 to +0.006) in
+Jaffe, 69 % (53 to 115 %); and from −0.109 (−0.130 to −0.091) to −0.025 (−0.034 to −0.019) in monocytes, 77 % (73 to
+82 %). The bulk-minus-monocyte share removed, which a composition source of the gap would put well above zero, was
+−0.12 in Hannum (−0.19 to −0.02) and −0.08 in Jaffe (−0.24 to +0.39). Inside the lowest variability quintile the gap
+was near zero in every cohort (Hannum −0.007, Jaffe −0.001, monocytes −0.004, against −0.227, −0.085 and −0.136 for the
+same CpGs under plain matching). A variability decile, a 20-bin young level, the CpGs common to all cohorts and Jaffe
+without its neuron fraction gave the same picture. The tissue's chromatin state alone removed 87 % in Hannum, 94 % in
+monocytes and 30 % in Jaffe, and variability added beyond the state moved each remainder by +0.020 to +0.027 SD.
+Core-essential promoters agreed in blood and kept more of their gap in cortex (−0.074 to −0.043). Because the gap
+shrinks as much within one sorted cell type, where the cell mix cannot change, what the variability match removes
+acts within cells: within one cell type, promoters unmethylated in every cell type drift less than promoters whose
+methylation is cell-type specific. Caveats: variability and activity are entangled, so this match partly removes the
+quantity of interest, and only the bulk-against-sorted contrast is decisive; the 33 groups weigh every cell type
+equally, and cortex has only two (neurons, oligodendrocytes); atlas values come from other donors and leave 18 % of
+promoter CpGs unmeasured; MESA has no chip term.
+
+**Genes highly expressed in only one tissue show no shield there.** In GTEx (GSE213478, deposited EPIC values) lung
+(223 donors), transverse colon (224), ovary (164) and prostate (123), with GTEx v10 RNA-seq of the same donors and
+tissue (161, 98, 133 and 62), a gene was specific to a tissue when its median log2(CPM + 1) there was at least 4 and
+at least four-fold above each of the other three: 265 lung, 111 colon, 137 ovary and 113 prostate genes outside the
+paper's sets, scored on the 146,455 promoter CpGs measured in all four tissues; intervals resample donors and genes
+(200 resamples). The housekeeping gap in the same run was negative in every tissue (colon −0.151, −0.244 to −0.059;
+lung −0.069; ovary −0.080; prostate −0.104). Averaged over the four tissues, the tissue-specific genes' gap in their
+own tissue was +0.111 SD (−0.085 to +0.402), and own tissue minus the other tissues (below zero if they are more
+shielded where expressed) was +0.009 (−0.178 to +0.293). Only lung leaned that way (own minus elsewhere −0.218, −0.509
+to +0.024; colon +0.039, ovary +0.215, prostate +0.001). In the tissues where they were expressed less, the same genes
+drifted slightly more than their look-alikes (+0.102, +0.039 to +0.169). Stricter sets (eight-fold and at least 5:
++0.032, −0.310 to +0.551; at most 1 CPM in every other tissue: +0.104, −0.308 to +0.854) agreed. Across the four tissues
+a CpG's matched drift did not fall with its gene's expression (+0.004 SD per log2 unit, −0.043 to +0.079; below zero,
+less drift where the gene is more expressed), and adding the own-tissue expression decile to the matching left the
+contrast at +0.083 (−0.095 to +0.346). Against housekeeping promoters of the same tissue, tissue-specific promoters
+were less shielded (+0.212, +0.001 to +0.527). Binary entropy leaned slightly toward a shield in the own tissue (own
+minus elsewhere −0.087, −0.182 to +0.002). Caveats: these promoters are mostly CpG-poor (27-44 % island CpGs, 57 % for
+housekeeping) and partly methylated (mean young level 0.25-0.49 against 0.15-0.17), where blood shows no gap either,
+so this null is weaker than one at unmethylated islands; GTEx ages come in decade bins, and ovary and prostate each
+carry one sex.
+
+**At a given expression, replication timing hardly moves housekeeping drift, while late-replicating look-alikes drift
+more in renewing tissue.** Per promoter CpG of the paper's set with one gene, the age slope of relative entropy was
+regressed on lateness of replication (BJ and IMR-90 Repli-seq; per SD later), with island × young-level decile and the
+gene's own-tissue GTEx expression decile as fixed effects and expression breadth as a covariate, in Hannum blood (656
+donors), GTEx whole blood (54) and transverse colon (224), Jaffe cortex (213) and GTEx skeletal muscle (47); intervals
+from 200 resamples of donors and 1 Mb genomic blocks. Within housekeeping promoters (above zero, later ones drift
+more), the slope was +0.018 SD per SD later in Hannum (+0.002 to +0.041), +0.004 in GTEx blood (−0.022 to +0.039),
++0.016 in colon (−0.011 to +0.036), +0.008 in cortex (−0.014 to +0.033) and +0.005 in muscle (−0.046 to +0.041), and no
+renewing tissue differed from cortex (Hannum +0.010, −0.021 to +0.038; GTEx blood −0.004, −0.045 to +0.031; colon
++0.009, −0.030 to +0.037). Later replication raised drift at background promoter CpGs in renewing tissue (Hannum
++0.062, +0.041 to +0.091; GTEx blood +0.049, +0.009 to +0.119; colon +0.109, +0.045 to +0.169) and hardly at all in
+cortex (+0.001) or muscle (+0.011). The housekeeping-minus-background interaction (above zero would mean a shield that
+weakens at late timing) was therefore below zero in renewing tissue: −0.044 in Hannum (−0.078 to −0.012), −0.045 in
+GTEx blood (−0.111 to +0.004) and −0.093 in colon (−0.156 to −0.024), against +0.007 in cortex (−0.023 to +0.036) and
+−0.007 in muscle. Holding island relation, probe design and common-PMD status as well halved it (Hannum −0.020, −0.047
+to +0.007; colon −0.053, −0.097 to −0.008). The plain tertile gaps look weaker at late timing (blood −0.152 early,
+−0.113 late; colon −0.183 and −0.142), but late housekeeping genes are less expressed (log2 TPM 2.9 against 4.1 in
+blood) and ten times as often in common PMDs, and the difference goes with expression. Division-linked drift is real
+in renewing tissue, and it falls on the look-alikes. Caveats: timing comes from fibroblasts; all betas are deposited
+ones; GTEx blood and muscle have about 50 donors, and bulk muscle holds dividing satellite, stromal and vessel cells;
+the interaction became a co-primary reading after a smoke run's point estimates had been seen.
+
+**Across culture agents, drift at look-alikes is paced by division, and the shield keeps a constant share of it.**
+The two culture series rebuilt with R SeSAMe were scored per sample against each experiment's earliest day: Sturm
+fibroblasts (GSE179847; 56 arms of 9 lines, the 5-azacytidine and regrowth arms left out) and Endicott primary cells
+(GSE197512, without its TERT arms). Look-alike drift was read as C, the squared deviation net of the array floor; the
+gap as P (below zero when set CpGs drift less); the share as gap per doubling over look-alike drift per doubling (more
+negative, a stronger shield). Within an experiment, look-alike drift per day followed the division rate with an
+elasticity of 1.00 (0.62 to 1.15; leave one line out 0.86 to 1.06; 44 dividing arms in 12 experiments, intervals from
+2,000 resamples of lines); 1 means drift per doubling is fixed, 0 drift paced by time alone. Drift per doubling did
+not move with the rate (+0.0008 per doubling of the rate, −0.0047 to +0.0024, on a mean of 0.0099 per 10 doublings).
+The gap per doubling shrank slightly in faster arms (+0.0014 per doubling of the rate, +0.0006 to +0.0025, on a mean
+gap of −0.0060 per 10 doublings), which the squared measure did not repeat (+0.0002, −0.0004 to +0.0009). The share
+moved by +0.07 per doubling of the rate (−0.06 to +0.09), inside the margin of ±0.10 set before the run, and by +0.08
+on absolute deviations (+0.03 to +0.13, undecided); core-essential promoters agreed (elasticity 1.00, share +0.03).
+Part of the drift accrues with time: a joint fit gives C +0.0091 per 10 doublings and +0.0079 per 100 days at fixed
+doublings (+0.0018 to +0.0094), about a fifth of look-alike drift at the median rate of 0.30 doublings a day.
+Contact-inhibited Sturm arms, dividing at under 2 % of their sister arms' rate, kept 29 % of their drift per day (20 to
+93 %, five contrasts; descriptive, since each arm is fitted over its own span), and mitomycin-arrested Endicott arms
+kept 5 % (−1 to 11 %) over the 7 days both arms cover. Ambient against 3 % oxygen raised look-alike drift per 10
+doublings in Endicott's one foreskin line (+0.0080, +0.0010 to +0.0148, on 0.0072); in Sturm's three lines it did
+not (−0.0009, −0.0059 to +0.0065), and the share stayed unchanged within wide intervals in both; the deposited betas give the
+same readings (elasticity 0.96). Caveats: agents can change methylation by routes other than growth, so each agent
+contrast is an association; oxygen rests on three lines and one; resampling samples within an arm treats time points
+of one culture as independent (Supplementary Fig. S29).
+
+**Essentiality beyond expression does not grow with doublings and persists in part under arrest.** Per promoter CpG
+of about 8,150 broadly expressed genes (71,000 to 76,000 CpGs per series), the drift rate was regressed on the gene's
+DepMap essentiality with island status, starting level and the culture's own expression decile held; above zero, more
+essential genes drift less (SD of the per-CpG rate per unit of DepMap gene effect). On binary entropy, more essential
+genes drifted less beyond expression in both dividing series: +0.042 per 10 doublings in Sturm's fibroblasts (genes
+resampled +0.028 to +0.058; lines +0.023 to +0.050; +0.035 with chip intercepts) and +0.039 in Endicott's four
+fibroblast lines (+0.025 to +0.054; +0.016, −0.007 to +0.036, with chip intercepts). The expression decile removed about
+half of the coefficient held only on island and level (+0.077 in Sturm), and expression as a continuous value with
+breadth left +0.030 (+0.012 to +0.045). The effect did not grow with doublings (late minus early at the median
+doubling −0.002 in Sturm, −0.027 to +0.025, and −0.002 in Endicott, −0.035 to +0.028). Under arrest it shrank without
+vanishing: mitomycin-C arms carried −0.006 per 100 days (−0.021 to +0.011) beside +0.029 in their dividing sisters
+(difference −0.035, −0.053 to −0.017), and Sturm's contact-inhibited arms kept +0.015 per 100 days (+0.011 to +0.019)
+beside +0.038 (over the days both arms share, difference −0.011, −0.029 to +0.006). Relative entropy showed no
+essentiality effect beyond expression in either series (Sturm −0.005, −0.022 to +0.013; Endicott +0.005, −0.010 to
++0.021), and dispersion gave +0.016 and +0.021, which turned negative with chip intercepts. Selection among dividing
+cells predicts an effect beyond expression that grows with doublings and is absent in arrest; that signature is not
+seen. Caveats: the RNA is a culture mean unpaired with the arrays, so the binary-entropy residual may be residual
+confounding by expression; entropy's slope also falls when a CpG moves toward 0 or 1.
+
+**The read-level gap is as large in post-mitotic as in renewing sorted cell types.** In sorted cells of the Loyfer
+atlas (GSE186458, whole-genome bisulfite reads), 4-CpG windows at 450k promoter probes were scored for the Shannon
+entropy of their epialleles (bits per CpG), and each window's age slope was fitted per class with the cell-type group
+as a fixed effect, so that only age differences within a cell type count; housekeeping windows were compared with
+windows of the same island status and young-level decile. The post-mitotic class (neurons 10, cardiomyocytes 6,
+pancreatic alpha, beta and delta cells 3 each, adipocytes 3) held 28 samples in 6 groups from 19 putative donors; the
+renewing class (colon epithelium 5, stomach antrum, body and fundus epithelium 3 each, palatine tonsil epithelium 3,
+three sorted T-cell types 3 each) 26 samples in 8 groups from 15 putative donors. Below zero, housekeeping windows gain
+less entropy with age. The gap was −0.090 SD (−0.116 to −0.049) in the post-mitotic class, −1.6 × 10⁻⁴ bits per CpG
+per year (−4.1 to −1.1 × 10⁻⁴), with matched windows gaining +1.9 × 10⁻⁴ (+0.3 to +8.3 × 10⁻⁴) and housekeeping windows
++0.3 × 10⁻⁴ (−1.4 to +4.7 × 10⁻⁴), and −0.090 SD (−0.113 to −0.045) in the renewing class, −1.3 × 10⁻⁴ (−3.2 to
+−1.3 × 10⁻⁴), with matched windows gaining +1.5 × 10⁻⁴ (−0.2 to +4.1 × 10⁻⁴). Post-mitotic minus renewing (below zero, a
+larger gap in post-mitotic cells) was −0.3 × 10⁻⁴ bits per CpG per year (−2.4 to +1.5 × 10⁻⁴) and −0.001 SD (−0.048 to
++0.044). The windows both classes measure (−0.2 × 10⁻⁴, −2.1 to +1.7 × 10⁻⁴), reads rarefied to 10 fragments per
+window (−0.6 × 10⁻⁴, −3.4 to +1.3 × 10⁻⁴), resampling putative donors (−0.090 SD in each class; −0.129 to −0.030 and
+−0.117 to −0.017) and leaving out each donor-sharing block (post-mitotic −0.086 to −0.102 SD; renewing −0.074 to
+−0.101) agreed, as did core-essential windows (−0.067 and −0.043 SD) and epipolymorphism (−0.101 and −0.094). Read
+depth showed no gap. Because the slopes compare adults within a cell type, the gap accrues during adult life in cells
+that do not divide, and the matched windows gained entropy at least as fast in post-mitotic as in renewing cells.
+Caveats: few donors per class, with age information concentrated in neurons and cardiomyocytes on one side and colon
+and T cells on the other; donors are inferred, since the atlas gives no donor identifiers; class ages differ
+(cardiomyocytes 54-83 years, stomach and tonsil mostly under 45); all renewing samples come from one laboratory;
+adipocytes and adult beta cells are slowly replaced, so the class is low-turnover more than strictly post-mitotic,
+though leaving out the adipocytes or the islet cells keeps the gap (−0.102 and −0.100 SD); the two classes are each
+matched against their own look-alikes (Supplementary Fig. S28).
+
+**Within a person, in a second longitudinal cohort, the shield again sits in directed change once chip is held.**
+SJLIFE (GSE314261, rebuilt EPIC arrays, PBMC): 372 survivors with two to five arrays, 422 consecutive pairs of distinct
+draws (median 4.7 years apart) and 365 first-to-last spans (median 5.5 years), on 85,663 drift CpGs measured in every
+array. SATSA (E-MTAB-7309, rebuilt 450k waves, 287 people in 172 twin pairs, 628 pairs, median span 10.2 years) was run
+again with the same code. Gaps are housekeeping promoters minus look-alikes in SD of each per-CpG change measure, below
+zero when the set changes less, with 200 resamples of people (SATSA: twin pairs). Beside the two measures of
+Supplementary Note 12, the absolute directed slope |b| and the divergence slope q of consecutive pairs, two estimators
+free of noise and leverage bias were read: the squared directed slope from the product of two independent halves of
+the people, and the divergence per year from one leverage-corrected span per person. SATSA repeated Note 12 (|b|
+−0.142, −0.197 to −0.096; q −0.015, −0.070 to +0.041), and the corrected estimators placed its shield in directed change
+(squared directed slope −0.070, −0.126 to −0.021; span divergence +0.049, −0.017 to +0.117). SJLIFE as first specified,
+without a batch term, showed no shield in either part (|b| +0.004, −0.017 to +0.019; squared directed slope +0.018,
++0.014 to +0.021, the set changing slightly more; q −0.016, −0.038 to +0.016; span divergence −0.020, −0.048 to +0.026):
+every pair of draws crosses array chips, and the median directed slope at housekeeping CpGs was 2.1 × 10⁻⁴ per year
+against 0.3 × 10⁻⁵ in SATSA. With each CpG's chip effect removed (estimated with age held on all 4,997 blood arrays,
+each array left out of its own chip's mean), SJLIFE turned to SATSA's pattern: |b| −0.132 (−0.214 to −0.033), signed
+directed slope −0.147 (−0.205 to −0.087, the set gaining less), squared directed slope −0.049 (−0.138 to +0.006), q
++0.024 (−0.015 to +0.081) and span divergence +0.010 (−0.044 to +0.085). Holding 11 cell fractions, restricting to the
+54,142 CpGs both cohorts measure, and adding same-day replicate arrays changed neither cohort; core-essential promoters
+agreed at about half the size. On one common scale, the mean-square change over the median span, no part carried a
+resolved shield (SATSA directed −2.9 × 10⁻⁶, −5.2 to −0.9 × 10⁻⁶; divergent +4.4 × 10⁻⁵, −1.5 to +10.5 × 10⁻⁵), since
+over five to ten years most of a CpG's mean-square change is divergence. Wherever the shield shows within a person it
+is in the directed change all people share; the divergence between people is no smaller at housekeeping promoters
+in either cohort. Caveats: in SJLIFE the result rests on the chip term, a descriptive adjustment that can also remove
+real change shared by a batch's draws, and the prespecified variant without it shows nothing; divergence over five to
+ten years is small against the measurement floor, so a modest divergence shield cannot be excluded; SATSA's twins'
+spans are treated as independent; the cell fractions come from a whole-blood reference applied to PBMC.
+
+**With blood-cell fractions held, epiTOC2's link to the shield share shrinks by a tenth to a third and stays clearly
+negative; HypoClock's link is mostly cell mix.** In four blood cohorts, Hannum (deposited betas, 656 people), EPIC-Italy
+(GSE51032, rebuilt, 712), SJLIFE (rebuilt, first PBMC draws, 4,511) and SATSA (rebuilt, first draws, 434), the
+per-person shield share F and look-alike drift B of the housekeeping set were scored with every mitotic-clock CpG and
+every EpiDISH marker CpG left out, and 11 of the 12 EpiDISH fractions (cent12CT450k) were held beside age, sex and
+chip. A negative partial r means people the clock calls further divided have a stronger shield. epiTOC2's link with F
+was −0.47 in Hannum, −0.68 in EPIC-Italy, −0.65 in SJLIFE and −0.70 in SATSA; with the fractions it was −0.38 (−0.44 to
+−0.31), −0.62 (−0.66 to −0.56), −0.54 (−0.56 to −0.52) and −0.46 (−0.55 to −0.37), a move toward zero of +0.10, +0.06,
++0.11 and +0.23 (bootstrap intervals of the change all above zero). Squared fractions added as well left −0.38, −0.65,
+−0.53 and −0.48. The fractions explained 59 to 72 % of epiTOC2's variance at a given age and sex and 18 to 36 % of F's,
+so the clock carries far more composition than the shield share does. epiTOC3 repeated epiTOC2, and RepliTali, scored
+in SJLIFE only, fell from −0.46 to −0.25. HypoClock, whose value falls with division (here above zero means a stronger
+shield in people it calls further divided), went from +0.23 to +0.05 (−0.03 to +0.12) in Hannum and from +0.38 to +0.10
+(+0.02 to +0.18) in EPIC-Italy; epiCMIT went from −0.31 to −0.07 (−0.15 to +0.01) in Hannum and kept −0.43 in
+EPIC-Italy. epiTOC2's positive link with B (higher, more look-alike drift) shrank and stayed positive (Hannum +0.41 to
++0.23, EPIC-Italy +0.31 to +0.19, SJLIFE +0.55 to +0.45, SATSA +0.35 to +0.23). In blood, then, the agreement across
+clocks built on different CpGs rests on epiTOC2, epiTOC3 and, in SJLIFE, RepliTali. Caveats: the fractions are
+estimated from the same arrays with a whole-blood reference (applied to PBMC in SJLIFE), so some composition stays
+unremoved and the surviving link is an upper bound on what is free of cell mix; in the SATSA rebuild the fractions rest
+on 249 of the 600 reference CpGs; HypoClock and epiCMIT fail the 90 % coverage rule in the SJLIFE and SATSA rebuilds.
+
+**Taken together**, the tests leave one account that fits them all. The gap does not depend on Polycomb targets among
+the look-alikes, on the cell mix, or on a gene's activity in the tissue at hand; it marks promoters unmethylated in
+every cell type, holds in post-mitotic cells, shows no signature of selection in culture, and does not follow
+replication timing at a given expression. Division paces drift at the look-alikes, part of that drift accrues with
+time, and within a person the shield lies in the shared directed change. Each analysis is a module of the repository:
+`polycomb_match`, `celltype_variability`, `own_tissue_genes`, `timing_tissues`, `culture_arms`,
+`essentiality_culture`, `read_entropy_classes`, `within_person_split` and `clock_composition`, each run as
+`entropy-age figures <module> --scale paper --seed 42`.
+
+![Supplementary Figure S28](../docs/figures/read_entropy_classes.png)
+
+**Supplementary Figure S28. The read-level gap in post-mitotic and renewing sorted cell types.** Sorted cells of the
+Loyfer atlas (GSE186458): post-mitotic class (neurons, cardiomyocytes, pancreatic islet cells, adipocytes; blue) and
+renewing class (colon, stomach and tonsil epithelium, T cells; orange). (a) Age slope of the Shannon entropy of
+4-CpG epialleles, housekeeping windows minus matched windows, in SD, with cell-type group held; rows: all reads, putative
+donors resampled, reads rarefied to 10 fragments per window, and the windows both classes measure. (b) The same gaps in
+bits per CpG per year. 95 % bootstrap intervals. How to read: below zero, housekeeping windows gain less entropy with
+age than matched windows; equal bars in the two colours mean the gap does not depend on cell division.
+
+![Supplementary Figure S29](../docs/figures/culture_arms.png)
+
+**Supplementary Figure S29. Drift per day and per doubling under culture agents and oxygen.** Sturm fibroblasts
+(GSE179847) and Endicott primary cells (GSE197512), rebuilt with R SeSAMe. (a) Look-alike drift C per 100 days against
+the division rate, one point per arm (crosses: 5-azacytidine and regrowth arms, left out of the fits). (b) Housekeeping
+gap P per 10 doublings against the division rate (below zero, set CpGs drift less). (c) Arrested arms as a fraction of
+their dividing sister arm: drift C per day (circles, 95 % intervals) and division rate (squares). (d) Look-alike drift
+C per 10 doublings at 3 % and ambient oxygen, one line per control or dexamethasone pair. How to read: in (a), drift
+rising with the division rate means division paces drift; in (c), a circle above its square means an arrested arm
+drifts more than its division rate allows.
