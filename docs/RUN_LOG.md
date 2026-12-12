@@ -254,6 +254,20 @@ commit it ran, its job ids, its scale and seed, and its result or its failure wi
     dedup 1 h 03 min (7.0 GB), extract 31 min (4.2 GB).
   - Rate 214 s per million pairs, end to end; the later etas use it.
   - Disk: deduplicated BAM 38.2 GB; CpG report 309 MB.
+- **Run 3, SRR27696460** (OLD P8; job 6811725, 8 cores, 23 h 32 min, 10.3 GB peak in sacct):
+  - 299,378,185 pairs in. Adapters in 44.8 % (R1) and 55.0 % (R2); bases kept 96.4 % and 96.3 %; 0.06 % of pairs
+    dropped as too short.
+  - Mapping efficiency 80.7 %; duplicates 14.81 %.
+  - 95.4 % of 58.6 M CpG sites covered; mean depth 8.57 over all and 8.98 over covered.
+  - Methylation: CpG 69.2 %, CHG 0.3 %, CHH 0.3 %.
+  - Step times (peak): fasterq-dump 9 min 34 s (0.7 GB), trim 6 min 57 s (0.1 GB), align 20 h 49 min (3.6 GB),
+    dedup 1 h 37 min (7.0 GB), extract 48 min (4.2 GB).
+  - Rate 283 s per million pairs end to end (alignment 250, against 185 in run 2), 5 h over its estimate and 4.5 h
+    under its 28 h limit. It ran on another node than runs 1 and 2, and its reads kept more bases after trimming.
+  - On this rate, the pending 6811724 and 6811727 were raised to 48 h and 44 h (1.5 times the new estimate). The
+    running 6811723 (33 h) and 6811726 (28 h) cannot be raised by the account. A timed-out run resumes from its last
+    finished step (`.done` markers).
+  - Disk: deduplicated BAM 57.5 GB; CpG report 316 MB.
 
 ## R196 — three figures after the row-order batches: what moves, and the time (RM44), 2026-12-08
 
