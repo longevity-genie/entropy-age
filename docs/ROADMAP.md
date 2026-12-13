@@ -110,7 +110,8 @@ public data (one tissue, one protocol, many individuals across ages, processed c
 
 ## RM20 — Why would long life or CR weaken the shield?
 
-**State:** blocked: desk #28 (CALERIE), parked by antonkulaga until the pattern is firmer · **Owner:** lead
+**State:** parked (by antonkulaga until the pattern is firmer; desk #28 closed 2026-12-13 on its default, no CALERIE
+data) · **Owner:** lead
 
 Progress: asked by antonkulaga (2026-11-12). The pattern: no lifespan effect overall (p 0.40), a lean toward a
 weaker shield in blood of long-lived species (p 0.054), CR weakening it in one blood study and not in liver,
@@ -178,8 +179,8 @@ Rule: a cohort with at least 10 carriers and matched controls on one platform.
 
 ## RM3 — Interventions: replicate the CR result
 
-**State:** waits until a public CR or rapamycin series meeting the rule below appears (desk #28 closed
-2026-12-13 on its default: no CALERIE application; the paper reports the CR result as weak) · **Owner:** lead
+**State:** waits until 2027-01-13 (search again for a public CR or rapamycin series meeting the rule below; desk #28
+closed 2026-12-13 on its default: no CALERIE application, the paper reports the CR result as weak) · **Owner:** lead
 
 Progress: GSE80672 done (`figures interventions`, `docs/extension.md`): in living mouse blood the shield's share
 grows with age, and CR weakens it by a quarter in the one within-batch comparison (B6D2F1, 12 against 10 mice,
