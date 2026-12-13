@@ -27,7 +27,7 @@ artifact was last published before the December manuscript rounds; it is rebuilt
 
 ## RM40 — Replacement data: what the searches did not find
 
-**State:** waits until 2026-12-14 (search again, with RM19 and RM4) · **Owner:** lead
+**State:** waits until 2027-01-14 (search again, with RM4) · **Owner:** lead
 
 The external search's fetch order of 2026-11-19 is worked through (R109 to R192: colon and hippocampus RRBS,
 division against arrest, the expression-linked cohorts, the second breast series, the brain and neuron series of
@@ -35,6 +35,9 @@ division against arrest, the expression-linked cohorts, the second breast series
 methylation with a second modality from the same samples and an age per sample (0 of the analyses in
 `docs/provenance.csv`); CR and ad-lib blood at more than one age in shared batches (the CR 12-week contrast stays
 unresolved); single-cell methylation with ages.
+- Searched 2026-12-14 (GEO series since 2026-11-15): none met. GSE334935 (RRBS and RNA of Treg, young against old,
+  UHRF1-deficient chimeras, 14 samples) is too small and an engineered model; GSE285769 (lung CD4 T cells with
+  ages, methylation and RNA) is an EPIC array, not sequencing; no CR blood series.
 
 ## RM15 — Directed demethylation outside promoters: the culture and cortex follow-ups
 
@@ -88,7 +91,7 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
 
 ## RM19 — Does chromatin accessibility become stochastic with age?
 
-**State:** waits until 2026-12-14 (search again for a cohort with per-sample ATAC QC, or sorted bulk ATAC) · **Owner:** lead
+**State:** blocked: desk #190 (request access to the substantia nigra multiome, Zenodo 24947733; default: no request, RM19 stays parked) · **Owner:** lead
 
 Progress: asked by antonkulaga (2026-11-12): can we collect enough comparable ATAC-seq data to test stochastic
 changes of chromatin opening? Test: per region, the age slope of between-individual (or between-cell)
@@ -107,6 +110,9 @@ public data (one tissue, one protocol, many individuals across ages, processed c
 - Done (R27): hippocampus does not replicate cleanly: signs flip with the adjustment in 20-40 donors.
   Accessibility spread is too sensitive to sample quality to read the shield. RM19 parks; revisit with a
   cohort that has per-sample TSS enrichment and fragment QC, or sorted bulk ATAC.
+- Found 2026-12-14: Catching 2026 substantia nigra multiome (177 donors, single nuclei, Zenodo 24947733,
+  restricted, CC-BY 4.0; pipeline NIH-CARD/scMAVERICS branch SN). Single nuclei should carry the QC; donors are
+  mostly old. The access request is antonkulaga's (desk #190).
 
 ## RM20 — Why would long life or CR weaken the shield?
 
@@ -194,7 +200,7 @@ robust to composition), without slowing drift. Left, to replicate it:
   arm, in blood or another tissue (to find).
 ## RM4 — Stochasticity in RNA
 
-**State:** waits until 2026-12-14 (no RNA shield replicated: GTEx null, rat weak, Tabula Muris Senis null (R75);
+**State:** waits until 2027-01-14 (no RNA shield replicated: GTEx null, rat weak, Tabula Muris Senis null (R75);
 the intervention and RNA-clock items test a shield not yet shown, so they wait for a reason to expect one) · **Owner:** lead
 
 Progress: the turnover test is done in GTEx v10 (`figures rna_gtex`, 47 tissues) and in the mouse and rat
