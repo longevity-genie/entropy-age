@@ -14,10 +14,11 @@ The work of 24 Nov to 2 Dec ran under
 `docs/AGING_CELL_PLAN.md` and `docs/ANALYSIS_PROTOCOL.md` (items P1 to P10), not under roadmap numbers.
 
 **Open decisions (desk, all with defaults applied, none blocking work):** #48 authors, fee, AI statement;
-#132 title (default applied, 73007a6); #133 one paper or two (default: one); #28 CALERIE;
+#132 title (default applied, 73007a6); #133 one paper or two (default: one);
 #40 second breast cohort; #154 the results page (claude.ai refuses this account: the page's owner is another
 organisation; default: nothing published, RM42 waits). Closed: #26 code reuse, term over 2026-12-12, default
-applied (nothing moves; docs/REUSE_REVIEW.md keeps the ranking).
+applied (nothing moves; docs/REUSE_REVIEW.md keeps the ranking). Closed: #28 CALERIE, term over 2026-12-13,
+default applied (no application; the CR result stays reported as weak; RM3 waits for a public series).
 
 **Unreleased on `main`:** everything under "Unreleased" in the changelog; no tag was ever cut for it.
 

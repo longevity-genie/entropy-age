@@ -178,7 +178,8 @@ Rule: a cohort with at least 10 carriers and matched controls on one platform.
 
 ## RM3 — Interventions: replicate the CR result
 
-**State:** blocked: desk #28 · **Owner:** lead
+**State:** waits until a public CR or rapamycin series meeting the rule below appears (desk #28 closed
+2026-12-13 on its default: no CALERIE application; the paper reports the CR result as weak) · **Owner:** lead
 
 Progress: GSE80672 done (`figures interventions`, `docs/extension.md`): in living mouse blood the shield's share
 grows with age, and CR weakens it by a quarter in the one within-batch comparison (B6D2F1, 12 against 10 mice,
