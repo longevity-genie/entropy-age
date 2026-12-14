@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why some promoters drift less, accuracy-focused: The shield belongs to CpGs unmethylated in every lineage - Theorizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="header">
+        <a href="../index.html"><i class="fas fa-flask"></i> Theorizer</a>
+    </div>
+
+    <div class="content">
+        <h1>Theory Details for theory-2</h1>
+
+        <div class="section">
+            <h2>Theory (General Information)</h2>
+            <div class="info-section">
+                <p><strong>ID:</strong> theory-2</p>
+                <p><strong>Name:</strong> Why some promoters drift less, accuracy-focused: The shield belongs to CpGs unmethylated in every lineage</p>
+                <p><strong>Type:</strong> general</p>
+                <p><strong>Theory Query:</strong> Why some promoters drift less: Why do essential and housekeeping promoters drift less with age than CpGs of the same island status and starting level (the shield), where does this hold and where does it fail, and what changes it?</p>
+                <p><strong>Description:</strong> The records place the shield on CpGs that are kept at a low resting level in all lineages, and the drift on CpGs whose methylation differs between cell types, between developmental states (Polycomb, bivalent) or between tissues. Matching on between-cell-type variability removes 65-77 % of the gap equally in bulk and in sorted monocytes, so it is not mixing of cells; genes highly expressed in only one tissue are not shielded even there; and the shield is a lower resting level held by faster loss. Expression level within a cell type explains much of the gap there because broadly expressed genes are the ones unmethylated everywhere. Induced from the cell-type-variability, Wreath class, own-tissue, Polycomb-pool, hotspot, gain-loss and floor records.</p>
+                <p><strong>Name (plain language):</strong> What protects a promoter is being unmethylated in all cell types, not being highly used in this one</p>
+                
+                
+                
+                
+                
+                
+                
+                <p><strong>Knowledge Cutoff Year:</strong> None</p>
+                <p><strong>Knowledge Cutoff Month:</strong> None</p>
+                <p><strong>Base Model:</strong> written</p>
+            </div>
+        </div>
+        </div>
+
+        <div class="section">
+            <h2>Theory (Statement/Laws)</h2>
+
+            <h3>Theory Statements/Laws</h3>
+            <hr/>
+            <h3>Statement 0: Lineage variability, not mixture, carries the gap</h3>
+            <p><strong>Statement:</strong> Matching look-alikes also on a CpG's methylation variability across sorted cell types removes most of the essential gap, by about the same share in bulk tissue and in a single sorted cell type.</p>
+            <p><strong>Statement (plain language):</strong> Look-alikes that vary between cell types drift; take that away and most of the shield goes, even in pure cells.</p>
+            <p><strong>Domain/Scope:</strong> Human blood, cortex and sorted CD14+ monocytes (450k/EPIC), with variability from 33 sorted cell types.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Cell-type variability removes 65 % (Hannum), 69 % (Jaffe), 77 % (monocytes); bulk minus monocytes share -0.12 (Hannum) and null (Jaffe). <a href="../results/extraction-result-1.html#e1.14" class="evidence-link">[e1.14]</a> <a href="../results/extraction-result-1.html#e1.15" class="evidence-link">[e1.15]</a> </li>
+    <li>Inside consistently hypomethylated promoters (Wreath C41) the gap is small (-0.034 blood); inside variably hypomethylated ones (C17) large (-0.232); about a quarter of the gap goes with the class. <a href="../results/extraction-result-2.html#e2.18" class="evidence-link">[e2.18]</a> <a href="../results/extraction-result-2.html#e2.17" class="evidence-link">[e2.17]</a> </li>
+    <li>Holding 11 estimated cell fractions leaves the blood relative-entropy gap unchanged (-0.152 to -0.152). <a href="../results/extraction-result-1.html#e1.105" class="evidence-link">[e1.105]</a> </li>
+    <li>Imprinted half-methylated loci, held alike across lineages, drift far less than matched CpGs in blood (-0.513). <a href="../results/extraction-result-3.html#e3.34" class="evidence-link">[e3.34]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+            <h3>Statement 1: Breadth beats level</h3>
+            <p><strong>Statement:</strong> A gene highly expressed in one tissue is not shielded in that tissue; within a cell type, the drift of promoters outside the gene sets falls with expression, but across tissues a CpG's drift does not follow its gene's expression in that tissue.</p>
+            <p><strong>Statement (plain language):</strong> Being expressed everywhere matters; being expressed a lot here does not.</p>
+            <p><strong>Domain/Scope:</strong> GTEx lung, colon, ovary and prostate with same-donor RNA; MESA monocytes; Sturm fibroblasts; epidermis.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Tissue-specific genes: own-tissue gap +0.111, elsewhere +0.102 (more drift), own minus elsewhere +0.009; less shielded than housekeeping in their own tissue (+0.212). <a href="../results/extraction-result-1.html#e1.3" class="evidence-link">[e1.3]</a> <a href="../results/extraction-result-2.html#e2.0" class="evidence-link">[e2.0]</a> </li>
+    <li>Within-CpG gradient across the four tissues +0.004 per log2 unit (null), while housekeeping stays negative in all four. <a href="../results/extraction-result-1.html#e1.4" class="evidence-link">[e1.4]</a> <a href="../results/extraction-result-1.html#e1.5" class="evidence-link">[e1.5]</a> </li>
+    <li>Across people, per-gene methylation-expression correlation is about zero (monocytes r -0.0068, epidermis -0.003), and spread coupling is tiny. <a href="../results/extraction-result-1.html#e1.67" class="evidence-link">[e1.67]</a> <a href="../results/extraction-result-1.html#e1.63" class="evidence-link">[e1.63]</a> <a href="../results/extraction-result-1.html#e1.137" class="evidence-link">[e1.137]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+            <h3>Statement 2: Lower resting level held by faster loss</h3>
+            <p><strong>Statement:</strong> Essential island promoters gain methylation no faster than look-alikes and lose it faster, so they rest lower; in blood the gap sits mostly at the 0 % floor and vanishes at 20-80 %, while in cortex it keeps its size off the floor.</p>
+            <p><strong>Statement (plain language):</strong> Shielded promoters are pulled back toward zero faster, so they sit lower and move less.</p>
+            <p><strong>Domain/Scope:</strong> Human blood (Hannum) and cortex (Jaffe), per-CpG gain and loss fits, level strata.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Gain no faster (blood core -0.0012) and loss faster (blood core +0.0025, cortex +0.0054); per-CpG resting level lower (blood housekeeping -0.33), still below zero with chromatin held (-0.06). <a href="../results/extraction-result-1.html#e1.108" class="evidence-link">[e1.108]</a> <a href="../results/extraction-result-3.html#e3.27" class="evidence-link">[e3.27]</a> </li>
+    <li>Faster loss holds inside active-TSS chromatin in both tissues. <a href="../results/extraction-result-1.html#e1.100" class="evidence-link">[e1.100]</a> <a href="../results/extraction-result-1.html#e1.70" class="evidence-link">[e1.70]</a> </li>
+    <li>Blood: at 20-80 % the relative-entropy gap vanishes; cortex keeps its size off the floor, intervals reaching zero. <a href="../results/extraction-result-3.html#e3.31" class="evidence-link">[e3.31]</a> <a href="../results/extraction-result-3.html#e3.32" class="evidence-link">[e3.32]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+        </div>
+        <div class="section">
+            <h2>Theory (Additional Details)</h2>
+                        <h3>New Predictions (Likely outcome)</h3>
+            <ol>
+                <li>[Data in hand] Within MESA monocytes, at a fixed monocyte expression decile, genes unmethylated in all 33 atlas cell types drift less than genes unmethylated in monocytes but methylated in other lineages.</li>
+                <li>[Data in hand] Imprinted and X-linked half-methylated loci, which are constitutive across lineages, are shielded in blood (-0.51 seen) wherever the floor does not apply.</li>
+            </ol>
+            <h3>New Predictions (Unknown outcome/high-entropy)</h3>
+            <ol>
+                <li>Whether the cortex remainder after own-tissue chromatin reflects neural lineages' own variability not captured by a blood-heavy atlas.</li>
+            </ol>
+            <h3>Negative Experiments</h3>
+            <ol>
+                <li>SHARPEST TEST (MESA monocytes with same-sample RNA, mesa_expression strata; Loyfer GSE186458 window summaries, celltype_variability): within each monocyte expression decile, split promoter CpGs by between-cell-type variability. The theory is refuted if variability adds nothing at fixed monocyte expression, or if tissue-specific monocyte genes (expressed high in monocytes, methylated elsewhere) are as shielded as housekeeping genes of the same decile.</li>
+            </ol>
+            <h3>Unaccounted for Evidence</h3>
+<ol>
+    <li>Conflicts with the law 'Lineage variability, not mixture, carries the gap': The C41 class taken as a set drifts less than matched CpGs (blood -0.204), so consistent hypomethylation itself is shielded, not only the absence of variability among look-alikes. <a href="../results/extraction-result-3.html#e3.3" class="evidence-link">[e3.3]</a> </li>
+    <li>Conflicts with the law 'Breadth beats level': Within one cell type expression removes 71-82 % of the gap and grades drift from +0.07 to -0.20 (monocytes), +0.106 to -0.100 (fibroblasts), +0.17 to -0.14 (epidermis); breadth was not separated from level there. <a href="../results/extraction-result-1.html#e1.66" class="evidence-link">[e1.66]</a> <a href="../results/extraction-result-1.html#e1.64" class="evidence-link">[e1.64]</a> <a href="../results/extraction-result-1.html#e1.62" class="evidence-link">[e1.62]</a> <a href="../results/extraction-result-1.html#e1.65" class="evidence-link">[e1.65]</a> </li>
+    <li>Conflicts with the law 'Breadth beats level': In cortex the real gap is 4-7x what expression-matched placebo sets give; in blood placebos give most of it. <a href="../results/extraction-result-3.html#e3.30" class="evidence-link">[e3.30]</a> <a href="../results/extraction-result-3.html#e3.29" class="evidence-link">[e3.29]</a> </li>
+    <li>Not explained by the law 'Breadth beats level': CD4+ T cells: no gap and no expression gradient on relative entropy, yet an in-silico lineage split put the largest essential deficit in T cells (-0.103). <a href="../results/extraction-result-1.html#e1.68" class="evidence-link">[e1.68]</a> <a href="../results/extraction-result-1.html#e1.127" class="evidence-link">[e1.127]</a> </li>
+    <li>Conflicts with the law 'Lower resting level held by faster loss': Per-CpG faster loss in blood is carried by chromatin state; in cortex no faster loss per CpG. <a href="../results/extraction-result-3.html#e3.26" class="evidence-link">[e3.26]</a> </li>
+</ol>        </div>        <div style="height: 30px;"></div>
+    </div>
+</body>
+</html>

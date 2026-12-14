@@ -588,3 +588,310 @@ figure failing on refusal rows) were fixed before the reported run.
 - `run-01/html/`: the export (`index.html`).
 - `run-01/papers/`, `run-01/literature/md/`: the evidence as imported. The raw XML (`literature/xml/`) and the
   importer's checkpoints are kept out of git by `theory/.gitignore`.
+# Run 02: bottom-up and wide, from our own results only
+
+The maintainer asked for this run in three steps:
+
+- "run asta-theorizer to actually go bottom-up, suggest theories from the results we got from our data instead of
+  top-down approach";
+- then "I think asta-theorizer allows also exploring theories in terms of width instead of depth and we have huge
+  amount of datasets computed for entropy and diverse aging clocks";
+- then "we already computed clocks on many samples".
+
+Run 01 started from seven theories, some of them drawn from the literature. Run 02 starts from the measured effects,
+reads no literature and recomputes nothing. It asks five questions of one pool of records, and for each question
+writes theories in both of the library's generation styles.
+
+## How the run was made
+
+- **The library's Workflow 5, with no model calls.** This machine has no API key, so the theorizer's own prompts were
+  never run. Records and theories were written by hand, in the shapes those prompts ask a model for:
+  - a record follows the extraction prompt (`src/SchemaExtractionQueue.py`);
+  - an **accuracy-focused** theory follows `Legacy.build_theory_accuracy_focused`. Each law has a statement, a
+    plain-language version, its scope, special cases, supporting evidence, conflicting evidence and what it leaves
+    unexplained.
+  - a **novelty-focused** theory follows `Legacy.build_theory_novelty_focused`, the "basin-breaking" prompt. Each law
+    must:
+    - commit to one side of a fork;
+    - give a numeric threshold;
+    - make a negative prediction;
+    - name one discriminating experiment;
+    - state what would falsify it, with no hedging words (`theory_shapes.py` refuses them).
+
+  Both prompts allow at most three laws per theory, and the build enforces that. The library stores the records,
+  gives each one a uuid that the laws cite, saves each question-and-style group through `to_theorystore()` with its
+  own query text, and exports the HTML.
+- **Who wrote what.** Seven Claude subagents drafted the records, copying numbers from the documents and tables
+  without interpreting them. Four of them covered the run log in date ranges, with the matching changelog and
+  `extension.md` paragraphs. Three covered the result folders no record yet named:
+  - the clock tables;
+  - the entropy, single-cell, culture and identity tables;
+  - the human and mouse tissue series.
+
+  The coordinating agent:
+  - removed 20 duplicates and withdrawn first builds (`DROPPED` in `build.py`, each pointing to the record kept);
+  - excluded 2 records whose numbers the extractor had computed (`EXCLUDED`);
+  - spot-checked numbers against the run log;
+  - grouped the records and wrote the theories.
+- **Disclosed limit.** A few clock records report medians over a table's groups, summarised by the extractor from the
+  tracked table. Each says so in its caveats, beside the run log's or changelog's own counts. Examples: the
+  epiTOC-shield link across groups, clock validity across 60 groups.
+- **Evidence: 347 records** from 369 drafted.
+  - By the document their numbers were copied from: 152 from `docs/RUN_LOG.md`, 73 from `docs/CHANGELOG.md`, 11
+    from `docs/extension.md` and 111 from result tables in `data/output/`.
+  - Each record is one measured effect: system, data source, measure, comparison, effect with its sign and interval,
+    what the sign means, result kind (clear, null, reversed, mixed or descriptive), n, the axis it lies on, caveats,
+    run number and table path.
+  - Null, reversed and contradicting results are included.
+  - The build copies the three documents and every cited table into `run-02/papers/`, at the commit named in
+    `evidence_index.json`.
+- **Induction.** Records were grouped by the variable along which they vary and by sign. A law was written only where
+  at least two records from different systems agreed, and the build refuses any law with fewer than two supporting
+  records. The comparison with run 01 was made after the laws were written, and is kept in each theory's "existing
+  theory" field.
+- **Rebuild:** run `cd <asta-theorizer checkout> && uv run python <repo>/theory/run-02/build.py --fresh`. The HTML
+  is `run-02/html/index.html`. Each theory's title names its question and style.
+
+Sign conventions:
+- a gap below zero means the set drifts less than its look-alikes (the "shield");
+- the shield share F is more negative when the shield is stronger;
+- B is drift at look-alike promoters;
+- A is the set's own deviation, so F = (A - B) / B.
+
+## The theories, by question
+
+Each theory is shown with the number of distinct records cited as its support.
+
+### Why some promoters drift less
+
+Accuracy-focused:
+
+- **The shield is a fixed fraction of the local drift (36 records).**
+  - Where look-alikes do not drift, there is no gap: arrest, confluence, damage senescence.
+  - Where they drift fast, the gap is large: hTERT BJ -0.136 per doubling against mortal BJ -0.026; mouse colon
+    -0.189 against hippocampus -0.078; blood against cortex.
+  - The share does not change with doublings, division rate or species lifespan.
+  - Within a tissue, the gap is larger where background drift is faster: late replication in blood and colon.
+- **The shield belongs to CpGs unmethylated in every lineage (19 records).**
+  - Matching on variability across 33 sorted cell types removes 65-77 % of the gap, equally in sorted monocytes.
+  - Tissue-specific highly expressed genes are not shielded in their own tissue (+0.111).
+  - Shielded promoters lose methylation faster and rest lower.
+- **The essential promoters do not move; the look-alikes do (14 records).** Every change in F comes through B: Dnmt3a
+  gain, Tet1 loss, the NSD1-family syndromes, alkylating agents, fibrosis, mitotic history. Death goes with B (1.33)
+  and not A (0.91). Tet3 loss is the one case that moves A.
+- **Within-sample gaps are robust; between-group contrasts are not (25 records).** The gap survives:
+  - the metric fix;
+  - rebuilds;
+  - placebo sets;
+  - chip held in culture.
+
+  Tissue, arm and intervention contrasts often fail once chip is held or arrays are rebuilt.
+
+Novelty-focused:
+
+- **The shield is a resting level at zero, not a slower clock (5 records).** In renewing tissue the gap at 20-80 %
+  starting methylation is no stronger than -0.03.
+- **The essential promoters' own deviation is a constant, and the shield share only reads background drift
+  (6 records).** A's person-level reliability at a given B is below 0.2.
+- **Breadth across lineages, not level in the cell, sets the shield (4 records).** Promoters unmethylated in at least
+  30 of 33 atlas types are shielded; those unmethylated in fewer than 15 are not.
+
+### Clocks, drift and each other
+
+Accuracy-focused:
+
+- **Mitotic clocks read generic promoter drift, not the shield (14 records).**
+  - epiTOC rises with B (+0.31 to +0.55) and goes with a stronger F (about -0.5), also with cells held.
+  - Placebo promoters carry nearly the same link: the housekeeping margin is +0.02.
+  - HypoClock runs the other way and is cell mix in blood. Brain is near zero.
+- **Age information is everywhere; clocks do not need the drifting CpGs (11 records).**
+  - Clocks built from shielded, look-alike or random CpGs are equally accurate.
+  - Direction keeps 70-80 % of clock accuracy, noise 0-10 %.
+  - Tissue orders of directed change are shared across species (mouse and rat rho 0.56); orders of noise are not.
+- **Clocks disagree as background noise grows, and transfer poorly between tissues (8 records).**
+  - Disagreement rises with B: r 0.16 for valid clocks, 0.46 with clocks invalid for the tissue.
+  - Only Horvath's clocks are valid in all 60 groups.
+  - Processing shifts clock levels (StocP 0.84 SD) but keeps their ranks (r 0.999).
+
+Novelty-focused:
+
+- **epiTOC counts promoter noise, not mitoses (4 records).**
+- **Pan-tissue validity comes from constitutively active CpGs (4 records).** Clocks with more than 15 % of CpGs at
+  housekeeping promoters are valid in over 90 % of tissue groups.
+- **Noise adds at most a fifth to death risk beyond pace (4 records).** The odds ratio of B beside DunedinPACE is at
+  most 1.2.
+
+### What sets the rate of drift
+
+Accuracy-focused:
+
+- **Two clocks of drift: per division in culture, per time in vivo (10 records).**
+  - In culture drift scales with division rate (elasticity 1.00), and solo-WCGW loss follows doublings, not days.
+  - Post-mitotic cells in vivo drift and are shielded per molecule.
+- **Drift rate is a property of the CpG's chromatin class (15 records).**
+  - Drift piles up at Polycomb and bivalent chromatin (2.1x).
+  - Closed, non-essential promoters drift faster than matched CpGs in every mouse tissue, in colon, at read level and
+    in clones.
+  - Late replication speeds background drift only in renewing tissue.
+- **Rate per year falls with lifespan; sex and maturity do not set it (9 records).**
+  - The log look-alike rate falls with log lifespan with a slope of -1.42.
+  - Sex makes no difference across 73 mammal groups.
+  - Noise rises from early life.
+
+Novelty-focused:
+
+- **Yearly drift scales as lifespan to the power -1.4, not body mass (3 records).**
+- **In vivo background drift is division-driven; the shield is not (4 records).**
+
+### Interventions, disease and death
+
+Accuracy-focused:
+
+- **Lifespan interventions leave drift and the shield in place (11 records).** No effect survives chip or rebuild:
+  - calorie restriction;
+  - GHRKO and Snell dwarf mice;
+  - exenatide;
+  - training;
+  - diet.
+
+  Rapamycin alone pulls back the noise part, in 7 of 8 tissues.
+- **Reprogramming and transplant add drift rather than remove it (5 records).** OSKM raises B (+0.045) with F
+  unchanged. A transplant moves every gene set alike.
+- **Disease leaves the shield mostly intact; cancer and death ride on pace clocks (14 records).**
+  - Tumour-adjacent kidney and colon keep their gap.
+  - Braak stage gives nothing.
+  - The breast-cancer association of drift is gone on rebuild.
+  - Every clock predicts death (DunedinPACE 1.61).
+
+Novelty-focused:
+
+- **Lung exposures erode the lung's shield to a third (7 records).** This covers smoking, fibrosis and an adjacent
+  tumour, and the lung only.
+- **Rapamycin acts on noise, calorie restriction does not (4 records).**
+
+### Results no other question covers
+
+Accuracy-focused:
+
+- **A set of tissues has no shield (14 records).** Testis, muscle, myometrium, breast, airway and retina, in every
+  series that measured them. Where the gap is small, entropy and relative entropy disagree.
+- **Cell identity holds while drift accrues (6 records).** Marker fidelity and classifier confidence are flat with
+  age, and muscle does not move toward fat.
+- **Where the shield shows: in the trend within people, in the scatter within samples (10 records).**
+
+Novelty-focused:
+
+- **Hormone-cycled tissues carry no shield (4 records).** Two GTEx results conflict with it: ovary -0.088 and
+  prostate -0.117.
+- **Transcriptional noise runs opposite to methylation noise (4 records).** In old male mice, housekeeping genes gain
+  more single-cell RNA noise (+0.075) and non-essential genes less (-0.159).
+
+## The sharpest refuting test for each theory, on data already on disk
+
+Why some promoters drift less:
+
+| Theory | Test (data on disk) | Refuted if |
+|---|---|---|
+| Fixed fraction of local drift | gap = k x look-alike rate + c across species groups and series (`species_shield`, `series_*`, `culture_arms`) | c clearly not 0, or k depends on lifespan, turnover or division rate |
+| Unmethylated in every lineage | MESA monocyte expression decile x atlas variability (`mesa_expression`, `celltype_variability`) | variability adds nothing at fixed expression |
+| Essential promoters do not move | A's reliability at a given B from 62 SJLIFE replicate arrays | A has reliable variance beyond B linked to treatment, epiTOC2 or death |
+| Robust gaps, fragile contrasts | Lunnon blood minus brain within chips carrying both tissues (`tissue_contrast_lunnonjoint`) | full-size contrast within shared chips |
+| Resting level at zero | 20-80 % band in GTEx colon and lung and healthy lung | resolved renewing-tissue gap below -0.05 |
+| Constant deviation, background drift alone | same replicate test, reliability bound 0.2 | A residual reliability above 0.4 linked to exposure |
+| Breadth, not level | same MESA test with a breadth threshold | narrow-breadth top-decile genes shielded like housekeeping genes |
+
+Clocks, drift and each other:
+
+| Theory | Test (data on disk) | Refuted if |
+|---|---|---|
+| Mitotic clocks read generic drift | gene-balanced placebo sets (`clock_drift_controls`) | housekeeping margin above 0.15 in most groups |
+| Age information everywhere | noise-only against direction-only clocks (`own_clocks` code, Hannum and Jaffe) | noise clock reaches over half the direction clock's R2 |
+| Disagreement grows with noise | `clock_disagreement` with quality and cells held, against a shuffled-person null | no excess over the null |
+| epiTOC counts noise | epiTOC2 on Sturm and Endicott passage arrays, against doublings and B | doublings predict epiTOC2 at fixed B |
+| Validity from active CpGs | housekeeping share (`clock_cpgs`) against validity count (`clock_atlas`) | rank correlation at or below 0 |
+| Noise adds little beyond pace | SJLIFE rebuild, B beside DunedinPACE, conditioned on chip | odds ratio above 1.3 |
+
+What sets the rate of drift:
+
+| Theory | Test (data on disk) | Refuted if |
+|---|---|---|
+| Two clocks of drift | read-level look-alike drift per year in post-mitotic types (GSE186458) | no look-alike drift there |
+| Rate set by chromatin class | timing slope of background drift in GTEx muscle and cortex (`timing_tissues`) | as steep as in blood and colon |
+| Lifespan sets the yearly rate | phylogenetic fit of rate on lifespan (`species_shield`, `species_phylo`) | slope shallower than -0.8 |
+| Exponent -1.4 | same fit, with body weight added | slope -1.0 or shallower, or weight significant |
+| Division drives the background | solo-WCGW loss in sorted neurons against blood | neurons lose half as much or more |
+
+Interventions, disease and death:
+
+| Theory | Test (data on disk) | Refuted if |
+|---|---|---|
+| Interventions leave drift in place | rapamycin arms within chip (`interventions`) | noise reversal lost within chip |
+| Reprogramming adds drift | Gill 2022 rebuild (`reprogramming_rsesame`) | B falls in reprogrammed cells |
+| Disease spares the shield | adjusted S for breast cancer, failed arrays out, chip conditioned on (`incident_cancer_rsesame`) | S keeps its 0.56 odds ratio |
+| Lung exposures erode the shield | lung exposure groups with components held, beside TCGA kidney and colon | an exposed lung group below -0.18 |
+| Rapamycin, not calorie restriction | both arms within chip on one pipeline | calorie restriction lowers B with chip held |
+
+Results no other question covers:
+
+| Theory | Test (data on disk) | Refuted if |
+|---|---|---|
+| Shieldless tissues | look-alike drift rate in testis, muscle, myometrium and breast | they drift as fast as blood |
+| Identity holds | `identity_loss` split by purity tertile | fidelity falls with age |
+| Trend within people, scatter within samples | SJLIFE span divergence with replicate noise removed | divergence falls below the look-alikes' |
+| Hormone-cycled tissues | breast, myometrium, testis, ovary and prostate scored on one pipeline | a breast, myometrium or testis gap below -0.08 |
+| RNA noise runs opposite | `tms_cell_noise` per cell type at 24 months | housekeeping RNA-noise gap below -0.05 in most types |
+
+## What is new compared with run 01
+
+The comparison was made after the laws were written.
+
+- **The shield as a fixed fraction of the local drift is a law no run-01 theory states.** Run 01 used arrest and the
+  constant share as evidence for division-coupled restoration. Here they become one ratio law, together with lifespan,
+  division rate and replication timing.
+- **Lineage breadth replaces expression level.** It is supported by the own-tissue null (R208), which contradicts what
+  run 01's activity theory predicted. It also merges run 01's removal-kinetics and Polycomb theories.
+- **The mitotic-clock link becomes generic drift.** The placebo and three-class records show the essential promoters
+  add only +0.02. Run 01 read the link as proliferative history.
+- **Width beyond the shield is new:**
+  - clock accuracy, disagreement and validity, with pan-tissue validity tied to housekeeping CpGs;
+  - the drift-rate laws (lifespan exponent, chromatin class, the timing gradient only in renewing tissue);
+  - the intervention nulls with the rapamycin exception;
+  - lung-specific erosion;
+  - shieldless and possibly hormone-cycled tissues;
+  - identity stable while drift accrues;
+  - RNA noise opposite to methylation noise.
+- **Contradictions are named.**
+  - Replication timing: the housekeeping-minus-background slope says the shield is stronger at late timing, but the
+    raw gap is largest early.
+  - T cells: CD4+ T cells have no gap, while the in-silico lineage split gave T cells the largest deficit.
+  - Arrest: confluent arms show no drift, while contact-inhibited arms keep 29 %.
+
+## What the theories do not cover
+
+`evidence_index.json` lists 102 uncited records. Among them:
+- the simulations (noise clocks, selection, binomial single cells), which bear on method rather than biology;
+- level-matching and reference variants;
+- brain sub-series;
+- tumour-adjacent thyroid and prostate;
+- the solo-WCGW gap sizes in culture;
+- mouse four-tissue RRBS variants;
+- GSE41037 clock-accuracy details.
+
+Where documents disagreed, the extractors followed the later run and said so in the record's caveats. The main cases:
+- the tracked `incident_cancer`, `cancer_matched_rsesame`, `bj_telomerase` and `clock_preprocessing` tables were
+  rewritten after the runs that the run log or changelog describe;
+- the off-floor RRBS gaps are scaled differently in the CSV;
+- the run log's R52 heading is broken.
+
+## Files
+
+- `run-02/build.py`, `schema.py`, `theory_shapes.py`: the build, the record schema and the two theory shapes.
+- `run-02/records_A.py` to `records_G.py`: the records, grouped by the extractor that drafted them. The tag prefix is
+  internal.
+- `run-02/theories_d.py`, `theories_b.py`, `theories_a.py`, `theories_c.py`, `theories_e.py`: one module per
+  question (the letter is internal), each with its query text and its accuracy and novelty theories.
+- `run-02/theorystore.json`, `paperstore.json`, `01-papers.json`, `evidence_index.json`: the stores and the index (tag
+  to uuid to source, support counts, uncited records).
+- `run-02/papers/`: the evidence as imported.
+- `run-02/html/index.html`: the export.
+- `run-02/.gitignore` keeps out the importer's checkpoints and `__pycache__`.

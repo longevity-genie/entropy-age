@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why some promoters drift less, accuracy-focused: Within-sample gaps are robust; between-group contrasts are not - Theorizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="header">
+        <a href="../index.html"><i class="fas fa-flask"></i> Theorizer</a>
+    </div>
+
+    <div class="content">
+        <h1>Theory Details for theory-4</h1>
+
+        <div class="section">
+            <h2>Theory (General Information)</h2>
+            <div class="info-section">
+                <p><strong>ID:</strong> theory-4</p>
+                <p><strong>Name:</strong> Why some promoters drift less, accuracy-focused: Within-sample gaps are robust; between-group contrasts are not</p>
+                <p><strong>Type:</strong> general</p>
+                <p><strong>Theory Query:</strong> Why some promoters drift less: Why do essential and housekeeping promoters drift less with age than CpGs of the same island status and starting level (the shield), where does this hold and where does it fail, and what changes it?</p>
+                <p><strong>Description:</strong> A methodological regularity in the records: the essential-versus-look-alike gap within a sample survives every processing check (rebuild, probe masks, filled values, cell fractions, placebo sets, chip intercepts in culture), while contrasts between tissues, arms, interventions or diagnoses repeatedly lose significance, flip, or vanish once chip is held, the array is rebuilt or donors are resampled. Induced from the rebuild, chip, placebo and intervention records.</p>
+                <p><strong>Name (plain language):</strong> Comparing gene sets inside one sample holds up; comparing tissues, arms or groups often falls apart once chips and processing are handled</p>
+                
+                
+                
+                
+                
+                
+                
+                <p><strong>Knowledge Cutoff Year:</strong> None</p>
+                <p><strong>Knowledge Cutoff Month:</strong> None</p>
+                <p><strong>Base Model:</strong> written</p>
+            </div>
+        </div>
+        </div>
+
+        <div class="section">
+            <h2>Theory (Statement/Laws)</h2>
+
+            <h3>Theory Statements/Laws</h3>
+            <hr/>
+            <h3>Statement 0: Gaps survive processing</h3>
+            <p><strong>Statement:</strong> The set-versus-look-alike gap within a cohort keeps its sign and roughly its size under rebuild from raw files, metric fixes, filled-value removal, cell-fraction adjustment and chip intercepts.</p>
+            <p><strong>Statement (plain language):</strong> The basic shield does not depend on how the arrays were processed.</p>
+            <p><strong>Domain/Scope:</strong> Human blood and cortex cohorts, cultured lines, 450k/EPIC.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Relative-entropy fix moves headline gaps by <= 0.005 SD; dropping filled CpGs changes nothing. <a href="../results/extraction-result-1.html#e1.96" class="evidence-link">[e1.96]</a> <a href="../results/extraction-result-1.html#e1.79" class="evidence-link">[e1.79]</a> </li>
+    <li>Cortex rebuilt: housekeeping -0.058 to -0.082; signs kept; two raw routes agree. <a href="../results/extraction-result-1.html#e1.81" class="evidence-link">[e1.81]</a> <a href="../results/extraction-result-1.html#e1.110" class="evidence-link">[e1.110]</a> <a href="../results/extraction-result-3.html#e3.25" class="evidence-link">[e3.25]</a> <a href="../results/extraction-result-2.html#e2.16" class="evidence-link">[e2.16]</a> </li>
+    <li>No placebo set reaches any essential gap (blood -0.143 vs +0.019). <a href="../results/extraction-result-1.html#e1.104" class="evidence-link">[e1.104]</a> </li>
+    <li>Culture gaps unchanged with chip (astrocytes -0.102 / -0.101, hTERT BJ -0.136 / -0.138, hTERT astrocytes -0.083 / -0.084). <a href="../results/extraction-result-1.html#e1.55" class="evidence-link">[e1.55]</a> <a href="../results/extraction-result-1.html#e1.56" class="evidence-link">[e1.56]</a> <a href="../results/extraction-result-1.html#e1.22" class="evidence-link">[e1.22]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+            <h3>Statement 1: Contrasts fail under chip and rebuild</h3>
+            <p><strong>Statement:</strong> Differences between tissues, intervention arms, genotypes on separate chips or diagnoses often lose their interval, change size or flip when chip is held, arrays are rebuilt or composition components are added.</p>
+            <p><strong>Statement (plain language):</strong> Many tissue-vs-tissue and treatment effects were made by how arrays were laid out or processed.</p>
+            <p><strong>Domain/Scope:</strong> Mouse and human array series with tissues or arms on different chips; deposited against rebuilt betas.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Huang mouse turnover order -0.19 to +0.02 within chip; buccal minus PBMC loses its interval with chip. <a href="../results/extraction-result-3.html#e3.16" class="evidence-link">[e3.16]</a> <a href="../results/extraction-result-1.html#e1.46" class="evidence-link">[e1.46]</a> </li>
+    <li>CR in mouse blood loses significance within chip and on rebuild; GHRKO liver vanishes against same-chip controls; BXD diet depends on processing. <a href="../results/extraction-result-1.html#e1.84" class="evidence-link">[e1.84]</a> <a href="../results/extraction-result-1.html#e1.76" class="evidence-link">[e1.76]</a> <a href="../results/extraction-result-1.html#e1.136" class="evidence-link">[e1.136]</a> <a href="../results/extraction-result-4.html#e4.0" class="evidence-link">[e4.0]</a> </li>
+    <li>Endicott culture: chip explains 0.79 of leading components; its coupling ~0 on rebuild while Sturm keeps it. <a href="../results/extraction-result-1.html#e1.85" class="evidence-link">[e1.85]</a> <a href="../results/extraction-result-3.html#e3.23" class="evidence-link">[e3.23]</a> </li>
+    <li>Breast-cancer association lost on failed-array removal and rebuild; adjusted OR 1.76 to 1.11. <a href="../results/extraction-result-1.html#e1.129" class="evidence-link">[e1.129]</a> <a href="../results/extraction-result-1.html#e1.92" class="evidence-link">[e1.92]</a> </li>
+    <li>SJLIFE within-person shield appears only with chip removed; SATSA cross-sectional shield appears only on rebuild. <a href="../results/extraction-result-1.html#e1.1" class="evidence-link">[e1.1]</a> <a href="../results/extraction-result-1.html#e1.2" class="evidence-link">[e1.2]</a> <a href="../results/extraction-result-1.html#e1.99" class="evidence-link">[e1.99]</a> </li>
+    <li>Sorted neurons and orbitofrontal cortex: gaps or group orders change with chip. <a href="../results/extraction-result-1.html#e1.37" class="evidence-link">[e1.37]</a> <a href="../results/extraction-result-1.html#e1.39" class="evidence-link">[e1.39]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+        </div>
+        <div class="section">
+            <h2>Theory (Additional Details)</h2>
+                        <h3>New Predictions (Likely outcome)</h3>
+            <ol>
+                <li>[Data in hand] Any remaining tissue contrast that rests on tissues run on different chips (e.g. GTEx turnover splits) shrinks toward zero with chip-aware resampling.</li>
+            </ol>
+            <h3>New Predictions (Unknown outcome/high-entropy)</h3>
+            <p class="empty-note">No new predictions (unknown) provided.</p>
+            <h3>Negative Experiments</h3>
+            <ol>
+                <li>SHARPEST TEST (Lunnon GSE59685 jointly normalised from raw intensities, tissue_contrast_lunnonjoint; per-chip layout): restrict the blood-minus-brain contrast to chips that carry both tissues of the same donor. The theory is refuted for the blood-brain difference if the contrast survives within shared chips at its full size; it is confirmed as a general caution if it shrinks to zero there.</li>
+            </ol>
+            <h3>Unaccounted for Evidence</h3>
+<ol>
+    <li>Conflicts with the law 'Gaps survive processing': In lung, ten reference-free components explain 72 % of IPF status and remove the healthy-lung gap as well. <a href="../results/extraction-result-2.html#e2.10" class="evidence-link">[e2.10]</a> </li>
+    <li>Conflicts with the law 'Gaps survive processing': Binary to relative entropy halves the blood gap and cuts cortex to a quarter; CD4+ T cells' gap nearly vanishes. <a href="../results/extraction-result-1.html#e1.106" class="evidence-link">[e1.106]</a> <a href="../results/extraction-result-1.html#e1.107" class="evidence-link">[e1.107]</a> </li>
+    <li>Conflicts with the law 'Contrasts fail under chip and rebuild': Some contrasts survive: mouse colon vs hippocampus in a flowcell-free design, blood vs brain under joint normalisation, writer syndromes with the conversion index held. <a href="../results/extraction-result-1.html#e1.47" class="evidence-link">[e1.47]</a> <a href="../results/extraction-result-1.html#e1.43" class="evidence-link">[e1.43]</a> <a href="../results/extraction-result-1.html#e1.75" class="evidence-link">[e1.75]</a> </li>
+</ol>        </div>        <div style="height: 30px;"></div>
+    </div>
+</body>
+</html>

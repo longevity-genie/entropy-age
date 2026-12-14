@@ -4,6 +4,9 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: `theory/run-02/`: asta-theorizer run 02, bottom-up from 347 records of our own results only, five
+  questions (the shield, clocks, the rate of drift, interventions and disease, uncovered results), each in the accuracy-
+  and novelty-focused styles; laws need two or more records, each theory has its sharpest test on data at hand.
 - 2026-12-14: `theory/novelty-01/`: the draft's eight claims scored with asta-theorizer's qualified novelty against 21
   prior papers (judged by hand following the library's prompts; no model call). The shield's existence (C1) is
   established by Rud 2021 and Teschendorff 2013; new are its independence of division, the unshielded own-tissue

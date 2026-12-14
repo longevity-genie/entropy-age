@@ -1,0 +1,1616 @@
+{
+ "commit": "a4fb778",
+ "records": 347,
+ "records_by_source": {
+  "run_log": 152,
+  "changelog": 73,
+  "results_tables": 111,
+  "extension": 11
+ },
+ "theories": [
+  "theory-1",
+  "theory-2",
+  "theory-3",
+  "theory-4",
+  "theory-5",
+  "theory-6",
+  "theory-7",
+  "theory-8",
+  "theory-9",
+  "theory-10",
+  "theory-11",
+  "theory-12",
+  "theory-13",
+  "theory-14",
+  "theory-15",
+  "theory-16",
+  "theory-17",
+  "theory-18",
+  "theory-19",
+  "theory-20",
+  "theory-21",
+  "theory-22",
+  "theory-23",
+  "theory-24",
+  "theory-25",
+  "theory-26",
+  "theory-27",
+  "theory-28"
+ ],
+ "theory_groups": [
+  [
+   "d",
+   "accuracy",
+   4
+  ],
+  [
+   "d",
+   "novelty",
+   3
+  ],
+  [
+   "b",
+   "accuracy",
+   3
+  ],
+  [
+   "b",
+   "novelty",
+   3
+  ],
+  [
+   "a",
+   "accuracy",
+   3
+  ],
+  [
+   "a",
+   "novelty",
+   2
+  ],
+  [
+   "c",
+   "accuracy",
+   3
+  ],
+  [
+   "c",
+   "novelty",
+   2
+  ],
+  [
+   "e",
+   "accuracy",
+   3
+  ],
+  [
+   "e",
+   "novelty",
+   2
+  ]
+ ],
+ "supporting_records_per_theory": {
+  "Why some promoters drift less, accuracy-focused: The shield is a fixed fraction of the local drift": 36,
+  "Why some promoters drift less, accuracy-focused: The shield belongs to CpGs unmethylated in every lineage": 19,
+  "Why some promoters drift less, accuracy-focused: The essential promoters do not move; the look-alikes do": 14,
+  "Why some promoters drift less, accuracy-focused: Within-sample gaps are robust; between-group contrasts are not": 25,
+  "Why some promoters drift less, novelty-focused: The shield is a resting level at zero, not a slower clock": 5,
+  "Why some promoters drift less, novelty-focused: A is a constant; F is a thermometer of B": 6,
+  "Why some promoters drift less, novelty-focused: Breadth across lineages, not level in the cell, sets the shield": 4,
+  "Clocks, drift and each other, accuracy-focused: Mitotic clocks read generic promoter drift, not the shield": 14,
+  "Clocks, drift and each other, accuracy-focused: Age information is everywhere; clocks do not need the drifting CpGs": 11,
+  "Clocks, drift and each other, accuracy-focused: Clocks disagree as background noise grows, and transfer poorly between tissues": 8,
+  "Clocks, drift and each other, novelty-focused: epiTOC counts promoter noise, not mitoses": 4,
+  "Clocks, drift and each other, novelty-focused: Pan-tissue validity comes from constitutively active CpGs": 4,
+  "Clocks, drift and each other, novelty-focused: Noise adds at most a fifth to death risk beyond pace": 4,
+  "What sets the rate of drift, accuracy-focused: Two clocks of drift: per division in culture, per time in vivo": 10,
+  "What sets the rate of drift, accuracy-focused: Drift rate is a property of the CpG's chromatin class": 15,
+  "What sets the rate of drift, accuracy-focused: Rate per year falls with lifespan; sex and maturity do not set it": 9,
+  "What sets the rate of drift, novelty-focused: Yearly drift scales as lifespan to the power -1.4, not body mass": 3,
+  "What sets the rate of drift, novelty-focused: In vivo background drift is division-driven; the shield is not": 4,
+  "Interventions, disease and death, accuracy-focused: Lifespan interventions leave drift and the shield in place": 11,
+  "Interventions, disease and death, accuracy-focused: Reprogramming and transplant add drift rather than remove it": 5,
+  "Interventions, disease and death, accuracy-focused: Disease leaves the shield mostly intact; cancer and death ride on pace clocks": 14,
+  "Interventions, disease and death, novelty-focused: Lung exposures erode the lung's shield to a third": 7,
+  "Interventions, disease and death, novelty-focused: Rapamycin acts on noise, CR does not": 4,
+  "Results no other question covers, accuracy-focused: A set of tissues has no shield": 14,
+  "Results no other question covers, accuracy-focused: Cell identity holds while drift accrues": 6,
+  "Results no other question covers, accuracy-focused: Where the shield shows: in the trend within people, in the scatter within samples": 10,
+  "Results no other question covers, novelty-focused: Hormone-cycled tissues carry no shield": 4,
+  "Results no other question covers, novelty-focused: Transcriptional noise runs opposite to methylation noise": 4
+ },
+ "uncited_tags": [
+  "A_arms_oxygen",
+  "A_epi_level_kl",
+  "A_epi_nonessential",
+  "A_gse253985_global",
+  "A_gse253985_levels",
+  "A_joint_b_pheno",
+  "A_mouse_hearts",
+  "A_musc_depth",
+  "A_sjlife_rebuild_or",
+  "B_atac_cortex",
+  "B_bj_mortal_earlier_current",
+  "B_blood_chromatin_maps",
+  "B_brain_regions_all",
+  "B_brain_regions_controls",
+  "B_conversion_index_by_group",
+  "B_cross_tissue_each",
+  "B_glia_vs_neurons_gse279509",
+  "B_glia_vs_neurons_gse66351",
+  "B_human_mammal_array",
+  "B_lung_450k_no_field_current",
+  "B_lung_epic_current",
+  "B_lunnon_joint_chromatin",
+  "B_mouse_atlas_complete",
+  "B_mouse_atlas_filled",
+  "B_mouse_atlas_offfloor",
+  "B_musc_divergence_expression",
+  "B_musc_young_variance_mean",
+  "B_myometrium",
+  "B_neurons_core_dispersion_controls",
+  "B_satsa_450k_within_person",
+  "B_species_human_annotation",
+  "C_blood_minus_cortex",
+  "C_cancer_matched_current",
+  "C_dlpfc_gse252501",
+  "C_global_fdr",
+  "C_joint_cortex_dispersion",
+  "C_joint_cortex_hk",
+  "C_metric_audit_mouse",
+  "C_muscle_fibres",
+  "C_region_matched_chromatin",
+  "C_syndrome_noise_concordance",
+  "C_walker_oligo",
+  "C_walker_other_glia",
+  "C_walker_unsorted",
+  "D_ext_chromatin_match",
+  "D_ext_composition_check",
+  "D_ext_pred1_gse41037",
+  "D_r19_mouse_turnover",
+  "D_r23_r24_r27_atac_brain",
+  "D_r29_shield_clocks",
+  "D_r44_sorted_shield",
+  "D_r58_essentiality_gradient",
+  "E_breach_breakpoints",
+  "E_cancer_rebuilt_clocks",
+  "E_drift_lung450k_rebuild",
+  "E_drift_trait_clocks",
+  "E_fig4_ground_state",
+  "E_fig4_rate_limits",
+  "E_parts_adjacent",
+  "E_pseudobulk_mouse_clocks",
+  "E_pseudobulk_scage",
+  "E_pseudobulk_tage_noise",
+  "E_split_exposures",
+  "F_atac_pbmc",
+  "F_dolphin_clocks",
+  "F_gse41037_entropy_age",
+  "F_gse41037_horvath",
+  "F_gse41037_within_batch",
+  "F_level_match_floor",
+  "F_level_match_youngsd",
+  "F_level_ref_adult",
+  "F_level_ref_rebuilt",
+  "F_mouse6_F_growth",
+  "F_mouse6_gap",
+  "F_probe_design",
+  "F_read_entropy_composition",
+  "F_rna_gtex_mean",
+  "F_sel_sim_change",
+  "F_sel_sim_clock",
+  "F_sel_sim_rate",
+  "F_sim_bulk_bounds",
+  "F_sim_sc_em",
+  "F_sim_sc_features_start",
+  "F_solo_context",
+  "F_solo_shield",
+  "F_solo_shield_astro_primary",
+  "F_solo_shield_chip",
+  "G_brain_stg",
+  "G_breast_225845_adjacent",
+  "G_bxd_deposited_gaps",
+  "G_colon_132804_epic_lowrisk",
+  "G_colon_166427",
+  "G_colon_199057",
+  "G_epidermis_tapelift",
+  "G_gtex_kl_contrasts",
+  "G_liver_aatd",
+  "G_mouse_kl_tissues",
+  "G_neurons_parietal",
+  "G_same_donor_E",
+  "G_species_floor_share",
+  "G_tcga_prad_adjacent",
+  "G_tcga_thca_adjacent"
+ ],
+ "tags": {
+  "A_arms_contact": {
+   "uuid": "e1.9",
+   "source": "run_log"
+  },
+  "A_arms_elasticity": {
+   "uuid": "e1.6",
+   "source": "run_log"
+  },
+  "A_arms_gap_rate": {
+   "uuid": "e1.7",
+   "source": "run_log"
+  },
+  "A_arms_joint_time": {
+   "uuid": "e1.8",
+   "source": "run_log"
+  },
+  "A_arms_oxygen": {
+   "uuid": "e1.10",
+   "source": "run_log"
+  },
+  "A_astro_htert": {
+   "uuid": "e1.22",
+   "source": "run_log"
+  },
+  "A_b_death_alone": {
+   "uuid": "e2.4",
+   "source": "changelog"
+  },
+  "A_b_death_cells": {
+   "uuid": "e2.5",
+   "source": "changelog"
+  },
+  "A_breast_cancer_free": {
+   "uuid": "e1.31",
+   "source": "run_log"
+  },
+  "A_breast_komen": {
+   "uuid": "e1.30",
+   "source": "run_log"
+  },
+  "A_confluent_donor1": {
+   "uuid": "e2.20",
+   "source": "changelog"
+  },
+  "A_ctv_bulk_vs_mono": {
+   "uuid": "e1.15",
+   "source": "run_log"
+  },
+  "A_ctv_share": {
+   "uuid": "e1.14",
+   "source": "run_log"
+  },
+  "A_epi_level_kl": {
+   "uuid": "e3.0",
+   "source": "results_tables"
+  },
+  "A_epi_nonessential": {
+   "uuid": "e3.2",
+   "source": "results_tables"
+  },
+  "A_epi_pdr": {
+   "uuid": "e3.1",
+   "source": "results_tables"
+  },
+  "A_epitoc2_F": {
+   "uuid": "e2.6",
+   "source": "changelog"
+  },
+  "A_ess_arrest": {
+   "uuid": "e2.14",
+   "source": "changelog"
+  },
+  "A_ess_culture": {
+   "uuid": "e2.13",
+   "source": "changelog"
+  },
+  "A_exercise_b2": {
+   "uuid": "e1.23",
+   "source": "run_log"
+  },
+  "A_gse253985_global": {
+   "uuid": "e1.16",
+   "source": "run_log"
+  },
+  "A_gse253985_levels": {
+   "uuid": "e2.19",
+   "source": "changelog"
+  },
+  "A_hypoclock_cells": {
+   "uuid": "e2.7",
+   "source": "changelog"
+  },
+  "A_ipf_components": {
+   "uuid": "e2.10",
+   "source": "changelog"
+  },
+  "A_ipf_gap": {
+   "uuid": "e2.9",
+   "source": "changelog"
+  },
+  "A_ipf_person": {
+   "uuid": "e2.8",
+   "source": "changelog"
+  },
+  "A_jaffe_rebuild": {
+   "uuid": "e2.16",
+   "source": "changelog"
+  },
+  "A_joint_b_dunedin": {
+   "uuid": "e1.17",
+   "source": "run_log"
+  },
+  "A_joint_b_pheno": {
+   "uuid": "e1.18",
+   "source": "run_log"
+  },
+  "A_kidney": {
+   "uuid": "e1.27",
+   "source": "run_log"
+  },
+  "A_lung_healthy": {
+   "uuid": "e1.26",
+   "source": "run_log"
+  },
+  "A_mouse_hearts": {
+   "uuid": "e1.28",
+   "source": "run_log"
+  },
+  "A_mouse_liver_field": {
+   "uuid": "e1.29",
+   "source": "run_log"
+  },
+  "A_musc_depth": {
+   "uuid": "e1.25",
+   "source": "run_log"
+  },
+  "A_own_tissue_gradient": {
+   "uuid": "e1.4",
+   "source": "run_log"
+  },
+  "A_own_tissue_hk": {
+   "uuid": "e1.5",
+   "source": "run_log"
+  },
+  "A_own_tissue_specific": {
+   "uuid": "e1.3",
+   "source": "run_log"
+  },
+  "A_own_vs_hk": {
+   "uuid": "e2.0",
+   "source": "changelog"
+  },
+  "A_pc_blood_e062": {
+   "uuid": "e1.11",
+   "source": "run_log"
+  },
+  "A_pc_cortex": {
+   "uuid": "e1.12",
+   "source": "run_log"
+  },
+  "A_rec_classes": {
+   "uuid": "e1.13",
+   "source": "run_log"
+  },
+  "A_sen_abscoef": {
+   "uuid": "e1.21",
+   "source": "run_log"
+  },
+  "A_sen_share": {
+   "uuid": "e1.20",
+   "source": "run_log"
+  },
+  "A_sen_sqdrift": {
+   "uuid": "e1.19",
+   "source": "run_log"
+  },
+  "A_sjlife_rebuild_or": {
+   "uuid": "e2.15",
+   "source": "changelog"
+  },
+  "A_split_death": {
+   "uuid": "e2.11",
+   "source": "changelog"
+  },
+  "A_split_epitoc2": {
+   "uuid": "e2.12",
+   "source": "changelog"
+  },
+  "A_timing_bg": {
+   "uuid": "e2.2",
+   "source": "changelog"
+  },
+  "A_timing_hk": {
+   "uuid": "e2.1",
+   "source": "changelog"
+  },
+  "A_timing_interaction": {
+   "uuid": "e2.3",
+   "source": "changelog"
+  },
+  "A_wgbs_neun_olig": {
+   "uuid": "e1.24",
+   "source": "run_log"
+  },
+  "A_wps_satsa": {
+   "uuid": "e1.0",
+   "source": "run_log"
+  },
+  "A_wps_shares": {
+   "uuid": "e3.4",
+   "source": "results_tables"
+  },
+  "A_wps_sjlife_chip": {
+   "uuid": "e1.2",
+   "source": "run_log"
+  },
+  "A_wps_sjlife_raw": {
+   "uuid": "e1.1",
+   "source": "run_log"
+  },
+  "A_wreath_c41_set": {
+   "uuid": "e3.3",
+   "source": "results_tables"
+  },
+  "A_wreath_class": {
+   "uuid": "e2.17",
+   "source": "changelog"
+  },
+  "A_wreath_inside": {
+   "uuid": "e2.18",
+   "source": "changelog"
+  },
+  "B_arrest_timecourse_drift": {
+   "uuid": "e1.60",
+   "source": "run_log"
+  },
+  "B_arrest_timecourse_shield": {
+   "uuid": "e1.61",
+   "source": "run_log"
+  },
+  "B_astrocyte_passage": {
+   "uuid": "e1.55",
+   "source": "run_log"
+  },
+  "B_atac_cortex": {
+   "uuid": "e1.42",
+   "source": "run_log"
+  },
+  "B_bj_htert": {
+   "uuid": "e1.56",
+   "source": "run_log"
+  },
+  "B_bj_mortal_earlier_current": {
+   "uuid": "e3.8",
+   "source": "results_tables"
+  },
+  "B_bj_mortal_same_chips": {
+   "uuid": "e1.57",
+   "source": "run_log"
+  },
+  "B_blood_chromatin_maps": {
+   "uuid": "e1.69",
+   "source": "run_log"
+  },
+  "B_blood_rates_hotspots_e030": {
+   "uuid": "e1.70",
+   "source": "run_log"
+  },
+  "B_brain_regions_all": {
+   "uuid": "e1.35",
+   "source": "run_log"
+  },
+  "B_brain_regions_controls": {
+   "uuid": "e1.36",
+   "source": "run_log"
+  },
+  "B_breast_replication": {
+   "uuid": "e1.80",
+   "source": "run_log"
+  },
+  "B_colon_mucosa_adjacent": {
+   "uuid": "e1.32",
+   "source": "run_log"
+  },
+  "B_complete_cpgs_main": {
+   "uuid": "e1.79",
+   "source": "run_log"
+  },
+  "B_conversion_index_by_group": {
+   "uuid": "e1.74",
+   "source": "run_log"
+  },
+  "B_cr_blood_mouse_recipe": {
+   "uuid": "e1.76",
+   "source": "run_log"
+  },
+  "B_cross_tissue_each": {
+   "uuid": "e1.45",
+   "source": "run_log"
+  },
+  "B_cross_tissue_pairs": {
+   "uuid": "e1.46",
+   "source": "run_log"
+  },
+  "B_epidermis_expression": {
+   "uuid": "e1.62",
+   "source": "run_log"
+  },
+  "B_epidermis_gradient": {
+   "uuid": "e1.63",
+   "source": "run_log"
+  },
+  "B_glia_vs_neurons_gse279509": {
+   "uuid": "e1.40",
+   "source": "run_log"
+  },
+  "B_glia_vs_neurons_gse66351": {
+   "uuid": "e1.41",
+   "source": "run_log"
+  },
+  "B_human_mammal_array": {
+   "uuid": "e1.33",
+   "source": "run_log"
+  },
+  "B_lung_450k_current": {
+   "uuid": "e3.5",
+   "source": "results_tables"
+  },
+  "B_lung_450k_no_field_current": {
+   "uuid": "e3.6",
+   "source": "results_tables"
+  },
+  "B_lung_epic_current": {
+   "uuid": "e3.7",
+   "source": "results_tables"
+  },
+  "B_lunnon_joint_blood_brain": {
+   "uuid": "e1.43",
+   "source": "run_log"
+  },
+  "B_lunnon_joint_chromatin": {
+   "uuid": "e1.44",
+   "source": "run_log"
+  },
+  "B_mesa_monocytes": {
+   "uuid": "e1.66",
+   "source": "run_log"
+  },
+  "B_mesa_monocytes_gradient": {
+   "uuid": "e1.67",
+   "source": "run_log"
+  },
+  "B_mesa_tcells": {
+   "uuid": "e1.68",
+   "source": "run_log"
+  },
+  "B_mouse_atlas_complete": {
+   "uuid": "e1.49",
+   "source": "run_log"
+  },
+  "B_mouse_atlas_filled": {
+   "uuid": "e1.50",
+   "source": "run_log"
+  },
+  "B_mouse_atlas_offfloor": {
+   "uuid": "e1.51",
+   "source": "run_log"
+  },
+  "B_mouse_colon_hippo_offfloor": {
+   "uuid": "e1.48",
+   "source": "run_log"
+  },
+  "B_mouse_colon_vs_hippocampus": {
+   "uuid": "e1.47",
+   "source": "run_log"
+  },
+  "B_mouse_tissues_chip_consortium": {
+   "uuid": "e1.72",
+   "source": "run_log"
+  },
+  "B_musc_divergence": {
+   "uuid": "e1.52",
+   "source": "run_log"
+  },
+  "B_musc_divergence_expression": {
+   "uuid": "e1.53",
+   "source": "run_log"
+  },
+  "B_musc_young_variance_mean": {
+   "uuid": "e1.54",
+   "source": "run_log"
+  },
+  "B_myometrium": {
+   "uuid": "e1.34",
+   "source": "run_log"
+  },
+  "B_myometrium_current": {
+   "uuid": "e3.9",
+   "source": "results_tables"
+  },
+  "B_neurons_core_dispersion_controls": {
+   "uuid": "e1.38",
+   "source": "run_log"
+  },
+  "B_neurons_sorted_hk": {
+   "uuid": "e1.37",
+   "source": "run_log"
+  },
+  "B_orbitofrontal": {
+   "uuid": "e1.39",
+   "source": "run_log"
+  },
+  "B_satsa_450k_within_person": {
+   "uuid": "e1.78",
+   "source": "run_log"
+  },
+  "B_senescence_arrested": {
+   "uuid": "e1.59",
+   "source": "run_log"
+  },
+  "B_senescence_replicative": {
+   "uuid": "e1.58",
+   "source": "run_log"
+  },
+  "B_species_chip": {
+   "uuid": "e1.71",
+   "source": "run_log"
+  },
+  "B_species_human_annotation": {
+   "uuid": "e1.73",
+   "source": "run_log"
+  },
+  "B_sturm_expression": {
+   "uuid": "e1.64",
+   "source": "run_log"
+  },
+  "B_sturm_gradient": {
+   "uuid": "e1.65",
+   "source": "run_log"
+  },
+  "B_syndromes_gct_held": {
+   "uuid": "e1.75",
+   "source": "run_log"
+  },
+  "B_tet_shared_genes": {
+   "uuid": "e1.77",
+   "source": "run_log"
+  },
+  "C_active_tss_loss": {
+   "uuid": "e1.100",
+   "source": "run_log"
+  },
+  "C_blood_minus_cortex": {
+   "uuid": "e1.82",
+   "source": "run_log"
+  },
+  "C_braak": {
+   "uuid": "e3.20",
+   "source": "results_tables"
+  },
+  "C_browder_oskm": {
+   "uuid": "e1.86",
+   "source": "run_log"
+  },
+  "C_bxd_aging": {
+   "uuid": "e3.17",
+   "source": "results_tables"
+  },
+  "C_bxd_hfd_unresolved": {
+   "uuid": "e4.0",
+   "source": "extension"
+  },
+  "C_cancer_matched_current": {
+   "uuid": "e3.19",
+   "source": "results_tables"
+  },
+  "C_cancer_matched_rebuilt": {
+   "uuid": "e1.92",
+   "source": "run_log"
+  },
+  "C_ch_null": {
+   "uuid": "e1.89",
+   "source": "run_log"
+  },
+  "C_cortex_rebuilt_main": {
+   "uuid": "e1.81",
+   "source": "run_log"
+  },
+  "C_cr_blood_corrected": {
+   "uuid": "e1.84",
+   "source": "run_log"
+  },
+  "C_culture_endicott_rebuilt": {
+   "uuid": "e3.23",
+   "source": "results_tables"
+  },
+  "C_culture_rates_divisions": {
+   "uuid": "e3.28",
+   "source": "results_tables"
+  },
+  "C_culture_rates_methylated": {
+   "uuid": "e1.95",
+   "source": "run_log"
+  },
+  "C_culture_sturm_rebuilt": {
+   "uuid": "e3.24",
+   "source": "results_tables"
+  },
+  "C_dlpfc_gse252501": {
+   "uuid": "e3.10",
+   "source": "results_tables"
+  },
+  "C_dnmt3a_w326r": {
+   "uuid": "e1.88",
+   "source": "run_log"
+  },
+  "C_drift_hotspots_blood": {
+   "uuid": "e1.101",
+   "source": "run_log"
+  },
+  "C_drift_hotspots_cortex": {
+   "uuid": "e1.102",
+   "source": "run_log"
+  },
+  "C_floor_blood": {
+   "uuid": "e3.31",
+   "source": "results_tables"
+  },
+  "C_floor_cortex": {
+   "uuid": "e3.32",
+   "source": "results_tables"
+  },
+  "C_global_fdr": {
+   "uuid": "e1.103",
+   "source": "run_log"
+  },
+  "C_imprinted_blood_cortex": {
+   "uuid": "e3.34",
+   "source": "results_tables"
+  },
+  "C_jaffe_pipelines": {
+   "uuid": "e3.25",
+   "source": "results_tables"
+  },
+  "C_joint_cortex_dispersion": {
+   "uuid": "e1.83",
+   "source": "run_log"
+  },
+  "C_joint_cortex_hk": {
+   "uuid": "e3.15",
+   "source": "results_tables"
+  },
+  "C_kl_fix": {
+   "uuid": "e1.96",
+   "source": "run_log"
+  },
+  "C_metric_audit_mouse": {
+   "uuid": "e1.97",
+   "source": "run_log"
+  },
+  "C_mouse_body_drift": {
+   "uuid": "e3.21",
+   "source": "results_tables"
+  },
+  "C_mouse_turnover_chip": {
+   "uuid": "e3.16",
+   "source": "results_tables"
+  },
+  "C_muscle_fibres": {
+   "uuid": "e1.91",
+   "source": "run_log"
+  },
+  "C_per_cpg_equilibrium": {
+   "uuid": "e3.27",
+   "source": "results_tables"
+  },
+  "C_per_cpg_loss": {
+   "uuid": "e3.26",
+   "source": "results_tables"
+  },
+  "C_placebo_expr_blood": {
+   "uuid": "e3.29",
+   "source": "results_tables"
+  },
+  "C_placebo_expr_cortex": {
+   "uuid": "e3.30",
+   "source": "results_tables"
+  },
+  "C_placebo_random": {
+   "uuid": "e1.104",
+   "source": "run_log"
+  },
+  "C_qc_chip_confounding": {
+   "uuid": "e1.85",
+   "source": "run_log"
+  },
+  "C_region_matched_chromatin": {
+   "uuid": "e1.90",
+   "source": "run_log"
+  },
+  "C_rna_tms": {
+   "uuid": "e1.98",
+   "source": "run_log"
+  },
+  "C_satsa_idats": {
+   "uuid": "e1.99",
+   "source": "run_log"
+  },
+  "C_sex_human": {
+   "uuid": "e3.35",
+   "source": "results_tables"
+  },
+  "C_sex_mammals": {
+   "uuid": "e1.93",
+   "source": "run_log"
+  },
+  "C_species_hotspots": {
+   "uuid": "e3.33",
+   "source": "results_tables"
+  },
+  "C_species_pace": {
+   "uuid": "e3.18",
+   "source": "results_tables"
+  },
+  "C_syndrome_drift_shield": {
+   "uuid": "e1.94",
+   "source": "run_log"
+  },
+  "C_syndrome_noise_concordance": {
+   "uuid": "e3.22",
+   "source": "results_tables"
+  },
+  "C_tet1_ko": {
+   "uuid": "e1.87",
+   "source": "run_log"
+  },
+  "C_walker_neurons": {
+   "uuid": "e3.14",
+   "source": "results_tables"
+  },
+  "C_walker_oligo": {
+   "uuid": "e3.13",
+   "source": "results_tables"
+  },
+  "C_walker_other_glia": {
+   "uuid": "e3.12",
+   "source": "results_tables"
+  },
+  "C_walker_unsorted": {
+   "uuid": "e3.11",
+   "source": "results_tables"
+  },
+  "D_csv_blood_brain_kl": {
+   "uuid": "e3.36",
+   "source": "results_tables"
+  },
+  "D_csv_passage_gse197512": {
+   "uuid": "e3.37",
+   "source": "results_tables"
+  },
+  "D_ext_chromatin_match": {
+   "uuid": "e4.5",
+   "source": "extension"
+  },
+  "D_ext_composition_check": {
+   "uuid": "e4.2",
+   "source": "extension"
+  },
+  "D_ext_gtex_tissues": {
+   "uuid": "e4.3",
+   "source": "extension"
+  },
+  "D_ext_per_person": {
+   "uuid": "e4.6",
+   "source": "extension"
+  },
+  "D_ext_pred1_gse41037": {
+   "uuid": "e4.1",
+   "source": "extension"
+  },
+  "D_ext_rna_turnover": {
+   "uuid": "e4.7",
+   "source": "extension"
+  },
+  "D_ext_sturm_passage": {
+   "uuid": "e4.4",
+   "source": "extension"
+  },
+  "D_r13_r15_ghrko_cr_liver": {
+   "uuid": "e1.136",
+   "source": "run_log"
+  },
+  "D_r14_intergenic_solo_wcgw": {
+   "uuid": "e1.143",
+   "source": "run_log"
+  },
+  "D_r15_r16_r36_tet3": {
+   "uuid": "e1.135",
+   "source": "run_log"
+  },
+  "D_r19_mouse_turnover": {
+   "uuid": "e1.142",
+   "source": "run_log"
+  },
+  "D_r22_lookalike_lifespan": {
+   "uuid": "e1.141",
+   "source": "run_log"
+  },
+  "D_r23_r24_r27_atac_brain": {
+   "uuid": "e1.140",
+   "source": "run_log"
+  },
+  "D_r29_shield_clocks": {
+   "uuid": "e1.139",
+   "source": "run_log"
+  },
+  "D_r38_stochastic_component": {
+   "uuid": "e1.134",
+   "source": "run_log"
+  },
+  "D_r39_health_states": {
+   "uuid": "e1.125",
+   "source": "run_log"
+  },
+  "D_r40_tissue_pace": {
+   "uuid": "e1.138",
+   "source": "run_log"
+  },
+  "D_r41_organ_coupling": {
+   "uuid": "e1.133",
+   "source": "run_log"
+  },
+  "D_r42_vitality90": {
+   "uuid": "e1.130",
+   "source": "run_log"
+  },
+  "D_r43_meth_expr_spread": {
+   "uuid": "e1.137",
+   "source": "run_log"
+  },
+  "D_r44_sorted_health": {
+   "uuid": "e1.132",
+   "source": "run_log"
+  },
+  "D_r44_sorted_shield": {
+   "uuid": "e1.131",
+   "source": "run_log"
+  },
+  "D_r45_drift_onset": {
+   "uuid": "e1.124",
+   "source": "run_log"
+  },
+  "D_r46_epic_italy_breast": {
+   "uuid": "e1.129",
+   "source": "run_log"
+  },
+  "D_r47_rapamycin_exenatide": {
+   "uuid": "e1.128",
+   "source": "run_log"
+  },
+  "D_r48_sjlife_deaths": {
+   "uuid": "e1.126",
+   "source": "run_log"
+  },
+  "D_r49_lineage_shield": {
+   "uuid": "e1.127",
+   "source": "run_log"
+  },
+  "D_r50_r51_read_level_wbc_cfdna": {
+   "uuid": "e1.122",
+   "source": "run_log"
+  },
+  "D_r52_satsa_within_person": {
+   "uuid": "e1.123",
+   "source": "run_log"
+  },
+  "D_r53_read_level_sorted": {
+   "uuid": "e1.121",
+   "source": "run_log"
+  },
+  "D_r54_marrow_anomaly": {
+   "uuid": "e1.120",
+   "source": "run_log"
+  },
+  "D_r55_cr_openness": {
+   "uuid": "e1.119",
+   "source": "run_log"
+  },
+  "D_r56_cr_second_series": {
+   "uuid": "e1.118",
+   "source": "run_log"
+  },
+  "D_r57_hsct_bottleneck": {
+   "uuid": "e1.117",
+   "source": "run_log"
+  },
+  "D_r58_essentiality_gradient": {
+   "uuid": "e1.116",
+   "source": "run_log"
+  },
+  "D_r59_species_floor": {
+   "uuid": "e1.114",
+   "source": "run_log"
+  },
+  "D_r5_r6_clocks_chromatin": {
+   "uuid": "e1.145",
+   "source": "run_log"
+  },
+  "D_r60_score_confounders": {
+   "uuid": "e1.115",
+   "source": "run_log"
+  },
+  "D_r61_jaffe_rebuild": {
+   "uuid": "e1.110",
+   "source": "run_log"
+  },
+  "D_r62_r32_oskm_mouse": {
+   "uuid": "e1.113",
+   "source": "run_log"
+  },
+  "D_r63_meer_rrbs": {
+   "uuid": "e1.112",
+   "source": "run_log"
+  },
+  "D_r64_clock_weights": {
+   "uuid": "e1.111",
+   "source": "run_log"
+  },
+  "D_r65_gill_reprogramming": {
+   "uuid": "e1.109",
+   "source": "run_log"
+  },
+  "D_r67_gain_loss_rates": {
+   "uuid": "e1.108",
+   "source": "run_log"
+  },
+  "D_r68_audit_cd4_mouse_species": {
+   "uuid": "e1.107",
+   "source": "run_log"
+  },
+  "D_r68_relative_entropy_audit": {
+   "uuid": "e1.106",
+   "source": "run_log"
+  },
+  "D_r70_cell_fractions_hannum": {
+   "uuid": "e1.105",
+   "source": "run_log"
+  },
+  "D_r7_r8_cr_blood": {
+   "uuid": "e1.144",
+   "source": "run_log"
+  },
+  "E_atlas_agreement": {
+   "uuid": "e2.22",
+   "source": "changelog"
+  },
+  "E_atlas_validity": {
+   "uuid": "e2.21",
+   "source": "changelog"
+  },
+  "E_breach_breakpoints": {
+   "uuid": "e2.52",
+   "source": "changelog"
+  },
+  "E_breach_disease_F": {
+   "uuid": "e2.53",
+   "source": "changelog"
+  },
+  "E_breach_identity": {
+   "uuid": "e2.54",
+   "source": "changelog"
+  },
+  "E_cancer_rebuilt_S": {
+   "uuid": "e2.56",
+   "source": "changelog"
+  },
+  "E_cancer_rebuilt_clocks": {
+   "uuid": "e2.55",
+   "source": "changelog"
+  },
+  "E_chromatin_clocks_transfer": {
+   "uuid": "e1.150",
+   "source": "run_log"
+  },
+  "E_classes_hk_margin": {
+   "uuid": "e2.34",
+   "source": "changelog"
+  },
+  "E_classes_three_way": {
+   "uuid": "e2.33",
+   "source": "changelog"
+  },
+  "E_comp_cells_r2": {
+   "uuid": "e2.46",
+   "source": "changelog"
+  },
+  "E_comp_epitoc_B": {
+   "uuid": "e2.44",
+   "source": "changelog"
+  },
+  "E_comp_other_mitotic_F": {
+   "uuid": "e2.45",
+   "source": "changelog"
+  },
+  "E_controls_a_given_b": {
+   "uuid": "e2.31",
+   "source": "changelog"
+  },
+  "E_controls_adjusted": {
+   "uuid": "e2.30",
+   "source": "changelog"
+  },
+  "E_controls_placebo": {
+   "uuid": "e2.32",
+   "source": "changelog"
+  },
+  "E_cpgs_drift": {
+   "uuid": "e2.48",
+   "source": "changelog"
+  },
+  "E_cpgs_housekeeping_share": {
+   "uuid": "e2.47",
+   "source": "changelog"
+  },
+  "E_disagreement_B": {
+   "uuid": "e2.35",
+   "source": "changelog"
+  },
+  "E_disagreement_risk": {
+   "uuid": "e2.36",
+   "source": "changelog"
+  },
+  "E_drift_brain_neurons": {
+   "uuid": "e2.26",
+   "source": "changelog"
+  },
+  "E_drift_clocks_B": {
+   "uuid": "e2.28",
+   "source": "changelog"
+  },
+  "E_drift_epicmit_replitali": {
+   "uuid": "e2.24",
+   "source": "changelog"
+  },
+  "E_drift_epitoc_F": {
+   "uuid": "e2.23",
+   "source": "changelog"
+  },
+  "E_drift_hypoclock": {
+   "uuid": "e2.25",
+   "source": "changelog"
+  },
+  "E_drift_lung450k_rebuild": {
+   "uuid": "e2.29",
+   "source": "changelog"
+  },
+  "E_drift_trait_clocks": {
+   "uuid": "e2.27",
+   "source": "changelog"
+  },
+  "E_fig4_ground_state": {
+   "uuid": "e4.9",
+   "source": "extension"
+  },
+  "E_fig4_rate_limits": {
+   "uuid": "e4.8",
+   "source": "extension"
+  },
+  "E_increment_F_given_clock": {
+   "uuid": "e2.38",
+   "source": "changelog"
+  },
+  "E_increment_clocks_alone": {
+   "uuid": "e2.37",
+   "source": "changelog"
+  },
+  "E_increment_disagreement_B": {
+   "uuid": "e2.39",
+   "source": "changelog"
+  },
+  "E_interventions_dwarf_ghrko": {
+   "uuid": "e2.60",
+   "source": "changelog"
+  },
+  "E_own_clocks_accuracy": {
+   "uuid": "e1.146",
+   "source": "run_log"
+  },
+  "E_own_clocks_overlap": {
+   "uuid": "e1.147",
+   "source": "run_log"
+  },
+  "E_parts_adjacent": {
+   "uuid": "e2.43",
+   "source": "changelog"
+  },
+  "E_parts_shielded": {
+   "uuid": "e2.42",
+   "source": "changelog"
+  },
+  "E_phylo_jackknife": {
+   "uuid": "e2.58",
+   "source": "changelog"
+  },
+  "E_phylo_lifespan": {
+   "uuid": "e2.57",
+   "source": "changelog"
+  },
+  "E_preprocessing_coverage": {
+   "uuid": "e2.41",
+   "source": "changelog"
+  },
+  "E_preprocessing_scores": {
+   "uuid": "e2.40",
+   "source": "changelog"
+  },
+  "E_pseudobulk_mouse_clocks": {
+   "uuid": "e2.49",
+   "source": "changelog"
+  },
+  "E_pseudobulk_scage": {
+   "uuid": "e2.50",
+   "source": "changelog"
+  },
+  "E_pseudobulk_tage_noise": {
+   "uuid": "e2.51",
+   "source": "changelog"
+  },
+  "E_sjlife_clocks": {
+   "uuid": "e2.59",
+   "source": "changelog"
+  },
+  "E_split_deposited_death": {
+   "uuid": "e1.148",
+   "source": "run_log"
+  },
+  "E_split_exposures": {
+   "uuid": "e1.149",
+   "source": "run_log"
+  },
+  "F_atac_pbmc": {
+   "uuid": "e3.57",
+   "source": "results_tables"
+  },
+  "F_atlas_clock_cpgs": {
+   "uuid": "e3.62",
+   "source": "results_tables"
+  },
+  "F_clones_gap": {
+   "uuid": "e3.55",
+   "source": "results_tables"
+  },
+  "F_clones_nonessential_irradiation": {
+   "uuid": "e3.56",
+   "source": "results_tables"
+  },
+  "F_dolphin_clocks": {
+   "uuid": "e3.72",
+   "source": "results_tables"
+  },
+  "F_gse41037_entropy_age": {
+   "uuid": "e3.70",
+   "source": "results_tables"
+  },
+  "F_gse41037_horvath": {
+   "uuid": "e3.68",
+   "source": "results_tables"
+  },
+  "F_gse41037_random": {
+   "uuid": "e3.71",
+   "source": "results_tables"
+  },
+  "F_gse41037_within_batch": {
+   "uuid": "e3.69",
+   "source": "results_tables"
+  },
+  "F_identity_classifier": {
+   "uuid": "e3.41",
+   "source": "results_tables"
+  },
+  "F_identity_entropy_link": {
+   "uuid": "e2.61",
+   "source": "changelog"
+  },
+  "F_identity_fidelity_age": {
+   "uuid": "e3.40",
+   "source": "results_tables"
+  },
+  "F_identity_hk_entropy_age": {
+   "uuid": "e3.42",
+   "source": "results_tables"
+  },
+  "F_level_match_floor": {
+   "uuid": "e2.68",
+   "source": "changelog"
+  },
+  "F_level_match_youngsd": {
+   "uuid": "e2.69",
+   "source": "changelog"
+  },
+  "F_level_ref_adult": {
+   "uuid": "e2.70",
+   "source": "changelog"
+  },
+  "F_level_ref_rebuilt": {
+   "uuid": "e2.72",
+   "source": "changelog"
+  },
+  "F_level_ref_youngsd": {
+   "uuid": "e2.71",
+   "source": "changelog"
+  },
+  "F_mouse6_F_growth": {
+   "uuid": "e3.58",
+   "source": "results_tables"
+  },
+  "F_mouse6_gap": {
+   "uuid": "e3.38",
+   "source": "results_tables"
+  },
+  "F_mouse6_nonessential": {
+   "uuid": "e3.39",
+   "source": "results_tables"
+  },
+  "F_muscle_fat_axis": {
+   "uuid": "e3.43",
+   "source": "results_tables"
+  },
+  "F_muscle_identity_kl": {
+   "uuid": "e3.45",
+   "source": "results_tables"
+  },
+  "F_muscle_obese_subset": {
+   "uuid": "e3.44",
+   "source": "results_tables"
+  },
+  "F_probe_design": {
+   "uuid": "e1.151",
+   "source": "run_log"
+  },
+  "F_read_entropy_composition": {
+   "uuid": "e2.62",
+   "source": "changelog"
+  },
+  "F_read_entropy_gap": {
+   "uuid": "e3.49",
+   "source": "results_tables"
+  },
+  "F_read_entropy_nonessential": {
+   "uuid": "e3.50",
+   "source": "results_tables"
+  },
+  "F_rna_gtex_mean": {
+   "uuid": "e3.73",
+   "source": "results_tables"
+  },
+  "F_rna_rodent_nonessential": {
+   "uuid": "e4.10",
+   "source": "extension"
+  },
+  "F_sel_sim_change": {
+   "uuid": "e3.59",
+   "source": "results_tables"
+  },
+  "F_sel_sim_clock": {
+   "uuid": "e3.61",
+   "source": "results_tables"
+  },
+  "F_sel_sim_rate": {
+   "uuid": "e3.60",
+   "source": "results_tables"
+  },
+  "F_sim_bulk_bounds": {
+   "uuid": "e3.65",
+   "source": "results_tables"
+  },
+  "F_sim_bulk_features": {
+   "uuid": "e3.64",
+   "source": "results_tables"
+  },
+  "F_sim_bulk_noise": {
+   "uuid": "e3.63",
+   "source": "results_tables"
+  },
+  "F_sim_sc_em": {
+   "uuid": "e3.66",
+   "source": "results_tables"
+  },
+  "F_sim_sc_features_start": {
+   "uuid": "e3.67",
+   "source": "results_tables"
+  },
+  "F_solo_context": {
+   "uuid": "e2.67",
+   "source": "changelog"
+  },
+  "F_solo_loss_arrest": {
+   "uuid": "e2.63",
+   "source": "changelog"
+  },
+  "F_solo_loss_days_joint": {
+   "uuid": "e3.52",
+   "source": "results_tables"
+  },
+  "F_solo_loss_doublings": {
+   "uuid": "e3.51",
+   "source": "results_tables"
+  },
+  "F_solo_nonessential": {
+   "uuid": "e2.66",
+   "source": "changelog"
+  },
+  "F_solo_shield": {
+   "uuid": "e3.53",
+   "source": "results_tables"
+  },
+  "F_solo_shield_astro_primary": {
+   "uuid": "e3.54",
+   "source": "results_tables"
+  },
+  "F_solo_shield_chip": {
+   "uuid": "e2.64",
+   "source": "changelog"
+  },
+  "F_solo_timing": {
+   "uuid": "e2.65",
+   "source": "changelog"
+  },
+  "F_tms_noise_hk": {
+   "uuid": "e3.46",
+   "source": "results_tables"
+  },
+  "F_tms_noise_male24": {
+   "uuid": "e3.47",
+   "source": "results_tables"
+  },
+  "F_tms_noise_nonessential": {
+   "uuid": "e3.48",
+   "source": "results_tables"
+  },
+  "G_airway_asthma": {
+   "uuid": "e3.90",
+   "source": "results_tables"
+  },
+  "G_brain_stg": {
+   "uuid": "e3.91",
+   "source": "results_tables"
+  },
+  "G_breast_225845_adjacent": {
+   "uuid": "e3.95",
+   "source": "results_tables"
+  },
+  "G_breast_225845_free": {
+   "uuid": "e3.94",
+   "source": "results_tables"
+  },
+  "G_bxd_deposited_gaps": {
+   "uuid": "e3.108",
+   "source": "results_tables"
+  },
+  "G_colon_132804_450k": {
+   "uuid": "e3.83",
+   "source": "results_tables"
+  },
+  "G_colon_132804_epic": {
+   "uuid": "e3.84",
+   "source": "results_tables"
+  },
+  "G_colon_132804_epic_lowrisk": {
+   "uuid": "e3.85",
+   "source": "results_tables"
+  },
+  "G_colon_166427": {
+   "uuid": "e3.86",
+   "source": "results_tables"
+  },
+  "G_colon_199057": {
+   "uuid": "e3.87",
+   "source": "results_tables"
+  },
+  "G_cr_c57_openness": {
+   "uuid": "e3.105",
+   "source": "results_tables"
+  },
+  "G_entropy_vs_kl": {
+   "uuid": "e3.97",
+   "source": "results_tables"
+  },
+  "G_epidermis_tapelift": {
+   "uuid": "e3.88",
+   "source": "results_tables"
+  },
+  "G_ghrko_snell_blood": {
+   "uuid": "e3.106",
+   "source": "results_tables"
+  },
+  "G_gtex_kl_contrasts": {
+   "uuid": "e3.99",
+   "source": "results_tables"
+  },
+  "G_gtex_kl_tissues": {
+   "uuid": "e3.98",
+   "source": "results_tables"
+  },
+  "G_liver_aatd": {
+   "uuid": "e3.89",
+   "source": "results_tables"
+  },
+  "G_lung_fibrosis": {
+   "uuid": "e3.82",
+   "source": "results_tables"
+  },
+  "G_lung_smoking": {
+   "uuid": "e3.81",
+   "source": "results_tables"
+  },
+  "G_mouse_kl_tissues": {
+   "uuid": "e3.100",
+   "source": "results_tables"
+  },
+  "G_mouse_rapamycin_dispersion": {
+   "uuid": "e3.101",
+   "source": "results_tables"
+  },
+  "G_myometrium_epicv2": {
+   "uuid": "e3.96",
+   "source": "results_tables"
+  },
+  "G_neurons_parietal": {
+   "uuid": "e3.92",
+   "source": "results_tables"
+  },
+  "G_openness_by_set": {
+   "uuid": "e3.107",
+   "source": "results_tables"
+  },
+  "G_retina": {
+   "uuid": "e3.93",
+   "source": "results_tables"
+  },
+  "G_same_donor_E": {
+   "uuid": "e3.110",
+   "source": "results_tables"
+  },
+  "G_satsa_cross_sectional": {
+   "uuid": "e3.109",
+   "source": "results_tables"
+  },
+  "G_species_floor_share": {
+   "uuid": "e3.103",
+   "source": "results_tables"
+  },
+  "G_species_kl_lifespan": {
+   "uuid": "e3.102",
+   "source": "results_tables"
+  },
+  "G_tcga_brca_adjacent": {
+   "uuid": "e3.77",
+   "source": "results_tables"
+  },
+  "G_tcga_coad_adjacent": {
+   "uuid": "e3.76",
+   "source": "results_tables"
+  },
+  "G_tcga_kirc_adjacent": {
+   "uuid": "e3.75",
+   "source": "results_tables"
+  },
+  "G_tcga_lihc_adjacent": {
+   "uuid": "e3.79",
+   "source": "results_tables"
+  },
+  "G_tcga_lung_adjacent": {
+   "uuid": "e3.74",
+   "source": "results_tables"
+  },
+  "G_tcga_prad_adjacent": {
+   "uuid": "e3.80",
+   "source": "results_tables"
+  },
+  "G_tcga_thca_adjacent": {
+   "uuid": "e3.78",
+   "source": "results_tables"
+  },
+  "G_timing_tertiles": {
+   "uuid": "e3.104",
+   "source": "results_tables"
+  }
+ }
+}

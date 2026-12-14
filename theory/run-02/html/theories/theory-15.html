@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What sets the rate of drift, accuracy-focused: Drift rate is a property of the CpG's chromatin class - Theorizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="header">
+        <a href="../index.html"><i class="fas fa-flask"></i> Theorizer</a>
+    </div>
+
+    <div class="content">
+        <h1>Theory Details for theory-15</h1>
+
+        <div class="section">
+            <h2>Theory (General Information)</h2>
+            <div class="info-section">
+                <p><strong>ID:</strong> theory-15</p>
+                <p><strong>Name:</strong> What sets the rate of drift, accuracy-focused: Drift rate is a property of the CpG's chromatin class</p>
+                <p><strong>Type:</strong> general</p>
+                <p><strong>Theory Query:</strong> What sets the rate of drift: What sets the rate at which methylation entropy, spread and loss accumulate, across tissues, species, cell types, CpG classes and culture conditions?</p>
+                <p><strong>Description:</strong> Across tissues, species, molecules and clones, CpGs in Polycomb, bivalent and closed chromatin (and non-essential promoters, 80 % of which sit in the least open quartile) gain entropy faster than matched CpGs, while open promoters gain it slowly; rising spread piles up where lineages differ.</p>
+                <p><strong>Name (plain language):</strong> Closed, developmentally variable promoters drift fast everywhere; open, constitutive ones slowly</p>
+                
+                
+                
+                
+                
+                
+                
+                <p><strong>Knowledge Cutoff Year:</strong> None</p>
+                <p><strong>Knowledge Cutoff Month:</strong> None</p>
+                <p><strong>Base Model:</strong> written</p>
+            </div>
+        </div>
+        </div>
+
+        <div class="section">
+            <h2>Theory (Statement/Laws)</h2>
+
+            <h3>Theory Statements/Laws</h3>
+            <hr/>
+            <h3>Statement 0: Hotspots at Polycomb and bivalent chromatin</h3>
+            <p><strong>Statement:</strong> Rising spread in blood is enriched at Polycomb-repressed (2.11x) and bivalent (1.99x) chromatin and depleted at active states and essential promoters (0.42-0.46x); Polycomb-only look-alikes gain +0.47 SD more methylation.</p>
+            <p><strong>Statement (plain language):</strong> Drift piles up where developmental programmes leave CpGs methylated in some cells and not others.</p>
+            <p><strong>Domain/Scope:</strong> Human blood and cortex with Roadmap chromHMM.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Blood hotspots Polycomb 2.11x, bivalent 1.99x, essential 0.42-0.46x; cortex near broad. <a href="../results/extraction-result-1.html#e1.101" class="evidence-link">[e1.101]</a> <a href="../results/extraction-result-1.html#e1.102" class="evidence-link">[e1.102]</a> </li>
+    <li>Gap -0.511 against Polycomb-only look-alikes, -0.021 against active ones. <a href="../results/extraction-result-1.html#e1.11" class="evidence-link">[e1.11]</a> <a href="../results/extraction-result-1.html#e1.12" class="evidence-link">[e1.12]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+            <h3>Statement 1: Closed promoters drift faster than matched everywhere</h3>
+            <p><strong>Statement:</strong> Non-essential promoters, 80 % of them in the least open quartile, gain entropy faster than matched CpGs in every mouse tissue (+0.25 to +0.48), in human colon (+0.22 to +0.38), at read level (+0.19 to +0.25) and in clones (+0.16 to +0.27, more after irradiation).</p>
+            <p><strong>Statement (plain language):</strong> The genes nobody uses drift fastest, in every system measured.</p>
+            <p><strong>Domain/Scope:</strong> Mouse and human tissues on arrays and RRBS; read-level WGBS; fibroblast clones.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Openness quartiles: 76 % of housekeeping CpGs in the two most open, 80 % of non-essential in the least open. <a href="../results/extraction-result-3.html#e3.107" class="evidence-link">[e3.107]</a> </li>
+    <li>Non-essential faster in all six mouse tissues and in colon. <a href="../results/extraction-result-3.html#e3.39" class="evidence-link">[e3.39]</a> <a href="../results/extraction-result-3.html#e3.83" class="evidence-link">[e3.83]</a> <a href="../results/extraction-result-3.html#e3.84" class="evidence-link">[e3.84]</a> </li>
+    <li>Read-level and clone excess for non-essential promoters. <a href="../results/extraction-result-3.html#e3.50" class="evidence-link">[e3.50]</a> <a href="../results/extraction-result-1.html#e1.121" class="evidence-link">[e1.121]</a> <a href="../results/extraction-result-3.html#e3.56" class="evidence-link">[e3.56]</a> </li>
+    <li>Matching on openness removes the non-essential excess in mouse blood (+0.36 to +0.02). <a href="../results/extraction-result-1.html#e1.119" class="evidence-link">[e1.119]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+            <h3>Statement 2: Late replication speeds background drift only where cells divide</h3>
+            <p><strong>Statement:</strong> Background promoter drift rises with later replication timing in blood and colon (+0.049 to +0.109) and not in cortex (+0.001).</p>
+            <p><strong>Statement (plain language):</strong> Late-copied DNA drifts faster, but only in tissues that keep copying it.</p>
+            <p><strong>Domain/Scope:</strong> Human blood, colon and cortex with Repli-seq timing; passaged cultures.</p>
+            <h4>Special Cases</h4>
+            <h4>Supporting Evidence for this Law</h4>
+<ol>
+    <li>Background slope on timing: Hannum +0.062, GTEx blood +0.049, colon +0.109, cortex +0.001. <a href="../results/extraction-result-2.html#e2.2" class="evidence-link">[e2.2]</a> </li>
+    <li>In culture, timing matching shrinks the solo-WCGW gap, strongest in late domains. <a href="../results/extraction-result-2.html#e2.65" class="evidence-link">[e2.65]</a> <a href="../results/extraction-result-2.html#e2.66" class="evidence-link">[e2.66]</a> </li>
+</ol>            <h4>Self-Evaluation of Law Novelty (produced by the generation model)</h4>
+            <p><strong>Likely Classification:</strong> unknown</p>
+        <p><strong>Explanation:</strong> No explanation provided.</p>            <h4>External Evaluations of this Law</h4>
+            <p><strong>Predictive Accuracy Evaluation:</strong> <span class="empty-note">Not available.</span></p>
+            <p><strong>Novelty Evaluation:</strong> <span class="empty-note">Not evaluated. Qualified novelty (theorizer.Evaluate.novelty) scores only the laws the generator rated new or somewhat new.</span></p>
+            <hr/>
+        </div>
+        <div class="section">
+            <h2>Theory (Additional Details)</h2>
+                        <h3>New Predictions (Likely outcome)</h3>
+            <p class="empty-note">No new predictions (likely) provided.</p>
+            <h3>New Predictions (Unknown outcome/high-entropy)</h3>
+            <p class="empty-note">No new predictions (unknown) provided.</p>
+            <h3>Negative Experiments</h3>
+            <ol>
+                <li>SHARPEST TEST (GTEx muscle and cortex against blood and colon, timing_tissues): refuted if background drift rises with late timing as steeply in a post-mitotic tissue as in a renewing one.</li>
+            </ol>
+            <h3>Unaccounted for Evidence</h3>
+<ol>
+    <li>Not explained by the law 'Hotspots at Polycomb and bivalent chromatin': Across mammals hotspots are barely shared (1.04x). <a href="../results/extraction-result-3.html#e3.33" class="evidence-link">[e3.33]</a> </li>
+    <li>Conflicts with the law 'Closed promoters drift faster than matched everywhere': Airway: non-essential promoters drift less (-0.116); blood lineages: non-essential below look-alikes; cfDNA reaches zero. <a href="../results/extraction-result-3.html#e3.90" class="evidence-link">[e3.90]</a> <a href="../results/extraction-result-1.html#e1.127" class="evidence-link">[e1.127]</a> <a href="../results/extraction-result-3.html#e3.50" class="evidence-link">[e3.50]</a> </li>
+    <li>Conflicts with the law 'Late replication speeds background drift only where cells divide': Within tissues the raw housekeeping gap is largest at early-replicating promoters (Hannum -0.152 early, -0.113 late). <a href="../results/extraction-result-3.html#e3.104" class="evidence-link">[e3.104]</a> </li>
+</ol>        </div>        <div style="height: 30px;"></div>
+    </div>
+</body>
+</html>
