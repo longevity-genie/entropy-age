@@ -42,7 +42,9 @@ from scipy.stats import false_discovery_control
 from entropy_age import plots
 from entropy_age.data.annotation import AnnotationLayout
 from entropy_age.data.cohorts import layout as cohort_layout
+from entropy_age.data.gtex_rna import HARDY_ARMS, hardy_arm
 from entropy_age.experiments.common import Context, dummies, write_table
+from entropy_age.experiments.health_states import hardy_scale
 from entropy_age.experiments.tissue_contrast import (
     _STATE,
     LIFESPAN_METRICS,
@@ -182,6 +184,221 @@ def summarise_gtex(boot: pl.DataFrame, point: pl.DataFrame) -> pl.DataFrame:
     if not rows:
         return pl.DataFrame()
     return pl.DataFrame(rows).sort("adjustment", "contrast", "metric", "group")
+
+
+# ============================================================================= GTEx by Hardy arm (illness before death)
+MIN_ARM = 30  # donors an arm needs in a tissue to be measured there
+ARM_FRACTION = 0.7  # each resample draws this share of the smallest measured arm, so every arm varies
+ARM_CONTRASTS = (("fast", "slow"), ("fast", "ventilator"))
+POOLED = "all tissues (mean)"
+
+
+def arm_plan(arms: np.ndarray, cap: int, min_arm: int = MIN_ARM) -> tuple[list[str], int]:
+    """The arms measured in one tissue (``HARDY_ARMS`` order) and the donors drawn from each per resample.
+
+    An arm needs ``min_arm`` donors; every measured arm is drawn at the same size, ``ARM_FRACTION`` of the
+    smallest measured arm or ``cap`` if that is smaller, so the arms' slopes are equally noisy and every arm,
+    the smallest too, differs between resamples (drawing an arm whole would leave its noise out of the
+    intervals). A tissue without fast deaths, or with no second arm, measures nothing
+    (``[], 0``): there is nothing to compare.
+    """
+    counts = {arm: int(np.sum(arms == arm)) for arm in HARDY_ARMS}
+    used = [arm for arm in HARDY_ARMS if counts[arm] >= min_arm]
+    if "fast" not in used or len(used) < 2:
+        return [], 0
+    return used, min(cap, int(ARM_FRACTION * min(counts[arm] for arm in used)))
+
+
+def arm_rows(rng: np.random.Generator, arms: np.ndarray, used: list[str], size: int) -> dict[str, np.ndarray]:
+    """``size`` rows of each arm in ``used``, without replacement, ascending."""
+    out = {}
+    for arm in used:
+        rows = np.flatnonzero(arms == arm)
+        out[arm] = rows[_subsample(rng, rows.size, size)]
+    return out
+
+
+def arm_table(tissue: str, arms: np.ndarray, ages: np.ndarray, cap: int) -> list[dict]:
+    """Donors, mean age and whether each arm (and the unannotated donors) is measured in ``tissue``."""
+    used, size = arm_plan(arms, cap)
+    rows = []
+    for arm in (*HARDY_ARMS, None):
+        sel = arms == arm if arm is not None else np.array([a is None for a in arms], dtype=bool)
+        rows.append(
+            {
+                "tissue": tissue,
+                "arm": arm if arm is not None else "unknown",
+                "donors": int(sel.sum()),
+                "age_mean": float(ages[sel].mean()) if sel.any() else None,
+                "measured": arm in used,
+                "resample_size": size if arm in used else 0,
+            }
+        )
+    return rows
+
+
+def refuse_unjoined(table: list[dict], figure: str) -> bool:
+    """False (and says so) when no donor got a Hardy arm: the join of donors to the phenotypes failed."""
+    if any(r["arm"] != "unknown" and r["donors"] for r in table):
+        return True
+    print(
+        f"{figure}: no donor matched a Hardy code; the donor IDs do not join the phenotypes. Nothing run.",
+        file=sys.stderr,
+    )
+    return False
+
+
+def arm_rows_of(table: pl.DataFrame, boot: int, tissue: str, adjustment: str, arm: str) -> list[dict]:
+    """One resample's values in one arm: every set's matched gap (SD) and the background's median slope.
+
+    The background value is ``median_rest`` of the housekeeping contrast: the median slope of the features
+    outside that set, the tissue pace ``tissue_pace`` uses.
+    """
+    base = {"boot": boot, "tissue": tissue, "adjustment": adjustment, "arm": arm}
+    out = [
+        base | {"metric": r["metric"], "group": r["group"], "value": r["matched_diff_sd"]}
+        for r in table.select("metric", "group", "matched_diff_sd").to_dicts()
+    ]
+    rest = table.filter(pl.col("group") == "housekeeping").select("metric", "median_rest")
+    out += [base | {"metric": m, "group": "background", "value": v} for m, v in rest.iter_rows()]
+    return out
+
+
+def summarise_arms(boot: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """Each arm's resample interval, and fast minus slow and fast minus ventilator, per tissue and pooled.
+
+    ``boot`` has ``boot``, ``tissue``, ``adjustment``, ``arm``, ``metric``, ``group``, ``value``. The pooled
+    row (``POOLED``) is, in each resample, the mean over the tissues where both arms of the contrast were
+    measured. Group ``background`` is the median slope of the features outside the housekeeping set; the
+    gene sets' values are matched gaps in SDs (below 0 = the set drifts less than its look-alikes).
+    """
+    keys = ("tissue", "adjustment", "metric", "group")
+    if boot.height == 0:
+        return pl.DataFrame(), pl.DataFrame()
+    intervals = (
+        boot.group_by(*keys, "arm")
+        .agg(
+            pl.col("value").median().alias("median"),
+            pl.col("value").quantile(0.025).alias("ci_low"),
+            pl.col("value").quantile(0.975).alias("ci_high"),
+            pl.len().alias("resamples"),
+        )
+        .sort(*keys, "arm")
+    )
+    wide = boot.pivot(on="arm", index=["boot", *keys], values="value")
+    rows = []
+    for first, second in ARM_CONTRASTS:
+        if first not in wide.columns or second not in wide.columns:
+            continue
+        both = wide.filter(pl.col(first).is_not_null() & pl.col(second).is_not_null()).with_columns(
+            diff=pl.col(first) - pl.col(second)
+        )
+        pooled = (
+            both.group_by("boot", "adjustment", "metric", "group")
+            .agg(pl.col("diff").mean(), pl.col("tissue").n_unique().alias("tissues"))
+            .with_columns(planned=pl.col("tissues").max().over("adjustment", "metric", "group"))
+            .filter(pl.col("tissues") == pl.col("planned"))  # a resample missing a tissue would change the mean
+            .with_columns(tissue=pl.lit(POOLED))
+        )
+        for frame in (both.with_columns(tissues=pl.lit(1, dtype=pl.UInt32)), pooled.drop("planned")):
+            for key, sel in frame.group_by(*keys, maintain_order=True):
+                diff = sel["diff"].drop_nans().to_numpy()
+                if diff.size < 10:
+                    continue
+                lo, hi, p = _interval(diff)
+                rows.append(
+                    dict(zip(keys, key, strict=True))
+                    | {
+                        "contrast": f"{first} - {second}",
+                        "tissues": int(sel["tissues"].max()),
+                        "difference": float(np.median(diff)),
+                        "ci_low": lo,
+                        "ci_high": hi,
+                        "p_bootstrap": p,
+                    }
+                )
+    contrasts = pl.DataFrame(rows).sort(*keys, "contrast") if rows else pl.DataFrame()
+    return intervals, contrasts
+
+
+def _boot_gtex_hardy(seed: int) -> list[dict]:
+    """One resample: in every tissue, the same number of donors from each measured arm, in both adjustments."""
+    tissues, arms, probes, membership = _STATE["tissues"], _STATE["arms"], _STATE["probes"], _STATE["membership"]
+    rng = np.random.default_rng(seed)
+    out = []
+    for tissue in TURNOVER:
+        if tissue not in arms:
+            continue
+        used, size = arm_plan(arms[tissue], _STATE["size"])
+        for arm, rows in arm_rows(rng, arms[tissue], used, size).items():
+            for adjustment in ADJUSTMENTS:
+                p = tissues[(tissue, adjustment)]
+                metrics = _with_strata(_lifespan_metrics(p, rows), probes)
+                table = _matched_sd(metrics, membership, LIFESPAN_METRICS, 0, seed)
+                out += arm_rows_of(table, seed, tissue, adjustment, arm)
+    return out
+
+
+def run_hardy(ctx: Context) -> list[Path]:
+    """``figures gtex_hardy``: the GTEx methylation measures within fast deaths, slow deaths and ventilator cases.
+
+    The Hardy scale comes from the subject phenotypes ``ENTROPY_AGE_GTEX_ATTRIBUTES`` names; without them
+    nothing runs. Donors without a Hardy code are counted and left out of every arm.
+    """
+    if _missing(ctx, "gtex_hardy", "gtex"):
+        return []
+    hardy = hardy_scale()
+    if hardy is None:
+        print("gtex_hardy: no Hardy scale (see the line above). Nothing was run.", file=sys.stderr)
+        return []
+    plots.apply_style()
+    out = ctx.out_dir("gtex_hardy")
+    workers, n_boot = _settings(ctx)
+    features, probes, membership = _features(ctx.paths, ctx.rng(140_000))
+    tissues = _gtex_tissues(ctx.paths, features, set(membership["feature"].to_list()))
+    arm_of = dict(zip(hardy["donor"].to_list(), hardy_arm(hardy["hardy"]).to_list(), strict=True))
+    arms, table = {}, []
+    for (tissue, adjustment), p in tissues.items():
+        if adjustment != "covariates":
+            continue
+        a = np.array([arm_of.get(d) for d in p.donors], dtype=object)
+        table += arm_table(tissue, a, p.ages, SUBSAMPLE)
+        if arm_plan(a, SUBSAMPLE)[0]:
+            arms[tissue] = a
+    write_table(pl.DataFrame(table), out / "arms")
+    if not refuse_unjoined(table, "gtex_hardy"):
+        return []
+    state = {"tissues": tissues, "arms": arms, "probes": probes, "membership": membership, "size": SUBSAMPLE}
+    boot = pl.DataFrame(_run_parallel(_boot_gtex_hardy, [7500 + b for b in range(n_boot)], workers, state))
+    boot.write_parquet(out / "bootstrap.parquet")
+    intervals, contrasts = summarise_arms(boot)
+    write_table(intervals, out / "arm_intervals")
+    write_table(contrasts, out / "arm_contrasts")
+    if contrasts.height == 0:
+        print("gtex_hardy: no tissue has fast deaths and a second arm to compare; no figure", file=sys.stderr)
+        return []
+    return [hardy_figure(ctx, contrasts, "gtex_hardy", "kl_slope", "GTEx methylation")]
+
+
+def hardy_figure(ctx: Context, contrasts: pl.DataFrame, name: str, metric: str, title: str) -> Path:
+    """Fast minus slow and fast minus ventilator deaths per tissue: the housekeeping gap and the background."""
+    plots.print_style()
+    sel = contrasts.filter((pl.col("metric") == metric) & (pl.col("adjustment") == "covariates"))
+    rows = sel.filter(pl.col("group") == "housekeeping").height
+    fig, axes = plots.plt.subplots(1, 2, figsize=(plots.PAGE, 1.2 + 0.13 * max(rows, 4)))
+    for ax, group, xlabel in (
+        (axes[0], "housekeeping", "Difference in the housekeeping gap (SD)"),
+        (axes[1], "background", "Difference in the background's median slope"),
+    ):
+        frame = (
+            sel.filter(pl.col("group") == group)
+            .with_columns(label=pl.format("{} · {}", pl.col("tissue"), pl.col("contrast")))
+            .sort(pl.col("tissue") == POOLED, "tissue", "contrast", descending=[True, False, False])
+        )
+        if frame.height:
+            plots.contrast_rows(ax, frame, f"{title}: {group}, {metric.replace('_', ' ')}", xlabel)
+    fig.tight_layout()
+    return plots.save(fig, ctx.figure_path(name))
 
 
 def _missing(ctx: Context, figure: str, cohort: str) -> bool:

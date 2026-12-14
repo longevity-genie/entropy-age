@@ -189,3 +189,50 @@ def test_rna_gtex_finds_the_missing_protection_in_brain(tmp_path, monkeypatch):
     assert values["Brain - Cortex"] > -0.3 and max(v for t, v in values.items() if TISSUES[t]) < -0.5
     intervals = pl.read_csv(out / "tissue_intervals.csv")
     assert set(intervals["resamples"].to_list()) == {12}
+
+
+def test_rna_gtex_hardy_refuses_without_its_settings(tmp_path, monkeypatch, capsys):
+    from entropy_age.experiments.rna_gtex import run_hardy
+
+    monkeypatch.delenv(COUNTS_ENV, raising=False)
+    monkeypatch.setenv(ATTRIBUTES_ENV, str(tmp_path))
+    assert run_hardy(Context(ProjectPaths(tmp_path).ensure(), Scale.of("quick"))) == []
+    assert f"{COUNTS_ENV} not set" in capsys.readouterr().err
+    assert not (tmp_path / "data" / "output" / "rna_gtex_hardy").exists()
+
+
+def test_rna_gtex_hardy_measures_each_arm_on_the_real_path(tmp_path, monkeypatch):
+    from entropy_age.data.gtex_rna import hardy_arm
+    from entropy_age.experiments.human_tissues import POOLED
+    from entropy_age.experiments.rna_gtex import run_hardy
+
+    counts, attributes, paths = _toy_gtex(tmp_path)
+    monkeypatch.setenv(COUNTS_ENV, str(counts))
+    monkeypatch.setenv(ATTRIBUTES_ENV, str(attributes))
+    monkeypatch.setenv("ENTROPY_AGE_BOOT", "12")
+    monkeypatch.setenv("ENTROPY_AGE_WORKERS", "1")
+    figures = run_hardy(Context(paths, Scale.of("quick")))
+    assert figures == [paths.figures / "rna_gtex_hardy.png"] and figures[0].exists()
+
+    out = paths.output / "rna_gtex_hardy"
+    arms = pl.read_csv(out / "arms.csv")
+    # every donor of a tissue is in exactly one arm or counted as unknown, as the phenotype file says
+    phenotypes = pl.read_csv(attributes / SUBJECT_PHENOTYPES, separator="\t", schema_overrides={"DTHHRDY": pl.String})
+    expected = (
+        phenotypes.head(100).with_columns(arm=hardy_arm(pl.col("DTHHRDY")).fill_null("unknown"))["arm"].value_counts()
+    )
+    for tissue in TISSUES:
+        t = arms.filter(pl.col("tissue") == tissue)
+        assert t["donors"].sum() == 100
+        assert dict(t.select("arm", "donors").iter_rows()) == dict(expected.iter_rows())
+        measured = set(t.filter(pl.col("measured"))["arm"].to_list())
+        assert measured == {"fast", "slow"}  # 0 is one code in five, below 30 donors
+        smallest = min(t.filter(pl.col("arm") == a)["donors"][0] for a in ("fast", "slow"))
+        assert set(t.filter(pl.col("measured"))["resample_size"].to_list()) == {int(0.7 * smallest)}
+    contrasts = pl.read_csv(out / "arm_contrasts.csv")
+    assert set(contrasts["contrast"].to_list()) == {"fast - slow"}
+    assert set(contrasts["tissue"].to_list()) == {*TISSUES, POOLED}
+    assert set(contrasts["group"].to_list()) == {"core_essential", "housekeeping", "non_essential", "background"}
+    assert set(contrasts.filter(pl.col("tissue") == POOLED)["tissues"].to_list()) == {len(TISSUES)}
+    intervals = pl.read_csv(out / "arm_intervals.csv")
+    assert set(intervals["resamples"].to_list()) == {12} and set(intervals["arm"].to_list()) == {"fast", "slow"}

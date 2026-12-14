@@ -161,3 +161,116 @@ def test_fibre_bootstrap_compares_the_same_people():
     summary = summarise_fibres(boot)
     assert set(summary["contrast"].to_list()) == {"WM - T1", "WM - T2"}
     assert (summary["ci_high"] < 0).all()
+
+
+# ----------------------------------------------------------------------------- Hardy arms (illness before death)
+def test_hardy_arm_maps_text_and_numeric_codes_and_leaves_unknowns_null():
+    from entropy_age.data.gtex_rna import HARDY_ARMS, hardy_arm
+
+    text = pl.Series(["0", "1", "2", "3", "4", "", None, "9", " 4", "x"])
+    assert hardy_arm(text).to_list() == [
+        "ventilator", "fast", "fast", "slow", "slow", None, None, None, "slow", None
+    ]  # fmt: skip
+    numbers = pl.Series([0.0, 1.0, 2.0, 3.0, 4.0, None, 5.0])
+    assert hardy_arm(numbers).to_list() == ["ventilator", "fast", "fast", "slow", "slow", None, None]
+    assert sorted(c for codes in HARDY_ARMS.values() for c in codes) == [0, 1, 2, 3, 4]  # every code in one arm
+
+
+def test_arm_plan_needs_fast_deaths_and_a_second_arm_and_draws_all_arms_alike():
+    from entropy_age.experiments.human_tissues import arm_plan
+
+    arms = np.array(["fast"] * 50 + ["slow"] * 40 + ["ventilator"] * 28 + [None] * 5, dtype=object)
+    assert arm_plan(arms, cap=32) == (["fast", "slow"], 28)  # ventilator below 30 donors; 70 % of the smallest arm
+    assert arm_plan(arms, cap=20) == (["fast", "slow"], 20)  # never more than the cap
+    assert arm_plan(arms, cap=32, min_arm=28) == (["fast", "slow", "ventilator"], 19)
+    assert arm_plan(arms, cap=32, min_arm=45) == ([], 0)  # fast alone: nothing to compare
+    no_fast = np.array(["slow"] * 40 + ["ventilator"] * 40, dtype=object)
+    assert arm_plan(no_fast, cap=32) == ([], 0)
+    assert arm_plan(np.array([], dtype=object), cap=32) == ([], 0)
+
+
+def test_arm_rows_draw_each_arm_at_one_size_within_the_arm():
+    from entropy_age.experiments.human_tissues import arm_rows
+
+    arms = np.array(["fast", "slow", None] * 30 + ["fast"] * 10, dtype=object)
+    rows = arm_rows(np.random.default_rng(1), arms, ["fast", "slow"], 25)
+    assert set(rows) == {"fast", "slow"}
+    for arm, r in rows.items():
+        assert r.size == 25 and np.unique(r).size == 25 and set(arms[r]) == {arm}
+    assert not set(rows["fast"]) & set(rows["slow"])
+
+
+def _hardy_tissues(rng: np.random.Generator, features: list[str], members: int, sizes: dict[str, dict[str, int]]):
+    """Every CpG drifts toward 0.5; set members drift less, except in donors of the slow arm."""
+    tissues, arms = {}, {}
+    for tissue, by_arm in sizes.items():
+        labels = np.array([arm for arm, n in by_arm.items() for _ in range(n)], dtype=object)
+        n = labels.size
+        ages = rng.uniform(25, 75, n)
+        level = rng.choice([0.08, 0.92], len(features)) + rng.uniform(-0.05, 0.05, len(features))
+        rate = np.tile(rng.uniform(0.004, 0.008, len(features)), (n, 1))
+        rate[labels != "slow", :members] *= 0.3
+        drift = (0.5 - level) * np.clip(rate * (ages[:, None] - 20), 0, 1)
+        x = np.clip(level + drift + 0.02 * rng.normal(size=(n, len(features))), 0, 1)
+        sex = (rng.random(n) < 0.5).astype(float)[:, None]
+        p = Prepared(tissue, x, ages, sex, features, np.array([f"{tissue}{i}" for i in range(n)]), sex)
+        for adjustment in ADJUSTMENTS:
+            tissues[(tissue, adjustment)] = p
+        arms[tissue] = labels
+    return tissues, arms
+
+
+def test_gtex_hardy_bootstrap_finds_the_arm_that_lost_its_protection():
+    from entropy_age.experiments.human_tissues import POOLED, _boot_gtex_hardy, summarise_arms
+
+    rng = np.random.default_rng(7)
+    features = [f"cg{i}" for i in range(400)]
+    probes = pl.DataFrame({"cpg": features, "cpg_island": [i % 2 == 0 for i in range(400)]})
+    membership = pl.DataFrame({"feature": features[:80], "group": "housekeeping", "gene": "g"})
+    sizes = {
+        "colon": {"fast": 45, "slow": 40, "ventilator": 50},
+        "lung": {"fast": 40, "slow": 10, "ventilator": 40},  # too few slow deaths: fast against ventilator only
+        "testis": {"slow": 40, "ventilator": 40},  # no fast deaths: not measured
+    }
+    tissues, arms = _hardy_tissues(rng, features, 80, sizes)
+    arms = {t: a for t, a in arms.items() if t != "testis"}  # run_hardy keeps only tissues with a plan
+    state = {"tissues": tissues, "arms": arms, "probes": probes, "membership": membership, "size": 32}
+    serial = pl.DataFrame(_run_parallel(_boot_gtex_hardy, list(range(12)), 1, state))
+    parallel = pl.DataFrame(_run_parallel(_boot_gtex_hardy, list(range(12)), 2, state))
+    keys = ["boot", "tissue", "adjustment", "arm", "metric", "group"]
+    assert serial.sort(keys).equals(parallel.sort(keys))
+    assert set(serial.select("tissue", "arm").unique().iter_rows()) == {
+        ("colon", "fast"), ("colon", "slow"), ("colon", "ventilator"), ("lung", "fast"), ("lung", "ventilator")
+    }  # fmt: skip
+
+    intervals, contrasts = summarise_arms(serial)
+    assert set(intervals["resamples"].to_list()) == {12}
+    spread = serial.group_by("tissue", "arm", "adjustment", "metric", "group").agg(pl.col("value").std())
+    assert spread["value"].min() > 0  # every arm, the smallest too, is drawn anew in each resample
+    kl = contrasts.filter((pl.col("metric") == "kl_slope") & (pl.col("adjustment") == "covariates"))
+    got = {(r["tissue"], r["contrast"], r["group"]): r for r in kl.iter_rows(named=True)}
+    assert got[("colon", "fast - slow", "housekeeping")]["ci_high"] < 0  # the slow arm drifts like its look-alikes
+    assert got[(POOLED, "fast - slow", "housekeeping")]["tissues"] == 1  # only colon has both arms
+    assert got[(POOLED, "fast - ventilator", "housekeeping")]["tissues"] == 2
+    for tissue in ("colon", "lung"):  # both arms protected alike
+        row = got[(tissue, "fast - ventilator", "housekeeping")]
+        assert row["ci_low"] < 0.5 and row["ci_high"] > -0.5, row
+    assert ("lung", "fast - slow", "housekeeping") not in got
+    # the pooled value is the mean of the tissues' differences in each resample
+    wide = serial.filter(
+        (pl.col("metric") == "kl_slope") & (pl.col("adjustment") == "covariates") & (pl.col("group") == "background")
+    ).pivot(on="arm", index=["boot", "tissue"], values="value")
+    per_boot = wide.with_columns(d=pl.col("fast") - pl.col("ventilator")).group_by("boot").agg(pl.col("d").mean())
+    pooled = got[(POOLED, "fast - ventilator", "background")]
+    assert pooled["difference"] == pytest.approx(float(np.median(per_boot["d"].to_numpy())))
+
+
+def test_refuse_unjoined_when_no_donor_got_a_hardy_arm(capsys):
+    from entropy_age.experiments.human_tissues import arm_table, refuse_unjoined
+
+    ages = np.full(4, 50.0)
+    unjoined = arm_table("colon", np.array([None] * 4, dtype=object), ages, 32)
+    assert not refuse_unjoined(unjoined, "gtex_hardy")
+    assert "do not join" in capsys.readouterr().err
+    joined = arm_table("colon", np.array(["fast", None, None, None], dtype=object), ages, 32)
+    assert refuse_unjoined(joined, "gtex_hardy")

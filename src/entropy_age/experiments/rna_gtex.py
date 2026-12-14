@@ -54,9 +54,25 @@ from scipy.stats import false_discovery_control
 
 from entropy_age import plots
 from entropy_age.data.annotation import AnnotationLayout, gene_set_ensembl
-from entropy_age.data.gtex_rna import GtexRnaMissing, GtexRnaSource, read_counts, read_genes, read_samples
+from entropy_age.data.gtex_rna import (
+    GtexRnaMissing,
+    GtexRnaSource,
+    hardy_arm,
+    read_counts,
+    read_genes,
+    read_samples,
+)
 from entropy_age.experiments.common import Context, dummies, write_table
-from entropy_age.experiments.human_tissues import _subsample
+from entropy_age.experiments.human_tissues import (
+    _subsample,
+    arm_plan,
+    arm_rows,
+    arm_rows_of,
+    arm_table,
+    hardy_figure,
+    refuse_unjoined,
+    summarise_arms,
+)
 from entropy_age.experiments.tissue_contrast import (
     _STATE,
     SET_LABELS,
@@ -407,6 +423,66 @@ def run(ctx: Context) -> list[Path]:
     write_table(contrasts, out / "contrasts")
     write_table(per_tissue, out / "tissue_intervals")
     return [_figure(ctx, per_tissue, contrasts)]
+
+
+# ----------------------------------------------------------------------------- by Hardy arm (illness before death)
+def _boot_hardy(seed: int) -> list[dict]:
+    """One resample: in every tissue, the same number of donors from each measured arm, in both adjustments."""
+    tissues, arms, membership = _STATE["tissues"], _STATE["arms"], _STATE["membership"]
+    rng = np.random.default_rng(seed)
+    out = []
+    for tissue in TURNOVER:
+        if tissue not in arms:
+            continue
+        used, size = arm_plan(arms[tissue], _STATE["size"])
+        for arm, rows in arm_rows(rng, arms[tissue], used, size).items():
+            for adjustment in ADJUSTMENTS:
+                table = _tissue_rows(tissue, adjustment, tissues[(tissue, adjustment)], rows, membership, 0, seed)
+                out += arm_rows_of(table, seed, tissue, adjustment, arm)
+    return out
+
+
+def run_hardy(ctx: Context) -> list[Path]:
+    """``figures rna_gtex_hardy``: the GTEx RNA spread measures within fast deaths, slow deaths and ventilator cases.
+
+    The same inputs as ``rna_gtex`` (and the same refusal without them); the Hardy scale is the donor's
+    ``DTHHRDY`` that ``read_samples`` joins. Donors without one are counted and left out of every arm.
+    """
+    inputs = _inputs(ctx)
+    if inputs is None:
+        return []
+    source, annotation = inputs
+    plots.apply_style()
+    out = ctx.out_dir("rna_gtex_hardy")
+    workers, n_boot = _settings(ctx)
+    hgnc = pl.read_parquet(annotation.hgnc)
+    membership = gene_set_ensembl(pl.read_parquet(annotation.gene_sets), hgnc).filter(pl.col("group").is_in(SETS))
+    protein_coding = set(hgnc.filter(pl.col("protein_coding") & pl.col("ensembl").is_not_null())["ensembl"].to_list())
+    tissues, _ = _load(ctx, source, set(membership["feature"].to_list()), protein_coding)
+    donors = read_samples(source).unique(subset="donor", keep="first", maintain_order=True)
+    arm_of = dict(zip(donors["donor"].to_list(), hardy_arm(donors["hardy"]).to_list(), strict=True))
+    arms, table = {}, []
+    for (tissue, adjustment), p in tissues.items():
+        if adjustment != "covariates":
+            continue
+        a = np.array([arm_of.get(d) for d in p.donors], dtype=object)
+        table += arm_table(tissue, a, p.ages, SUBSAMPLE)
+        if arm_plan(a, SUBSAMPLE)[0]:
+            arms[tissue] = a
+    write_table(pl.DataFrame(table), out / "arms")
+    if not refuse_unjoined(table, "rna_gtex_hardy"):
+        return []
+    state = {"tissues": tissues, "arms": arms, "membership": membership, "size": SUBSAMPLE}
+    print(f"[rna_gtex_hardy] {len(arms)} tissues with two arms; {n_boot} resamples", file=sys.stderr, flush=True)
+    boot = pl.DataFrame(_run_parallel(_boot_hardy, [9500 + b for b in range(n_boot)], workers, state))
+    boot.write_parquet(out / "bootstrap.parquet")
+    intervals, contrasts = summarise_arms(boot)
+    write_table(intervals, out / "arm_intervals")
+    write_table(contrasts, out / "arm_contrasts")
+    if contrasts.height == 0:
+        print("rna_gtex_hardy: no tissue has fast deaths and a second arm to compare; no figure", file=sys.stderr)
+        return []
+    return [hardy_figure(ctx, contrasts, "rna_gtex_hardy", "dispersion_slope", "GTEx RNA")]
 
 
 # ----------------------------------------------------------------------------- figure

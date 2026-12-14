@@ -32,6 +32,21 @@ SAMPLE_ATTRIBUTES = "GTEx_Analysis_v10_Annotations_SampleAttributesDS.txt"
 SUBJECT_PHENOTYPES = "GTEx_Analysis_v10_Annotations_SubjectPhenotypesDS.txt"
 
 
+#: GTEx's Hardy death scale (``DTHHRDY``) in three arms, in reporting order: fast deaths (1 violent and fast,
+#: 2 fast of natural causes), slow deaths (3 intermediate, 4 slow after a long illness) and ventilator cases (0)
+HARDY_ARMS: dict[str, tuple[int, ...]] = {"fast": (1, 2), "slow": (3, 4), "ventilator": (0,)}
+
+
+def hardy_arm(codes: pl.Series) -> pl.Series:
+    """Each Hardy code's arm (``HARDY_ARMS``); null for a missing code or one outside 0-4, never a guessed arm.
+
+    Codes may come as text ("4", as the annotation table has them) or as numbers (4.0).
+    """
+    lookup = {float(code): arm for arm, arm_codes in HARDY_ARMS.items() for code in arm_codes}
+    numeric = codes.cast(pl.String).str.strip_chars().cast(pl.Float64, strict=False)
+    return numeric.replace_strict(lookup, default=None, return_dtype=pl.String).alias("arm")
+
+
 class GtexRnaMissing(RuntimeError):
     """The external GTEx RNA folder or its annotation files are not where the settings say."""
 

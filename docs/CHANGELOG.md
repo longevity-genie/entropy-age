@@ -4,6 +4,13 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: `figures gtex_hardy` and `figures rna_gtex_hardy` (D7, RM4's health-at-death item, idea 2 of
+  BEYOND_SHIELD): the GTEx methylation and RNA measures within fast deaths (Hardy 1-2), slow deaths (3-4) and
+  ventilator cases (0). Every arm with 30 or more donors in a tissue is resampled at one size (70 % of the smallest
+  arm, at most the main figure's subsample), and each arm's set gaps and background median slope are compared, fast
+  minus slow and fast minus ventilator, per tissue and pooled. The arms come from `gtex_rna.hardy_arm`; a donor
+  without a Hardy code is counted and left out, and a run where no donor joins the phenotypes refuses. "Slow" here
+  includes Hardy 3, unlike the `health` contrast (Hardy 4 against 1-2). Runs on Slurm planned.
 - 2026-12-14: Division-paced drift (D7, RM46): `figures passage_others` and `figures culture_pace`, Slurm 6859891 and
   6862773. Outline in `docs/DIVISION_PACED_DRIFT.md`.
   - Code: `passaged_cells.run_others` scores BJ, fetal and hTERT astrocyte, and six-months-confluent arrays with
