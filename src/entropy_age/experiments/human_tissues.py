@@ -86,18 +86,21 @@ TIMEPOINTS = ("pre", "12 weeks")
 
 
 # ============================================================================= GTEx
-def _gtex_tissues(paths, features: list[str], members: set[str]) -> dict[tuple[str, str], Prepared]:
-    """(tissue, adjustment) -> the tissue's donors, ready for ``_lifespan_metrics``."""
+def _gtex_tissues(
+    paths, features: list[str], members: set[str], tissues=tuple(TURNOVER), adjustments=ADJUSTMENTS
+) -> dict[tuple[str, str], Prepared]:
+    """(tissue, adjustment) -> the tissue's donors, ready for ``_lifespan_metrics`` (``tissues`` and ``adjustments``
+    narrow what is loaded; ``floor_check`` reads two tissues with covariates only)."""
     samples = pl.read_parquet(cohort_layout("gtex", paths).samples)
     out = {}
-    for tissue in TURNOVER:
+    for tissue in tissues:
         t = samples.filter(pl.col("tissue") == tissue).sort("donor")
         if t.height == 0:
             continue
         m = _matrix("gtex", paths, t["sample"].to_list(), features)
         technical = np.column_stack([dummies(t[c].fill_null("NA").to_numpy()) for c in TECHNICAL])
         base = Prepared(tissue, m.values, t["age"].to_numpy(), technical, m.features, t["donor"].to_numpy(), technical)
-        for name, adjustment in ADJUSTMENTS.items():
+        for name, adjustment in adjustments.items():
             out[(tissue, name)] = base if adjustment is None else _adjusted(base, members, *adjustment)[0]
     return out
 

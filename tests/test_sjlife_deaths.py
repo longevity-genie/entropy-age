@@ -204,3 +204,58 @@ def test_reading_rebuilt_betas_keeps_the_first_chunks_probe_order(tmp_path, monk
     assert frame["probe"].to_list() == [*order, "cg999"]
     assert frame.columns == ["probe", "GSM1", "GSM2"]
     assert frame.filter(pl.col("probe") == "cg999")["GSM1"].to_list() == [None]
+
+
+# ----------------------------------------------------------------------------- replicate arrays (theory run 02, test 3)
+def test_same_day_pairs_keep_only_arrays_of_one_person_and_age_on_another_chip():
+    from entropy_age.experiments.sjlife_deaths import same_day_pairs
+
+    person = np.array(["a", "a", "a", "b", "b", "c", "c"])
+    age = np.array([10.0, 10.0, 12.0, 5.0, 5.0, 7.0, 7.0])
+    chip = np.array(["1", "2", "1", "3", "3", "4", "5"])
+    pairs = same_day_pairs(person, age, chip)
+    # a: arrays 0 and 1 same day, chips differ; b: same chip (left out); a at 12 has no partner; c: kept
+    assert sorted(map(tuple, pairs.T.tolist())) == [(0, 1), (5, 6)]
+
+
+def _replicate_scores(trait_sd: float, n_people: int, rng):
+    """First draws and one same-day replicate each: B shared by the pair up to noise, P = 0.6 B + a person trait of
+    ``trait_sd`` + array noise (SD 1)."""
+    b_person = rng.normal(1.0, 0.3, n_people)
+    trait = rng.normal(0.0, trait_sd, n_people) if trait_sd else np.zeros(n_people)
+    b = np.concatenate([b_person, b_person]) + rng.normal(0, 0.02, 2 * n_people)
+    p = 0.6 * b + np.concatenate([trait, trait]) + rng.normal(0, 1.0, 2 * n_people)
+    age = np.tile(rng.uniform(20, 60, n_people), 2)
+    pairs = np.array([np.arange(n_people), np.arange(n_people) + n_people])
+    return {"P_housekeeping": p, "B_housekeeping": b, "F_housekeeping": p / b}, pairs, age
+
+
+def test_replicate_reliability_of_p_given_b_reads_the_person_trait_and_not_b():
+    from entropy_age.experiments.sjlife_deaths import replicate_rows
+
+    rng = np.random.default_rng(209)
+    n = 400
+    for trait_sd in (0.0, 2.0):
+        scores, pairs, age = _replicate_scores(trait_sd, n, rng)
+        fit = np.arange(n)  # first draws only
+        rows = {r["measure"]: r for r in replicate_rows(scores, fit, pairs, age, 300, np.random.default_rng(1))}
+        assert set(rows) == {"P (A)", "B", "F", "P given B", "P given B and age"}
+        # expected from the fixture: residual of P on B by a line fitted on the first draws, then the pair correlation
+        p, b = scores["P_housekeeping"], scores["B_housekeeping"]
+        slope, intercept = np.polyfit(b[fit], p[fit], 1)
+        resid = p - (intercept + slope * b)
+        expected = np.corrcoef(resid[pairs[0]], resid[pairs[1]])[0, 1]
+        got = rows["P given B"]
+        assert got["pairs"] == n and got["valid_draws"] == 300
+        assert np.isclose(got["reliability"], expected)
+        assert got["ci_low"] < got["reliability"] < got["ci_high"]
+        assert rows["B"]["reliability"] > 0.95  # B is shared by the pair
+        truth = trait_sd**2 / (trait_sd**2 + 1.0)  # share of P given B that belongs to the person
+        assert abs(got["reliability"] - truth) < 0.12
+
+
+def test_replicate_reliability_is_unknown_with_too_few_pairs():
+    from entropy_age.experiments.sjlife_deaths import pair_reliability
+
+    r = pair_reliability(np.array([1.0, 2.0]), np.array([1.0, 2.5]), 50, np.random.default_rng(0))
+    assert r["pairs"] == 2 and np.isnan(r["reliability"]) and r["valid_draws"] == 0

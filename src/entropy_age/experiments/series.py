@@ -8,7 +8,8 @@ every analytic decision, so that no series is processed its own way:
 * the age slope of each promoter CpG's drift measures with sex and the columns under ``hold`` as covariates, and a
   second fit that adds chip intercepts;
 * the matched gap of each gene set against CpGs of the same island status and young-level decile
-  (``brain_replication.group_gaps``), on all CpGs and on those starting between 10 and 90 %;
+  (``brain_replication.group_gaps``), on all CpGs, on those starting between 10 and 90 % and, stricter, between 20
+  and 80 % (``SERIES_BANDS``; the resting-level test of theory/README.md, run 02);
 * **two intervals for every gap**: resampling the set's genes with the arrays fixed (stability over genes), and
   resampling donors with the strata fixed (sampling of people);
 * the overlap of age with chip per group.
@@ -61,6 +62,8 @@ from entropy_age.stochasticity import baseline_strata, drift_metrics
 
 CONFIG = Path(__file__).resolve().parents[3] / "config" / "series"
 N_DONOR_BOOT = {"paper": 200, "quick": 10}
+#: young-level bands of every series: brain_replication's two, then 20-80 % (added after them; their numbers stay)
+SERIES_BANDS = {**BANDS, "20-80 %": (0.2, 0.8)}
 
 
 def specs() -> dict[str, dict]:
@@ -213,14 +216,16 @@ def age_identifiable(ages: np.ndarray, cov: np.ndarray, distinct: int | None = N
     return rank_full > rank_nuisance and n - rank_full >= min_df
 
 
-def donor_intervals(x, ages, cov, feats, island, sets, n: int, rng) -> dict[tuple[str, str, str], tuple[float, float]]:
+def donor_intervals(
+    x, ages, cov, feats, island, sets, n: int, rng, bands: dict = SERIES_BANDS
+) -> dict[tuple[str, str, str], tuple[float, float]]:
     """(band, metric, group) -> the 2.5th and 97.5th percentiles of the gap over ``n`` resamples of donors, with the
     strata, the band and the SD that scales the gap all taken from the full sample. A resample whose distinct donors
     leave fewer than 10 residual degrees of freedom is left out."""
     full = drift_metrics(x, ages, feats, covariates=cov if cov.shape[1] else None, spearman=False)
     baseline = full["baseline"].to_numpy()
     plan = {}
-    for band, (lo, hi) in BANDS.items():
+    for band, (lo, hi) in bands.items():
         keep = (baseline >= lo) & (baseline <= hi)
         strata = np.char.add(
             np.char.add(island[keep].astype(str), "|"), baseline_strata(baseline[keep], 10).astype(str)
@@ -376,7 +381,8 @@ def run_series(ctx: Context, name: str) -> list[Path]:
                 )
                 continue
             by_donor = donor_intervals(x, ages, cov, feats, island, sets, N_DONOR_BOOT[str(ctx.scale.name)], rng)
-            for r in group_gaps(x, ages, cov, feats, island_of, membership, N_RESAMPLES[str(ctx.scale.name)], ctx.seed):
+            n_genes = N_RESAMPLES[str(ctx.scale.name)]
+            for r in group_gaps(x, ages, cov, feats, island_of, membership, n_genes, ctx.seed, bands=SERIES_BANDS):
                 lo, hi, kept = by_donor.get((r["band"], r["metric"], r["group"]), (float("nan"), float("nan"), 0))
                 rows.append(
                     {

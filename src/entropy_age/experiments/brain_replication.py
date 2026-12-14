@@ -97,13 +97,16 @@ def complete_matrix(frame: pl.DataFrame, features: list[str], samples: list[str]
     return x[:, keep], [f for f, k in zip(features, keep, strict=True) if k]
 
 
-def group_gaps(x, ages, covariates, feats, island_of, membership, n_resamples: int, seed: int) -> list[dict]:
-    """Matched gaps of every set, metric and band for one group and one covariate set."""
+def group_gaps(
+    x, ages, covariates, feats, island_of, membership, n_resamples: int, seed: int, bands: dict = BANDS
+) -> list[dict]:
+    """Matched gaps of every set, metric and band (``bands``: name -> young-level bounds) for one group and one
+    covariate set. Each band's gaps are seeded alike, so adding a band leaves the others' numbers unchanged."""
     metrics = drift_metrics(x, ages, feats, covariates=covariates if covariates.shape[1] else None, spearman=False)
     baseline = metrics["baseline"].to_numpy()
     island = np.array([bool(island_of.get(f, False)) for f in feats])
     rows = []
-    for band, (lo, hi) in BANDS.items():
+    for band, (lo, hi) in bands.items():
         keep = (baseline >= lo) & (baseline <= hi)
         kept = [f for f, k in zip(feats, keep, strict=True) if k]
         sets = _sets(kept, membership)

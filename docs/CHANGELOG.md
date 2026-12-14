@@ -4,6 +4,40 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: the 20-80 % young-level band (run 02's refuting test of "the shield is a resting level at zero"): the
+  series runner adds it after its two bands (`series.SERIES_BANDS`; `brain_replication.group_gaps` and
+  `donor_intervals` take `bands`, existing rows unchanged), and `figures floor_check_gtex` (`floor_check.run_gtex`,
+  `band_table`) runs `floor_check`'s bands on GTEx colon and lung. Housekeeping relative-entropy gap at 20-80 %, donor
+  interval: GTEx colon -0.083 (-0.179 to +0.017), GTEx lung +0.006 (-0.081 to +0.075), healthy lung -0.050 (-0.122
+  to +0.022; chip held -0.061), colon mucosa -0.091 (-0.194 to +0.052; chip held -0.102, -0.210 to +0.012). Jobs
+  6865245, 6865246, 6865247. Tables `data/output/floor_check_gtex/gaps_by_band.csv` and the two series' `gaps.csv`
+  and `guards.csv`. `experiments/__init__.py` imports sorted (ruff I001).
+- 2026-12-14: `figures mesa_breadth` (`mesa_expression.run_breadth`, run 02's refuting tests of "unmethylated in
+  every lineage" and "breadth, not level"): MESA monocytes, the monocyte expression decile crossed with the Loyfer
+  atlas all-types variability quintile and breadth (atlas groups with mean below 10 %, classed under 15, 15-29, 30 or
+  more of 33). Relative entropy, housekeeping: expression removes 76 % of the gap (-0.109 to -0.026); variability or
+  breadth then removes the rest (+0.011, +0.008). Narrow-breadth top-decile CpGs in no gene set are shielded (-0.310,
+  -0.423 to -0.177) beyond the housekeeping set (-0.101); dispersion alike, binary entropy not (+0.008). Gene
+  resampling only. Job 6865244, 5 min 22 s, 10.1 GB. Tables in `data/output/mesa_breadth/`.
+- 2026-12-14: `cancer_matched` gains `odds_ratios_same_chip` (run 02's refuting test of "disease spares the shield"):
+  EPIC-Italy rebuilt (failed arrays out), breast cancer, controls from the case's own chip only (conditional logistic
+  within chip). Adjusted S core-essential, cases over 2 years after the draw: 0.70 (0.40 to 1.24; 93 sets), against
+  0.56 (0.37 to 0.87) with chip centred in `incident_cancer_rsesame`; B housekeeping 1.59 (1.06 to 2.38) over all cases.
+  `effects` takes `same_chip_only` and `measures`; the existing `odds_ratios` table is byte-identical. Job 6865183,
+  11 min, 0.4 GB.
+- 2026-12-14: `figures sjlife_replicates` (`sjlife_deaths.run_replicates`, run 02's refuting test of "essential
+  promoters do not move" and "constant deviation"): 62 same-day SJLIFE replicate arrays on another chip (rebuild),
+  scored against the first-draw reference. A's reliability at fixed B 0.56 (housekeeping, 0.26 to 0.80) and 0.68
+  (core-essential, 0.42 to 0.87); A given B goes with anthracyclines (+0.26 to +0.31 SD), alkylating agents (-0.24 to
+  -0.25), epiTOC2 (-0.56 to -0.61) and death (odds ratio 0.83 to 0.85 per SD with chip, cells and mean beta held).
+  Job 6865182, 5 min 46 s, 37.1 GB. Tables `data/output/sjlife_deaths_rsesame/replicates.csv` and
+  `replicate_links.csv`.
+- 2026-12-14: `figures fraction_law` (`species_shield.run_fraction`, run 02's refuting test of "the shield is a fixed
+  fraction of the local drift"): gap = c + k x look-alike drift (+ k_m x drift x modifier), cluster-robust errors,
+  over the 139 species-tissue groups of `species_gaps` (clusters: 65 species; modifiers log lifespan, log weight) and
+  the culture arms of `culture_arms/arms.csv` (clusters: donors; modifier doublings per day). Reads tables only,
+  seconds. Table `data/output/fraction_law/fits.csv`; reading in `theory/README.md`, "Refuting tests, run 03".
+
 - 2026-12-14: The paper takes the culture read-level result (RM13 item 3 b): a Results paragraph after the
   culture shield (discordant reads gained more slowly at housekeeping promoters, -0.10 and -0.16 SD by passage 8 in
   the two lines, technical null -0.015), its method and the regression-to-mean reading of the level measures in

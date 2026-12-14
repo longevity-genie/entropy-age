@@ -7,7 +7,11 @@ covariates, metrics and ``_matched_sd``) on CpGs whose young level is inside a b
 10-90 % and, stricter, 20-80 %. R59 did the same for the species array. Hannum blood and Jaffe cortex; a donor
 bootstrap gives the intervals.
 
-``entropy-age figures floor_check`` as a Slurm job.
+``floor_check_gtex`` runs the same bands on GTEx colon and lung (theory/README.md run 02, "the shield is a resting
+level at zero": refuted by a renewing tissue whose 20-80 % gap is below -0.05 SD with a donor interval excluding
+zero), with ``gtex_tissues``' covariates; output ``data/output/floor_check_gtex``.
+
+``entropy-age figures floor_check`` and ``floor_check_gtex`` as Slurm jobs.
 """
 
 from __future__ import annotations
@@ -34,6 +38,8 @@ from entropy_age.experiments.tissue_contrast import (
 
 BANDS = {"all levels": (0.0, 1.0), "10-90 %": (0.10, 0.90), "20-80 %": (0.20, 0.80)}
 N_BOOT_MAX = 100
+#: GTEx tissues of the resting-level test: renewing colon, and lung, slow in ``gtex_tissues`` but renewing in the test
+GTEX_TISSUES = ("colon", "lung")
 
 
 def in_band(metrics: pl.DataFrame, band: tuple[float, float]) -> pl.DataFrame:
@@ -53,14 +59,33 @@ def gaps(p: Prepared, rows: np.ndarray, probes, membership, permutations: int, s
 
 
 def run(ctx: Context) -> list[Path]:
-    out = ctx.out_dir("floor_check")
+    features, probes, membership = _features(ctx.paths, ctx.rng(140_000))
+    cohorts = (loader(ctx.paths, features) for loader in (_hannum, _jaffe))
+    return band_table(ctx, "floor_check", cohorts, probes, membership, ctx.rng(38_001))
+
+
+def run_gtex(ctx: Context) -> list[Path]:
+    """``figures floor_check_gtex``: the same bands in GTEx's renewing colon and lung (theory/README.md run 02, the
+    resting-level test), deposited EPIC betas with ``gtex_tissues``' technical covariates (sex, autolysis, smoking);
+    GTEx has no rebuild."""
+    from entropy_age.experiments.human_tissues import _gtex_tissues, _missing
+
+    if _missing(ctx, "floor_check_gtex", "gtex"):
+        return []
+    features, probes, membership = _features(ctx.paths, ctx.rng(140_000))
+    members = set(membership["feature"].to_list())
+    loaded = _gtex_tissues(ctx.paths, features, members, GTEX_TISSUES, {"covariates": None})
+    cohorts = (dataclasses.replace(p, label=f"{t} (GTEx)") for (t, _), p in loaded.items())
+    return band_table(ctx, "floor_check_gtex", cohorts, probes, membership, ctx.rng(38_002))
+
+
+def band_table(ctx: Context, name: str, cohorts, probes, membership, rng: np.random.Generator) -> list[Path]:
+    """Point gaps per band of every cohort and their donor-bootstrap intervals on the full sample's SD."""
+    out = ctx.out_dir(name)
     _, n_boot = _settings(ctx)
     n_boot = min(n_boot, N_BOOT_MAX)
-    features, probes, membership = _features(ctx.paths, ctx.rng(140_000))
-    rng = ctx.rng(38_001)
     point, boot = [], []
-    for loader in (_hannum, _jaffe):
-        p = loader(ctx.paths, features)
+    for p in cohorts:
         p = dataclasses.replace(p, x=p.x.astype(np.float32))
         idx = np.arange(p.x.shape[0])
         point.append(gaps(p, idx, probes, membership, 1000, 1).with_columns(tissue=pl.lit(p.label)))
@@ -68,7 +93,7 @@ def run(ctx: Context) -> list[Path]:
             draw = np.sort(rng.choice(idx, size=idx.size, replace=True))
             t = gaps(p, draw, probes, membership, 0, b)
             boot.append(t.select("band", "metric", "group", "matched_diff").with_columns(tissue=pl.lit(p.label)))
-        print(f"floor_check: {p.label}", file=sys.stderr, flush=True)
+        print(f"{name}: {p.label}, {idx.size} donors, {n_boot} resamples", file=sys.stderr, flush=True)
     point = pl.concat(point, how="diagonal")
     keys = ["tissue", "band", "metric", "group"]
     if boot:
