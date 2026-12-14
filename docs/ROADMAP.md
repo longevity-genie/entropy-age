@@ -15,6 +15,10 @@ halves under desk #133's default. Both questions stay open on the desk and block
 the answers to #48, and a last check of every quoted number against `data/output/` once the uncommitted tables of
 2026-12-02 are settled (`docs/seats/LEAD_NOTES.md`).
 
+2026-12-14, D8: the paper is frozen for new analyses on the claims that survived run 03's refuting tests
+(`theory/README.md`); the text was cut and qualified to match. Left: the title (desk #200, default keep), an integrity
+pass over numbers and references (lead, unattended), and #48.
+
 ## RM42 — Provenance of every comparison: the artifact's table and icons
 
 **State:** blocked: desk #154 (the page belongs to another account's organisation, claude.ai refuses this session; a new page is the maintainer's to allow) · **Owner:** lead

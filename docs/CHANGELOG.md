@@ -4,6 +4,17 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: D8, the paper wrapped on what survived run 03's refuting tests (26 verdicts: 17 survive, 6 refuted,
+  3 unknown; `theory/README.md`). Text changes:
+  - "that use must be broad" becomes use in the cells measured (MESA monocytes: monocyte-specific top-decile genes
+    shielded, −0.31 SD);
+  - a new Results paragraph gives the species proportionality (gap −0.53 × matched slope, no intercept, unchanged by
+    lifespan and weight);
+  - "the same share at any pace" is limited to within one study;
+  - testis is named as the drift-without-shield exception;
+  - Supplementary Fig. S6(d) is marked as confounded with chip for rapamycin;
+  - the within-chip breast-cancer result is reported beside the null (Note 16);
+  - Note 17 gains the run-03 qualifications and a corrected summary. Abstract, Discussion and Conclusions follow.
 - 2026-12-14: the 20-80 % young-level band (run 02's refuting test of "the shield is a resting level at zero"): the
   series runner adds it after its two bands (`series.SERIES_BANDS`; `brain_replication.group_gaps` and
   `donor_intervals` take `bands`, existing rows unchanged), and `figures floor_check_gtex` (`floor_check.run_gtex`,

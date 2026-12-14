@@ -99,3 +99,42 @@ tissue-order analyses (option 2, the default). antonkulaga answered (649826873):
 building the substory, and the cheap analyses with it, since they feed the same story. Why: the novelty scoring
 (theory/novelty-01) rates division-paced drift with a division-free floor as new, and the shield's existence as
 established by Rud 2021. Rejected: the side panels alone. The cost accepted is effort taken from the main paper.
+
+## D8 — Wrap up the paper on the claims that survived their refuting tests (2026-12-14)
+
+Anton, 2026-12-14 (https://longevity-genie.zulipchat.com/#narrow/near/649957806): "So can you investigate them and
+decide on wrapping up the paper", then "Also decide if new hypothesis data can improve the paper focus and story".
+"Them" are the bottom-up theories of `theory/README.md` run 02. Each was put to its refuting test on data on disk
+(run 03, same file): 26 verdicts, 17 survive, 6 refuted, 3 unknown.
+
+Decided by the lead under that delegation:
+- **The paper is frozen for new analyses.** What it claims is what survived. No new analysis goes into it, except one
+  that checks a claim it already makes. New questions go to the division-paced substory (D7, RM46) or a later paper.
+- **Claims cut or qualified by the tests, in the same commit as this entry:**
+  - "That use must be broad" (Abstract, Results, Discussion, Conclusions) becomes "use in the cells measured". In
+    sorted monocytes, highly expressed monocyte-specific genes are shielded (−0.31 SD), more than housekeeping genes.
+    Between-cell-type variability still removes what expression leaves.
+  - "The shield keeps the same share at any pace" is limited to within one study. A fit across arms gives an
+    intercept and a share that grows with the division rate.
+  - "Where there is drift the shield is there" gets testis as its exception.
+  - Rapamycin effects in Supplementary Fig. S6(d) are marked as confounded with chip.
+  - Breast cancer: the within-chip result (1.49, 0.93 to 2.39) is reported beside the null, and the heading stays
+    "not robustly associated".
+- **The story gains one unifying number:** across 139 species-tissue groups, housekeeping promoters accrue about half
+  of the drift of matched CpGs (gap = −0.53 × matched slope, no intercept), unchanged by lifespan and weight. Culture
+  gives −0.43 to −0.60. This holds on relative entropy, the paper's main measure, and not on every measure, and the
+  paper says so.
+- **The story does not change focus.** The refuted theories ("breadth not level", "essential promoters do not move",
+  "epiTOC counts noise", the culture fixed fraction, testis without a shield) narrow the claims rather than open a
+  better story. The surviving ones the paper does not already carry (lifespan exponent, clock disagreement, identity
+  holds, RNA noise opposite) are either in print (Bertucci-Richter 2023, Crofts 2024) or off the shield's line. The
+  sorted-monocyte result moves the story toward its current title, "Active promoters drift less".
+- **What remains to wrap up:**
+  1. the title (desk #200, https://github.com/longevity-genie/desk/issues/200), the authors' choice;
+  2. one integrity pass over numbers and references;
+  3. author list and affiliations, Anton's.
+
+Rejected: (a) a new paper focus built on the bottom-up theories, because those that survived are known, off-topic or
+rest on one cohort; (b) holding the paper for the unknowns. Those are: division drives background drift, which needs
+sorted monocytes scored; rapamycin, where no chip-shared data is on disk; and Lunnon, which has no shared chip. None of
+them backs a claim the paper makes.

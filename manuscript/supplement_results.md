@@ -415,7 +415,9 @@ and the discordant-read gap remains: housekeeping −0.041 (P5) and −0.098 (P8
 `data/output/culture_epialleles/gaps.csv`; code `culture_epialleles`.
 
 In these series promoter drift in culture follows division more than time (about a fifth of it accrues with time at
-a fixed number of doublings; Supplementary Note 17), and where there is drift the shield is there. It was larger in the dividing member of each contrast, but across all tissue series of this paper its size
+a fixed number of doublings; Supplementary Note 17), and where there is drift the shield is mostly there. Testis is the
+exception: in GTEx its promoters outside the gene sets drift faster than blood's (relative-entropy pace 3.8 × 10⁻⁵
+against 2.1 × 10⁻⁵ per year; `tissue_pace/paces.csv`) with no housekeeping gap (+0.001). It was larger in the dividing member of each contrast, but across all tissue series of this paper its size
 does not order by turnover (testis and muscle in GTEx, muscle and blood in Thompson's series, Huang's tissues
 within chip). Each has limits (two tissues of one strain; one glial fraction of two
 separating from neurons; replicative and arrested cultures from different experiments, with donors and doublings
@@ -693,9 +695,14 @@ On the authors' processed data, B for breast cancer over 2 years after the draw 
 women matched on age (within 3 years, same chip first; 113 sets) the adjusted odds ratio was 1.49 (1.04-2.69). On the
 same arrays rebuilt from the raw files with one SeSAMe recipe, B gave 1.01 (0.75-1.36) adjusted, and the shield share F
 0.79 (0.60-1.05). DunedinPACE (1.01) and PhenoAge (1.19, 0.93-1.53) did not predict breast cancer either, and B had no
-colorectal signal (0.92). An association of drift with later breast cancer is therefore not supported by this cohort
-once failed arrays are removed; the small residual estimate on the processed data is not robust to how the arrays are
-processed.
+colorectal signal (0.92). On the rebuilt arrays, with controls taken only from the case's own chip (conditional
+logistic regression within chip, failed arrays out), B gave 1.59 (1.06-2.38) over all 142 matched sets with mean
+methylation and 11 cell fractions held. For cases diagnosed over 2 years after the draw it gave 1.59 (1.09-2.32) with
+age only and 1.49 (0.93-2.39) adjusted (93 sets). The shield measures stayed null: S core-essential 0.70 (0.40-1.24) and
+F 0.77 (0.54-1.10) (`data/output/cancer_matched_rsesame/odds_ratios_same_chip.csv`). Drift at unprotected promoters
+thus goes with later breast cancer within chip but not in the chip-adjusted cohort model, so the association depends on
+how chip is handled. We do not count it as robust; a cohort with cases and controls run on shared chips by design would
+decide it.
 
 In another cohort, of childhood-cancer survivors (SJLIFE, 277 deaths among 4,518), B added nothing to DunedinPACE for death (odds ratio per SD 1.01, 95 % interval 0.90-1.13; Supplementary Fig. S20), and the same held on the arrays rebuilt from raw IDATs (1.08, 0.98-1.19; 4,512 first draws). Genome-wide hypomethylation before breast cancer reported in EPIC-Italy (van
 Veldhoven et al. 2015) did not replicate in NOWAC; B survives adjustment for mean methylation, but a cohort-specific
@@ -822,7 +829,8 @@ in renewing tissue, and it falls on the look-alikes. Caveats: timing comes from 
 ones; GTEx blood and muscle have about 50 donors, and bulk muscle holds dividing satellite, stromal and vessel cells;
 the interaction became a co-primary reading after a smoke run's point estimates had been seen.
 
-**Across culture agents, drift at look-alikes is paced by division, and the shield keeps a constant share of it.**
+**Across culture agents, drift at look-alikes is paced by division, and within Sturm's experiments the shield keeps a
+constant share of it.**
 The two culture series rebuilt with R SeSAMe were scored per sample against each experiment's earliest day: Sturm
 fibroblasts (GSE179847; 56 arms of 9 lines, the 5-azacytidine and regrowth arms left out) and Endicott primary cells
 (GSE197512, without its TERT arms). Look-alike drift was read as C, the squared deviation net of the array floor; the
@@ -940,9 +948,28 @@ estimated from the same arrays with a whole-blood reference (applied to PBMC in 
 unremoved and the surviving link is an upper bound on what is free of cell mix; in the SATSA rebuild the fractions rest
 on 249 of the 600 reference CpGs; HypoClock and epiCMIT fail the 90 % coverage rule in the SJLIFE and SATSA rebuilds.
 
+**Later refuting tests (2026-12-14) qualify three of these readings.** Each ran on data already in hand, as a module
+function with tests (`theory/README.md`, "Refuting tests, run 03").
+- *Use in the cell rather than breadth.* In MESA monocytes, CpGs of top-decile expressed genes outside every set that
+  are unmethylated in fewer than 15 of the 33 atlas groups were shielded at −0.310 (−0.423 to −0.177; 620 CpGs), more
+  than housekeeping promoters under the same matching (−0.101). Atlas variability, added after expression, took the
+  housekeeping gap from −0.026 to +0.011, and breadth took it to +0.008. Narrow-breadth CpGs of core-essential genes
+  went the other way (+0.31, 122 CpGs). On binary entropy the narrow-breadth gap vanishes (+0.008). Intervals resample
+  genes only (`data/output/mesa_breadth/gaps.csv`).
+- *A fixed share in culture depends on the model.* Fitting gap = k × B + c across arms, the gap per 10 doublings has
+  an intercept (Sturm c −0.0042, p 0.0005, with k −0.12; Endicott c −0.0071, p 0.004). Per 100 days, the share grows
+  with the division rate (k × doublings per day −0.53, SE 0.13 in Sturm; −0.54, SE 0.15 in Endicott). Across the 139
+  species-tissue groups, on relative entropy, the same fit has no intercept and k = −0.53 (SE 0.09), unchanged by
+  lifespan or weight (`data/output/fraction_law/fits.csv`).
+- *The essential promoters' own deviation is a person trait.* In 62 SJLIFE same-day replicate pairs run on different
+  chips, the deviation of essential promoters at a given look-alike drift was reliable: 0.56 for housekeeping (0.26 to
+  0.80) and 0.68 for core-essential (0.42 to 0.87). It went with anthracyclines (+0.26 to +0.31 SD), alkylating
+  agents (−0.24 to −0.25), epiTOC2 (−0.56 to −0.61) and death (odds ratio 0.83 to 0.85). Replicates share the
+  person's cell mix, so part of this may be composition (`data/output/sjlife_deaths_rsesame/replicates.csv`).
+
 **Taken together**, the tests leave one account that fits them all. The gap does not depend on Polycomb targets among
-the look-alikes, on the cell mix, or on a gene's activity in the tissue at hand; it marks promoters unmethylated in
-every cell type, holds in post-mitotic cells, shows no signature of selection in culture, and does not follow
+the look-alikes or on the cell mix. It follows how strongly a promoter is used in the cells measured, and among such
+promoters it marks those unmethylated in every cell type. It holds in post-mitotic cells, shows no signature of selection in culture, and does not follow
 replication timing at a given expression. Division paces drift at the look-alikes, part of that drift accrues with
 time, and within a person the shield lies in the shared directed change. Each analysis is a module of the repository:
 `polycomb_match`, `celltype_variability`, `own_tissue_genes`, `timing_tissues`, `culture_arms`,

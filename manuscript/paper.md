@@ -16,7 +16,7 @@ methylation from its young state.
 **Results:** In most human tissues, in most mouse organs and in 88 % of species-tissue groups of
 65 mammals (83 % for core-essential genes), housekeeping promoters drift less than these matched CpGs: they are shielded. Random placebo gene
 sets show no shield, and holding cell composition, masking unreliable probes or reprocessing the raw data does not remove it. In three systems where expression was measured in the same samples, matching on it removes most of the housekeeping gap, so in these cells the shield follows how strongly a promoter
-is used. That use must be broad: genes highly expressed in only one tissue carry no shield there, and matching on how little a CpG varies between cell types removes most of the gap, even within one sorted cell type. Division sets the pace of drift at the matched CpGs (across 44 culture arms, drift per day rose in proportion to the division rate), but the shield does not need division: in sorted human cell types it was as large in neurons, cardiomyocytes and other post-mitotic cells as in renewing ones. Six clocks that count cell divisions call people whose housekeeping promoters (those of broadly expressed genes) drift less than their matched CpGs older for their age, in nearly every non-brain tissue where they could be scored. One of them, HypoClock, shares no CpG with three of the others, the epiTOC clocks, so the association holds for clocks built on different CpGs; in blood, though, HypoClock's link is mostly cell mix, while epiTOC2's keeps most of its size with 11 cell fractions held. The association extends to matched promoters outside the housekeeping set and to matched CpGs outside promoters, so a person these clocks call older deviates less from their peers across the methylome as a whole, with a modest additional share at housekeeping promoters. In sorted neurons, which do not
+is used there. In sorted monocytes, highly expressed genes specific to monocytes are shielded too, and matching on how little a CpG varies between cell types removes what expression leaves. Across the 65 mammals, the gap was proportional to the drift at matched CpGs: housekeeping promoters accrued about half of it, whatever the species' lifespan or size. Division sets the pace of drift at the matched CpGs (across 44 culture arms, drift per day rose in proportion to the division rate), but the shield does not need division: in sorted human cell types it was as large in neurons, cardiomyocytes and other post-mitotic cells as in renewing ones. Six clocks that count cell divisions call people whose housekeeping promoters (those of broadly expressed genes) drift less than their matched CpGs older for their age, in nearly every non-brain tissue where they could be scored. One of them, HypoClock, shares no CpG with three of the others, the epiTOC clocks, so the association holds for clocks built on different CpGs; in blood, though, HypoClock's link is mostly cell mix, while epiTOC2's keeps most of its size with 11 cell fractions held. The association extends to matched promoters outside the housekeeping set and to matched CpGs outside promoters, so a person these clocks call older deviates less from their peers across the methylome as a whole, with a modest additional share at housekeeping promoters. In sorted neurons, which do not
 divide, the two available series disagree on whether these clocks track the shield. Pace-of-ageing clocks such as DunedinPACE show at most a weak link to it.
 
 **Keywords:** DNA methylation; Epigenetic drift; Ageing; Epigenetic clocks; Mitotic clocks; Essential genes; Housekeeping genes; CpG islands; Cell division
@@ -188,7 +188,8 @@ agreed: normal colon carried the gap, three breast cohorts little of it, and ret
 **The shield is weaker in diseased lung.** Disease-free lungs carried a strong gap (−0.26 SD), and tissue next to
 lung tumours and lungs with idiopathic pulmonary fibrosis carried a weaker one. Smoking does not account for the
 difference: among disease-free lungs, never-smokers and ever-smokers both carried a stronger gap than diseased lungs
-(Supplementary Note 7).
+(Supplementary Note 7). Holding composition components cannot test this contrast, since they remove the gap in
+disease-free lungs as well.
 
 **Mouse tissues carry the shield on several platforms.** Six tissues and whole blood measured by
 reduced-representation bisulfite sequencing (Thompson et al. 2018; Petkovich et al. 2017) and liver of BXD recombinant inbred mice
@@ -198,6 +199,13 @@ vanished once array chip was held (Supplementary Note 7).
 
 **Across 65 mammals the shield is the rule.** In the species-tissue groups of the Mammalian Methylation Consortium,
 the housekeeping gap was negative in 88 %, and in 73 % off the floor (Fig. 3).
+
+**Housekeeping promoters accrue about half of the local drift.** Across the 139 species-tissue groups the housekeeping
+gap in relative-entropy slope was proportional to the slope of the matched CpGs, with no intercept: gap = −0.53 ×
+matched slope (−0.71 to −0.35; intercept −0.03 of a typical gap, p 0.91; species clustered). The ratio did not change
+with maximum lifespan or adult weight (p 0.37 and 0.65). Cultured fibroblasts give a similar share (−0.43 to −0.60 of
+the matched CpGs' drift; see below). On binary entropy the ratio is larger (−0.77) and the intercept is not
+zero, so the proportionality holds on the paper's main measure, not on every measure (Supplementary Note 7).
 
 ![Figure 3](../docs/figures/species_shield.png)
 
@@ -255,15 +263,21 @@ gradient. The pattern repeats between single cells: in muscle stem cells of thre
 less cell-to-cell variation at housekeeping promoters, partly in step with the gene's expression in those cells. With
 three mice per age this is a first indication (Supplementary Note 9).
 
-**The shield belongs to promoters active in every cell type.** Adding to the
+**Use in the cell, more than breadth across cell types, carries the shield.** In sorted monocytes, CpGs of the most
+highly expressed genes outside every gene set were shielded more strongly when they were unmethylated in fewer than
+15 of 33 cell types of a sorted-cell atlas (−0.31 SD, −0.42 to −0.18; 620 CpGs) than housekeeping promoters were
+(−0.10). Highly expressed genes specific to a cell type are therefore shielded in that cell type (Supplementary Note 17).
+Adding to the
 matching how much a CpG's methylation varies between cell types in a sorted-cell atlas removed 65 % of the
 housekeeping gap in Hannum blood, 69 % in cortex and 77 % in sorted monocytes, where the cell mix cannot vary; among
-the CpGs that vary least between cell types the gap was close to zero (Supplementary Note 17). Genes highly expressed
+the CpGs that vary least between cell types the gap was close to zero. In monocytes, adding this variability after
+expression removed what expression left of the gap (−0.026 to +0.011 SD; Supplementary Note 17). Genes highly expressed
 in only one of four GTEx tissues (lung, transverse colon, ovary, prostate; 111 to 265 genes each) showed no shield in
 their own tissue (+0.111 SD, −0.085 to +0.402) and drifted as much there as in the tissues where they were expressed at least four-fold less (+0.009, −0.178
 to +0.293), although housekeeping promoters in the same tissues kept their gap (−0.07 to −0.15). Promoters of
 tissue-specific genes are mostly CpG-poor and partly methylated, where blood shows no gap either, so this null is
-weaker than one at unmethylated islands would be.
+weaker than one at unmethylated islands would be. In bulk tissue, too, only some of the tissue's cells may express such a
+gene, which the monocyte result suggests is what matters.
 
 ![Figure 5](../docs/figures/expression_shield.png)
 
@@ -325,11 +339,14 @@ replicating early (Supplementary Note 11).
 
 **Across tissues, the size of the gap does not order by turnover** (Supplementary Notes 7 and 11).
 
-**Division sets the pace of drift at matched CpGs, and the shield keeps the same share of it at any pace.** Across 44
+**Division sets the pace of drift at matched CpGs, and within one study the shield kept the same share of it.** Across 44
 dividing arms in 12 experiments of one fibroblast study (Sturm et al. 2022), compared within each experiment, drift per day at
 matched CpGs rose in proportion to the division rate (elasticity 1.00, 0.62 to 1.15; 1 means drift per doubling is
 fixed, 0 would mean drift driven by time alone). The share of that drift that housekeeping promoters avoided changed
-by +0.07 per doubling of the rate (−0.06 to +0.09). About a fifth of the drift at the median rate accrued with time at
+by +0.07 per doubling of the rate (−0.06 to +0.09). A fit across arms of the gap on the matched CpGs' drift, which allows a gap
+without drift, does not support a fixed share. In such a fit the gap per 10 doublings carries an intercept (Sturm
+−0.0042, p 0.0005; Endicott −0.0071, p 0.004). The gap per 100 days grows faster than drift with the division rate.
+Whether the share is fixed in culture therefore depends on the model (Supplementary Note 17). About a fifth of the drift at the median rate accrued with time at
 a fixed number of doublings (Supplementary Note 17). In tissue the division-linked drift also falls on the matched
 CpGs: late-replicating background promoters drifted more in blood and colon (Hannum +0.062 SD per SD later
 replication, +0.041 to +0.091) and stayed flat in cortex and muscle, while housekeeping drift at a given expression hardly
@@ -438,8 +455,9 @@ housekeeping promoters (white blood cells −0.20 SD). Culture left no signature
 **Drift at unprotected promoters was not robustly associated with later breast cancer.** In EPIC-Italy, arrays
 whose raw signal had failed, all in the breast part of the study, drove an apparent association. Without them, the
 adjusted odds ratio per SD of look-alike drift B for breast cancer diagnosed more than 2 years after the draw was 1.01
-on arrays rebuilt from raw files. Its interval included 1 on the authors' processed data as well (Supplementary Note
-16; Supplementary Fig. S26).
+on arrays rebuilt from raw files. Its interval included 1 on the authors' processed data as well. With controls taken
+from each case's own chip it was 1.49 (0.93 to 2.39), and 1.59 (1.06 to 2.38) over all cases, so a link through chip
+handling is not excluded (Supplementary Note 16; Supplementary Fig. S26).
 
 ## Discussion
 
@@ -451,17 +469,18 @@ normalisation do not produce.
 The qualitative suggestion belongs to Teschendorff, West and Beck (2013), who drew on the finding of West et al.
 (2013) that drift falls on genes of low network connectivity, and Day et al. (2013) already linked age-related
 methylation change with tissue-specific expression and chromatin state. Matched on island status and starting level,
-the protection becomes a size that can be compared across tissues and species and tested against a null. That size follows how broadly and strongly a promoter is used, holds in cells that do not divide, and clocks of cell division read it as part of a deviation across the whole methylome.
+the protection becomes a size that can be compared across tissues and species and tested against a null. That size follows how strongly a promoter is used in the cells measured, is about half of the local drift across mammals, holds in cells that do not divide, and clocks of cell division read it as part of a deviation across the whole methylome.
 
 **The shield belongs to active promoters.** In sorted monocytes, in epidermis and in cultured fibroblasts, three
 systems from different laboratories, matching on the decile of the gene's own expression removed 71 to 82 % of the
 housekeeping gap and all of the core-essential one, and genes that belong to no gene set were shielded in step with
 their expression. Essential and housekeeping
 genes are therefore shielded in proportion to their expression, and a gene set adds little beyond promoter activity;
-whether expression causes the protection or only marks it is not shown. The use that counts is broad: promoters
-highly expressed in one tissue only are not shielded there, and matching on how little a CpG varies between cell
-types removes most of the gap even within sorted monocytes, so the shield marks promoters kept unmethylated in every
-cell type. This is close to what Day et al. (2013)
+whether expression causes the protection or only marks it is not shown. The use that counts is use in the cells
+measured: in sorted monocytes, highly expressed genes specific to monocytes were shielded more strongly than
+housekeeping genes, while in bulk tissue genes highly expressed in one tissue only were not shielded, perhaps because
+few of its cells express them. Matching on how little a CpG varies between cell types removed what expression left of
+the gap, so among active promoters the shield marks those kept unmethylated in every cell type. This is close to what Day et al. (2013)
 described; the matched design adds the share explained and the gradient outside the sets. Drift concentrates in the
 mirror image: in blood the CpGs whose spread rises fastest are Polycomb targets, the known age-hypermethylated
 programme (Teschendorff et al. 2010; Rakyan et al. 2010; Slieker et al. 2016), so calling blood drift "stochastic"
@@ -477,10 +496,10 @@ for the shield, though: human testis, which renews fastest, shows no gap, the or
 vanishes within chip, and in sorted human cell types read molecule by molecule the gap was as large in post-mitotic as
 in renewing cells and built up within adult life. What division sets is the pace of drift at the matched CpGs: across
 the agents of one fibroblast study drift per day rose in proportion to the division rate, late-replicating background promoters
-drifted more only in renewing tissues, and the share that housekeeping promoters avoided stayed the same at every
-division rate. Selection against cells whose active promoters drifted and maintenance coupled to replication would both tie the shield to division, and the data give neither a role: essentiality beyond expression did not grow
+drifted more only in renewing tissues, and within one study the share that housekeeping promoters avoided stayed the same
+at every division rate, although a fit across arms that allows a gap without drift does not support a fixed share. Selection against cells whose active promoters drifted and maintenance coupled to replication would both tie the shield to division, and the data give neither a role: essentiality beyond expression did not grow
 with doublings, housekeeping drift did not follow replication timing at a given expression, and the gap held in
-post-mitotic cells. The account that fits all of these is that promoters kept active in every cell type are held
+post-mitotic cells. The account that fits all of these is that active promoters, and among them those kept unmethylated in every cell type, are held
 unmethylated whether or not the cell divides, while the matched CpGs collect drift that division mostly paces and that
 partly accrues with time alone. The array contrasts that order with turnover and the atlas contrast that does not
 differ in platform, measure and donors, and we cannot yet reconcile them.
@@ -537,7 +556,7 @@ alone.
 ## Conclusions
 
 Promoters of essential and housekeeping genes drift less with age than matched CpGs by a modest,
-reproducible margin. Most of that margin is what the promoter's own activity predicts. That activity must be broad: promoters active in every cell type are shielded, while those of genes expressed in one tissue only drift as much as matched CpGs there. Division paces drift at the matched CpGs, but the shield is as large in post-mitotic as in renewing sorted
+reproducible margin. Most of that margin is what the promoter's own activity predicts. Across 65 mammals housekeeping promoters accrue about half of the drift of matched CpGs, whatever the species' lifespan or size. In sorted monocytes, genes highly expressed only in that cell type are shielded too, while in bulk tissue genes expressed in one tissue only drift as much as matched CpGs. Division paces drift at the matched CpGs, but the shield is as large in post-mitotic as in renewing sorted
 cells, and within a person it protects against a gain that all people share.
 Clocks of cell division call people with a stronger shield older for their age in nearly every non-brain tissue
 tested, and they follow how far a person's methylome as a whole deviates from their peers, with a modest additional
