@@ -4,6 +4,14 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: `tissue_pace` widened (D7, idea 5 of BEYOND_SHIELD): eight sources (adds the consortium array's
+  human, mouse and rat paces from `species_pace`), every pair over its shared tissues on one name vocabulary, a
+  permutation p (exact up to 8 tissues; unknown, not 0, when one order is all ties) and a Benjamini-Hochberg q, read
+  as a screen since the sources overlap; `agreement` gains `p_permutation`, `shared` and `p_bh`, and a new `ranks`
+  table gives each tissue's rank per source; the figure is now one matrix of the eight sources (directed change below
+  the diagonal, noise above). Result: none of 50 tests passes the false discovery rate; methylation
+  and RNA orders disagree within every species, and two mouse methylation studies disagree with each other
+  (docs/extension.md, RM25 section).
 - 2026-12-14: `figures gtex_hardy` and `figures rna_gtex_hardy` (D7, RM4's health-at-death item, idea 2 of
   BEYOND_SHIELD): the GTEx methylation and RNA measures within fast deaths (Hardy 1-2), slow deaths (3-4) and
   ventilator cases (0). Every arm with 30 or more donors in a tissue is resampled at one size (70 % of the smallest

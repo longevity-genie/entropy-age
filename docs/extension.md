@@ -1630,6 +1630,35 @@ rodent data are Shavlakadze et al. 2026 (Sci Adv), which with Tyshkovskiy 2026 (
 directed change; Ibañez-Solé 2022 (eLife) found no consistent rise of transcriptional noise with age, in line with
 the unshared noise order. Only the explicit rank comparison is ours.
 
+**Widened (D7, 2026-12-14): eight sources, every pair.** `figures tissue_pace` now also reads the Mammalian
+Methylation Consortium array (`species_pace`: human 13, mouse 17, rat 13 tissues, one platform in all three) and
+compares every pair of the eight sources (GTEx methylation and RNA, Huang's mouse methylation, the mouse and rat RNA
+atlases, the consortium's human, mouse and rat) over the tissues they share after mapping names onto one vocabulary
+(at least 4), with a permutation p (exact up to 8 tissues) and a Benjamini-Hochberg q over all 50 tests, a screen
+only, since the sources overlap (one array for three species, one atlas design for two). The R40 rows
+come out unchanged. Tables `data/output/tissue_pace/` (`agreement`, with the shared tissues named; `ranks`, each
+tissue's rank per source; `paces`), figure `docs/figures/tissue_pace.png`.
+
+- **No pair passes the false discovery rate.** Four of 50 tests reach p < 0.05, about the 2.5 expected by chance:
+  mouse against rat RNA, directed (20 tissues, rho 0.56, p 0.013); mouse against rat on the consortium array,
+  directed (7 tissues, 0.82, p 0.034); human against mouse on the consortium array, noise (10 tissues, 0.67,
+  p 0.040); and human against mouse RNA, directed, in the opposite direction (15 tissues, -0.61, p 0.016).
+- **Methylation and RNA disagree within each species**: human 0.03 and 0.35 (GTEx, 9 tissues), 0.15 and -0.15
+  (consortium against GTEx RNA, 11); mouse 0.07 and -0.58 (Huang against the atlas, 9), 0.31 and 0.57 (consortium,
+  8); rat 0.61 and 0.57 (consortium against the atlas, 7). None reaches p 0.05.
+- **Two mouse methylation studies do not agree with each other** (Huang against the consortium, 8 shared tissues:
+  directed 0.38, noise -0.12), which bounds what any cross-species comparison of these paces can show: the order a
+  study measures is not reproducible across studies of the same species and layer.
+- Fastest and slowest, as each source has them: GTEx RNA noise fastest in amygdala, colon and ileum; GTEx
+  methylation noise in testis, blood and kidney; consortium noise in human liver, blood and cortex, mouse blood,
+  cortex and lung, rat heart, liver and fat; brain regions are among the slowest in rat methylation and in the
+  rodent RNA directed order, but among the fastest in GTEx RNA noise.
+
+Reading: tissue aging order, measured as the background's median slope, is not a conserved property in these data,
+across species or between layers, and not even across two studies of one species. Same caveats as above (median
+|slope| scales with each table's noise and sample size; units differ, so only orders are compared); mouse RRBS
+(`mouse_rrbs_tissues`) keeps per-set scores, not a background pace, and is not a source.
+
 ## The shield holds molecule by molecule (roadmap RM22, read-level WGBS)
 
 Arrays average each CpG over many cells. Whole-genome bisulfite reads keep several neighbouring CpGs of one

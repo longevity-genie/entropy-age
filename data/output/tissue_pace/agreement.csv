@@ -1,7 +1,51 @@
-a,b,kind,tissues,rho,p
-mouse RNA,rat RNA,abs_slope,20,0.556390977443609,0.010841753245056892
-mouse RNA,rat RNA,dispersion_slope,20,-0.2721804511278195,0.24566887828037726
-human methylation,human RNA,abs_slope,9,0.03333333333333333,0.9321567355405039
-human methylation,human RNA,dispersion_slope,9,0.35,0.35581957250178897
-human methylation,mouse methylation,abs_slope,4,0.7999999999999999,0.2000000000000001
-human methylation,mouse methylation,dispersion_slope,4,0.7999999999999999,0.2000000000000001
+a,b,kind,tissues,rho,p,p_permutation,shared,p_bh
+human RNA (GTEx),human methylation (mammal array),abs_slope,11,0.14545454545454548,0.6695786456420787,0.6759662016899155,"adipose, cerebellum, cortex, heart, kidney, liver, lung, skeletal muscle, skin, spleen, whole blood",1.0
+human RNA (GTEx),mouse RNA (atlas),abs_slope,15,-0.6142857142857142,0.01483395540597696,0.01574921253937303,"adipose, adrenal, cerebellum, colon, cortex, heart, hippocampus, hypothalamus, ileum, kidney, liver, pituitary, skin, spleen, thyroid",0.39373031348432574
+human RNA (GTEx),mouse methylation (Huang),abs_slope,11,0.05454545454545456,0.8734465775233149,0.8815059247037648,"adipose, colon, cortex, heart, hippocampus, hypothalamus, kidney, liver, skeletal muscle, spleen, whole blood",1.0
+human RNA (GTEx),mouse methylation (mammal array),abs_slope,11,-0.4727272727272727,0.1419985202063199,0.14454277286135694,"cerebellum, cortex, heart, hippocampus, kidney, liver, lung, skeletal muscle, skin, spleen, whole blood",0.7487125643717815
+human RNA (GTEx),rat RNA (atlas),abs_slope,11,-0.3454545454545455,0.2980892209030385,0.29958502074896254,"adipose, cerebellum, colon, cortex, heart, hippocampus, hypothalamus, ileum, kidney, liver, spleen",0.8178887085137085
+human RNA (GTEx),rat methylation (mammal array),abs_slope,11,-0.10909090909090911,0.7495085962341481,0.7582120893955302,"adipose, cerebellum, cortex, heart, hippocampus, hypothalamus, liver, ovary, pituitary, skin, whole blood",1.0
+human methylation (GTEx),human RNA (GTEx),abs_slope,9,0.03333333333333333,0.9321567355405039,0.9498525073746312,"breast, colon, kidney, lung, ovary, prostate, skeletal muscle, testis, whole blood",1.0
+human methylation (GTEx),human methylation (mammal array),abs_slope,4,1.0,0.0,0.08333333333333333,"kidney, lung, skeletal muscle, whole blood",0.5953273764883185
+human methylation (GTEx),mouse methylation (Huang),abs_slope,4,0.7999999999999999,0.2000000000000001,0.3333333333333333,"colon, kidney, skeletal muscle, whole blood",0.8178887085137085
+human methylation (GTEx),mouse methylation (mammal array),abs_slope,4,0.0,1.0,1.0,"kidney, lung, skeletal muscle, whole blood",1.0
+human methylation (mammal array),mouse methylation (mammal array),abs_slope,10,0.01818181818181818,0.9602404181286242,0.9729013549322534,"cerebellum, cortex, heart, kidney, liver, lung, skeletal muscle, skin, spleen, whole blood",1.0
+human methylation (mammal array),rat methylation (mammal array),abs_slope,7,0.14285714285714288,0.7599453002180927,0.7825396825396825,"adipose, cerebellum, cortex, heart, liver, skin, whole blood",1.0
+mouse RNA (atlas),human methylation (mammal array),abs_slope,10,0.6363636363636362,0.04791172612997544,0.05419729013549322,"adipose, bone marrow, cerebellum, cortex, heart, kidney, liver, lymph node, skin, spleen",0.5419729013549323
+mouse RNA (atlas),mouse methylation (mammal array),abs_slope,8,0.30952380952380953,0.4556448907375822,0.4618055555555556,"cerebellum, cortex, heart, hippocampus, kidney, liver, skin, spleen",0.9236111111111112
+mouse RNA (atlas),rat RNA (atlas),abs_slope,20,0.556390977443609,0.010841753245056892,0.013049347532623368,"adipose, bone marrow, cerebellum, colon, cortex, duodenum, femur, heart, hippocampus, hypothalamus, ileum, jejunum, kidney, left atrium, liver, lymph node, right atrium, right ventricle, spleen, thymus",0.39373031348432574
+mouse RNA (atlas),rat methylation (mammal array),abs_slope,9,0.5,0.1704706607870538,0.17969101544922753,"adipose, cerebellum, cortex, heart, hippocampus, hypothalamus, liver, pituitary, skin",0.7487125643717815
+mouse methylation (Huang),human methylation (mammal array),abs_slope,8,0.4047619047619048,0.3198886412288163,0.32683531746031746,"adipose, cortex, heart, kidney, liver, skeletal muscle, spleen, whole blood",0.8178887085137085
+mouse methylation (Huang),mouse RNA (atlas),abs_slope,9,0.06666666666666667,0.8646897846262036,0.8825058747062647,"adipose, colon, cortex, heart, hippocampus, hypothalamus, kidney, liver, spleen",1.0
+mouse methylation (Huang),mouse methylation (mammal array),abs_slope,8,0.38095238095238104,0.35181255311756476,0.35987103174603174,"cortex, heart, hippocampus, kidney, liver, skeletal muscle, spleen, whole blood",0.8178887085137085
+mouse methylation (Huang),rat RNA (atlas),abs_slope,9,-0.2333333333333333,0.5456987782182728,0.5563221838908055,"adipose, colon, cortex, heart, hippocampus, hypothalamus, kidney, liver, spleen",1.0
+mouse methylation (Huang),rat methylation (mammal array),abs_slope,7,-0.03571428571428572,0.9394082054712856,0.9634920634920635,"adipose, cortex, heart, hippocampus, hypothalamus, liver, whole blood",1.0
+mouse methylation (mammal array),rat methylation (mammal array),abs_slope,7,0.8214285714285715,0.0234488083456915,0.034126984126984124,"cerebellum, cortex, heart, hippocampus, liver, skin, whole blood",0.47310134493275335
+rat RNA (atlas),human methylation (mammal array),abs_slope,9,0.18333333333333335,0.6368198117628943,0.6512674366281686,"adipose, bone marrow, cerebellum, cortex, heart, kidney, liver, lymph node, spleen",1.0
+rat RNA (atlas),mouse methylation (mammal array),abs_slope,7,0.10714285714285716,0.8191508555699912,0.8396825396825397,"cerebellum, cortex, heart, hippocampus, kidney, liver, spleen",1.0
+rat RNA (atlas),rat methylation (mammal array),abs_slope,7,0.6071428571428572,0.14823116148116164,0.16666666666666666,"adipose, cerebellum, cortex, heart, hippocampus, hypothalamus, liver",0.7487125643717815
+human RNA (GTEx),human methylation (mammal array),dispersion_slope,11,-0.14545454545454548,0.6695786456420787,0.672266386680666,"adipose, cerebellum, cortex, heart, kidney, liver, lung, skeletal muscle, skin, spleen, whole blood",1.0
+human RNA (GTEx),mouse RNA (atlas),dispersion_slope,15,-0.2785714285714285,0.3147094732307908,0.3047347632618369,"adipose, adrenal, cerebellum, colon, cortex, heart, hippocampus, hypothalamus, ileum, kidney, liver, pituitary, skin, spleen, thyroid",0.8178887085137085
+human RNA (GTEx),mouse methylation (Huang),dispersion_slope,11,-0.27272727272727276,0.4171414371425311,0.4198290085495725,"adipose, colon, cortex, heart, hippocampus, hypothalamus, kidney, liver, skeletal muscle, spleen, whole blood",0.9040172991350434
+human RNA (GTEx),mouse methylation (mammal array),dispersion_slope,11,-0.02727272727272728,0.9365584481926121,0.9478526073696315,"cerebellum, cortex, heart, hippocampus, kidney, liver, lung, skeletal muscle, skin, spleen, whole blood",1.0
+human RNA (GTEx),rat RNA (atlas),dispersion_slope,11,0.0,1.0,1.0,"adipose, cerebellum, colon, cortex, heart, hippocampus, hypothalamus, ileum, kidney, liver, spleen",1.0
+human RNA (GTEx),rat methylation (mammal array),dispersion_slope,11,-0.26363636363636367,0.43344073761161456,0.43392830358482076,"adipose, cerebellum, cortex, heart, hippocampus, hypothalamus, liver, ovary, pituitary, skin, whole blood",0.9040172991350434
+human methylation (GTEx),human RNA (GTEx),dispersion_slope,9,0.35,0.35581957250178897,0.3576821158942053,"breast, colon, kidney, lung, ovary, prostate, skeletal muscle, testis, whole blood",0.8178887085137085
+human methylation (GTEx),human methylation (mammal array),dispersion_slope,4,0.39999999999999997,0.6,0.75,"kidney, lung, skeletal muscle, whole blood",1.0
+human methylation (GTEx),mouse methylation (Huang),dispersion_slope,4,0.7999999999999999,0.2000000000000001,0.3333333333333333,"colon, kidney, skeletal muscle, whole blood",0.8178887085137085
+human methylation (GTEx),mouse methylation (mammal array),dispersion_slope,4,0.39999999999999997,0.6,0.75,"kidney, lung, skeletal muscle, whole blood",1.0
+human methylation (mammal array),mouse methylation (mammal array),dispersion_slope,10,0.6727272727272726,0.03304122254543772,0.03784810759462027,"cerebellum, cortex, heart, kidney, liver, lung, skeletal muscle, skin, spleen, whole blood",0.47310134493275335
+human methylation (mammal array),rat methylation (mammal array),dispersion_slope,7,0.07142857142857144,0.879048193148154,0.9063492063492063,"adipose, cerebellum, cortex, heart, liver, skin, whole blood",1.0
+mouse RNA (atlas),human methylation (mammal array),dispersion_slope,10,0.09090909090909088,0.8027717312071619,0.8101594920253987,"adipose, bone marrow, cerebellum, cortex, heart, kidney, liver, lymph node, skin, spleen",1.0
+mouse RNA (atlas),mouse methylation (mammal array),dispersion_slope,8,0.5714285714285715,0.13895995716070672,0.151140873015873,"cerebellum, cortex, heart, hippocampus, kidney, liver, skin, spleen",0.7487125643717815
+mouse RNA (atlas),rat RNA (atlas),dispersion_slope,20,-0.2721804511278195,0.24566887828037726,0.24283785810709466,"adipose, bone marrow, cerebellum, colon, cortex, duodenum, femur, heart, hippocampus, hypothalamus, ileum, jejunum, kidney, left atrium, liver, lymph node, right atrium, right ventricle, spleen, thymus",0.8178887085137085
+mouse RNA (atlas),rat methylation (mammal array),dispersion_slope,9,0.6166666666666666,0.07692880993776312,0.08334583270836458,"adipose, cerebellum, cortex, heart, hippocampus, hypothalamus, liver, pituitary, skin",0.5953273764883185
+mouse methylation (Huang),human methylation (mammal array),dispersion_slope,8,-0.04761904761904763,0.9108491685195836,0.9348710317460317,"adipose, cortex, heart, kidney, liver, skeletal muscle, spleen, whole blood",1.0
+mouse methylation (Huang),mouse RNA (atlas),dispersion_slope,9,-0.5833333333333334,0.09918581647988327,0.10684465776711165,"adipose, colon, cortex, heart, hippocampus, hypothalamus, kidney, liver, spleen",0.6677791110444478
+mouse methylation (Huang),mouse methylation (mammal array),dispersion_slope,8,-0.11904761904761905,0.7788857260523796,0.7930059523809524,"cortex, heart, hippocampus, kidney, liver, skeletal muscle, spleen, whole blood",1.0
+mouse methylation (Huang),rat RNA (atlas),dispersion_slope,9,0.3666666666666667,0.3317398014330152,0.3349832508374581,"adipose, colon, cortex, heart, hippocampus, hypothalamus, kidney, liver, spleen",0.8178887085137085
+mouse methylation (Huang),rat methylation (mammal array),dispersion_slope,7,-0.21428571428571433,0.6445115810207203,0.6615079365079365,"adipose, cortex, heart, hippocampus, hypothalamus, liver, whole blood",1.0
+mouse methylation (mammal array),rat methylation (mammal array),dispersion_slope,7,-0.25,0.5887244480896832,0.5948412698412698,"cerebellum, cortex, heart, hippocampus, liver, skin, whole blood",1.0
+rat RNA (atlas),human methylation (mammal array),dispersion_slope,9,-0.06666666666666667,0.8646897846262036,0.8820558972051398,"adipose, bone marrow, cerebellum, cortex, heart, kidney, liver, lymph node, spleen",1.0
+rat RNA (atlas),mouse methylation (mammal array),dispersion_slope,7,-0.25,0.5887244480896832,0.5948412698412698,"cerebellum, cortex, heart, hippocampus, kidney, liver, spleen",1.0
+rat RNA (atlas),rat methylation (mammal array),dispersion_slope,7,0.5714285714285715,0.18020198891152767,0.2,"adipose, cerebellum, cortex, heart, hippocampus, hypothalamus, liver",0.7692307692307693
