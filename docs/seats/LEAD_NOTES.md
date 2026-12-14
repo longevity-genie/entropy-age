@@ -13,7 +13,9 @@ d5ca59f as a flag, which I first misread as missing).
 The work of 24 Nov to 2 Dec ran under
 `docs/AGING_CELL_PLAN.md` and `docs/ANALYSIS_PROTOCOL.md` (items P1 to P10), not under roadmap numbers.
 
-**Open decisions (desk, all with defaults applied, none blocking work):** #48 authors, fee, AI statement;
+**Open decisions (desk, all with defaults applied, none blocking work):** #200 paper title (default: keep it, one
+Abstract sentence on maintenance over selection); #190 nigra multiome access (default: no request, RM19 parked);
+#48 authors, fee, AI statement;
 #132 title (default applied, 73007a6); #133 one paper or two (default: one);
 #40 second breast cohort; #154 the results page (claude.ai refuses this account: the page's owner is another
 organisation; default: nothing published, RM42 waits). Closed: #26 code reuse, term over 2026-12-12, default
