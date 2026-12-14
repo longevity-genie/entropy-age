@@ -1832,6 +1832,63 @@ the disease's own organ in schizophrenia). Cross-sectional, so a weaker shield m
 treatment rather than precede it. Together with R42 (no effect on death in people aged 90+) and R44 (plaque tracks
 DunedinPACE, not the shield), the shield so far describes how tissues age, not who stays healthy.
 
+## Illness before death: GTEx age slopes within fast deaths, slow deaths and ventilator cases (roadmap RM4)
+
+Asked by antonkulaga (2026-11-11, "health at death") and decided in D7; idea 2 of `docs/BEYOND_SHIELD.md`. The
+section above compares people's scores; this one reruns the age-slope measures of `figures gtex` and
+`figures rna_gtex` inside each arm of GTEx's Hardy scale: fast deaths (Hardy 1-2), slow deaths (3-4, a long or
+intermediate illness) and ventilator cases (0), from the subject phenotypes `ENTROPY_AGE_GTEX_ATTRIBUTES` names.
+An arm is measured in a tissue when it has 30 or more donors; every measured arm of a tissue is resampled 200 times
+at one size (70 % of the smallest arm, at most the main figures' 32 methylation or 70 RNA donors), so the arms are
+equally noisy and each varies between resamples. Per arm: each gene set's gap against its look-alikes (SD of the
+metric; below 0 = less drift than look-alikes) and the background's median slope (features outside the
+housekeeping set, the pace `tissue_pace` uses); then fast minus slow and fast minus ventilator, per tissue and
+averaged over tissues ("pooled"). Both with the technical covariates and with five age-free composition components
+added. `figures gtex_hardy` (job 6862571, 37 min, 8 cores, 11.6 GB) and `figures rna_gtex_hardy` (job 6862572,
+42 min, 8 cores, 11.6 GB), at 4a7cc5b.
+
+**Methylation (GTEx EPIC).** Only four tissues have fast deaths and a second arm of 30: colon, lung and ovary (all
+three arms) and prostate (fast and ventilator); breast, kidney, muscle, testis and blood have too few donors per arm.
+Per-resample sizes 32 (ovary 21).
+
+- **The shield does not move.** Relative-entropy gap of the housekeeping set, fast minus slow, pooled over colon,
+  lung and ovary: +0.03 SD (-0.01 to +0.07); fast minus ventilator over four tissues +0.02 (-0.02 to +0.06). The
+  core-essential set the same (+0.03, +0.02). One tissue interval excludes zero (ovary, core essential, fast minus
+  slow +0.07, +0.01 to +0.10), of 28 per-tissue gap tests (two sets, relative entropy and spread). With composition
+  held, the spread gaps are all near 0 (|difference| <= 0.02).
+- **Look-alike drift is a little faster after a slow death, not reliably.** Background relative-entropy slope,
+  slow against fast: colon 3.2 against 0.6, ovary 3.0 against 1.3 (x 10^-5 per year), lung 0.4 against 0.9; pooled
+  fast minus slow p 0.07, every tissue's interval spans zero. Spread slope the same pattern (p 0.21).
+- **Prostate: fast deaths drift more than ventilator cases** (relative entropy 2.8 against 0.4 x 10^-5 per year,
+  p 0.03; spread 3.3 against 0.3 x 10^-4, p 0.01). The spread difference is gone once composition is held (p 0.76), so it
+  is likely a cell-mix difference; the age-free components cannot change an entropy slope, so that check is spread only.
+
+**RNA (GTEx v10).** 43 of 47 tissues have fast deaths and a second arm (slow in 37, ventilator in 29; ileum,
+spleen, uterus and vagina have neither); per-resample sizes median 55.
+
+- **The shield's absence does not change**: no tissue's housekeeping or core-essential spread gap differs between
+  arms with the technical covariates (0 of 132 intervals exclude zero); pooled fast minus slow housekeeping +0.03 SD
+  (-0.04 to +0.11), fast minus ventilator +0.01 (-0.09 to +0.09). With composition held, one interval of 132 (anterior
+  cingulate cortex, core essential, fast minus slow).
+- **Background spread grows faster after a slow death once the cell mix is held**: pooled over 37 tissues, fast minus
+  slow -3.8 x 10^-4 per year (-6.3 to -1.6, p 0.005); the slow arm's median slope +2.7 against the fast arm's -1.0.
+  With the technical covariates alone it is not seen (-0.7, -5.8 to +4.3). Per tissue, three brain regions (cortex,
+  hypothalamus, spinal cord) show it without the components, cerebellar hemisphere and hypothalamus with them.
+  Fast against ventilator cases: no difference (pooled -1.0, -3.5 to +1.5).
+
+Reading: a long illness before death does not touch the shield in either layer: the essential-promoter gap in
+methylation and its absence in RNA hold in fast deaths alone as in all donors, so the GTEx results are not an
+artefact of how donors died. Illness may add some background noise (RNA spread with composition held, a hint in
+methylation), which matches what the person-level contrast above found (no consistent shield effect). Caveats: one
+pooled RNA difference passing among about 24 pooled tests (two layers, two adjustments, two contrasts, sets and
+background) is weak on its own; slow-death donors are older (mean 60 against 57 years in RNA, 59-61 against 55-57 in
+methylation) and ventilator cases younger (49 in RNA, 47-53 in methylation), so the arms' slopes are over different age ranges; the
+composition components are fitted on all donors of a tissue, not per arm; within an RNA arm the Hardy dummies stay
+among the covariates (1 against 2, 3 against 4), which methylation does not adjust. "Slow" includes Hardy 3, unlike
+the person-level contrast (4 only). Tables: `data/output/gtex_hardy/` (`arms`, `arm_intervals`, `arm_contrasts`),
+`data/output/rna_gtex_hardy/` (`arms` as CSV; intervals and contrasts as parquet only, too many rows for git);
+figures `docs/figures/gtex_hardy.png`, `docs/figures/rna_gtex_hardy.png`.
+
 ## One cell type at a time: sorted monocytes and T cells (roadmap RM31)
 
 Asked by antonkulaga (2026-11-12): does a changing cell mix hide or fake what is stochastic? MESA sorted CD14+

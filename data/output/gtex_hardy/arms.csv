@@ -1,0 +1,37 @@
+tissue,arm,donors,age_mean,measured,resample_size
+whole blood,fast,19,53.421052631578945,false,0
+whole blood,slow,17,57.94117647058823,false,0
+whole blood,ventilator,18,40.0,false,0
+whole blood,unknown,0,,false,0
+colon,fast,85,57.23529411764706,true,32
+colon,slow,51,60.68627450980392,true,32
+colon,ventilator,88,53.18181818181818,true,32
+colon,unknown,0,,false,0
+testis,fast,23,55.869565217391305,false,0
+testis,slow,11,62.27272727272727,false,0
+testis,ventilator,16,45.625,false,0
+testis,unknown,0,,false,0
+lung,fast,77,56.55844155844156,true,32
+lung,slow,54,59.25925925925926,true,32
+lung,ventilator,92,51.52173913043478,true,32
+lung,unknown,0,,false,0
+kidney,fast,27,58.7037037037037,false,0
+kidney,slow,18,61.666666666666664,false,0
+kidney,ventilator,5,57.0,false,0
+kidney,unknown,0,,false,0
+breast,fast,14,53.57142857142857,false,0
+breast,slow,6,53.333333333333336,false,0
+breast,ventilator,32,49.375,false,0
+breast,unknown,0,,false,0
+prostate,fast,47,56.48936170212766,true,32
+prostate,slow,25,61.4,false,0
+prostate,ventilator,51,49.705882352941174,true,32
+prostate,unknown,0,,false,0
+ovary,fast,34,55.0,true,21
+ovary,slow,31,60.806451612903224,true,21
+ovary,ventilator,99,46.717171717171716,true,21
+ovary,unknown,0,,false,0
+skeletal muscle,fast,12,61.666666666666664,false,0
+skeletal muscle,slow,15,63.0,false,0
+skeletal muscle,ventilator,20,51.0,false,0
+skeletal muscle,unknown,0,,false,0

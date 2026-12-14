@@ -177,6 +177,8 @@ FIGURES: dict[str, Callable[[Context], list[Path]]] = {
     "fibres": human_tissues.run_fibres,
     "gtex_hardy": human_tissues.run_hardy,
     "rna_gtex_hardy": rna_gtex.run_hardy,
+    "gtex_hardy_redraw": lambda ctx: human_tissues.redraw_hardy(ctx, "gtex_hardy"),
+    "rna_gtex_hardy_redraw": lambda ctx: human_tissues.redraw_hardy(ctx, "rna_gtex_hardy"),
     "rna_gtex": rna_gtex.run,
     "rna_tms": rna_tms.run,
     "rna_rodents": rna_rodents.run,

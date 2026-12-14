@@ -4,6 +4,12 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: The Hardy runs (`figures gtex_hardy`, job 6862571; `figures rna_gtex_hardy`, job 6862572; at 4a7cc5b):
+  the shield does not move with how donors died (methylation housekeeping gap, fast minus slow, +0.03 SD, -0.01 to
+  +0.07, over colon, lung and ovary; RNA 0 of 132 tissue intervals exclude zero); RNA background spread grows faster
+  after a slow death once composition is held (pooled over 37 tissues -3.8 x 10^-4 per year, -6.3 to -1.6), not
+  without it. docs/extension.md "Illness before death", RM4's Hardy item updated. `figures gtex_hardy_redraw` and
+  `rna_gtex_hardy_redraw` redraw the two figures from the contrasts tables (the figures here were redrawn so).
 - 2026-12-14: `tissue_pace` widened (D7, idea 5 of BEYOND_SHIELD): eight sources (adds the consortium array's
   human, mouse and rat paces from `species_pace`), every pair over its shared tissues on one name vocabulary, a
   permutation p (exact up to 8 tissues; unknown, not 0, when one order is all ties) and a Benjamini-Hochberg q, read

@@ -274,3 +274,25 @@ def test_refuse_unjoined_when_no_donor_got_a_hardy_arm(capsys):
     assert "do not join" in capsys.readouterr().err
     joined = arm_table("colon", np.array(["fast", None, None, None], dtype=object), ages, 32)
     assert refuse_unjoined(joined, "gtex_hardy")
+
+
+def test_hardy_redraw_refuses_without_tables_and_draws_from_them(tmp_path, capsys):
+    from entropy_age.experiments import FIGURES
+    from entropy_age.experiments.common import Context, Scale
+    from entropy_age.experiments.human_tissues import POOLED
+    from entropy_age.paths import ProjectPaths
+
+    paths = ProjectPaths(tmp_path).ensure()
+    ctx = Context(paths, Scale.of("quick"))
+    assert FIGURES["gtex_hardy_redraw"](ctx) == []
+    assert "run `figures gtex_hardy` first" in capsys.readouterr().err
+    rows = [
+        {"tissue": t, "adjustment": "covariates", "metric": "kl_slope", "group": g, "contrast": c, "tissues": 1,
+         "difference": d * s, "ci_low": (d - 1) * s, "ci_high": (d + 1) * s, "p_bootstrap": 0.5}
+        for t in ("colon", POOLED) for c in ("fast - slow", "fast - ventilator")
+        for g, s in (("housekeeping", 0.05), ("background", 1e-5)) for d in (0.5,)
+    ]  # fmt: skip
+    (paths.output / "gtex_hardy").mkdir(parents=True)
+    pl.DataFrame(rows).write_parquet(paths.output / "gtex_hardy" / "arm_contrasts.parquet")
+    assert FIGURES["gtex_hardy_redraw"](ctx) == [paths.figures / "gtex_hardy.png"]
+    assert (paths.figures / "gtex_hardy.png").stat().st_size > 0

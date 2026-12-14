@@ -377,28 +377,51 @@ def run_hardy(ctx: Context) -> list[Path]:
     if contrasts.height == 0:
         print("gtex_hardy: no tissue has fast deaths and a second arm to compare; no figure", file=sys.stderr)
         return []
-    return [hardy_figure(ctx, contrasts, "gtex_hardy", "kl_slope", "GTEx methylation")]
+    return [hardy_figure(ctx, contrasts, "gtex_hardy", *HARDY_FIGURES["gtex_hardy"])]
 
 
 def hardy_figure(ctx: Context, contrasts: pl.DataFrame, name: str, metric: str, title: str) -> Path:
-    """Fast minus slow and fast minus ventilator deaths per tissue: the housekeeping gap and the background."""
+    """Fast minus slow and fast minus ventilator deaths per tissue: the housekeeping gap and the background.
+
+    The background's slopes are drawn in units of a power of ten picked from their largest interval end, so the
+    axis carries no offset label.
+    """
     plots.print_style()
     sel = contrasts.filter((pl.col("metric") == metric) & (pl.col("adjustment") == "covariates"))
     rows = sel.filter(pl.col("group") == "housekeeping").height
-    fig, axes = plots.plt.subplots(1, 2, figsize=(plots.PAGE, 1.2 + 0.13 * max(rows, 4)))
-    for ax, group, xlabel in (
-        (axes[0], "housekeeping", "Difference in the housekeeping gap (SD)"),
-        (axes[1], "background", "Difference in the background's median slope"),
+    fig, axes = plots.plt.subplots(1, 2, figsize=(plots.PAGE, 1.4 + 0.13 * max(rows, 4)))
+    background = sel.filter(pl.col("group") == "background")
+    top = float(background.select(pl.max_horizontal(pl.col("ci_low").abs(), pl.col("ci_high").abs())).max().item() or 1)
+    power = int(np.floor(np.log10(top))) if top > 0 else 0
+    measure = metric.replace("_slope", "").replace("kl", "relative entropy").replace("dispersion", "spread")
+    for ax, group, scale, panel, xlabel in (
+        (axes[0], "housekeeping", 1.0, "Housekeeping gap", "Fast minus other arm (SD)"),
+        (axes[1], "background", 10.0**-power, "Background median slope", f"Fast minus other arm, 10^{power}/year"),
     ):
         frame = (
             sel.filter(pl.col("group") == group)
+            .with_columns(pl.col("difference", "ci_low", "ci_high") * scale)
             .with_columns(label=pl.format("{} · {}", pl.col("tissue"), pl.col("contrast")))
             .sort(pl.col("tissue") == POOLED, "tissue", "contrast", descending=[True, False, False])
         )
         if frame.height:
-            plots.contrast_rows(ax, frame, f"{title}: {group}, {metric.replace('_', ' ')}", xlabel)
+            plots.contrast_rows(ax, frame, panel, xlabel)
+    fig.suptitle(f"{title}, {measure}: fast deaths against slow deaths and ventilator cases", x=0.02, ha="left")
     fig.tight_layout()
     return plots.save(fig, ctx.figure_path(name))
+
+
+HARDY_FIGURES = {"gtex_hardy": ("kl_slope", "GTEx methylation"), "rna_gtex_hardy": ("dispersion_slope", "GTEx RNA")}
+
+
+def redraw_hardy(ctx: Context, figure: str) -> list[Path]:
+    """The Hardy figure again from the contrasts its run wrote, with nothing recomputed; refuses without them."""
+    path = ctx.paths.output / figure / "arm_contrasts.parquet"
+    if not path.exists():
+        print(f"{figure}_redraw: {path} missing; run `figures {figure}` first. Nothing drawn.", file=sys.stderr)
+        return []
+    metric, title = HARDY_FIGURES[figure]
+    return [hardy_figure(ctx, pl.read_parquet(path), figure, metric, title)]
 
 
 def _missing(ctx: Context, figure: str, cohort: str) -> bool:

@@ -1,0 +1,189 @@
+tissue,arm,donors,age_mean,measured,resample_size
+Adipose - Subcutaneous,fast,208,56.875,true,70
+Adipose - Subcutaneous,slow,121,61.36363636363637,true,70
+Adipose - Subcutaneous,ventilator,372,48.62903225806452,true,70
+Adipose - Subcutaneous,unknown,13,55.0,false,0
+Adipose - Visceral (Omentum),fast,164,57.19512195121951,true,58
+Adipose - Visceral (Omentum),slow,83,61.626506024096386,true,58
+Adipose - Visceral (Omentum),ventilator,340,48.3235294117647,true,58
+Adipose - Visceral (Omentum),unknown,0,,false,0
+Adrenal Gland,fast,64,56.71875,true,44
+Adrenal Gland,slow,16,62.5,false,0
+Adrenal Gland,ventilator,215,50.627906976744185,true,44
+Adrenal Gland,unknown,0,,false,0
+Artery - Aorta,fast,119,56.1764705882353,true,43
+Artery - Aorta,slow,62,59.67741935483871,true,43
+Artery - Aorta,ventilator,290,49.55172413793103,true,43
+Artery - Aorta,unknown,1,45.0,false,0
+Artery - Coronary,fast,60,56.833333333333336,true,23
+Artery - Coronary,slow,33,59.24242424242424,true,23
+Artery - Coronary,ventilator,174,52.58620689655172,true,23
+Artery - Coronary,unknown,1,45.0,false,0
+Artery - Tibial,fast,199,56.90954773869347,true,70
+Artery - Tibial,slow,101,60.148514851485146,true,70
+Artery - Tibial,ventilator,381,48.35958005249344,true,70
+Artery - Tibial,unknown,10,54.0,false,0
+Brain - Amygdala,fast,111,58.06306306306306,true,42
+Brain - Amygdala,slow,61,60.90163934426229,true,42
+Brain - Amygdala,ventilator,9,62.77777777777778,false,0
+Brain - Amygdala,unknown,0,,false,0
+Brain - Anterior cingulate cortex (BA24),fast,145,57.62068965517241,true,54
+Brain - Anterior cingulate cortex (BA24),slow,78,60.256410256410255,true,54
+Brain - Anterior cingulate cortex (BA24),ventilator,10,61.0,false,0
+Brain - Anterior cingulate cortex (BA24),unknown,0,,false,0
+Brain - Caudate (basal ganglia),fast,179,57.849162011173185,true,70
+Brain - Caudate (basal ganglia),slow,109,60.321100917431195,true,70
+Brain - Caudate (basal ganglia),ventilator,12,60.833333333333336,false,0
+Brain - Caudate (basal ganglia),unknown,0,,false,0
+Brain - Cerebellar Hemisphere,fast,180,57.55555555555556,true,59
+Brain - Cerebellar Hemisphere,slow,85,60.411764705882355,true,59
+Brain - Cerebellar Hemisphere,ventilator,12,60.833333333333336,false,0
+Brain - Cerebellar Hemisphere,unknown,0,,false,0
+Brain - Cerebellum,fast,174,57.241379310344826,true,57
+Brain - Cerebellum,slow,82,60.609756097560975,true,57
+Brain - Cerebellum,ventilator,10,61.0,false,0
+Brain - Cerebellum,unknown,0,,false,0
+Brain - Cortex,fast,166,57.2289156626506,true,62
+Brain - Cortex,slow,89,61.06741573033708,true,62
+Brain - Cortex,ventilator,15,61.666666666666664,false,0
+Brain - Cortex,unknown,0,,false,0
+Brain - Frontal Cortex (BA9),fast,162,57.901234567901234,true,63
+Brain - Frontal Cortex (BA9),slow,91,60.604395604395606,true,63
+Brain - Frontal Cortex (BA9),ventilator,16,61.25,false,0
+Brain - Frontal Cortex (BA9),unknown,0,,false,0
+Brain - Hippocampus,fast,157,57.99363057324841,true,59
+Brain - Hippocampus,slow,85,60.88235294117647,true,59
+Brain - Hippocampus,ventilator,13,61.15384615384615,false,0
+Brain - Hippocampus,unknown,0,,false,0
+Brain - Hypothalamus,fast,157,58.12101910828026,true,62
+Brain - Hypothalamus,slow,90,60.0,true,62
+Brain - Hypothalamus,ventilator,10,65.0,false,0
+Brain - Hypothalamus,unknown,0,,false,0
+Brain - Nucleus accumbens (basal ganglia),fast,173,57.543352601156066,true,67
+Brain - Nucleus accumbens (basal ganglia),slow,96,60.520833333333336,true,67
+Brain - Nucleus accumbens (basal ganglia),ventilator,16,62.5,false,0
+Brain - Nucleus accumbens (basal ganglia),unknown,0,,false,0
+Brain - Putamen (basal ganglia),fast,164,57.68292682926829,true,55
+Brain - Putamen (basal ganglia),slow,79,60.69620253164557,true,55
+Brain - Putamen (basal ganglia),ventilator,11,60.45454545454545,false,0
+Brain - Putamen (basal ganglia),unknown,0,,false,0
+Brain - Spinal cord (cervical c-1),fast,123,58.739837398373986,true,49
+Brain - Spinal cord (cervical c-1),slow,70,60.714285714285715,true,49
+Brain - Spinal cord (cervical c-1),ventilator,11,60.45454545454545,false,0
+Brain - Spinal cord (cervical c-1),unknown,0,,false,0
+Brain - Substantia nigra,fast,104,57.88461538461539,true,50
+Brain - Substantia nigra,slow,72,60.138888888888886,true,50
+Brain - Substantia nigra,ventilator,7,60.714285714285715,false,0
+Brain - Substantia nigra,unknown,0,,false,0
+Breast - Mammary Tissue,fast,138,56.08695652173913,true,60
+Breast - Mammary Tissue,slow,87,60.172413793103445,true,60
+Breast - Mammary Tissue,ventilator,289,48.11418685121107,true,60
+Breast - Mammary Tissue,unknown,0,,false,0
+Colon - Sigmoid,fast,101,59.35643564356435,true,42
+Colon - Sigmoid,slow,60,60.5,true,42
+Colon - Sigmoid,ventilator,258,48.13953488372093,true,42
+Colon - Sigmoid,unknown,0,,false,0
+Colon - Transverse,fast,66,56.96969696969697,true,37
+Colon - Transverse,slow,53,60.283018867924525,true,37
+Colon - Transverse,ventilator,359,47.22841225626741,true,37
+Colon - Transverse,unknown,1,45.0,false,0
+Esophagus - Gastroesophageal Junction,fast,89,55.89887640449438,true,28
+Esophagus - Gastroesophageal Junction,slow,40,59.0,true,28
+Esophagus - Gastroesophageal Junction,ventilator,274,49.12408759124087,true,28
+Esophagus - Gastroesophageal Junction,unknown,0,,false,0
+Esophagus - Mucosa,fast,128,56.25,true,55
+Esophagus - Mucosa,slow,79,59.68354430379747,true,55
+Esophagus - Mucosa,ventilator,405,48.629629629629626,true,55
+Esophagus - Mucosa,unknown,2,50.0,false,0
+Esophagus - Muscularis,fast,108,55.833333333333336,true,43
+Esophagus - Muscularis,slow,62,58.70967741935484,true,43
+Esophagus - Muscularis,ventilator,390,48.1025641025641,true,43
+Esophagus - Muscularis,unknown,1,45.0,false,0
+Heart - Atrial Appendage,fast,160,58.0,true,60
+Heart - Atrial Appendage,slow,86,60.69767441860465,true,60
+Heart - Atrial Appendage,ventilator,215,54.06976744186046,true,60
+Heart - Atrial Appendage,unknown,0,,false,0
+Heart - Left Ventricle,fast,135,57.666666666666664,true,43
+Heart - Left Ventricle,slow,62,59.83870967741935,true,43
+Heart - Left Ventricle,ventilator,254,53.1496062992126,true,43
+Heart - Left Ventricle,unknown,1,45.0,false,0
+Kidney - Cortex,fast,44,56.36363636363637,true,22
+Kidney - Cortex,slow,28,60.714285714285715,false,0
+Kidney - Cortex,ventilator,32,56.25,true,22
+Kidney - Cortex,unknown,0,,false,0
+Liver,fast,128,57.03125,true,27
+Liver,slow,39,59.87179487179487,true,27
+Liver,ventilator,94,51.06382978723404,true,27
+Liver,unknown,1,45.0,false,0
+Lung,fast,191,56.93717277486911,true,66
+Lung,slow,95,60.578947368421055,true,66
+Lung,ventilator,317,50.77287066246057,true,66
+Lung,unknown,1,45.0,false,0
+Minor Salivary Gland,fast,42,57.61904761904762,true,29
+Minor Salivary Gland,slow,23,62.391304347826086,false,0
+Minor Salivary Gland,ventilator,116,47.8448275862069,true,29
+Minor Salivary Gland,unknown,0,,false,0
+Muscle - Skeletal,fast,241,56.86721991701245,true,70
+Muscle - Skeletal,slow,144,60.625,true,70
+Muscle - Skeletal,ventilator,423,48.829787234042556,true,70
+Muscle - Skeletal,unknown,10,57.0,false,0
+Nerve - Tibial,fast,194,56.597938144329895,true,70
+Nerve - Tibial,slow,113,61.19469026548673,true,70
+Nerve - Tibial,ventilator,353,48.711048158640224,true,70
+Nerve - Tibial,unknown,10,58.0,false,0
+Ovary,fast,35,55.285714285714285,true,24
+Ovary,slow,28,60.357142857142854,false,0
+Ovary,ventilator,128,46.5625,true,24
+Ovary,unknown,2,50.0,false,0
+Pancreas,fast,33,55.60606060606061,true,23
+Pancreas,slow,25,60.6,false,0
+Pancreas,ventilator,303,49.19141914191419,true,23
+Pancreas,unknown,1,45.0,false,0
+Pituitary,fast,192,57.604166666666664,true,70
+Pituitary,slow,105,61.19047619047619,true,70
+Pituitary,ventilator,16,61.25,false,0
+Pituitary,unknown,0,,false,0
+Prostate,fast,78,55.64102564102564,true,22
+Prostate,slow,32,60.9375,true,22
+Prostate,ventilator,172,47.7906976744186,true,22
+Prostate,unknown,0,,false,0
+Skin - Not Sun Exposed (Suprapubic),fast,194,57.31958762886598,true,70
+Skin - Not Sun Exposed (Suprapubic),slow,116,61.63793103448276,true,70
+Skin - Not Sun Exposed (Suprapubic),ventilator,341,48.401759530791786,true,70
+Skin - Not Sun Exposed (Suprapubic),unknown,0,,false,0
+Skin - Sun Exposed (Lower leg),fast,230,57.130434782608695,true,70
+Skin - Sun Exposed (Lower leg),slow,132,61.13636363636363,true,70
+Skin - Sun Exposed (Lower leg),ventilator,383,48.759791122715406,true,70
+Skin - Sun Exposed (Lower leg),unknown,9,57.22222222222222,false,0
+Small Intestine - Terminal Ileum,fast,9,53.888888888888886,false,0
+Small Intestine - Terminal Ileum,slow,6,58.333333333333336,false,0
+Small Intestine - Terminal Ileum,ventilator,192,47.552083333333336,false,0
+Small Intestine - Terminal Ileum,unknown,0,,false,0
+Spleen,fast,13,55.76923076923077,false,0
+Spleen,slow,14,58.57142857142857,false,0
+Spleen,ventilator,249,49.377510040160644,false,0
+Spleen,unknown,1,45.0,false,0
+Stomach,fast,44,55.68181818181818,true,30
+Stomach,slow,26,59.23076923076923,false,0
+Stomach,ventilator,336,48.125,true,30
+Stomach,unknown,1,45.0,false,0
+Testis,fast,146,56.50684931506849,true,28
+Testis,slow,40,61.0,true,28
+Testis,ventilator,228,48.50877192982456,true,28
+Testis,unknown,0,,false,0
+Thyroid,fast,205,57.68292682926829,true,70
+Thyroid,slow,111,60.67567567567568,true,70
+Thyroid,ventilator,367,49.11444141689373,true,70
+Thyroid,unknown,1,55.0,false,0
+Uterus,fast,26,53.84615384615385,false,0
+Uterus,slow,19,57.63157894736842,false,0
+Uterus,ventilator,107,45.654205607476634,false,0
+Uterus,unknown,1,45.0,false,0
+Vagina,fast,27,55.370370370370374,false,0
+Vagina,slow,25,59.8,false,0
+Vagina,ventilator,116,48.53448275862069,false,0
+Vagina,unknown,2,50.0,false,0
+Whole Blood,fast,233,57.61802575107296,true,70
+Whole Blood,slow,125,61.16,true,70
+Whole Blood,ventilator,430,48.53488372093023,true,70
+Whole Blood,unknown,15,57.0,false,0

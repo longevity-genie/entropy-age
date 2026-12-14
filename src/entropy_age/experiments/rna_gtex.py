@@ -64,6 +64,7 @@ from entropy_age.data.gtex_rna import (
 )
 from entropy_age.experiments.common import Context, dummies, write_table
 from entropy_age.experiments.human_tissues import (
+    HARDY_FIGURES,
     _subsample,
     arm_plan,
     arm_rows,
@@ -482,7 +483,7 @@ def run_hardy(ctx: Context) -> list[Path]:
     if contrasts.height == 0:
         print("rna_gtex_hardy: no tissue has fast deaths and a second arm to compare; no figure", file=sys.stderr)
         return []
-    return [hardy_figure(ctx, contrasts, "rna_gtex_hardy", "dispersion_slope", "GTEx RNA")]
+    return [hardy_figure(ctx, contrasts, "rna_gtex_hardy", *HARDY_FIGURES["rna_gtex_hardy"])]
 
 
 # ----------------------------------------------------------------------------- figure

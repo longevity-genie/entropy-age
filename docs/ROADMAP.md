@@ -231,8 +231,12 @@ Progress: the turnover test is done in GTEx v10 (`figures rna_gtex`, 47 tissues)
 atlases (`figures rna_rodents`); see `docs/extension.md`. Mouse repeats the methylation result (brain
 without protection, heart with it), rat leans the same way, GTEx shows no turnover effect in spread.
 Left:
-- **Health at death (antonkulaga, 2026-11-11):** some GTEx donors died fast, others after long illness. Hardy is a
-  covariate already; rerun GTEx RNA and methylation on fast deaths only (Hardy 1-2) and say what moves.
+- **Health at death (antonkulaga, 2026-11-11):** rerun done (D7, `figures gtex_hardy`, `figures rna_gtex_hardy`,
+  docs/extension.md "Illness before death"): the shield gap (methylation) and its absence (RNA) hold within fast
+  deaths alone; background RNA spread grows faster after a slow death once composition is held (pooled over 37
+  tissues). Left: only methylation colon, lung, ovary and prostate have arms of 30 donors, so the methylation side
+  rests on four tissues; an age-matched version of the arms (slow deaths are older, ventilator cases younger) would
+  tell whether the RNA spread difference is illness or age range.
 
 - **A stochastic RNA clock**, trained on simulated transcriptional noise as the paper does for
   methylation, tested on the rodent atlases (exact ages).
