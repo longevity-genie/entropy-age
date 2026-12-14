@@ -4,6 +4,9 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: The culture epiallele test's first result (GSE253985, R197, `data/output/culture_epialleles/`): level
+  and KL gaps match the technical null and are read as matching bias; the discordant-read gap exceeds the null and
+  grows with passage in both lines. A rerun stratified on an independent measurement is next (RM13 item 3 (b)).
 - 2026-12-12: Manuscript: the mechanism tests (R198, R201, R203-R209) enter the paper and a new Supplementary Note 17,
   "Tests of what keeps essential promoters clean", one paragraph per test with its numbers, intervals, metric
   directions and caveats, and Supplementary Figs. S28 (`read_entropy_classes.png`) and S29 (`culture_arms.png`). The

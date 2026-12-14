@@ -86,6 +86,17 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
   the test; its tally of run 1 matches Bismark's CpG report (99.6 % of chr1 probes at equal depth). Queued: one
   extraction per run after its alignment job (6813815-6813820, `afterok`), then `analyse` (6813821), all from
   `/data/uq2347/datasets/gse253985/tallies/*.sbatch`; a resubmitted alignment needs its extraction resubmitted.
+- First result (2026-12-14, job 6813821, `data/output/culture_epialleles/`; median depth 15-24 per sample, about
+  190,000 promoter CpGs per comparison). Level change and KL: housekeeping and core-essential gaps of −0.06 to
+  −0.11 SD after passage, but the technical null (old line, passage 2, run A against run B) gives the same,
+  −0.07 to −0.11 SD (p 0.001). Those two measures are read as matching bias, not culture: start level is
+  stratified on the same noisy measurement it changes from, so sets that sit truly low regress less than controls
+  picked by a noisy low reading. PDR: the null is near zero (housekeeping −0.02 SD, core +0.03), the passages are
+  not, and grow with passage in both lines (housekeeping −0.06 to −0.12 SD from P5 to P8 in the neonatal line, −0.11
+  to −0.18 in the old; non-essential +0.09 to +0.18): essential promoters gain discordant reads more slowly.
+  Caveat: the null runs at depth 6, not 15-19, and the PDR can carry the same matching bias. Next (unattended):
+  stratify on an independent measurement (the other line's passage 2, or run A for the old line with run B as the
+  start), rerun, and read PDR again; the samples table's mean PDR is NaN (nulls averaged), to fix with it.
 - (5) done (R60): slide batch explains 36 % of B against 13 % by chance, 20-23 % of F and S; smoking moves only S;
   chemotherapy moves F against B (alkylating F −0.16, anthracyclines +0.21). Batch must be held in every use.
 

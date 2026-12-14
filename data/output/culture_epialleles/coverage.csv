@@ -1,0 +1,6 @@
+line,comparison,cpgs,cpgs_pdr,median_depth_min
+NEO,P2 -> P5,190528,167132,19.0
+NEO,P2 -> P8,190240,166678,19.0
+OLD,P2 -> P5,187767,159493,15.0
+OLD,P2 -> P8,188274,159993,15.0
+OLD,P2 run A -> run B (null),51411,46419,6.0
