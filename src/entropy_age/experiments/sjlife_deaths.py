@@ -387,3 +387,226 @@ def _figure(ctx: Context, table: pl.DataFrame) -> Path:
         fontweight="bold",
     )
     return plots.save(fig, ctx.figure_path("sjlife_deaths"))
+
+
+# ----------------------------------------------------------------------------- replicate arrays (theory run 02)
+#: bootstrap draws over replicate pairs, by scale
+REPLICATE_BOOT = {"paper": 2000, "quick": 200}
+REPLICATE_GROUPS = ("housekeeping", "core_essential")
+
+
+def same_day_pairs(person: np.ndarray, age: np.ndarray, chip: np.ndarray) -> np.ndarray:
+    """(2, n) indices of same-day replicate pairs on different chips: arrays of one person at one age, each extra
+    array paired with the first of its person and age in input order (``within_person_split.draw_pairs``)."""
+    from entropy_age.experiments.within_person_split import draw_pairs
+
+    _, _, rep = draw_pairs(np.asarray(person), np.asarray(age))
+    chip = np.asarray(chip)
+    return rep[:, chip[rep[0]] != chip[rep[1]]] if rep.size else rep.reshape(2, 0)
+
+
+def residual_fit(y: np.ndarray, covariates: list[np.ndarray]) -> np.ndarray:
+    """OLS coefficients of ``y`` on an intercept and ``covariates`` (one fit, applied later by ``residual_of``)."""
+    design = np.column_stack([np.ones(y.size), *covariates])
+    coef, *_ = np.linalg.lstsq(design, y, rcond=None)
+    return coef
+
+
+def residual_of(y: np.ndarray, covariates: list[np.ndarray], coef: np.ndarray) -> np.ndarray:
+    return y - np.column_stack([np.ones(y.size), *covariates]) @ coef
+
+
+def pair_reliability(first: np.ndarray, second: np.ndarray, n_boot: int, rng: np.random.Generator) -> dict:
+    """Test-retest reliability over replicate pairs: the Pearson correlation of the two arrays' values across pairs,
+    with a percentile interval from resampling pairs. A draw whose correlation is undefined (no spread) is invalid
+    and counted in ``valid_draws``, never dropped silently; fewer than 3 pairs give an unknown (NaN) reliability."""
+    first, second = np.asarray(first, float), np.asarray(second, float)
+    n = first.size
+    nan = float("nan")
+    if n < 3:
+        return {"pairs": n, "reliability": nan, "ci_low": nan, "ci_high": nan, "valid_draws": 0}
+    r = float(np.corrcoef(first, second)[0, 1])
+    draws = []
+    for _ in range(n_boot):
+        i = rng.integers(0, n, n)
+        a, b = first[i], second[i]
+        if a.std() > 0 and b.std() > 0:
+            draws.append(np.corrcoef(a, b)[0, 1])
+    lo, hi = np.quantile(draws, [0.025, 0.975]) if draws else (nan, nan)
+    return {"pairs": n, "reliability": r, "ci_low": float(lo), "ci_high": float(hi), "valid_draws": len(draws)}
+
+
+def replicate_rows(
+    scores: dict[str, np.ndarray], fit_rows: np.ndarray, pairs: np.ndarray, age: np.ndarray, n_boot: int, rng
+) -> list[dict]:
+    """Per set: reliability over ``pairs`` of P (the set's own deviation, A), B, F and of P residualised on B (and on
+    B and age), the residual line fitted once on the arrays ``fit_rows`` (first draws) and applied to every array."""
+    rows = []
+    for group in REPLICATE_GROUPS:
+        if f"P_{group}" not in scores:
+            continue
+        p, b = scores[f"P_{group}"], scores[f"B_{group}"]
+        measures = {"P (A)": p, "B": b, "F": scores[f"F_{group}"]}
+        for label, cov in (("P given B", [b]), ("P given B and age", [b, age])):
+            coef = residual_fit(p[fit_rows], [c[fit_rows] for c in cov])
+            measures[label] = residual_of(p, cov, coef)
+        for name, v in measures.items():
+            rows.append({"group": group, "measure": name, **pair_reliability(v[pairs[0]], v[pairs[1]], n_boot, rng)})
+    return rows
+
+
+def _link(measure: str, link: str, people: int, estimate: float, se: float, p: float, unit: str) -> dict:
+    return {"measure": measure, "link": link, "people": people, "estimate": estimate, "se": se, "p": p, "unit": unit}
+
+
+def exposure_rows(people: pl.DataFrame, measures: dict[str, np.ndarray]) -> list[dict]:
+    """Among survivors, OLS of each measure (per SD) on the four treatment exposures together, age, sex and
+    diagnosis: the coefficient of each exposure (SD of the measure per exposure unit)."""
+    from entropy_age.experiments.bxd_liver import ols
+
+    survivor = people["survivor"].to_numpy()
+    exposures = [e for e in EXPOSURES if e in people.columns]
+    diag = dummies(people["diagnosis"].to_numpy()[survivor])
+    design = np.column_stack(
+        [
+            np.ones(int(survivor.sum())),
+            *(people[e].to_numpy()[survivor] for e in exposures),
+            people["age"].to_numpy()[survivor],
+            people["female"].to_numpy().astype(float)[survivor],
+            diag[:, diag.std(axis=0) > 0],
+        ]
+    )
+    rows = []
+    for name, v in measures.items():
+        z = (v - v.mean()) / v.std(ddof=1)
+        for j, e in enumerate(exposures, start=1):
+            coef, se, p = ols(z[survivor], design, j)
+            rows.append(_link(name, e, int(survivor.sum()), coef, se, p, "SD per exposure unit, survivors"))
+    return rows
+
+
+def clock_rows(people: pl.DataFrame, measures: dict[str, np.ndarray], clock: np.ndarray | None, name: str) -> list:
+    """OLS of each measure (per SD) on a clock (per SD) with age and sex held, over the arrays where the clock is
+    finite; an unknown row (NaN, said in ``unit``) when the clock could not be scored."""
+    from entropy_age.experiments.bxd_liver import ols
+
+    nan = float("nan")
+    rows = []
+    for m, v in measures.items():
+        if clock is None or np.isfinite(clock).sum() <= 10:
+            rows.append(_link(m, name, 0, nan, nan, nan, "unknown: clock not scored"))
+            continue
+        ok = np.isfinite(clock)
+        z = (v[ok] - v[ok].mean()) / v[ok].std(ddof=1)
+        c = (clock[ok] - clock[ok].mean()) / clock[ok].std(ddof=1)
+        design = np.column_stack(
+            [np.ones(ok.sum()), c, people["age"].to_numpy()[ok], people["female"].to_numpy().astype(float)[ok]]
+        )
+        coef, se, p = ols(z, design, 1)
+        rows.append(_link(m, name, int(ok.sum()), coef, se, p, "SD per SD of the clock, age and sex held, everyone"))
+    return rows
+
+
+def run_replicates(ctx: Context) -> list[Path]:
+    """Is the essential promoters' own deviation A (``P``) a person-level trait beyond background drift B?
+
+    Same-day replicate arrays on another chip (blood) are scored against the reference ``run`` uses (fitted on the
+    first draws), and the reliability of P, B, F and of P given B is read across the pairs (``replicates.csv``). In
+    the first-draw cohort, P given B is related to the treatment exposures, epiTOC2 and death
+    (``replicate_links.csv``). Rebuilt betas only (``ENTROPY_AGE_BETAS=sesame``): chips come from the rebuild's QC
+    table. ``entropy-age figures sjlife_replicates`` as a Slurm job; the main sjlife tables are not rewritten."""
+    from entropy_age.experiments import mitotic_clocks
+    from entropy_age.experiments.clock_composition import _chips
+
+    if not reprocessed.in_use() or not reprocessed.available(ctx.paths, GSE):
+        print(
+            "sjlife_replicates: needs ENTROPY_AGE_BETAS=sesame and the GSE314261 rebuild. Nothing run.", file=sys.stderr
+        )
+        return []
+    matrix = matrix_path(ctx.paths, GSE)
+    out = ctx.out_dir("sjlife_deaths")
+    everyone = read_people(matrix).drop_nulls("age")
+    blood = set(_characteristics(matrix).filter(pl.col("source") == "blood")["sample"].to_list())
+    chips = _chips(ctx.paths, GSE)
+    arrays = everyone.filter(pl.col("sample").is_in(sorted(blood & set(chips)))).with_columns(
+        person=pl.col("title").str.split("_").list.first()
+    )
+    idx = same_day_pairs(
+        arrays["person"].to_numpy(), arrays["age"].to_numpy(), np.array([chips[s] for s in arrays["sample"]])
+    )
+    names = arrays["sample"].to_list()
+    pair_samples = [(names[int(i)], names[int(j)]) for i, j in idx.T]
+    people = first_draws(everyone)
+    first_samples = people["sample"].to_list()
+    extra = sorted({s for pr in pair_samples for s in pr} - set(first_samples))
+    features, probes, membership = _features(ctx.paths, ctx.rng(140_000))
+    mitotic = mitotic_clocks.load(ctx.paths.root)
+    epitoc = mitotic["epiTOC2"]["cpg"].to_list() if mitotic else []
+    import rdata
+
+    reference = next(iter(rdata.read_rda(str(ctx.paths.input / EPIDISH)).values()))
+    ref_cpgs = [str(c) for c in reference.coords["dim_0"].values]
+    cpgs, x_all, kept = rebuilt_rows(ctx.paths, set(features) | set(ref_cpgs) | set(epitoc), first_samples + extra)
+    people = people.filter(pl.col("sample").is_in(set(kept)))
+    n_first = people.height
+    if kept[:n_first] != people["sample"].to_list():
+        raise ValueError("sjlife_replicates: rebuilt arrays out of the first draws' order")
+    row_of = {s: i for i, s in enumerate(kept)}
+    lost = sum(1 for a, b in pair_samples if a not in row_of or b not in row_of)
+    pair_samples = [pr for pr in pair_samples if pr[0] in row_of and pr[1] in row_of]
+    pairs = np.array([[row_of[a] for a, _ in pair_samples], [row_of[b] for _, b in pair_samples]], dtype=int)
+    print(
+        f"sjlife_replicates: {n_first} first draws, {len(kept) - n_first} further arrays; {pairs.shape[1]} same-day "
+        f"pairs on different chips ({lost} more lost an array to QC); {len(cpgs)} CpGs read",
+        file=sys.stderr,
+        flush=True,
+    )
+    limit = max_missing(MAX_MISSING)
+    missing = np.isnan(x_all[:n_first]).mean(axis=0)  # the CpG filter of ``run``: judged on first draws only
+    mean_beta = np.nanmean(x_all[:n_first], axis=1)
+    x_all, measured = fill_missing(x_all)
+    cpgs = [c for c, m in zip(cpgs, measured, strict=True) if m]
+    x_all, missing = x_all[:, measured], missing[measured]
+    col = {c: j for j, c in enumerate(cpgs)}
+    feats = [f for f in features if f in col and missing[col[f]] <= limit]
+    x = x_all[:, [col[f] for f in feats]]
+    sets = _sets(feats, membership)
+    member = np.any([s for s, _ in sets.values()], axis=0)
+    scores = score_against(x, fit_reference(x[:n_first], _islands(feats, probes), ~member), sets)
+    del x
+    age_of = dict(zip(arrays["sample"].to_list(), arrays["age"].to_list(), strict=True))
+    first_age = dict(zip(people["sample"].to_list(), people["age"].to_list(), strict=True))
+    age_all = np.array([first_age.get(s, age_of.get(s)) for s in kept], dtype=float)
+    rel = replicate_rows(
+        scores, np.arange(n_first), pairs, age_all, REPLICATE_BOOT[str(ctx.scale.name)], ctx.rng(209_300)
+    )
+    write_table(pl.DataFrame(rel).with_columns(cpgs=pl.lit(len(feats))), out / "replicates")
+
+    # links in the first-draw cohort: P given B against treatment, epiTOC2 and death
+    residuals = {}
+    for group in REPLICATE_GROUPS:
+        if f"P_{group}" in scores:
+            p, b = scores[f"P_{group}"][:n_first], scores[f"B_{group}"][:n_first]
+            residuals[f"P given B {group}"] = residual_of(p, [b], residual_fit(p, [b]))
+    links = exposure_rows(people, residuals)
+    clock = None
+    if mitotic:
+        here = [c for c in epitoc if c in col]
+        frame = pl.DataFrame({"cpg": here}).hstack(
+            pl.DataFrame(x_all[:n_first, [col[c] for c in here]].T, schema=people["sample"].to_list())
+        )
+        scored, cover = mitotic_clocks.score(frame, people["sample"].to_list(), mitotic)
+        e2 = scored.filter(pl.col("clock") == "epiTOC2")
+        if e2.height:
+            clock = people.select("sample").join(e2, on="sample", how="left")["prediction"].to_numpy()
+        print(f"sjlife_replicates: epiTOC2 {cover.filter(pl.col('clock') == 'epiTOC2').to_dicts()}", file=sys.stderr)
+    links += clock_rows(people, residuals, clock, "epiTOC2")
+    keep_ref = [i for i, c in enumerate(ref_cpgs) if c in col]
+    fractions = deconvolve(x_all[:n_first, [col[ref_cpgs[i]] for i in keep_ref]], reference.values[keep_ref])
+    for r in death_rows(people, residuals, np.column_stack([mean_beta, fractions[:, :-1]])):
+        link = "death" + (" over 2 y after the draw" if r["lag_over_2y"] else "")
+        link += ", chip, cells and mean beta held" if r["adjusted"] else ""
+        unit = f"odds ratio per SD (95 % {r['low']:.3f} to {r['high']:.3f}), {r['deaths']} deaths, survivors"
+        links.append(_link(r["measure"], link, r["deaths"] + r["alive"], r["odds_ratio"], float("nan"), r["p"], unit))
+    write_table(pl.DataFrame(links), out / "replicate_links")
+    return []

@@ -212,6 +212,7 @@ FIGURES: dict[str, Callable[[Context], list[Path]]] = {
     "identity_loss": identity_loss.run,
     "cancer_matched": cancer_matched.run,
     "sjlife": sjlife_deaths.run,
+    "sjlife_replicates": sjlife_deaths.run_replicates,
     "shield_split": shield_split.run,
     "intervention_split": intervention_split.run,
     "lineage_shield": lineage_shield.run,

@@ -4,6 +4,13 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: `figures sjlife_replicates` (`sjlife_deaths.run_replicates`, run 02's refuting test of "essential
+  promoters do not move" and "constant deviation"): 62 same-day SJLIFE replicate arrays on another chip (rebuild),
+  scored against the first-draw reference. A's reliability at fixed B 0.56 (housekeeping, 0.26 to 0.80) and 0.68
+  (core-essential, 0.42 to 0.87); A given B goes with anthracyclines (+0.26 to +0.31 SD), alkylating agents (-0.24 to
+  -0.25), epiTOC2 (-0.56 to -0.61) and death (odds ratio 0.83 to 0.85 per SD with chip, cells and mean beta held).
+  Job 6865182, 5 min 46 s, 37.1 GB. Tables `data/output/sjlife_deaths_rsesame/replicates.csv` and
+  `replicate_links.csv`.
 - 2026-12-14: `figures fraction_law` (`species_shield.run_fraction`, run 02's refuting test of "the shield is a fixed
   fraction of the local drift"): gap = c + k x look-alike drift (+ k_m x drift x modifier), cluster-robust errors,
   over the 139 species-tissue groups of `species_gaps` (clusters: 65 species; modifiers log lifespan, log weight) and
