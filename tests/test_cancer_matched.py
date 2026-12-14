@@ -1,7 +1,7 @@
 import numpy as np
 import polars as pl
 
-from entropy_age.experiments.cancer_matched import clogit, match
+from entropy_age.experiments.cancer_matched import clogit, effects, match
 
 
 def test_match_prefers_same_chip_and_uses_controls_once():
@@ -42,3 +42,42 @@ def test_clogit_converges_where_an_undamped_step_overshoots():
     x = np.array([[3.0], [-3.0], [2.5], [-2.0], [2.8], [0.0]])
     beta, se = clogit(x, [[0, 1], [2, 3], [4, 5]])  # cases always higher: the estimate grows, never flips sign
     assert np.isfinite(beta).all() and beta[0] > 0
+
+
+def _women(seed: int, n_case: int = 40, n_control: int = 160) -> pl.DataFrame:
+    """Breast cases and cancer-free controls on six chips; chip moves the measure, not the outcome."""
+    rng = np.random.default_rng(seed)
+    n = n_case + n_control
+    chip = rng.choice([f"c{i}" for i in range(6)], size=n)
+    m = rng.normal(size=n) + np.array([2.0 * int(c[1:]) for c in chip])
+    return pl.DataFrame(
+        {
+            "age": rng.uniform(50, 60, n),
+            "chip": chip,
+            "icd": ["C50"] * n_case + [None] * n_control,
+            "years_to_diagnosis": [5.0] * n_case + [None] * n_control,
+            "S core_essential": m,
+        }
+    )
+
+
+def test_same_chip_only_puts_every_control_on_its_cases_chip():
+    women = _women(3)
+    loose = effects(women, None, 0, np.random.default_rng(0), measures=("S core_essential",))
+    strict = effects(women, None, 0, np.random.default_rng(0), same_chip_only=True, measures=("S core_essential",))
+    assert loose and strict
+    assert strict[0]["same_chip_share"] == 1.0
+    assert loose[0]["same_chip_share"] < 1.0  # the default only prefers the same chip
+    cases = women.filter(pl.col("icd").is_not_null())
+    controls = women.filter(pl.col("icd").is_null())
+    pool = pl.concat([cases, controls])
+    sets = match(cases, controls, same_chip_only=True)
+    assert strict[0]["sets"] == len(sets)
+    for s in sets:
+        assert {pool["chip"][j] for j in s} == {pool["chip"][s[0]]}
+
+
+def test_effects_reads_only_the_measures_asked():
+    women = _women(4).with_columns(other=pl.col("S core_essential") * 2)
+    rows = effects(women, None, 0, np.random.default_rng(0), measures=("other",))
+    assert {r["measure"] for r in rows} == {"other"}

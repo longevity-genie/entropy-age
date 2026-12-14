@@ -8,6 +8,8 @@ chip where possible (chips stand in for the recruitment centre and batch, which 
 used once. Conditional logistic regression within the matched sets gives the odds ratio per SD of each measure,
 with age as a covariate inside the sets, without and with the mean beta and 11 cell fractions of R46b; the 95 %
 interval resamples matched sets. Run for all cases and for cases diagnosed over ``LAG`` years after the draw.
+``odds_ratios_same_chip`` repeats it with controls from the case's own chip only (chip conditioned on, run 02's
+refuting test of "disease spares the shield"), for ``SAME_CHIP_MEASURES``.
 
 Reads ``incident_cancer``'s per-person table (with chip and adjustments); seconds. ``entropy-age figures
 cancer_matched``.
@@ -37,6 +39,8 @@ MEASURES = (
     "PhenoAge",
     "Horvath 2013",
 )
+#: the measures of the same-chip table: both signed shifts (run 02's 0.56 was S core-essential), B and F beside them
+SAME_CHIP_MEASURES = ("S core_essential", "S housekeeping", "B housekeeping", "F housekeeping", "DunedinPACE")
 
 
 def match(
@@ -111,20 +115,34 @@ def _z(v: np.ndarray) -> np.ndarray:
     return (v - v.mean()) / v.std()
 
 
-def effects(women: pl.DataFrame, lag: float | None, n_boot: int, rng) -> list[dict]:
+def effects(
+    women: pl.DataFrame,
+    lag: float | None,
+    n_boot: int,
+    rng,
+    *,
+    same_chip_only: bool = False,
+    measures: tuple[str, ...] = MEASURES,
+) -> list[dict]:
+    """Odds ratio per SD of each of ``measures`` within the sets ``match`` builds. With ``same_chip_only`` every
+    control shares its case's chip, so each set's intercept absorbs chip (a case with no control on its chip drops
+    out); otherwise the same chip is only preferred."""
     breast = pl.col("icd").fill_null("").str.starts_with("C50")
     cases = women.filter(breast)
     if lag is not None:
         cases = cases.filter(pl.col("years_to_diagnosis") > lag)
     controls = women.filter(pl.col("icd").is_null())
     pool = pl.concat([cases, controls], how="vertical")
-    sets = match(cases, controls)
+    sets = match(cases, controls, same_chip_only=same_chip_only)
+    if not sets:
+        print(f"cancer_matched: no matched set (lag {lag}, same chip only {same_chip_only})", file=sys.stderr)
+        return []
     same_chip = np.mean([pool["chip"][s[0]] == pool["chip"][j] for s in sets for j in s[1:]])
     adj_cols = [c for c in women.columns if c == "mean_beta" or c.startswith("fraction_")]
     age = _z(pool["age"].to_numpy())
     adj = np.column_stack([_z(pool[c].to_numpy()) for c in adj_cols]) if adj_cols else np.empty((pool.height, 0))
     rows = []
-    for name in MEASURES:
+    for name in measures:
         if name not in pool.columns:
             continue
         m = (pool[name].to_numpy() - women[name].mean()) / women[name].std()  # per SD among all women
@@ -169,4 +187,14 @@ def run(ctx: Context) -> list[Path]:
     table = pl.DataFrame(rows)
     write_table(table, out / "odds_ratios")
     print(f"cancer_matched: {table['sets'].max()} matched sets", file=sys.stderr)
+    # chip conditioned on (run 02's refuting test of "disease spares the shield"): controls from the case's own chip
+    # only, both shifts; its own random stream, so the table above is unchanged
+    chip_rng = ctx.rng(380_005)
+    chip_rows = [
+        r
+        for lag in (None, LAG)
+        for r in effects(women, lag, n_boot, chip_rng, same_chip_only=True, measures=SAME_CHIP_MEASURES)
+    ]
+    if chip_rows:
+        write_table(pl.DataFrame(chip_rows), out / "odds_ratios_same_chip")
     return []

@@ -4,6 +4,12 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: `cancer_matched` gains `odds_ratios_same_chip` (run 02's refuting test of "disease spares the shield"):
+  EPIC-Italy rebuilt (failed arrays out), breast cancer, controls from the case's own chip only (conditional logistic
+  within chip). Adjusted S core-essential, cases over 2 years after the draw: 0.70 (0.40 to 1.24; 93 sets), against
+  0.56 (0.37 to 0.87) with chip centred in `incident_cancer_rsesame`; B housekeeping 1.59 (1.06 to 2.38) over all cases.
+  `effects` takes `same_chip_only` and `measures`; the existing `odds_ratios` table is byte-identical. Job 6865183,
+  11 min, 0.4 GB.
 - 2026-12-14: `figures sjlife_replicates` (`sjlife_deaths.run_replicates`, run 02's refuting test of "essential
   promoters do not move" and "constant deviation"): 62 same-day SJLIFE replicate arrays on another chip (rebuild),
   scored against the first-draw reference. A's reliability at fixed B 0.56 (housekeeping, 0.26 to 0.80) and 0.68
