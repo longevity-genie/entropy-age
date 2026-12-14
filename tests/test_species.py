@@ -88,3 +88,51 @@ def test_outcomes_give_log_rate_and_relative_gap_and_drop_nonpositive_rates():
     out = outcomes(sel)
     assert out["log background rate"][0] == pytest.approx(np.log(0.1)) and np.isnan(out["log background rate"][1])
     assert out["relative gap"][0] == pytest.approx(-0.2) and np.isnan(out["relative gap"][1])
+
+
+def _fraction_fixture(seed: int, k_mod: float, c: float):
+    """Groups of 30 species: gap = c + (-0.5 + k_mod * centred modifier) * B + noise."""
+    rng = np.random.default_rng(seed)
+    n = 300
+    species = np.repeat([f"s{i}" for i in range(30)], 10)
+    mod = np.repeat(rng.normal(0, 1, 30), 10)
+    b = rng.uniform(0.01, 0.1, n)
+    gap = c + (-0.5 + k_mod * (mod - mod.mean())) * b + rng.normal(0, 1e-4, n)
+    return gap, b, species, mod
+
+
+def test_fraction_fit_recovers_the_fraction_the_intercept_and_a_modifier():
+    from entropy_age.experiments.species_shield import fraction_fit
+
+    gap, b, species, mod = _fraction_fixture(5, k_mod=0.2, c=0.003)
+    rows = {r["term"]: r for r in fraction_fit(gap, b, species, {"m": mod})}
+    design = np.column_stack([np.ones(b.size), b, b * (mod - mod.mean())])
+    expected = np.linalg.lstsq(design, gap, rcond=None)[0]  # the point estimates are plain OLS
+    assert [rows[t]["coef"] for t in ("c", "k", "k x m")] == pytest.approx(expected.tolist(), abs=1e-12)
+    assert rows["k x m"]["coef"] == pytest.approx(0.2, abs=0.01) and rows["k x m"]["p"] < 1e-6
+    assert rows["c"]["coef"] == pytest.approx(0.003, abs=2e-4)
+    typical = np.median(np.abs(design[:, 1:] @ expected[1:]))
+    assert rows["c"]["c_share"] == pytest.approx(expected[0] / typical)
+    assert rows["c"]["clusters"] == 30 and rows["c"]["rows"] == 300
+
+
+def test_fraction_fit_finds_no_modifier_and_no_intercept_where_there_is_none():
+    from entropy_age.experiments.species_shield import fraction_fit
+
+    gap, b, species, mod = _fraction_fixture(6, k_mod=0.0, c=0.0)
+    rows = {r["term"]: r for r in fraction_fit(gap, b, species, {"m": mod})}
+    assert rows["k"]["coef"] == pytest.approx(-0.5, abs=0.01)
+    assert abs(rows["k x m"]["coef"]) < 3 * rows["k x m"]["se"]
+    assert abs(rows["c"]["coef"]) < 3 * rows["c"]["se"]
+
+
+def test_fraction_fit_refuses_too_few_rows_or_clusters_and_drops_missing_values():
+    from entropy_age.experiments.species_shield import fraction_fit
+
+    gap, b, species, mod = _fraction_fixture(7, k_mod=0.0, c=0.0)
+    assert fraction_fit(gap[:9], b[:9], species[:9]) == []  # under MIN_FRACTION_ROWS
+    assert fraction_fit(gap[:20], b[:20], species[:20]) == []  # two clusters
+    b_gap = b.copy()
+    b_gap[0] = np.nan
+    rows = fraction_fit(gap, b_gap, species)
+    assert rows[0]["rows"] == 299

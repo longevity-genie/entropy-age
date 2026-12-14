@@ -1,0 +1,162 @@
+source,metric,group,model,term,coef,se,p,rows,clusters,c_share
+species (mammalian array),entropy_slope,core_essential,gap ~ B,c,-0.0008091487735870193,0.00042040599279293954,0.05871640656841626,139,65,-0.7053088261863006
+species (mammalian array),entropy_slope,core_essential,gap ~ B,k,-0.7910809378669408,0.10196950930295717,8.610800460863403e-11,139,65,NaN
+species (mammalian array),entropy_slope,core_essential,gap ~ B + B x log lifespan,c,-0.001083324764629602,0.00045738733050829046,0.020890620160017644,139,65,-1.4038113878011393
+species (mammalian array),entropy_slope,core_essential,gap ~ B + B x log lifespan,k,-0.5596027057668116,0.16310058182957995,0.0010580129397967557,139,65,NaN
+species (mammalian array),entropy_slope,core_essential,gap ~ B + B x log lifespan,k x log max lifespan,0.15085369261357834,0.09558102492732044,0.11943147822044833,139,65,NaN
+species (mammalian array),entropy_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",c,-0.0011961161975112752,0.0004707159706331561,0.01348657617636263,139,65,-2.1339031653347487
+species (mammalian array),entropy_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",k,-0.470391894057492,0.18002433492568395,0.011175498503743839,139,65,NaN
+species (mammalian array),entropy_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",k x log max lifespan,0.32331930391245606,0.1326480541308689,0.01758170909313306,139,65,NaN
+species (mammalian array),entropy_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",k x log adult weight,-0.05666985942017162,0.02292339764493041,0.016099770261007007,139,65,NaN
+species (mammalian array),entropy_slope,housekeeping,gap ~ B,c,-0.0008744446137181176,0.0002574281092316147,0.0011762614386386131,139,65,-0.6510559037434974
+species (mammalian array),entropy_slope,housekeeping,gap ~ B,k,-0.768193842739762,0.03767933429925823,1.0844639758991209e-29,139,65,NaN
+species (mammalian array),entropy_slope,housekeeping,gap ~ B + B x log lifespan,c,-0.0007226331155833003,0.00030787001387018795,0.022020450005381578,139,65,-0.46675838964296484
+species (mammalian array),entropy_slope,housekeeping,gap ~ B + B x log lifespan,k,-0.869528634104074,0.10573734158299873,1.3020055373110813e-11,139,65,NaN
+species (mammalian array),entropy_slope,housekeeping,gap ~ B + B x log lifespan,k x log max lifespan,-0.06574640099316091,0.05800441139252738,0.26124410108043067,139,65,NaN
+species (mammalian array),entropy_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",c,-0.0007266203877083128,0.0003306646739813568,0.03161404682665298,139,65,-0.466926462199498
+species (mammalian array),entropy_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",k,-0.8672578780792471,0.12170879612885176,1.1192255637523526e-9,139,65,NaN
+species (mammalian array),entropy_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",k x log max lifespan,-0.06089879388992925,0.09514060904875148,0.5243974394346953,139,65,NaN
+species (mammalian array),entropy_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",k x log adult weight,-0.0016137746890087755,0.01534234819463666,0.9165585100770322,139,65,NaN
+species (mammalian array),entropy_slope,non_essential,gap ~ B,c,0.00243008503721621,0.0007054800715896517,0.0010143077929426288,139,65,3.0356824134558624
+species (mammalian array),entropy_slope,non_essential,gap ~ B,k,0.4488512450893385,0.057131533630168034,5.773600349957268e-11,139,65,NaN
+species (mammalian array),entropy_slope,non_essential,gap ~ B + B x log lifespan,c,0.0019934532757073203,0.0008062470792252906,0.016084656062937037,139,65,1.44277377553562
+species (mammalian array),entropy_slope,non_essential,gap ~ B + B x log lifespan,k,0.737210390012971,0.18945868975284547,0.00024030230214537067,139,65,NaN
+species (mammalian array),entropy_slope,non_essential,gap ~ B + B x log lifespan,k x log max lifespan,0.19116162998213976,0.10559093391814317,0.07492866913435886,139,65,NaN
+species (mammalian array),entropy_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",c,0.0019604598725436718,0.0008296208481426377,0.02117341039164321,139,65,1.377990784434028
+species (mammalian array),entropy_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",k,0.7597368822330095,0.20076643789401843,0.0003421938202058936,139,65,NaN
+species (mammalian array),entropy_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",k x log max lifespan,0.22976795686194346,0.12392820124843854,0.06834241878252308,139,65,NaN
+species (mammalian array),entropy_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",k x log adult weight,-0.010654896068420003,0.016366195383954313,0.5173573898896928,139,65,NaN
+species (mammalian array),dispersion_slope,core_essential,gap ~ B,c,-0.0018364875250011206,0.0007576581545980191,0.018191259274684533,139,65,-11.009750615098422
+species (mammalian array),dispersion_slope,core_essential,gap ~ B,k,-0.17823616827289754,0.17409344442553354,0.30978592394523025,139,65,NaN
+species (mammalian array),dispersion_slope,core_essential,gap ~ B + B x log lifespan,c,-0.0019086434532108324,0.0007996518868516293,0.019959886369801304,139,65,-11.048533928066227
+species (mammalian array),dispersion_slope,core_essential,gap ~ B + B x log lifespan,k,0.13275546284994919,0.5177743000000311,0.7984671676187836,139,65,NaN
+species (mammalian array),dispersion_slope,core_essential,gap ~ B + B x log lifespan,k x log max lifespan,0.20391219636736682,0.3271902719777568,0.5353533265260514,139,65,NaN
+species (mammalian array),dispersion_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",c,-0.001958689716688075,0.0008172304336713278,0.01947302857002457,139,65,-12.009692425854572
+species (mammalian array),dispersion_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",k,0.1579997934044458,0.5455378238946029,0.7730416017555186,139,65,NaN
+species (mammalian array),dispersion_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",k x log max lifespan,0.132038596451168,0.3506283515531235,0.7077335573837881,139,65,NaN
+species (mammalian array),dispersion_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",k x log adult weight,0.04088352199085335,0.08228008956994493,0.620974624573961,139,65,NaN
+species (mammalian array),dispersion_slope,housekeeping,gap ~ B,c,-0.001527444807251736,0.00046703405556579005,0.0017308753872733716,139,65,-4.879121562035579
+species (mammalian array),dispersion_slope,housekeeping,gap ~ B,k,-0.31557368899989396,0.17697295515785502,0.07929977459589374,139,65,NaN
+species (mammalian array),dispersion_slope,housekeeping,gap ~ B + B x log lifespan,c,-0.001712943391240925,0.0005513521768840872,0.002819052392333217,139,65,-6.547336829153614
+species (mammalian array),dispersion_slope,housekeeping,gap ~ B + B x log lifespan,k,0.20607961761644833,0.6407443012020541,0.7487846266700953,139,65,NaN
+species (mammalian array),dispersion_slope,housekeeping,gap ~ B + B x log lifespan,k x log max lifespan,0.3376846348197885,0.37622702176610373,0.3727867065225827,139,65,NaN
+species (mammalian array),dispersion_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",c,-0.0017243402986696515,0.0005772376742453973,0.00398747303384755,139,65,-6.200924262953139
+species (mammalian array),dispersion_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",k,0.2102239875297609,0.6389971741503834,0.7432370525536394,139,65,NaN
+species (mammalian array),dispersion_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",k x log max lifespan,0.31754284157464674,0.44654479406268555,0.47959929970208515,139,65,NaN
+species (mammalian array),dispersion_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",k x log adult weight,0.010810681516962784,0.10128375549497068,0.9153318404779952,139,65,NaN
+species (mammalian array),dispersion_slope,non_essential,gap ~ B,c,0.0004705124699137157,0.00021261847509014184,0.03047485103163128,139,65,4.134573940854923
+species (mammalian array),dispersion_slope,non_essential,gap ~ B,k,-0.10376874997659541,0.08449021070983408,0.22387895528567794,139,65,NaN
+species (mammalian array),dispersion_slope,non_essential,gap ~ B + B x log lifespan,c,0.0005405028972413365,0.00021731522124076897,0.015493296587315379,139,65,1.3823996100254534
+species (mammalian array),dispersion_slope,non_essential,gap ~ B + B x log lifespan,k,-0.44461142395806796,0.263695436069327,0.09665023197433344,139,65,NaN
+species (mammalian array),dispersion_slope,non_essential,gap ~ B + B x log lifespan,k x log max lifespan,-0.22330199762467157,0.15014748177493378,0.14186776478965885,139,65,NaN
+species (mammalian array),dispersion_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",c,0.0005452058911673179,0.00023119465627422187,0.021429964890418426,139,65,1.3918233890676075
+species (mammalian array),dispersion_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",k,-0.44614341874897356,0.2617273690422897,0.09311741505871171,139,65,NaN
+species (mammalian array),dispersion_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",k x log max lifespan,-0.21305223391918263,0.18610194533914573,0.2565492496620719,139,65,NaN
+species (mammalian array),dispersion_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",k x log adult weight,-0.005036456740462056,0.039595617653273796,0.8991830253030986,139,65,NaN
+species (mammalian array),kl_slope,core_essential,gap ~ B,c,-0.00018175540107758588,0.00014137589751263247,0.2032088689214141,139,65,-0.55643367909782
+species (mammalian array),kl_slope,core_essential,gap ~ B,k,-0.5275611142638467,0.07604560234329484,2.3953386233263606e-9,139,65,NaN
+species (mammalian array),kl_slope,core_essential,gap ~ B + B x log lifespan,c,-0.000296587978712188,0.00023745046554917115,0.21619531922065302,139,65,-1.7314811716229013
+species (mammalian array),kl_slope,core_essential,gap ~ B + B x log lifespan,k,-0.30821352498428595,0.3037947768164182,0.31414290145469,139,65,NaN
+species (mammalian array),kl_slope,core_essential,gap ~ B + B x log lifespan,k x log max lifespan,0.13865926578442964,0.16769749284145005,0.4113990116840184,139,65,NaN
+species (mammalian array),kl_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",c,-0.00033826040495600667,0.00026932846817864976,0.21370336560606712,139,65,-2.355850444641919
+species (mammalian array),kl_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",k,-0.25551763857246707,0.32398206652534856,0.4332118446918903,139,65,NaN
+species (mammalian array),kl_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",k x log max lifespan,0.22495816017280182,0.21663424903434528,0.30298019866375514,139,65,NaN
+species (mammalian array),kl_slope,core_essential,"gap ~ B + B x (log lifespan, log weight)",k x log adult weight,-0.028732439969877205,0.04259577947989567,0.5023992321674281,139,65,NaN
+species (mammalian array),kl_slope,housekeeping,gap ~ B,c,-8.572615501841306e-6,0.00007761770426253777,0.9124007756248691,139,65,-0.026606124430510164
+species (mammalian array),kl_slope,housekeeping,gap ~ B,k,-0.5305664581705379,0.08952297228008456,1.3524540626038696e-7,139,65,NaN
+species (mammalian array),kl_slope,housekeeping,gap ~ B + B x log lifespan,c,-0.00013385876016570026,0.0001627624941885366,0.4138928517154609,139,65,-0.8198815112274015
+species (mammalian array),kl_slope,housekeeping,gap ~ B + B x log lifespan,k,-0.29843183536011003,0.31100911687953553,0.3408879989941284,139,65,NaN
+species (mammalian array),kl_slope,housekeeping,gap ~ B + B x log lifespan,k x log max lifespan,0.14633743141632724,0.16233588885068884,0.37072987976477173,139,65,NaN
+species (mammalian array),kl_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",c,-0.0001738337361175845,0.00023248652019452362,0.45737053732641453,139,65,-1.1145181861497586
+species (mammalian array),kl_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",k,-0.2516110207023766,0.36622156103865794,0.4945359203959786,139,65,NaN
+species (mammalian array),kl_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",k x log max lifespan,0.2244642291858234,0.2667789919505271,0.4032643506017847,139,65,NaN
+species (mammalian array),kl_slope,housekeeping,"gap ~ B + B x (log lifespan, log weight)",k x log adult weight,-0.026994925483939572,0.0584015489068568,0.6454842423876327,139,65,NaN
+species (mammalian array),kl_slope,non_essential,gap ~ B,c,0.00033962072260091504,0.00012050493439936693,0.006415825543467803,139,65,5.107597473629262
+species (mammalian array),kl_slope,non_essential,gap ~ B,k,-0.08725173468197421,0.13706646074297277,0.5266783969289761,139,65,NaN
+species (mammalian array),kl_slope,non_essential,gap ~ B + B x log lifespan,c,-8.412163162807796e-7,0.00013857262354832165,0.9951752900816424,139,65,-0.003806560946724892
+species (mammalian array),kl_slope,non_essential,gap ~ B + B x log lifespan,k,0.44856236681933365,0.19514654785245805,0.02480429298182563,139,65,NaN
+species (mammalian array),kl_slope,non_essential,gap ~ B + B x log lifespan,k x log max lifespan,0.34565316005532293,0.13770977621201805,0.01461223518657432,139,65,NaN
+species (mammalian array),kl_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",c,-0.00012968312994915136,0.00015692756198747696,0.4116540310812303,139,65,-0.4110781474429072
+species (mammalian array),kl_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",k,0.6244735576114484,0.2720652007873013,0.025003153175034917,139,65,NaN
+species (mammalian array),kl_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",k x log max lifespan,0.5894262559965391,0.1965125574237254,0.003850257818296655,139,65,NaN
+species (mammalian array),kl_slope,non_essential,"gap ~ B + B x (log lifespan, log weight)",k x log adult weight,-0.06828092366404888,0.04808561237975406,0.16046467636735742,139,65,NaN
+"culture (Sturm, rebuilt)",per 10 doublings,housekeeping,gap ~ B,c,-0.004216190141277148,0.0007416498228186817,0.00046237781239210555,49,9,-2.6719139503003264
+"culture (Sturm, rebuilt)",per 10 doublings,housekeeping,gap ~ B,k,-0.11736251927005387,0.04722544621168143,0.037806689910411556,49,9,NaN
+"culture (Sturm, rebuilt)",per 10 doublings,housekeeping,gap ~ B + B x division rate,c,-0.0047256682405877656,0.0006858788152452786,0.00012579866649355147,49,9,-4.302380572621668
+"culture (Sturm, rebuilt)",per 10 doublings,housekeeping,gap ~ B + B x division rate,k,-0.07623562341518683,0.04985305780043004,0.1647393060062298,49,9,NaN
+"culture (Sturm, rebuilt)",per 10 doublings,housekeeping,gap ~ B + B x division rate,k x doublings per day,0.16395603675679443,0.1048295820164421,0.15644097930151407,49,9,NaN
+"culture (Sturm, rebuilt)",per 100 days,housekeeping,gap ~ B,c,-0.0057763097307886955,0.0016602324735352923,0.008329195612971511,56,9,-0.5701880228485154
+"culture (Sturm, rebuilt)",per 100 days,housekeeping,gap ~ B,k,-0.2841903716105469,0.03902949580758758,0.00008540928619368662,56,9,NaN
+"culture (Sturm, rebuilt)",per 100 days,housekeeping,gap ~ B + B x division rate,c,-0.009874425179939727,0.00144946402197556,0.0001360831256633927,56,9,-2.384759175920801
+"culture (Sturm, rebuilt)",per 100 days,housekeeping,gap ~ B + B x division rate,k,-0.1430553062150299,0.05297261946027877,0.02705090823373772,56,9,NaN
+"culture (Sturm, rebuilt)",per 100 days,housekeeping,gap ~ B + B x division rate,k x doublings per day,-0.5289088704372565,0.1258402892621084,0.002984188853250514,56,9,NaN
+"culture (Sturm, rebuilt)",per 10 doublings,core_essential,gap ~ B,c,-0.0034196865903441493,0.0007212605861622535,0.0014615776108897972,49,9,-47.62301844288462
+"culture (Sturm, rebuilt)",per 10 doublings,core_essential,gap ~ B,k,0.00810989722199604,0.07598448193385217,0.9176303753848125,49,9,NaN
+"culture (Sturm, rebuilt)",per 10 doublings,core_essential,gap ~ B + B x division rate,c,-0.0035463837434515076,0.0006704239137826064,0.0007374500122149428,49,9,-18.708110518820252
+"culture (Sturm, rebuilt)",per 10 doublings,core_essential,gap ~ B + B x division rate,k,0.023193888369783942,0.07716346054279505,0.7713970661817793,49,9,NaN
+"culture (Sturm, rebuilt)",per 10 doublings,core_essential,gap ~ B + B x division rate,k x doublings per day,0.0630177684004164,0.15474817654560463,0.694519270983017,49,9,NaN
+"culture (Sturm, rebuilt)",per 100 days,core_essential,gap ~ B,c,-0.004364805862319033,0.0017534534938167324,0.03756539091035926,56,9,-0.8443216840490536
+"culture (Sturm, rebuilt)",per 100 days,core_essential,gap ~ B,k,-0.20937822547067186,0.06812489965522406,0.01526788666766278,56,9,NaN
+"culture (Sturm, rebuilt)",per 100 days,core_essential,gap ~ B + B x division rate,c,-0.007666479652339786,0.0013953162480970281,0.000577521937742828,56,9,-5.727532279824719
+"culture (Sturm, rebuilt)",per 100 days,core_essential,gap ~ B + B x division rate,k,-0.042596643482276236,0.07433762740515631,0.582377404346469,56,9,NaN
+"culture (Sturm, rebuilt)",per 100 days,core_essential,gap ~ B + B x division rate,k x doublings per day,-0.6525139864386527,0.1881503389321976,0.008467026287504285,56,9,NaN
+"culture (Endicott, rebuilt)",per 10 doublings,housekeeping,gap ~ B,c,-0.0070838723978549345,0.0015347611792870023,0.0036319942619717936,14,7,-99.68687405446457
+"culture (Endicott, rebuilt)",per 10 doublings,housekeeping,gap ~ B,k,-0.004132252565186824,0.04907121503550952,0.9356294217750871,14,7,NaN
+"culture (Endicott, rebuilt)",per 10 doublings,housekeeping,gap ~ B + B x division rate,c,-0.007195864268817122,0.0017083589023690281,0.005609777369727684,14,7,-72.67027208305859
+"culture (Endicott, rebuilt)",per 10 doublings,housekeeping,gap ~ B + B x division rate,k,0.00274969012183833,0.05647584019372716,0.9627482585757745,14,7,NaN
+"culture (Endicott, rebuilt)",per 10 doublings,housekeeping,gap ~ B + B x division rate,k x doublings per day,0.05753251960567467,0.13975035781009704,0.6948756783802225,14,7,NaN
+"culture (Endicott, rebuilt)",per 100 days,housekeeping,gap ~ B,c,-0.02171587751816548,0.0041800799586181854,0.002024459842536098,17,7,-2.555056627460265
+"culture (Endicott, rebuilt)",per 100 days,housekeeping,gap ~ B,k,-0.12363494324744326,0.052243297497459346,0.05578491902079101,17,7,NaN
+"culture (Endicott, rebuilt)",per 100 days,housekeeping,gap ~ B + B x division rate,c,-0.02226830864499318,0.0037325157214126345,0.0009936797898699571,17,7,-2.8315689101001884
+"culture (Endicott, rebuilt)",per 100 days,housekeeping,gap ~ B + B x division rate,k,-0.06071461232706889,0.02608767859687126,0.058855480453868986,17,7,NaN
+"culture (Endicott, rebuilt)",per 100 days,housekeeping,gap ~ B + B x division rate,k x doublings per day,-0.5393364119393886,0.14660023828388147,0.010343454525417599,17,7,NaN
+"culture (Endicott, rebuilt)",per 10 doublings,core_essential,gap ~ B,c,-0.004974827093320886,0.0014089688906981823,0.012355321629344933,14,7,-10.767969765277055
+"culture (Endicott, rebuilt)",per 10 doublings,core_essential,gap ~ B,k,0.04045868721544012,0.07040728982762358,0.586420169011498,14,7,NaN
+"culture (Endicott, rebuilt)",per 10 doublings,core_essential,gap ~ B + B x division rate,c,-0.005119655878184952,0.0014937831469378044,0.014017393029061565,14,7,-8.321172051226805
+"culture (Endicott, rebuilt)",per 10 doublings,core_essential,gap ~ B + B x division rate,k,0.05371267181481065,0.0741509275722934,0.4961017569640935,14,7,NaN
+"culture (Endicott, rebuilt)",per 10 doublings,core_essential,gap ~ B + B x division rate,k x doublings per day,0.13437322719969685,0.15798238461149167,0.42764726367500244,14,7,NaN
+"culture (Endicott, rebuilt)",per 100 days,core_essential,gap ~ B,c,-0.018251580224517647,0.00342230568894506,0.001772855868464808,17,7,-12.083606844646024
+"culture (Endicott, rebuilt)",per 100 days,core_essential,gap ~ B,k,-0.03252794238731183,0.03360043232420642,0.37039060779542327,17,7,NaN
+"culture (Endicott, rebuilt)",per 100 days,core_essential,gap ~ B + B x division rate,c,-0.018203426750614655,0.0035400167401693915,0.0021314575221135987,17,7,-6.131398398933614
+"culture (Endicott, rebuilt)",per 100 days,core_essential,gap ~ B + B x division rate,k,0.02010354634994367,0.021787848856251218,0.3917596197569564,17,7,NaN
+"culture (Endicott, rebuilt)",per 100 days,core_essential,gap ~ B + B x division rate,k x doublings per day,-0.47831275213373015,0.13138863696487618,0.01082916335596508,17,7,NaN
+"culture (Sturm, deposited)",per 10 doublings,housekeeping,gap ~ B,c,-0.004244596778984262,0.0008560058270835161,0.0011088338745594577,49,9,-1.2533024551383667
+"culture (Sturm, deposited)",per 10 doublings,housekeeping,gap ~ B,k,-0.19846774874240883,0.04201202477286941,0.001494302187725497,49,9,NaN
+"culture (Sturm, deposited)",per 10 doublings,housekeeping,gap ~ B + B x division rate,c,-0.004678184607946732,0.0007119668431693114,0.00017463183274156368,49,9,-1.585567171012679
+"culture (Sturm, deposited)",per 10 doublings,housekeeping,gap ~ B + B x division rate,k,-0.17141303936481647,0.03282914450834198,0.0008012498924316928,49,9,NaN
+"culture (Sturm, deposited)",per 10 doublings,housekeeping,gap ~ B + B x division rate,k x doublings per day,0.10531211480702973,0.10772445355266684,0.3569017344345022,49,9,NaN
+"culture (Sturm, deposited)",per 100 days,housekeeping,gap ~ B,c,-0.004966998183338917,0.001762208336660113,0.022541687680473342,56,9,-0.3040679410470669
+"culture (Sturm, deposited)",per 100 days,housekeeping,gap ~ B,k,-0.343779129568653,0.025949005398760286,1.005161431320825e-6,56,9,NaN
+"culture (Sturm, deposited)",per 100 days,housekeeping,gap ~ B + B x division rate,c,-0.008494391881278936,0.0016647244371740875,0.0009268910254384947,56,9,-0.8432522504775524
+"culture (Sturm, deposited)",per 100 days,housekeeping,gap ~ B + B x division rate,k,-0.24183982362192313,0.0212003821441829,3.150781576472885e-6,56,9,NaN
+"culture (Sturm, deposited)",per 100 days,housekeeping,gap ~ B + B x division rate,k x doublings per day,-0.40826157918229017,0.06843920280799301,0.00033616253470672116,56,9,NaN
+"culture (Sturm, deposited)",per 10 doublings,core_essential,gap ~ B,c,-0.003626313379184211,0.000756346607889728,0.0013650792526514479,49,9,-3.083533334766856
+"culture (Sturm, deposited)",per 10 doublings,core_essential,gap ~ B,k,-0.09306772553159734,0.05445575708366399,0.12581638691592517,49,9,NaN
+"culture (Sturm, deposited)",per 10 doublings,core_essential,gap ~ B + B x division rate,c,-0.0036297448473921155,0.0006764096764424658,0.0006726624211812064,49,9,-3.0883306704958646
+"culture (Sturm, deposited)",per 10 doublings,core_essential,gap ~ B + B x division rate,k,-0.09276215493821431,0.048171326168009836,0.0903218881060222,49,9,NaN
+"culture (Sturm, deposited)",per 10 doublings,core_essential,gap ~ B + B x division rate,k x doublings per day,0.0012082413681359305,0.1375469263701872,0.9932064058894906,49,9,NaN
+"culture (Sturm, deposited)",per 100 days,core_essential,gap ~ B,c,-0.0030981116605457836,0.001799570841718943,0.12344869786255282,56,9,-0.29158068576584556
+"culture (Sturm, deposited)",per 100 days,core_essential,gap ~ B,k,-0.3045613973428257,0.047812712016977614,0.0002159647881994133,56,9,NaN
+"culture (Sturm, deposited)",per 100 days,core_essential,gap ~ B + B x division rate,c,-0.006144896883390089,0.001510750412736837,0.0035961214799071894,56,9,-1.2503621923408645
+"culture (Sturm, deposited)",per 100 days,core_essential,gap ~ B + B x division rate,k,-0.17630747196255914,0.03442204427461724,0.0009050298774871133,56,9,NaN
+"culture (Sturm, deposited)",per 100 days,core_essential,gap ~ B + B x division rate,k x doublings per day,-0.5354641503870978,0.08738690552670292,0.0002808408126950388,56,9,NaN
+"culture (Endicott, deposited)",per 10 doublings,housekeeping,gap ~ B,c,-0.006916075196797416,0.0013467048569420184,0.002145321094220074,14,7,-19.24227500783593
+"culture (Endicott, deposited)",per 10 doublings,housekeeping,gap ~ B,k,-0.019655792733289046,0.0427976593873657,0.6622074105661918,14,7,NaN
+"culture (Endicott, deposited)",per 10 doublings,housekeeping,gap ~ B + B x division rate,c,-0.007128939129427793,0.0015037496626545044,0.0031888818592463735,14,7,-31.159634911886837
+"culture (Endicott, deposited)",per 10 doublings,housekeeping,gap ~ B + B x division rate,k,-0.006890749936883302,0.048205255045712145,0.8910124956668387,14,7,NaN
+"culture (Endicott, deposited)",per 10 doublings,housekeeping,gap ~ B + B x division rate,k x doublings per day,0.10006379304883559,0.14025051452768156,0.5023526523456784,14,7,NaN
+"culture (Endicott, deposited)",per 100 days,housekeeping,gap ~ B,c,-0.01972013649547925,0.004322701842508782,0.0038428184451213977,17,7,-1.948652997863175
+"culture (Endicott, deposited)",per 100 days,housekeeping,gap ~ B,k,-0.1467594757969828,0.05723690276062928,0.04267415902630033,17,7,NaN
+"culture (Endicott, deposited)",per 100 days,housekeeping,gap ~ B + B x division rate,c,-0.02108311497580167,0.0047024211041697996,0.004176941456659012,17,7,-2.311711227966266
+"culture (Endicott, deposited)",per 100 days,housekeeping,gap ~ B + B x division rate,k,-0.08592148138401184,0.0538653856480942,0.16179758942608694,17,7,NaN
+"culture (Endicott, deposited)",per 100 days,housekeeping,gap ~ B + B x division rate,k x doublings per day,-0.4655419884341683,0.13276438719538725,0.012724973420382825,17,7,NaN
+"culture (Endicott, deposited)",per 10 doublings,core_essential,gap ~ B,c,-0.0047079049487171905,0.001261546025287911,0.009715390272689308,14,7,-21.139741075531703
+"culture (Endicott, deposited)",per 10 doublings,core_essential,gap ~ B,k,0.017754673370693416,0.0604144940627542,0.778749922671841,14,7,NaN
+"culture (Endicott, deposited)",per 10 doublings,core_essential,gap ~ B + B x division rate,c,-0.00492281122386686,0.0014075679752721042,0.012867149997892458,14,7,-11.27597233091362
+"culture (Endicott, deposited)",per 10 doublings,core_essential,gap ~ B + B x division rate,k,0.03665172024400635,0.06985555317497404,0.6186187309829332,14,7,NaN
+"culture (Endicott, deposited)",per 10 doublings,core_essential,gap ~ B + B x division rate,k x doublings per day,0.1742532493693369,0.19169742763971215,0.39839025899525166,14,7,NaN
+"culture (Endicott, deposited)",per 100 days,core_essential,gap ~ B,c,-0.013101384624624138,0.004132298502438323,0.01930693794812226,17,7,-2.823107772008191
+"culture (Endicott, deposited)",per 100 days,core_essential,gap ~ B,k,-0.09994950086251811,0.04830840545213364,0.08400502439665791,17,7,NaN
+"culture (Endicott, deposited)",per 100 days,core_essential,gap ~ B + B x division rate,c,-0.013603349366763861,0.004659329591092535,0.02664539464835959,17,7,-3.2132021286991743
+"culture (Endicott, deposited)",per 100 days,core_essential,gap ~ B + B x division rate,k,-0.06191271928143615,0.05781803573625547,0.32542252234349056,17,7,NaN
+"culture (Endicott, deposited)",per 100 days,core_essential,gap ~ B + B x division rate,k x doublings per day,-0.29402654573365633,0.11959017620589207,0.049211679147507646,17,7,NaN

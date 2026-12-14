@@ -4,6 +4,11 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: `figures fraction_law` (`species_shield.run_fraction`, run 02's refuting test of "the shield is a fixed
+  fraction of the local drift"): gap = c + k x look-alike drift (+ k_m x drift x modifier), cluster-robust errors,
+  over the 139 species-tissue groups of `species_gaps` (clusters: 65 species; modifiers log lifespan, log weight) and
+  the culture arms of `culture_arms/arms.csv` (clusters: donors; modifier doublings per day). Reads tables only,
+  seconds. Table `data/output/fraction_law/fits.csv`; reading in `theory/README.md`, "Refuting tests, run 03".
 - 2026-12-14: The Hardy runs (`figures gtex_hardy`, job 6862571; `figures rna_gtex_hardy`, job 6862572; at 4a7cc5b):
   the shield does not move with how donors died (methylation housekeeping gap, fast minus slow, +0.03 SD, -0.01 to
   +0.07, over colon, lung and ovary; RNA 0 of 132 tissue intervals exclude zero); RNA background spread grows faster

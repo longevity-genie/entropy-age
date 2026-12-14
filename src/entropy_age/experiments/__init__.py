@@ -197,6 +197,7 @@ FIGURES: dict[str, Callable[[Context], list[Path]]] = {
     "bxd": bxd_liver.run,
     "rrbs_tissues": mouse_rrbs_tissues.run,
     "species": species_shield.run,
+    "fraction_law": species_shield.run_fraction,
     "species_pace": species_pace.run,
     "species_sex": species_sex.run,
     "atac_variance": atac_variance.run,

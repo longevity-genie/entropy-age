@@ -27,6 +27,7 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
+from scipy import stats
 
 from entropy_age import plots
 from entropy_age.data.annotation import AnnotationLayout, link_membership
@@ -374,3 +375,131 @@ def _figure(ctx: Context, gaps: pl.DataFrame, fits: pl.DataFrame) -> Path:
     ax.set_xlabel("Gap change per ln(max lifespan)\n(SD, 95 % CI)", loc="right")
     plots.panel_letter(ax, "c")
     return plots.save(fig, ctx.figure_path("species_shield"))
+
+
+# ----------------------------------------------------------------------------- the fixed-fraction law (run 02)
+#: culture arm tables of ``culture_arms``: (gap column, look-alike drift column) per unit of pace
+CULTURE_UNITS = {
+    "per 10 doublings": ("P_per_10_pd", "B_per_10_pd"),
+    "per 100 days": ("P_per_100_days", "B_per_100_days"),
+}
+MIN_FRACTION_ROWS = 10
+
+
+def fraction_fit(
+    gap: np.ndarray, background: np.ndarray, clusters: np.ndarray, modifiers: dict[str, np.ndarray] | None = None
+) -> list[dict]:
+    """``gap = c + k * B + sum_m k_m * B * (m - mean m)`` by OLS, with cluster-robust (CR1) SEs over ``clusters``.
+
+    Run 02's law "the shield is a fixed fraction of the local drift" says ``c`` is 0 and ``k`` the same whatever the
+    modifier (lifespan, weight, division rate): a modifier's ``k_m`` away from 0 says the fraction moves with it.
+    Each modifier is centred, so ``k`` is the fraction at the modifier's mean. One row per term; ``c_share`` on the
+    intercept row is ``c`` over the median absolute fitted gap without it (how much of a typical gap the intercept
+    is). Fewer than ``MIN_FRACTION_ROWS`` usable rows, fewer than three clusters, or a rank-deficient design give no
+    rows.
+    """
+    modifiers = modifiers or {}
+    ok = np.isfinite(gap) & np.isfinite(background)
+    for m in modifiers.values():
+        ok &= np.isfinite(m)
+    y, b, g = gap[ok].astype(float), background[ok].astype(float), np.asarray(clusters)[ok]
+    levels = np.unique(g)
+    if y.size < MIN_FRACTION_ROWS or levels.size < 3:
+        return []
+    cols, names = [np.ones(y.size), b], ["c", "k"]
+    for name, m in modifiers.items():
+        v = m[ok].astype(float)
+        cols.append(b * (v - v.mean()))
+        names.append(f"k x {name}")
+    x = np.column_stack(cols)
+    if np.linalg.matrix_rank(x) < x.shape[1]:
+        return []
+    bread = np.linalg.inv(x.T @ x)
+    coef = bread @ x.T @ y
+    resid = y - x @ coef
+    meat = np.zeros((x.shape[1], x.shape[1]))
+    for level in levels:
+        s = (x[g == level] * resid[g == level, None]).sum(axis=0)
+        meat += np.outer(s, s)
+    n, p, n_g = y.size, x.shape[1], levels.size
+    cov = bread @ meat @ bread * (n_g / (n_g - 1)) * ((n - 1) / max(n - p, 1))
+    se = np.sqrt(np.diag(cov))
+    typical = float(np.median(np.abs(x[:, 1:] @ coef[1:])))
+    rows = []
+    for i, name in enumerate(names):
+        t = coef[i] / se[i] if se[i] > 0 else np.nan
+        rows.append(
+            {
+                "term": name,
+                "coef": float(coef[i]),
+                "se": float(se[i]),
+                "p": float(2 * stats.t.sf(abs(t), n_g - 1)) if np.isfinite(t) else np.nan,
+                "rows": int(n),
+                "clusters": int(n_g),
+                "c_share": float(coef[0] / typical) if i == 0 and typical > 0 else np.nan,
+            }
+        )
+    return rows
+
+
+def species_fraction_rows(gaps: pl.DataFrame) -> list[dict]:
+    """``fraction_fit`` over the species-tissue groups of ``species_gaps``, clusters by species: alone, with log
+    maximum lifespan, and with log lifespan and log adult weight together."""
+    rows = []
+    for (metric, group), sel in gaps.group_by("metric", "group", maintain_order=True):
+        sel = sel.filter(pl.col("adult_weight").is_not_null() & (pl.col("adult_weight") > 0))
+        life, weight = np.log(sel["max_lifespan"].to_numpy()), np.log(sel["adult_weight"].to_numpy())
+        for model, mods in (
+            ("gap ~ B", {}),
+            ("gap ~ B + B x log lifespan", {"log max lifespan": life}),
+            ("gap ~ B + B x (log lifespan, log weight)", {"log max lifespan": life, "log adult weight": weight}),
+        ):
+            fit = fraction_fit(
+                sel["gap"].to_numpy(), sel["background_rate"].to_numpy(), sel["species"].to_numpy(), mods
+            )
+            rows += [
+                {"source": "species (mammalian array)", "metric": metric, "group": group, "model": model, **r}
+                for r in fit
+            ]
+    return rows
+
+
+def culture_fraction_rows(arms: pl.DataFrame) -> list[dict]:
+    """``fraction_fit`` over the culture arms of ``culture_arms`` (excluded agents out), clusters by donor: alone and
+    with the arm's division rate (doublings per day), per series, source and set, in both paces."""
+    rows = []
+    arms = arms.filter(~pl.col("excluded"))
+    for (series, source, group), sel in arms.group_by("series", "source", "group", maintain_order=True):
+        rate = sel["rate_pd_per_day"].to_numpy()
+        donor = sel["donor"].to_numpy().astype(str)
+        for unit, (p, b) in CULTURE_UNITS.items():
+            for model, mods in (("gap ~ B", {}), ("gap ~ B + B x division rate", {"doublings per day": rate})):
+                fit = fraction_fit(sel[p].to_numpy(), sel[b].to_numpy(), donor, mods)
+                rows += [
+                    {"source": f"culture ({series}, {source})", "metric": unit, "group": group, "model": model, **r}
+                    for r in fit
+                ]
+    return rows
+
+
+def run_fraction(ctx: Context) -> list[Path]:
+    """Run 02's refuting test of the fixed-fraction law, from tables earlier runs wrote (seconds): ``species_gaps``
+    of ``figures species`` and ``arms`` of ``figures culture_arms``. Writes ``fraction_law/fits``; a missing input is
+    said and its part skipped."""
+    sources = {
+        "species": ctx.paths.output / "species_shield" / "species_gaps.parquet",
+        "culture": ctx.paths.output / "culture_arms" / "arms.csv",
+    }
+    missing = [f"{k} ({p})" for k, p in sources.items() if not p.exists()]
+    if missing:
+        print(f"fraction_law: missing {', '.join(missing)}; that part is not run", file=sys.stderr)
+    rows = []
+    if sources["species"].exists():
+        rows += species_fraction_rows(pl.read_parquet(sources["species"]))
+    if sources["culture"].exists():
+        rows += culture_fraction_rows(pl.read_csv(sources["culture"], infer_schema_length=10_000))
+    if not rows:
+        print("fraction_law: no input table; nothing run", file=sys.stderr)
+        return []
+    write_table(pl.DataFrame(rows), ctx.out_dir("fraction_law") / "fits")
+    return []
