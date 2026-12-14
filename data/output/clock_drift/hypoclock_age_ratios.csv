@@ -1,0 +1,4 @@
+neurons,blood,ratio,ci_low,ci_high
+"neurons, every donor",blood (EPIC-Italy) (none),0.4335022027602183,-0.14048873945437038,1.9146496751413913
+"neurons, every donor",blood (EPIC-Italy) (11 cell fractions),3.7014956691646987,NaN,NaN
+"neurons, every donor",blood (Hannum) (none),NaN,NaN,NaN

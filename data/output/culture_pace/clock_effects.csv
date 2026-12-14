@@ -1,0 +1,58 @@
+clock,model,scope,term,estimate,ci_low,ci_high,valid_draws
+epiTOC2,doublings + days,shared,per_10_pd,322.1981857181735,236.30865006306757,421.8458641437457,2000
+epiTOC2,doublings + days,shared,per_100_days,132.27247397869453,-120.73793966068382,240.3444626121398,2000
+epiTOC2,doublings + days,shared,samples,623.0,,,
+epiTOC2,doublings + days,shared,experiments,30.0,,,
+epiTOC2,doublings + days,shared,lines,16.0,,,
+epiTOC2,doublings + days,series,Endicott primary cells (GSE197512)|per_10_pd,504.1511916301708,345.49555419177136,657.1322247984903,2000
+epiTOC2,doublings + days,series,Endicott primary cells (GSE197512)|per_100_days,-651.2154830948505,-1531.5221082880616,434.51941995165924,2000
+epiTOC2,doublings + days,series,Sturm dermal fibroblasts (GSE179847)|per_10_pd,252.32719224519815,125.81772195277823,400.92598170171345,2000
+epiTOC2,doublings + days,series,Sturm dermal fibroblasts (GSE179847)|per_100_days,215.76028982426183,-42.65078785263398,347.3332475326223,2000
+epiTOC2,doublings + days + B,shared,per_10_pd,303.6588019246627,178.0507675656193,465.5837597096648,2000
+epiTOC2,doublings + days + B,shared,per_100_days,121.09695178406872,-109.29256826619789,253.5564917784613,2000
+epiTOC2,doublings + days + B,shared,B_housekeeping,1430.4984338103345,-7993.5291335877555,10496.965843942291,2000
+epiTOC2,doublings + days + B,shared,samples,623.0,,,
+epiTOC2,doublings + days + B,shared,experiments,30.0,,,
+epiTOC2,doublings + days + B,shared,lines,16.0,,,
+epiTOC2,doublings + days + B,series,Endicott primary cells (GSE197512)|per_10_pd,491.10920181134554,290.5925095235861,706.3597916738415,2000
+epiTOC2,doublings + days + B,series,Endicott primary cells (GSE197512)|per_100_days,-692.8345848167459,-1696.3181997356053,254.79817364964177,2000
+epiTOC2,doublings + days + B,series,Sturm dermal fibroblasts (GSE179847)|per_10_pd,236.20450139897133,123.28224074529925,408.0590899915974,2000
+epiTOC2,doublings + days + B,series,Sturm dermal fibroblasts (GSE179847)|per_100_days,204.98045933755657,-53.04674739302183,371.78238385169004,2000
+epiTOC3,doublings + days,shared,per_10_pd,344.03869415247067,283.70571541817543,435.038430044929,2000
+epiTOC3,doublings + days,shared,per_100_days,50.16044907643767,-139.76437216036734,128.22352197394804,2000
+epiTOC3,doublings + days,shared,samples,640.0,,,
+epiTOC3,doublings + days,shared,experiments,30.0,,,
+epiTOC3,doublings + days,shared,lines,16.0,,,
+epiTOC3,doublings + days,series,Endicott primary cells (GSE197512)|per_10_pd,375.60114074695554,293.9291296328075,548.061118989106,2000
+epiTOC3,doublings + days,series,Endicott primary cells (GSE197512)|per_100_days,104.64421102402108,-1181.1829833841973,636.9745557062107,2000
+epiTOC3,doublings + days,series,Sturm dermal fibroblasts (GSE179847)|per_10_pd,283.33260459903255,190.30211716872734,417.7630959212012,2000
+epiTOC3,doublings + days,series,Sturm dermal fibroblasts (GSE179847)|per_100_days,98.10652378058016,-118.56404040713544,181.40348195421865,2000
+epiTOC3,doublings + days + B,shared,per_10_pd,315.35686135555324,219.26751468091456,468.9549704948683,2000
+epiTOC3,doublings + days + B,shared,per_100_days,33.0232551590334,-129.56141240855612,118.2550922216148,2000
+epiTOC3,doublings + days + B,shared,B_housekeeping,2230.3533933548765,-4787.01241327442,8573.078488618092,2000
+epiTOC3,doublings + days + B,shared,samples,640.0,,,
+epiTOC3,doublings + days + B,shared,experiments,30.0,,,
+epiTOC3,doublings + days + B,shared,lines,16.0,,,
+epiTOC3,doublings + days + B,series,Endicott primary cells (GSE197512)|per_10_pd,359.90306329117215,278.58017494684754,540.3890204235439,2000
+epiTOC3,doublings + days + B,series,Endicott primary cells (GSE197512)|per_100_days,60.32283354759996,-1519.5918668024922,624.9077920430665,2000
+epiTOC3,doublings + days + B,series,Sturm dermal fibroblasts (GSE179847)|per_10_pd,265.1596550755005,174.37073846910064,424.78853123974915,2000
+epiTOC3,doublings + days + B,series,Sturm dermal fibroblasts (GSE179847)|per_100_days,85.58293884729802,-106.91238581602,184.89224687776561,2000
+RepliTali,doublings + days,shared,per_10_pd,9.271342868837653,8.304544198254185,10.206915848208807,2000
+RepliTali,doublings + days,shared,per_100_days,-3.281060923514189,-5.654255490054043,-1.159531216194311,2000
+RepliTali,doublings + days,shared,samples,640.0,,,
+RepliTali,doublings + days,shared,experiments,30.0,,,
+RepliTali,doublings + days,shared,lines,16.0,,,
+RepliTali,doublings + days,series,Endicott primary cells (GSE197512)|per_10_pd,9.709946639437577,8.750399794380563,11.03817724980579,2000
+RepliTali,doublings + days,series,Endicott primary cells (GSE197512)|per_100_days,-2.7281055052876972,-11.351177688693916,2.0796090966509126,2000
+RepliTali,doublings + days,series,Sturm dermal fibroblasts (GSE179847)|per_10_pd,8.480942307092654,5.512288257348903,10.14259257818171,2000
+RepliTali,doublings + days,series,Sturm dermal fibroblasts (GSE179847)|per_100_days,-2.651628300663597,-5.419720534073082,-0.41105198433272205,2000
+RepliTali,doublings + days + B,shared,per_10_pd,8.548897699459616,7.607025633423277,9.574642477896536,2000
+RepliTali,doublings + days + B,shared,per_100_days,-3.7127168448768586,-5.983867917253613,-1.4506169553128276,2000
+RepliTali,doublings + days + B,shared,B_housekeeping,56.17869842712114,16.304372210303857,92.00222052740763,2000
+RepliTali,doublings + days + B,shared,samples,640.0,,,
+RepliTali,doublings + days + B,shared,experiments,30.0,,,
+RepliTali,doublings + days + B,shared,lines,16.0,,,
+RepliTali,doublings + days + B,series,Endicott primary cells (GSE197512)|per_10_pd,9.22448017608199,8.065321689627012,10.704521946708551,2000
+RepliTali,doublings + days + B,series,Endicott primary cells (GSE197512)|per_100_days,-4.098753754102333,-15.03550196765644,1.929970913833451,2000
+RepliTali,doublings + days + B,series,Sturm dermal fibroblasts (GSE179847)|per_10_pd,7.918939886173362,5.293652532923569,9.25712628219175,2000
+RepliTali,doublings + days + B,series,Sturm dermal fibroblasts (GSE179847)|per_100_days,-3.0389228915597544,-5.819754135434307,-0.45736390257007986,2000

@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
+from scipy import stats
 
 from entropy_age import plots
 from entropy_age.data import reprocessed
@@ -145,6 +146,84 @@ def run(ctx: Context) -> list[Path]:
     write_table(table, out / "clocks", csv_max_rows=10_000)
     write_table(pl.DataFrame(agreement), out / "agreement")
     return [draw(table, ctx.figure_path("clock_atlas"))]
+
+
+#: ``clock_cpgs`` composition names -> clock atlas (biolearn) names; the 16 clocks both tables carry
+COMPOSITION_NAMES = {
+    "Horvath 2013": "Horvathv1",
+    "Horvath skin & blood": "Horvathv2",
+    "Hannum": "Hannum",
+    "Lin": "Lin",
+    "Zhang 10": "Zhang_10",
+    "PhenoAge": "PhenoAge",
+    "DunedinPACE": "DunedinPACE",
+    "Cortical": "DNAmClockCortical",
+    "DNAm telomere length": "DNAmTL",
+    "epiTOC1": "EpiTOC1",
+    "StocH": "StocH",
+    "StocP": "StocP",
+    "StocZ": "StocZ",
+    "CausAge": "YingCausAge",
+    "DamAge": "YingDamAge",
+    "AdaptAge": "YingAdaptAge",
+}
+#: a clock "tracks age" in a group when its prediction correlates with age above this (``clock_disagreement``'s guard)
+TRACKS_AGE_R = 0.5
+
+
+def housekeeping_validity(composition: pl.DataFrame, clocks: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """Theory run 02, refuting test "validity from active CpGs": does a clock's share of CpGs at housekeeping
+    promoters (``clock_cpgs/composition``) go with how widely it is valid across the atlas's groups?
+
+    Per clock: the share of its groups where the atlas counts it valid (``valid``: a rule from its training tissue,
+    so the pan-tissue clocks are valid everywhere by construction), and the share where it tracks age empirically
+    (r with age above ``TRACKS_AGE_R``), the second read from the data alone. Spearman rank correlations of the
+    housekeeping share with each, over the clocks both tables carry, and over the subset trained on age (whose
+    empirical tracking is a fair measure; mortality, pace, telomere and mitotic targets need not track age)."""
+    per = (
+        clocks.group_by("clock", maintain_order=True)
+        .agg(
+            pl.len().alias("groups"),
+            pl.col("valid").mean().alias("valid_share"),
+            (pl.col("r_age") > TRACKS_AGE_R).mean().alias("tracks_age_share"),
+            pl.col("r_age").median().alias("median_r_age"),
+        )
+        .sort("clock")
+    )
+    comp = composition.filter(pl.col("clock").is_in(list(COMPOSITION_NAMES))).select(
+        pl.col("clock").replace_strict(COMPOSITION_NAMES).alias("clock"),
+        pl.col("clock").alias("composition_name"),
+        "kind",
+        "share_housekeeping",
+    )
+    joined = comp.join(per, on="clock", how="inner", maintain_order="left")
+    age_trained = joined.filter(pl.col("kind").is_in(["chronological", "stochastic", "causal"]))
+    rows = []
+    for subset, frame in (("all clocks", joined), ("age-trained clocks", age_trained)):
+        for measure in ("valid_share", "tracks_age_share", "median_r_age"):
+            x, y = frame["share_housekeeping"].to_numpy(), frame[measure].to_numpy()
+            ok = np.isfinite(x) & np.isfinite(y)
+            if ok.sum() >= 4 and np.ptp(x[ok]) > 0 and np.ptp(y[ok]) > 0:
+                rho, p = stats.spearmanr(x[ok], y[ok])
+            else:
+                rho, p = float("nan"), float("nan")
+            rows.append({"subset": subset, "measure": measure, "clocks": int(ok.sum()), "spearman": rho, "p": p})
+    return joined, pl.DataFrame(rows)
+
+
+def run_housekeeping(ctx: Context) -> list[Path]:
+    """``entropy-age figures clock_atlas_housekeeping`` (light: two tracked tables, after ``figures clocks`` and
+    ``figures clock_atlas``)."""
+    comp_path = ctx.paths.output / "clock_cpgs" / "composition.csv"
+    atlas_path = ctx.paths.output / "clock_atlas" / "clocks.csv"
+    missing = [str(p) for p in (comp_path, atlas_path) if not p.exists()]
+    if missing:
+        print(f"clock_atlas_housekeeping: {', '.join(missing)} missing. Nothing was run.", file=sys.stderr)
+        return []
+    joined, table = housekeeping_validity(pl.read_csv(comp_path), pl.read_csv(atlas_path, infer_schema_length=None))
+    out = ctx.out_dir("clock_atlas")
+    write_table(joined, out / "housekeeping_validity_clocks")
+    return [write_table(table, out / "housekeeping_validity")]
 
 
 #: what tells a series apart from another of the same tissue and accession, for the figure's row labels

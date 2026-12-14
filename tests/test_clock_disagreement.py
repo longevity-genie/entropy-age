@@ -15,6 +15,7 @@ from entropy_age.experiments.clock_disagreement import (
     partial_r,
     quality_terms,
     read_clock_scores,
+    shuffled_person_null,
     summarise,
 )
 
@@ -346,3 +347,59 @@ def test_own_share_enters_only_its_clocks_residual():
         "S", "blood", people, preds[:, 0], preds[:, 1], moved, clocks, age, PANELS[0], 0.5, shares=share
     )
     assert row["clock_names_quality"] == "A, B, C, D" and "own measured weight share" in row["quality_terms"]
+
+
+def _null_inputs(planted: float, groups: int = 6, n: int = 80, seed: int = 0):
+    """Per-person rows of ``groups`` groups where disagreement rises with B by ``planted``, and their drift rows (the
+    last group is not a headline group)."""
+    rng = np.random.default_rng(seed)
+    frames, drift = [], []
+    for g in range(groups):
+        b, mean = rng.normal(size=n), rng.normal(size=n)
+        frames.append(
+            pl.DataFrame(
+                {
+                    "sample": [f"g{g}s{i}" for i in range(n)],
+                    "series": "s",
+                    "group": f"g{g}",
+                    "panel": PANELS[0],
+                    "age": rng.uniform(20, 80, n),
+                    "B": b,
+                    "mean_acceleration": mean,
+                    "disagreement_quality": planted * b + 0.2 * mean + rng.normal(size=n),
+                }
+            )
+        )
+        drift.append(
+            {
+                "series": "s",
+                "group": f"g{g}",
+                "panel": PANELS[0],
+                "headline": g < groups - 1,
+                "partial_r_dis_B_quality": 0.0,
+            }
+        )
+    return pl.concat(frames), pl.DataFrame(drift)
+
+
+def test_shuffled_person_null_finds_a_planted_link_and_reads_its_own_partial_r():
+    people, drift = _null_inputs(planted=0.5)
+    row = shuffled_person_null(people, drift, np.random.default_rng(1), draws=200).row(0, named=True)
+    assert row["groups"] == 5  # the group outside the headline stays out
+    kept = people.filter(pl.col("group") != "g5")
+    expected = [
+        partial_r(
+            g["disagreement_quality"].to_numpy(), g["B"].to_numpy(), g.select("age", "mean_acceleration").to_numpy()
+        )
+        for _, g in kept.group_by("group", maintain_order=True)
+    ]
+    assert row["median_observed"] == pytest.approx(float(np.median(expected)))
+    assert row["median_observed"] > row["null_median_p95"]
+    assert row["p_perm"] < 0.01
+
+
+def test_shuffled_person_null_sees_no_excess_without_a_link():
+    people, drift = _null_inputs(planted=0.0, seed=4)
+    row = shuffled_person_null(people, drift, np.random.default_rng(1), draws=200).row(0, named=True)
+    assert abs(row["null_median_mean"]) < 0.05  # permuting B centres the null on zero
+    assert row["p_perm"] > 0.05

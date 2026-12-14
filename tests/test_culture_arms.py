@@ -373,3 +373,39 @@ def test_pace_sizes_carries_the_split_diagnostic_per_series():
     assert left["Arms"] == pytest.approx(pd_left_share(f.filter(pl.col("series") == "Arms")))
     assert np.isnan(left["BJ"]) and np.isnan(left["Confluent"])
     assert sizes["samples"].sum() == f.height
+
+
+# ----------------------------------------------------------------------------- a mitotic clock at fixed drift
+from entropy_age.experiments.culture_arms import clock_pace, clock_pace_quantities  # noqa: E402
+
+
+def _clock_frame(per_pd_at_fixed_b: float, seed: int = 0):
+    """The pace frame with B_housekeeping (look-alike drift, its own day term) and a clock = 5 B + a planted doubling
+    term not carried by B."""
+    rng = np.random.default_rng(seed)
+    f = _pace().filter(pl.col("days").is_not_null())
+    b = f["B_hk"].to_numpy() + rng.normal(0, 1e-3, f.height)
+    clock = 5 * b + per_pd_at_fixed_b * f["doublings_gained"].to_numpy() / 10 + rng.normal(0, 1e-4, f.height)
+    return f.with_columns(B_housekeeping=pl.Series(b), epiTOC2=pl.Series(clock))
+
+
+def test_pace_fit_covariate_recovers_the_doubling_term_at_fixed_drift():
+    f = _clock_frame(0.02)
+    held = pace_fit(f, "epiTOC2", covariates=("B_housekeeping",))
+    assert held["all|per_10_pd"] == pytest.approx(0.02, abs=2e-3)
+    assert held["all|B_housekeeping"] == pytest.approx(5.0, rel=0.02)
+    assert held["all|per_100_days"] == pytest.approx(0.0, abs=2e-3)  # the clock's day term rides on B only
+    free = pace_fit(f, "epiTOC2")
+    assert free["all|per_10_pd"] == pytest.approx(0.02 + 5 * PER_PD, rel=0.05)  # B's own doubling term, unheld
+
+
+def test_clock_pace_reads_no_doubling_term_when_the_clock_only_follows_drift():
+    f = _clock_frame(0.0)
+    q = clock_pace_quantities(f, ["epiTOC2"])
+    assert q["epiTOC2|doublings + days + B|shared|per_10_pd"] == pytest.approx(0.0, abs=2e-3)
+    table = clock_pace(f, ["epiTOC2"], np.random.default_rng(0), draws=40)
+    row = table.filter(
+        (pl.col("model") == "doublings + days + B") & (pl.col("scope") == "shared") & (pl.col("term") == "per_10_pd")
+    ).row(0, named=True)
+    assert row["ci_low"] <= 0 <= row["ci_high"]
+    assert table.filter(pl.col("term") == "samples")["ci_low"].is_null().all()  # sizes carry no interval

@@ -801,13 +801,16 @@ def _demean(values: np.ndarray, units: np.ndarray) -> np.ndarray:
     return out
 
 
-def pace_fit(frame: pl.DataFrame, y: str, *, by_series: bool = False, days: bool = True) -> dict[str, float]:
+def pace_fit(
+    frame: pl.DataFrame, y: str, *, by_series: bool = False, days: bool = True, covariates: tuple[str, ...] = ()
+) -> dict[str, float]:
     """``y`` on doublings (per 10) and days (per 100), one intercept per experiment (series x sub-experiment x
     line). Shared slopes, or with ``by_series`` one pair per series (keys ``series|term``). With ``days`` False the
     fit is on doublings alone (the total per-doubling slope, defined also where days are not recorded). A slope a
     series' data cannot identify (no spread left within its experiments, as doublings in confluent cultures, or a
-    column aliased with another) is NaN, never 0; rows with a null are left out."""
-    need = ["doublings_gained", y] + (["days"] if days else [])
+    column aliased with another) is NaN, never 0; rows with a null are left out. ``covariates`` enter as further
+    shared slopes, per unit of the column (keys ``all|<column>``): a clock on doublings at fixed look-alike drift."""
+    need = ["doublings_gained", y] + (["days"] if days else []) + list(covariates)
     f = frame.drop_nulls(need).filter(pl.all_horizontal(pl.col(c).is_finite() for c in need))
     nan = float("nan")
     if f.height < 10:
@@ -823,6 +826,9 @@ def pace_fit(frame: pl.DataFrame, y: str, *, by_series: bool = False, days: bool
         if days:
             cols.append(mask * f["days"].to_numpy() / 100)
             names.append(f"{g}|per_100_days")
+    for c in covariates:
+        cols.append(f[c].to_numpy().astype(float))
+        names.append(f"all|{c}")
     x = _demean(np.column_stack(cols), units)
     v = _demean(f[y].to_numpy()[:, None], units)[:, 0]
     scale = np.abs(np.column_stack(cols)).max(axis=0)
@@ -1171,3 +1177,86 @@ def _pace_figure(ctx: Context, pooled: pl.DataFrame, effects: pl.DataFrame, mort
     )
     fig.tight_layout()
     return plots.save(fig, ctx.figure_path("culture_pace"))
+
+
+# ----------------------------------------------------------------------------- mitotic clocks on the culture arrays
+#: the series the mitotic clocks are scored on (theory run 02, "epiTOC counts noise"): the two whose arms pull
+#: doublings and days apart, by their pace label -> GEO accession of the R SeSAMe rebuild
+CLOCK_SERIES = {
+    "Sturm dermal fibroblasts (GSE179847)": "GSE179847",
+    "Endicott primary cells (GSE197512)": "GSE197512",
+}
+CLOCK_COVARIATE = "B_housekeeping"
+
+
+def culture_clock_scores(paths, series: dict[str, str] = CLOCK_SERIES) -> tuple[pl.DataFrame, pl.DataFrame]:
+    """Every mitotic clock of ``mitotic_clocks`` on each series' rebuilt arrays (only the clocks' CpGs are read):
+    (wide frame ``sample`` x clock, coverage frame per series and clock). A clock failing the coverage rule in a
+    series is absent there, never filled."""
+    from entropy_age.data import reprocessed
+    from entropy_age.experiments import mitotic_clocks
+
+    coef = mitotic_clocks.load(paths.root)
+    if coef is None:
+        raise FileNotFoundError(f"no mitotic clock coefficients in {mitotic_clocks.DIR}")
+    wanted = mitotic_clocks.cpgs(coef)
+    wide, cover = [], []
+    for label, gse in series.items():
+        betas = reprocessed.read_betas(paths, gse, probes=wanted).rename({"probe": "cpg"})
+        samples = betas.columns[1:]
+        long, coverage = mitotic_clocks.score(betas, samples, coef)
+        cover.append(coverage.with_columns(series=pl.lit(label)))
+        wide.append(long.pivot(on="clock", index="sample", values="prediction").with_columns(series=pl.lit(label)))
+    return pl.concat(wide, how="diagonal"), pl.concat(cover, how="diagonal")
+
+
+def clock_pace_quantities(frame: pl.DataFrame, clocks: list[str]) -> dict[str, float]:
+    """Per clock: its slopes per 10 doublings and per 100 days (one intercept per experiment, as ``pace_fit``), then
+    the same with ``CLOCK_COVARIATE`` held (the doubling term at fixed look-alike drift, and B's own coefficient), and
+    per series with B held."""
+    out: dict[str, float] = {}
+    for clock in clocks:
+        for model, cov in (("doublings + days", ()), ("doublings + days + B", (CLOCK_COVARIATE,))):
+            fit = pace_fit(frame, clock, covariates=cov)
+            out |= {f"{clock}|{model}|shared|{k.split('|', 1)[1]}": v for k, v in fit.items() if "|" in k}
+            out |= {f"{clock}|{model}|shared|{k}": v for k, v in fit.items() if "|" not in k}
+            by = pace_fit(frame, clock, by_series=True, covariates=cov)
+            out |= {f"{clock}|{model}|series|{k}": v for k, v in by.items() if "|" in k and not k.startswith("all|")}
+    return out
+
+
+def clock_pace(frame: pl.DataFrame, clocks: list[str], rng: np.random.Generator, draws: int = DRAWS) -> pl.DataFrame:
+    """``clock_pace_quantities`` with 95 % intervals from resampling lines within each series."""
+    point = clock_pace_quantities(frame, clocks)
+    boot = [clock_pace_quantities(_resample_within_series(frame, rng), clocks) for _ in range(draws)]
+    rows = []
+    for k, v in point.items():
+        clock, model, scope, term = k.split("|", 3)
+        row = {"clock": clock, "model": model, "scope": scope, "term": term, "estimate": v}
+        if term not in COUNTS:
+            lo, hi, valid = _ci(np.array([b.get(k, np.nan) for b in boot], dtype=float), v)
+            row |= {"ci_low": lo, "ci_high": hi, "valid_draws": valid}
+        rows.append(row)
+    return pl.DataFrame(rows, infer_schema_length=None)
+
+
+def run_clock_pace(ctx: Context) -> list[Path]:
+    """``entropy-age figures culture_clocks`` (after ``figures passage_pipelines``): the mitotic clocks scored on
+    the Sturm and Endicott rebuilt arrays, against doublings and days, and with look-alike drift held. Writes
+    ``culture_pace/clock_scores``, ``clock_coverage`` and ``clock_effects``."""
+    paths = {s: ctx.paths.output / PACE_SOURCES[s] / "sample_scores.parquet" for s in CLOCK_SERIES}
+    missing = [str(p) for p in paths.values() if not p.exists()]
+    if missing:
+        print(f"culture_clocks: {', '.join(missing)} missing; run `figures passage_pipelines` first.", file=sys.stderr)
+        return []
+    pooled = pace_samples({s: pl.read_parquet(p) for s, p in paths.items()})
+    scores, coverage = culture_clock_scores(ctx.paths)
+    clocks = [c for c in scores.columns if c not in ("sample", "series")]
+    frame = pooled.join(scores.drop("series"), on="sample", how="left", maintain_order="left")
+    unscored = frame.filter(pl.all_horizontal(pl.col(c).is_null() for c in clocks)).height
+    if unscored:
+        print(f"culture_clocks: {unscored} pace samples have no clock score (not in the rebuild's QC)", file=sys.stderr)
+    out = ctx.out_dir("culture_pace")
+    write_table(scores, out / "clock_scores")
+    write_table(coverage, out / "clock_coverage")
+    return [write_table(clock_pace(frame, clocks, ctx.rng(5300)), out / "clock_effects")]

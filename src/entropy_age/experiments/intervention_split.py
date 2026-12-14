@@ -124,6 +124,46 @@ def run(ctx: Context) -> list[Path]:
     return [_figure(ctx, table)]
 
 
+def chip_overlap(samples: pl.DataFrame) -> pl.DataFrame:
+    """Can a treatment's reversal be read within chip? (theory run 02: "interventions leave drift in place" is refuted
+    if rapamycin's noise reversal is lost within chip.) Per tissue and treatment: the arrays of each arm, and how
+    many treated arrays and aged controls sit on chips that hold both. A within-chip split needs ``MIN_TREATED`` of
+    each there; fewer leaves the within-chip reversal unknown, never computed on what is left."""
+    rows = []
+    for (tissue,), t in samples.group_by("tissue", maintain_order=True):
+        for treatment in TREATMENTS:
+            treated = t.filter(pl.col("group") == treatment)
+            if treated.is_empty():
+                continue
+            aged = t.filter(pl.col("group") == AGED)
+            shared = set(treated["chip"].to_list()) & set(aged["chip"].to_list())
+            n_t = treated.filter(pl.col("chip").is_in(sorted(shared))).height
+            n_a = aged.filter(pl.col("chip").is_in(sorted(shared))).height
+            rows.append(
+                {
+                    "tissue": tissue,
+                    "treatment": treatment,
+                    "treated": treated.height,
+                    "aged": aged.height,
+                    "shared_chips": len(shared),
+                    "treated_on_shared_chips": n_t,
+                    "aged_on_shared_chips": n_a,
+                    "within_chip_testable": n_t >= MIN_TREATED and n_a >= MIN_TREATED,
+                }
+            )
+    return pl.DataFrame(rows).sort("treatment", "tissue")
+
+
+def run_chips(ctx: Context) -> list[Path]:
+    """``entropy-age figures intervention_split_chips`` (light: the Huang sample sheet only)."""
+    lay = cohort_layout("huang", ctx.paths)
+    if not lay.samples.exists():
+        print("intervention_split_chips: Huang samples missing (`fetch cohort huang`). Nothing run.", file=sys.stderr)
+        return []
+    out = ctx.out_dir("intervention_split")
+    return [write_table(chip_overlap(pl.read_parquet(lay.samples)), out / "chip_overlap")]
+
+
 def _figure(ctx: Context, table: pl.DataFrame) -> Path:
     fig, axes = plots.panels(2, ncols=1, size=4.4)
     for i, treatment in enumerate(TREATMENTS):

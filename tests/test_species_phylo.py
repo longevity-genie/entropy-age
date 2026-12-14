@@ -85,3 +85,55 @@ def test_jackknife_names_the_species_that_carries_a_slope():
     assert j["influential_species"] == "s19"
     assert abs(j["coef_without"]) < 0.05
     assert j["coef_min"] <= j["coef_without"] <= j["coef_max"]
+
+
+def _rate_gaps(seed: int = 0, species: int = 24):
+    """Two tissues per species; log look-alike rate = -1.4 log lifespan + noise, weight unrelated; one group with a
+    rate at 0 (left out of the log fit)."""
+    import polars as pl
+
+    rng = np.random.default_rng(seed)
+    rows = []
+    for k in range(species):
+        life, weight = float(np.exp(rng.uniform(1, 4.5))), float(np.exp(rng.uniform(-3, 8)))
+        for tissue, shift in (("Blood", 0.0), ("Skin", 0.3)):
+            rate = float(np.exp(-1.4 * np.log(life) + shift + rng.normal(0, 0.05)))
+            rows.append(
+                {
+                    "species": f"s{k}",
+                    "organism": f"o{k}",
+                    "tissue": tissue,
+                    "max_lifespan": life,
+                    "adult_weight": weight,
+                    "metric": "entropy_slope",
+                    "group": "housekeeping",
+                    "background_rate": rate,
+                }
+            )
+    rows[0]["background_rate"] = 0.0
+    lineage = {f"o{k}": ["Mammalia", f"clade{k % 3}", f"o{k}"] for k in range(species)}
+    return pl.DataFrame(rows), lineage
+
+
+def test_rate_fits_recover_the_lifespan_exponent_and_drop_rates_at_zero():
+    from entropy_age.experiments.species_phylo import rate_fits
+
+    gaps, lineage = _rate_gaps()
+    fits = rate_fits(gaps, lineage)
+    life = fits.filter(fits["term"] == "log max lifespan")
+    assert set(life["design"].to_list()) == {"lifespan", "lifespan + weight"}
+    assert set(life["model"].to_list()) == {"independent", "phylogenetic"}
+    assert (fits["dropped"] == 1).all() and (fits["groups"] == gaps.height - 1).all()
+    for row in life.iter_rows(named=True):
+        assert row["coef"] == pytest.approx(-1.4, abs=0.05)
+        assert row["low"] < row["coef"] < row["high"]
+    weight = fits.filter(fits["term"] == "log adult weight")
+    assert (weight["p"] > 0.01).all()  # weight was planted with no effect
+    # the independent lifespan-only fit is plain OLS with tissue intercepts
+    pos = gaps.filter(gaps["background_rate"] > 0)
+    x = np.column_stack(
+        [np.ones(pos.height), np.log(pos["max_lifespan"].to_numpy()), (pos["tissue"] == "Skin").to_numpy()]
+    )
+    ols = np.linalg.lstsq(x, np.log(pos["background_rate"].to_numpy()), rcond=None)[0][1]
+    one = life.filter((life["design"] == "lifespan") & (life["model"] == "independent"))
+    assert one["coef"][0] == pytest.approx(ols)

@@ -1,0 +1,11 @@
+clock,passed,arrays_meeting,median_weight_share,cpgs_used,hyper_arm_share,series
+epiTOC2,true,0.9545454545454546,0.9074971738975586,149,NaN,Sturm dermal fibroblasts (GSE179847)
+epiTOC3,true,1.0,0.9574100322816381,160,NaN,Sturm dermal fibroblasts (GSE179847)
+HypoClock,false,0.0,0.7868731563421829,587,NaN,Sturm dermal fibroblasts (GSE179847)
+RepliTali,true,1.0,0.9891239238696384,87,NaN,Sturm dermal fibroblasts (GSE179847)
+epiCMIT,false,0.0,0.8582474226804123,1178,0.0,Sturm dermal fibroblasts (GSE179847)
+epiTOC2,true,0.996996996996997,0.91315842847642,149,NaN,Endicott primary cells (GSE197512)
+epiTOC3,true,1.0,0.9676641986919824,160,NaN,Endicott primary cells (GSE197512)
+HypoClock,false,0.0,0.8348082595870207,587,NaN,Endicott primary cells (GSE197512)
+RepliTali,true,1.0,1.0,87,NaN,Endicott primary cells (GSE197512)
+epiCMIT,false,0.0,0.865979381443299,1178,0.0,Endicott primary cells (GSE197512)

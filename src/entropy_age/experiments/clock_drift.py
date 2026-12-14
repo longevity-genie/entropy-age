@@ -14,6 +14,9 @@ and F. Rows from sensitivity configs (``series.SENSITIVITY``) are flagged and le
 
 Writes ``clock_drift/correlations`` and a figure (per generation, the spread of r with F and with B across tissue
 groups). ``entropy-age figures clock_drift`` after the clock panel per series (data/interim/clocks/series/).
+
+``entropy-age figures hypoclock_age`` (``run_hypoclock_age``): HypoClock's loss with age in sorted neurons against
+blood, ``clock_drift/hypoclock_age`` and ``hypoclock_age_ratios`` (theory run 03, "division drives the background").
 """
 
 from __future__ import annotations
@@ -188,3 +191,154 @@ def draw(table: pl.DataFrame, path: Path) -> Path:
         plots.panel_letter(ax, letter)
     axes[0].set_ylabel("r, clock acceleration with the drift measure\n(each dot: one clock in one tissue group)")
     return plots.save(fig, path)
+
+
+# ------------------------------------------------------------------------ solo-WCGW loss with age, neurons and blood
+#: sorted-neuron series of ``config/series`` whose HypoClock loss with age is set against blood
+NEURON_SERIES = ("neurons", "neurons_parietal")
+AGE_DRAWS = 2000
+
+
+def age_slope(y: np.ndarray, age: np.ndarray, covariates: np.ndarray | None, rng: np.random.Generator, draws: int):
+    """OLS slope of ``y`` per decade of age (covariates held), and the slope of every resample of people."""
+    x = np.column_stack([np.ones(age.size), age / 10.0] + ([covariates] if covariates is not None else []))
+
+    def fit(rows: np.ndarray) -> float:
+        coef, *_ = np.linalg.lstsq(x[rows], y[rows], rcond=None)
+        return float(coef[1])
+
+    every = np.arange(age.size)
+    boot = np.array([fit(rng.integers(0, age.size, age.size)) for _ in range(draws)])
+    return fit(every), boot
+
+
+def hypoclock_rows(label: str, tissue: str, source: str, hypo, age, covariates, cov_label, rng, draws):
+    """One row: HypoClock (mean beta over its PMD solo-WCGW CpGs) per decade of age; loss is its negative."""
+    ok = np.isfinite(hypo) & np.isfinite(age)
+    cov = covariates[ok] if covariates is not None else None
+    slope, boot = age_slope(hypo[ok], age[ok], cov, rng, draws)
+    row = {
+        "group": label,
+        "tissue": tissue,
+        "source": source,
+        "covariates": cov_label,
+        "arrays": int(ok.sum()),
+        "age_min": float(age[ok].min()),
+        "age_max": float(age[ok].max()),
+        "loss_per_decade": -slope,
+        "ci_low": float(np.quantile(-boot, 0.025)),
+        "ci_high": float(np.quantile(-boot, 0.975)),
+    }
+    return row, -boot
+
+
+def neuron_blood_ratios(rows: list[dict], boots: list[np.ndarray]) -> pl.DataFrame:
+    """Every neuron group's loss per decade over every blood group's, with a 95 % interval from the two groups'
+    independent resamples (theory run 02, "division drives the background": refuted if neurons lose half as much as
+    blood or more). A ratio whose blood loss is not above 0 in 97.5 % of draws gets no interval."""
+    out = []
+    for i, n in enumerate(rows):
+        if n["tissue"] != "neurons":
+            continue
+        for j, b in enumerate(rows):
+            if b["tissue"] != "blood":
+                continue
+            den = boots[j]
+            ratio = boots[i] / np.where(den > 0, den, np.nan)
+            defined = np.isfinite(ratio).mean() >= 0.975
+            out.append(
+                {
+                    "neurons": n["group"],
+                    "blood": f"{b['group']} ({b['covariates']})",
+                    "ratio": n["loss_per_decade"] / b["loss_per_decade"] if b["loss_per_decade"] > 0 else np.nan,
+                    "ci_low": float(np.nanquantile(ratio, 0.025)) if defined else np.nan,
+                    "ci_high": float(np.nanquantile(ratio, 0.975)) if defined else np.nan,
+                }
+            )
+    return pl.DataFrame(out)
+
+
+def run_hypoclock_age(ctx: Context) -> list[Path]:
+    """``entropy-age figures hypoclock_age``: HypoClock's change with age in sorted neurons (the sorted-neuron series
+    groups, clock track) and in blood (EPIC-Italy, the same clock track, with and without its 11 cell fractions; Hannum,
+    deposited betas). Writes ``clock_drift/hypoclock_age`` and ``hypoclock_age_ratios``."""
+    from entropy_age.data.cohorts import layout as cohort_layout
+    from entropy_age.experiments.tissue_contrast import _matrix
+
+    mitotic = mitotic_clocks.load(ctx.paths.root)
+    if mitotic is None:
+        raise FileNotFoundError(f"hypoclock_age: no mitotic coefficients in {mitotic_clocks.DIR}")
+    clock_cpgs = mitotic_clocks.cpgs(mitotic)
+    rng = ctx.rng(9400)
+    rows, boots = [], []
+
+    def add(label, tissue, source, frame, samples, age, covariates=None, cov_label="none"):
+        scores, cover = mitotic_clocks.score(frame, samples, mitotic)
+        hypo = scores.filter(pl.col("clock") == "HypoClock")
+        if hypo.is_empty():
+            print(f"hypoclock_age: {label}: HypoClock fails coverage; left out", file=sys.stderr)
+            return
+        values = pl.DataFrame({"sample": samples}).join(hypo, on="sample", how="left", maintain_order="left")
+        row, boot = hypoclock_rows(
+            label,
+            tissue,
+            source,
+            values["prediction"].to_numpy().astype(float),
+            age,
+            covariates,
+            cov_label,
+            rng,
+            AGE_DRAWS,
+        )
+        share = cover.filter(pl.col("clock") == "HypoClock")["median_weight_share"][0]
+        rows.append(row | {"median_weight_share": share})
+        boots.append(boot)
+
+    for name in NEURON_SERIES:
+        spec = specs()[name]
+        gse = spec["accession"]
+        unmasked = ctx.paths.root / CLOCK_SCORES / f"{gse}_cpgs.parquet"
+        if not unmasked.exists():
+            print(f"hypoclock_age: {unmasked} missing; {name} left out", file=sys.stderr)
+            continue
+        mb = pl.scan_parquet(unmasked).filter(pl.col("cpg").is_in(clock_cpgs)).collect()
+        available = set(mb.columns) & set(
+            reprocessed.read_qc(ctx.paths, gse, sesame_dir=CLOCK_TRACK).filter(pl.col("passed"))["sample"]
+        )
+        chosen = selection(ctx.paths, name, spec, available)
+        if chosen is None:
+            continue
+        for label, s in chosen[0].items():
+            s = s.drop_nulls("age")
+            add(label, "neurons", f"{gse}, SeSAMe clock track", mb, s["sample"].to_list(), s["age"].to_numpy())
+
+    unmasked = ctx.paths.root / CLOCK_SCORES / "GSE51032_cpgs.parquet"
+    people = ctx.paths.output / "incident_cancer_rsesame" / "per_person.parquet"
+    if unmasked.exists() and people.exists():
+        mb = pl.scan_parquet(unmasked).filter(pl.col("cpg").is_in(clock_cpgs)).collect()
+        p = pl.read_parquet(people).with_columns(pl.col("sample").cast(pl.String))
+        p = p.filter(pl.col("sample").is_in(mb.columns[1:])).drop_nulls("age")
+        fractions = [c for c in p.columns if c.startswith("fraction_")]
+        samples, age = p["sample"].to_list(), p["age"].to_numpy()
+        source = "GSE51032, SeSAMe clock track"
+        add("blood (EPIC-Italy)", "blood", source, mb, samples, age)
+        cells = p.select(fractions).to_numpy()
+        add("blood (EPIC-Italy)", "blood", source, mb, samples, age, cells, f"{len(fractions)} cell fractions")
+    else:
+        print("hypoclock_age: EPIC-Italy clock track or per-person table missing; left out", file=sys.stderr)
+
+    lay = cohort_layout("hannum", ctx.paths)
+    if lay.betas.exists():
+        s = pl.read_parquet(lay.samples).drop_nulls("age").sort("age", "sample")
+        m = _matrix("hannum", ctx.paths, s["sample"].to_list(), sorted(clock_cpgs))
+        frame = pl.DataFrame({"cpg": m.features}).with_columns(
+            [pl.Series(name, m.values[i]) for i, name in enumerate(s["sample"].to_list())]
+        )
+        add("blood (Hannum)", "blood", "Hannum, deposited betas", frame, s["sample"].to_list(), s["age"].to_numpy())
+
+    if not rows:
+        print("hypoclock_age: nothing scored", file=sys.stderr)
+        return []
+    out = ctx.out_dir("clock_drift")
+    write_table(pl.DataFrame(rows), out / "hypoclock_age")
+    return [write_table(neuron_blood_ratios(rows, boots), out / "hypoclock_age_ratios")]

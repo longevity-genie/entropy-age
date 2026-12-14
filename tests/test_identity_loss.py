@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from entropy_age.experiments.identity_loss import (
     classify_fragments,
@@ -201,5 +202,30 @@ def test_pooled_rows_skip_nan_rows_and_empty_subsets():
         rows = il._pooled_rows(f, ["y"], _Ctx(), controls=("purity",))
         assert rows and all(r["samples"] == 29 for r in rows) and np.isfinite(rows[0]["estimate"])
         assert il._pooled_rows(f.head(0), ["y"], _Ctx()) == []
+    finally:
+        il.N_BOOT = il_n
+
+
+def test_purity_tertiles_cover_every_sample_once_and_refit_the_pooled_age_slope():
+    """Theory run 03: each tertile's age slope is ``_pooled_rows``' slope on exactly that tertile's samples."""
+    import polars as pl
+
+    from entropy_age.experiments import identity_loss as il
+
+    f = _frame(n=60)
+    noise = np.random.default_rng(3).normal(0, 0.01, f.height)
+    f = f.with_columns(fidelity_own=0.6 - 0.1 * pl.col("age") / 10 + pl.Series(noise))
+    il_n = il.N_BOOT
+    il.N_BOOT = 20
+    try:
+        rows = il.purity_tertile_rows(f, ["fidelity_own"], _Ctx())
+        assert [r["tertile"] for r in rows] == [1, 2, 3]
+        assert sum(r["samples"] for r in rows) == f.height  # tertiles partition the samples
+        for r in rows:
+            upper = pl.col("purity") <= r["purity_high"] if r["tertile"] == 3 else pl.col("purity") < r["purity_high"]
+            sub = f.filter((pl.col("purity") >= r["purity_low"]) & upper)
+            again = [x for x in il._pooled_rows(sub, ["fidelity_own"], _Ctx()) if x["term"] == "age"][0]
+            assert r["estimate"] == pytest.approx(again["estimate"])
+            assert r["estimate"] == pytest.approx(-0.1, abs=0.02)  # the planted fall per decade
     finally:
         il.N_BOOT = il_n
