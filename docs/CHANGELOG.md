@@ -4,6 +4,14 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: the 20-80 % young-level band (run 02's refuting test of "the shield is a resting level at zero"): the
+  series runner adds it after its two bands (`series.SERIES_BANDS`; `brain_replication.group_gaps` and
+  `donor_intervals` take `bands`, existing rows unchanged), and `figures floor_check_gtex` (`floor_check.run_gtex`,
+  `band_table`) runs `floor_check`'s bands on GTEx colon and lung. Housekeeping relative-entropy gap at 20-80 %, donor
+  interval: GTEx colon -0.083 (-0.179 to +0.017), GTEx lung +0.006 (-0.081 to +0.075), healthy lung -0.050 (-0.122
+  to +0.022; chip held -0.061), colon mucosa -0.091 (-0.194 to +0.052; chip held -0.102, -0.210 to +0.012). Jobs
+  6865245, 6865246, 6865247. Tables `data/output/floor_check_gtex/gaps_by_band.csv` and the two series' `gaps.csv`
+  and `guards.csv`. `experiments/__init__.py` imports sorted (ruff I001).
 - 2026-12-14: `figures mesa_breadth` (`mesa_expression.run_breadth`, run 02's refuting tests of "unmethylated in
   every lineage" and "breadth, not level"): MESA monocytes, the monocyte expression decile crossed with the Loyfer
   atlas all-types variability quintile and breadth (atlas groups with mean below 10 %, classed under 15, 15-29, 30 or

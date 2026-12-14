@@ -64,6 +64,68 @@ def test_donor_interval_brackets_the_point_estimate():
     assert abs((lo + hi) / 2 - point) < 0.35 * abs(point)  # not pulled toward zero
 
 
+def _band_fixture(seed: int = 5):
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    donors, cpgs = 70, 500
+    ages = rng.uniform(20, 80, donors)
+    level = rng.uniform(0.02, 0.98, cpgs)  # young levels across the whole range, so each band is a strict subset
+    in_set = np.arange(cpgs) % 4 == 0
+    drift = np.where(in_set, 0.0004, 0.0012)
+    x = np.clip(level + rng.normal(0, 1, (donors, cpgs)) * (0.02 + drift * (ages[:, None] - 20)), 0.001, 0.999)
+    feats = [f"c{i}" for i in range(cpgs)]
+    island = np.arange(cpgs) % 3 == 0
+    membership = pl.DataFrame(
+        {"feature": [f for f, s in zip(feats, in_set, strict=True) if s], "group": "housekeeping"}
+    ).with_columns(gene=pl.format("g{}", pl.int_range(pl.len()) // 2))
+    return rng, x, ages, feats, island, in_set, membership
+
+
+def test_series_bands_add_20_80_and_leave_the_other_bands_unchanged():
+    import numpy as np
+
+    from entropy_age.experiments.brain_replication import BANDS, METRICS, group_gaps
+    from entropy_age.experiments.series import SERIES_BANDS, donor_intervals
+    from entropy_age.stochasticity import drift_metrics
+
+    _, x, ages, feats, island, in_set, membership = _band_fixture()
+    cov = np.empty((ages.size, 0))
+    island_of = dict(zip(feats, island.tolist(), strict=True))
+    old = group_gaps(x, ages, cov, feats, island_of, membership, 30, 7)
+    new = group_gaps(x, ages, cov, feats, island_of, membership, 30, 7, bands=SERIES_BANDS)
+    assert [r for r in new if r["band"] in BANDS] == old
+    baseline = drift_metrics(x, ages, feats, covariates=None, spearman=False)["baseline"].to_numpy()
+    inside = (baseline >= 0.2) & (baseline <= 0.8)
+    strict = [r for r in new if r["band"] == "20-80 %"]
+    assert strict and {r["cpgs"] for r in strict} == {int(inside.sum())}
+    assert {r["n_set"] for r in strict} == {int((in_set & inside).sum())}
+    assert 0 < inside.sum() < len(feats)
+
+    sets = {"housekeeping": (in_set, None)}
+    by_old = donor_intervals(x, ages, cov, feats, island, sets, 20, np.random.default_rng(1), bands=BANDS)
+    by_new = donor_intervals(x, ages, cov, feats, island, sets, 20, np.random.default_rng(1))
+    assert {k: v for k, v in by_new.items() if k[0] in BANDS} == by_old
+    assert {k for k in by_new if k[0] == "20-80 %"} == {("20-80 %", m, "housekeeping") for m in METRICS}
+    # the band's interval is the interval of the in-band CpGs alone (per-CpG fits, strata and SD from them)
+    sub = {"housekeeping": (in_set[inside], None)}
+    alone = donor_intervals(
+        x[:, inside],
+        ages,
+        cov,
+        [f for f, k in zip(feats, inside, strict=True) if k],
+        island[inside],
+        sub,
+        20,
+        np.random.default_rng(1),
+        bands={"20-80 %": (0.0, 1.0)},
+    )
+    banded = {k: v for k, v in by_new.items() if k[0] == "20-80 %"}
+    assert alone.keys() == banded.keys()
+    for k, (lo, hi, kept) in alone.items():
+        assert kept == banded[k][2] and np.allclose([lo, hi], banded[k][:2], rtol=1e-9, atol=1e-12)
+
+
 def test_sample_table_refuses_titles_without_a_donor():
     import pytest
 
