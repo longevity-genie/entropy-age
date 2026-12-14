@@ -259,6 +259,7 @@ FIGURES: dict[str, Callable[[Context], list[Path]]] = {
     "survival": survival_shield.run,
     "meth_expr_spread": meth_expr_spread.run,
     "mesa_expression": mesa_expression.run,
+    "mesa_breadth": mesa_expression.run_breadth,
     "sturm_expression": sturm_expression.run,
     "fibroblast_clones": fibroblast_clones.run,
     "clock_increment": clock_increment.run,

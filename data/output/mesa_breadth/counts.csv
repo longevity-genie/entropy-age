@@ -1,0 +1,133 @@
+group,expression_bin,breadth,cpgs,genes
+core_essential,none,<15,14,0
+core_essential,none,15-29,5,0
+core_essential,none,>=30,72,0
+core_essential,1,<15,11,5
+core_essential,1,15-29,7,2
+core_essential,1,>=30,61,8
+core_essential,2,<15,24,10
+core_essential,2,15-29,8,4
+core_essential,2,>=30,67,11
+core_essential,3,<15,12,7
+core_essential,3,15-29,7,5
+core_essential,3,>=30,161,17
+core_essential,4,<15,18,12
+core_essential,4,15-29,5,4
+core_essential,4,>=30,179,26
+core_essential,5,<15,39,26
+core_essential,5,15-29,21,16
+core_essential,5,>=30,422,53
+core_essential,6,<15,65,31
+core_essential,6,15-29,44,26
+core_essential,6,>=30,604,68
+core_essential,7,<15,97,41
+core_essential,7,15-29,36,28
+core_essential,7,>=30,734,90
+core_essential,8,<15,70,42
+core_essential,8,15-29,38,23
+core_essential,8,>=30,870,98
+core_essential,9,<15,109,56
+core_essential,9,15-29,78,47
+core_essential,9,>=30,1141,121
+core_essential,10,<15,122,60
+core_essential,10,15-29,51,40
+core_essential,10,>=30,1259,139
+housekeeping,none,<15,387,0
+housekeeping,none,15-29,221,0
+housekeeping,none,>=30,2240,0
+housekeeping,1,<15,31,16
+housekeeping,1,15-29,23,13
+housekeeping,1,>=30,145,25
+housekeeping,2,<15,49,18
+housekeeping,2,15-29,24,14
+housekeeping,2,>=30,292,36
+housekeeping,3,<15,117,36
+housekeeping,3,15-29,56,32
+housekeeping,3,>=30,479,65
+housekeeping,4,<15,254,118
+housekeeping,4,15-29,138,79
+housekeeping,4,>=30,1307,178
+housekeeping,5,<15,457,199
+housekeeping,5,15-29,238,139
+housekeeping,5,>=30,2952,352
+housekeeping,6,<15,561,217
+housekeeping,6,15-29,306,170
+housekeeping,6,>=30,3546,408
+housekeeping,7,<15,605,274
+housekeeping,7,15-29,359,220
+housekeeping,7,>=30,4553,529
+housekeeping,8,<15,604,281
+housekeeping,8,15-29,415,237
+housekeeping,8,>=30,5023,575
+housekeeping,9,<15,692,308
+housekeeping,9,15-29,451,245
+housekeeping,9,>=30,5208,573
+housekeeping,10,<15,533,257
+housekeeping,10,15-29,315,201
+housekeeping,10,>=30,4981,531
+in no set,none,<15,2108,0
+in no set,none,15-29,802,0
+in no set,none,>=30,2557,0
+in no set,1,<15,2313,1085
+in no set,1,15-29,1412,702
+in no set,1,>=30,2107,797
+in no set,2,<15,2245,1013
+in no set,2,15-29,1287,638
+in no set,2,>=30,2341,805
+in no set,3,<15,2134,962
+in no set,3,15-29,1260,620
+in no set,3,>=30,2545,901
+in no set,4,<15,1784,790
+in no set,4,15-29,986,533
+in no set,4,>=30,2880,923
+in no set,5,<15,1139,501
+in no set,5,15-29,629,375
+in no set,5,>=30,2640,826
+in no set,6,<15,841,369
+in no set,6,15-29,481,308
+in no set,6,>=30,2426,696
+in no set,7,<15,571,289
+in no set,7,15-29,329,191
+in no set,7,>=30,1831,536
+in no set,8,<15,401,226
+in no set,8,15-29,242,165
+in no set,8,>=30,1669,461
+in no set,9,<15,472,212
+in no set,9,15-29,300,173
+in no set,9,>=30,1352,397
+in no set,10,<15,620,266
+in no set,10,15-29,314,196
+in no set,10,>=30,1523,433
+any gene,none,<15,2545,0
+any gene,none,15-29,1023,0
+any gene,none,>=30,4833,0
+any gene,1,<15,2974,1282
+any gene,1,15-29,1695,766
+any gene,1,>=30,2471,866
+any gene,2,<15,2929,1198
+any gene,2,15-29,1509,694
+any gene,2,>=30,2806,882
+any gene,3,<15,2675,1098
+any gene,3,15-29,1461,681
+any gene,3,>=30,3234,992
+any gene,4,<15,2271,970
+any gene,4,15-29,1173,623
+any gene,4,>=30,4353,1123
+any gene,5,<15,1664,716
+any gene,5,15-29,874,519
+any gene,5,>=30,5737,1193
+any gene,6,<15,1435,596
+any gene,6,15-29,797,486
+any gene,6,>=30,6167,1118
+any gene,7,<15,1210,575
+any gene,7,15-29,696,417
+any gene,7,>=30,6563,1084
+any gene,8,<15,1027,520
+any gene,8,15-29,668,408
+any gene,8,>=30,6893,1055
+any gene,9,<15,1182,527
+any gene,9,15-29,764,427
+any gene,9,>=30,6718,977
+any gene,10,<15,1195,538
+any gene,10,15-29,648,410
+any gene,10,>=30,6837,993

@@ -4,6 +4,13 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: `figures mesa_breadth` (`mesa_expression.run_breadth`, run 02's refuting tests of "unmethylated in
+  every lineage" and "breadth, not level"): MESA monocytes, the monocyte expression decile crossed with the Loyfer
+  atlas all-types variability quintile and breadth (atlas groups with mean below 10 %, classed under 15, 15-29, 30 or
+  more of 33). Relative entropy, housekeeping: expression removes 76 % of the gap (-0.109 to -0.026); variability or
+  breadth then removes the rest (+0.011, +0.008). Narrow-breadth top-decile CpGs in no gene set are shielded (-0.310,
+  -0.423 to -0.177) beyond the housekeeping set (-0.101); dispersion alike, binary entropy not (+0.008). Gene
+  resampling only. Job 6865244, 5 min 22 s, 10.1 GB. Tables in `data/output/mesa_breadth/`.
 - 2026-12-14: `cancer_matched` gains `odds_ratios_same_chip` (run 02's refuting test of "disease spares the shield"):
   EPIC-Italy rebuilt (failed arrays out), breast cancer, controls from the case's own chip only (conditional logistic
   within chip). Adjusted S core-essential, cases over 2 years after the draw: 0.70 (0.40 to 1.24; 93 sets), against
