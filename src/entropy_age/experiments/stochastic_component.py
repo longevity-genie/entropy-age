@@ -22,6 +22,8 @@ removes 11 of 12 blood-cell fractions estimated by constrained projection (House
 reference (Tong et al. used EpiDISH's RPC).
 
 ``entropy-age figures stochastic_component`` (after ``fetch clocks``, ``fetch epidish`` and the Hannum cohort).
+``figures stochastic_component_jaffe`` repeats it in Jaffe's adult prefrontal cortex controls, without the
+intrinsic acceleration (no blood-cell reference applies there).
 """
 
 from __future__ import annotations
@@ -130,50 +132,93 @@ def residual(y: np.ndarray, design: np.ndarray) -> np.ndarray:
     return y - design @ coef
 
 
+def cohort_samples(cohort: str, paths) -> pl.DataFrame:
+    """The donors a cohort's run uses, sorted by age: every Hannum donor with an age; for Jaffe the adult controls,
+    one array per donor, as ``tissue_contrast`` chooses them."""
+    from entropy_age.data.cohorts import layout as cohort_layout
+
+    lay = cohort_layout(cohort, paths)
+    s = pl.read_parquet(lay.samples)
+    if cohort == "jaffe":
+        measured = pl.read_parquet_schema(lay.betas).names()
+        s = (
+            s.filter(pl.col("sample").is_in(measured))
+            .filter((pl.col("group") == "Control") & ~pl.col("drop_sample") & (pl.col("age") >= 20))
+            .sort("best_qc", descending=True)
+            .unique(subset="donor", keep="first", maintain_order=True)
+        )
+    return s.drop_nulls("age").sort("age", "sample")
+
+
+#: cohort -> (output folder, tissue label); intrinsic acceleration needs a blood reference, so only Hannum has it
+COHORTS = {"hannum": ("stochastic_component", "Hannum blood"), "jaffe": ("stochastic_component_jaffe", "Jaffe cortex")}
+
+
 def run(ctx: Context) -> list[Path]:
+    return _run(ctx, "hannum")
+
+
+def run_jaffe(ctx: Context) -> list[Path]:
+    """``entropy-age figures stochastic_component_jaffe``: the same procedure in Jaffe's adult prefrontal cortex
+    controls (theory run 02's refuting test "age information everywhere" names Hannum and Jaffe). No blood-cell
+    deconvolution there: ``eaa_r`` is given, ``iaa_r`` is NaN."""
+    return _run(ctx, "jaffe")
+
+
+def _run(ctx: Context, cohort: str) -> list[Path]:
     import rdata
 
-    if _inputs_missing(ctx, "stochastic_component"):
+    folder, tissue = COHORTS[cohort]
+    if _inputs_missing(ctx, folder):
         return []
     ref_path = ctx.paths.input / EPIDISH
     clocks = ClockLayout(ctx.paths)
     if not ref_path.exists() or not all(clocks.file(c).exists() for c in PAIRS):
-        print("stochastic_component: run `entropy-age fetch clocks` and `fetch epidish` first.", file=sys.stderr)
+        print(f"{folder}: run `entropy-age fetch clocks` and `fetch epidish` first.", file=sys.stderr)
         return []
     plots.apply_style()
-    out = ctx.out_dir("stochastic_component")
+    out = ctx.out_dir(folder)
     rng = ctx.rng(170_000)
-    ref = rdata.read_rda(str(ref_path))
-    ref = next(iter(ref.values()))
-    ref_cpgs, cell_types = [str(c) for c in ref.coords["dim_0"].values], [str(c) for c in ref.coords["dim_1"].values]
     _, _, membership = _features(ctx.paths, ctx.rng(120_000))
     shielded_cpgs = set(membership.filter(pl.col("group").is_in(["housekeeping", "core_essential"]))["feature"])
-    from entropy_age.data.cohorts import layout as cohort_layout
-
-    samples = pl.read_parquet(cohort_layout("hannum", ctx.paths).samples).drop_nulls("age").sort("age", "sample")
+    samples = cohort_samples(cohort, ctx.paths)
     ages = samples["age"].to_numpy()
     weights = {c: read_clock(clocks.file(c)) for c in [*PAIRS, *PAIRS.values()]}
-    m_ref = _matrix("hannum", ctx.paths, samples["sample"].to_list(), ref_cpgs)
-    keep_ref = [i for i, c in enumerate(ref_cpgs) if c in set(m_ref.features)]
-    x_ref = np.where(np.isnan(m_ref.values), np.nanmean(m_ref.values, axis=0), m_ref.values)
-    ref_matrix = ref.values[keep_ref][:, :]
-    order = [m_ref.features.index(ref_cpgs[i]) for i in keep_ref]
-    fractions = deconvolve(x_ref[:, order], ref_matrix)
+    fractions, cell_types = None, []
+    if cohort == "hannum":
+        ref = next(iter(rdata.read_rda(str(ref_path)).values()))
+        ref_cpgs, cell_types = (
+            [str(c) for c in ref.coords["dim_0"].values],
+            [str(c) for c in ref.coords["dim_1"].values],
+        )
+        m_ref = _matrix(cohort, ctx.paths, samples["sample"].to_list(), ref_cpgs)
+        keep_ref = [i for i, c in enumerate(ref_cpgs) if c in set(m_ref.features)]
+        x_ref = np.where(np.isnan(m_ref.values), np.nanmean(m_ref.values, axis=0), m_ref.values)
+        ref_matrix = ref.values[keep_ref][:, :]
+        order = [m_ref.features.index(ref_cpgs[i]) for i in keep_ref]
+        fractions = deconvolve(x_ref[:, order], ref_matrix)
     young, old = ages <= YOUNG_MAX, ages >= OLD_MIN
     start_age, old_age = float(np.median(ages[young])), float(np.median(ages[old]))
     test = ~young
     rows = []
     for original, stoc in PAIRS.items():
         cpgs = weights[original]["cpg"].to_list()
-        m = _matrix("hannum", ctx.paths, samples["sample"].to_list(), cpgs)
+        m = _matrix(cohort, ctx.paths, samples["sample"].to_list(), cpgs)
         x = np.where(np.isnan(m.values), np.nanmean(m.values, axis=0), m.values)
         feats = m.features
         score_orig, _ = linear_score(x, feats, weights[original])
         score_pub, _ = linear_score(x, feats, weights[stoc])
         base = {"clock": original, "cpgs": len(feats), "test_n": int(test.sum())}
         design_age = np.column_stack([np.ones(test.sum()), ages[test]])
-        design_iaa = np.column_stack([design_age, fractions[test][:, :-1]])
-        eaa_orig, iaa_orig = residual(score_orig[test], design_age), residual(score_orig[test], design_iaa)
+        design_iaa = np.column_stack([design_age, fractions[test][:, :-1]]) if fractions is not None else None
+        eaa_orig = residual(score_orig[test], design_age)
+        iaa_orig = residual(score_orig[test], design_iaa) if design_iaa is not None else None
+
+        def iaa_r(pred: np.ndarray, design_iaa=design_iaa, iaa_orig=iaa_orig) -> float:
+            if iaa_orig is None:
+                return float("nan")
+            return float(np.corrcoef(residual(pred, design_iaa), iaa_orig)[0, 1])
+
         r2_orig = r2(score_orig[test], ages[test])
         rows.append(
             {
@@ -185,7 +230,7 @@ def run(ctx: Context) -> list[Path]:
                 "r2": r2(score_pub[test], ages[test]),
                 "r2_original": r2_orig,
                 "eaa_r": float(np.corrcoef(residual(score_pub[test], design_age), eaa_orig)[0, 1]),
-                "iaa_r": float(np.corrcoef(residual(score_pub[test], design_iaa), iaa_orig)[0, 1]),
+                "iaa_r": iaa_r(score_pub[test]),
             }
         )
         effect = x[old].mean(axis=0) - x[young].mean(axis=0)
@@ -207,17 +252,21 @@ def run(ctx: Context) -> list[Path]:
                     "r2": r2(pred, ages[test]),
                     "r2_original": r2_orig,
                     "eaa_r": float(np.corrcoef(residual(pred, design_age), eaa_orig)[0, 1]),
-                    "iaa_r": float(np.corrcoef(residual(pred, design_iaa), iaa_orig)[0, 1]),
+                    "iaa_r": iaa_r(pred),
                 }
             )
             print(f"stochastic_component: {original}, {mode} done", file=sys.stderr, flush=True)
     table = pl.DataFrame(rows).with_columns(rr2=pl.col("r2") / pl.col("r2_original"))
     write_table(table, out / "fractions")
-    write_table(pl.DataFrame(fractions, schema=cell_types).with_columns(age=pl.Series(ages)), out / "cell_fractions")
-    return [_figure(ctx, table)]
+    if fractions is not None:
+        frame = pl.DataFrame(fractions, schema=cell_types).with_columns(age=pl.Series(ages))
+        write_table(frame, out / "cell_fractions")
+    return [_figure(ctx, table, folder, tissue)]
 
 
-def _figure(ctx: Context, table: pl.DataFrame) -> Path:
+def _figure(
+    ctx: Context, table: pl.DataFrame, name: str = "stochastic_component", tissue: str = "Hannum blood"
+) -> Path:
     fig, axes = plots.panels(2, ncols=2, size=4.4)
     models = ["published Stoc", *MODES]
     for i, (col, label) in enumerate(
@@ -234,11 +283,11 @@ def _figure(ctx: Context, table: pl.DataFrame) -> Path:
             ax.legend(fontsize=7, frameon=False)
         plots.label_panel(ax, "ab"[i])
     fig.suptitle(
-        "Stochastic component of clocks in Hannum blood, as information is stripped from the model",
+        f"Stochastic component of clocks in {tissue}, as information is stripped from the model",
         x=0.02,
         y=1.04,
         ha="left",
         fontsize=11,
         fontweight="bold",
     )
-    return plots.save(fig, ctx.figure_path("stochastic_component"))
+    return plots.save(fig, ctx.figure_path(name))

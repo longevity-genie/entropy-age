@@ -542,6 +542,46 @@ def _pooled_rows_one(
     return rows
 
 
+PURITY_TERTILES = 3
+
+
+def purity_tertile_rows(typed: pl.DataFrame, outcomes: list[str], ctx: Context) -> list[dict]:
+    """Theory run 02, refuting test "identity holds" (refuted if fidelity falls with age): the pooled within-group age
+    slope of each outcome in each tertile of Table S1's purity (edges from the samples whose purity is known), with
+    both bootstrap intervals as in ``_pooled_rows``. A tertile mixes cell types, and the group effects keep only age
+    differences within a group, so a group with one sample in a tertile adds nothing to its slope; ``groups`` counts
+    the groups present, ``groups_with_age_spread`` those with two or more samples of different ages."""
+    pur = typed.filter(pl.col("purity").is_finite())
+    if pur.height < 3 * PURITY_TERTILES:
+        return []
+    edges = np.quantile(pur["purity"].to_numpy(), np.linspace(0, 1, PURITY_TERTILES + 1))
+    rows = []
+    for k in range(PURITY_TERTILES):
+        lo, hi = float(edges[k]), float(edges[k + 1])
+        upper = pl.col("purity") <= hi if k == PURITY_TERTILES - 1 else pl.col("purity") < hi
+        sub = pur.filter((pl.col("purity") >= lo) & upper)
+        spread = sub.group_by("group").agg(pl.col("age").n_unique().alias("ages")).filter(pl.col("ages") >= 2).height
+        label = {"tertile": k + 1, "purity_low": lo, "purity_high": hi, "groups_with_age_spread": spread}
+        rows += [r | label for r in _pooled_rows(sub, outcomes, ctx) if r["term"] == "age"]
+    return rows
+
+
+def run_purity_tertiles(ctx: Context) -> list[Path]:
+    """``entropy-age figures identity_loss_purity`` (light: the stored per-sample table of ``figures identity_loss``,
+    ``samples`` joined to ``heldout_samples`` for the held-out fidelity; no reads are counted again)."""
+    out = ctx.paths.output / "identity_loss"
+    need = [out / "samples.parquet", out / "heldout_samples.parquet"]
+    missing = [str(p) for p in need if not p.exists()]
+    if missing:
+        print(f"identity_loss_purity: {', '.join(missing)} missing; run `figures identity_loss`.", file=sys.stderr)
+        return []
+    samples, held = pl.read_parquet(need[0]), pl.read_parquet(need[1])
+    typed = samples.filter(pl.col("type").is_not_null() & pl.col("fidelity_own").is_finite())
+    typed = typed.join(held.select("sample", "fidelity_ldo"), on="sample", how="left", maintain_order="left")
+    rows = purity_tertile_rows(typed, ["fidelity_own", "fidelity_ldo"], ctx)
+    return [write_table(pl.DataFrame(rows, infer_schema_length=None), out / "purity_tertiles")]
+
+
 def _per_type(frame: pl.DataFrame, outcome: str) -> list[dict]:
     rows = []
     for t in sorted(frame["type"].drop_nulls().unique().to_list()):

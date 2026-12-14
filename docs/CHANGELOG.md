@@ -10,6 +10,34 @@ Newest first.
   Supplementary Note 11, and a row in the results index. The chromatin-writer paragraph of the supplement now says
   that clock studies find Kabuki carriers younger and Weaver carriers unchanged, and that drift and clock age part
   there. References added: Moqri 2024, Martin-Herranz 2019, Jeffries 2019.
+- 2026-12-14: Refuting tests of run 03, for clocks and the drift rate (theory/README.md, "Refuting tests, run 03:
+  clocks and drift rate"). The 13 numbered tests give 15 verdicts, because tests 7 and 10 each split into two
+  theories: 12 survive, 1 is refuted and 2 are unknown. Of the 12, two survive only weakly or marginally, and one
+  survives only for its calorie-restriction half.
+  - **Refuted:** "epiTOC counts noise". On the Sturm and Endicott culture arrays, epiTOC2 rises +304 per 10 doublings
+    with look-alike drift held (178 to 466), and look-alike drift adds nothing.
+  - **Unknown:**
+    - "Division drives the background": blood shows no solo-WCGW loss with age once cells are held, so there is no
+      reference to compare neurons with.
+    - Rapamycin's noise reversal within chip: Huang's rapamycin arrays share no chip with aged controls in 6 of 7
+      tissues.
+  - **Survive weakly or marginally:**
+    - "validity from active CpGs": the sign holds, but the 15 % threshold law fails;
+    - "exponent -1.4": -1.0 is not excluded, and dispersion gives -1.0 to -1.15.
+  - **New figure names, each light or a short Slurm job:**
+    - `clock_disagreement_null`: a shuffled-person null for disagreement against B;
+    - `clock_atlas_housekeeping`: housekeeping share against validity;
+    - `species_phylo_rate`: the phylogenetic fit of the look-alike rate on lifespan, with and without weight;
+    - `identity_loss_purity`: fidelity by purity tertile;
+    - `culture_clocks`: the mitotic clocks on the culture arrays against doublings, days and B;
+    - `stochastic_component_jaffe`: the stochastic-component run in Jaffe cortex;
+    - `hypoclock_age`: solo-WCGW loss with age, neurons against blood;
+    - `intervention_split_chips`: the Huang arms' chip layout.
+  - **Also:**
+    - `reprocessed.read_betas` takes `probes=`, reading a clock's CpGs lazily;
+    - `culture_arms.pace_fit` takes `covariates=`;
+    - `species_phylo` reads `species_gaps.parquet`. The CSV it read had not been written since 2026-11-24; a rerun
+      reproduces `lifespan_fits.csv` value for value.
 - 2026-12-14: The Hardy runs (`figures gtex_hardy`, job 6862571; `figures rna_gtex_hardy`, job 6862572; at 4a7cc5b):
   the shield does not move with how donors died (methylation housekeeping gap, fast minus slow, +0.03 SD, -0.01 to
   +0.07, over colon, lung and ovary; RNA 0 of 132 tissue intervals exclude zero); RNA background spread grows faster

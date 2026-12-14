@@ -886,6 +886,88 @@ def summarise(drift: pl.DataFrame) -> pl.DataFrame:
     )
 
 
+NULL_DRAWS = 2000
+
+
+def shuffled_person_null(
+    per_person: pl.DataFrame, drift: pl.DataFrame, rng: np.random.Generator, draws: int = NULL_DRAWS
+) -> pl.DataFrame:
+    """Does disagreement rise with drift more than chance? (theory run 02, refuting test "disagreement grows with
+    noise".) Per panel, over the headline groups that carry a quality-adjusted disagreement (``disagreement_quality``:
+    each clock's acceleration residualised on age, chip, intensity, detection, its measured weight share and the
+    cell fractions where stored), the statistic is each group's partial correlation of that disagreement with B given
+    age and the mean acceleration, and its median over groups. The null permutes B across the people of each group
+    (``draws`` times, every group at once), which breaks the person link and keeps every group's B distribution.
+    The per-person table stores the unadjusted mean acceleration only, so the statistic holds that mean, not the
+    quality-adjusted one of ``drift_rows``; ``median_stored`` gives the stored statistic over the same groups."""
+    flags = drift.select("series", "group", "panel", "headline", "partial_r_dis_B_quality")
+    rows = []
+    for (panel,), people in per_person.group_by("panel", maintain_order=True):
+        keep = flags.filter((pl.col("panel") == panel) & pl.col("headline"))
+        people = people.join(keep, on=["series", "group", "panel"], how="semi", maintain_order="left")
+        people = people.filter(pl.all_horizontal(pl.col(c).is_finite() for c in ("disagreement_quality", "B", "age")))
+        groups = []
+        for (series, group), g in people.group_by("series", "group", maintain_order=True):
+            if g.height < MIN_ARRAYS:
+                continue
+            given = g.select("age", "mean_acceleration").to_numpy()
+            d = np.column_stack([np.ones(g.height), given])
+            q, _ = np.linalg.qr(d)
+            dis = g["disagreement_quality"].to_numpy()
+            groups.append((series, group, dis - q @ (q.T @ dis), g["B"].to_numpy(), q))
+        if not groups:
+            continue
+
+        def stat(rx: np.ndarray, b: np.ndarray, q: np.ndarray) -> float:
+            ry = b - q @ (q.T @ b)
+            return float(np.corrcoef(rx, ry)[0, 1]) if np.std(rx) > 0 and np.std(ry) > 0 else float("nan")
+
+        observed = np.array([stat(rx, b, p) for _, _, rx, b, p in groups])
+        null = np.array([[stat(rx, rng.permutation(b), p) for _, _, rx, b, p in groups] for _ in range(draws)])
+        per_group_p95 = np.nanquantile(null, 0.95, axis=0)
+        null_median = np.nanmedian(null, axis=1)
+        obs_median = float(np.nanmedian(observed))
+        stored = keep.join(
+            pl.DataFrame({"series": [s for s, *_ in groups], "group": [g for _, g, *_ in groups]}),
+            on=["series", "group"],
+            how="semi",
+        )["partial_r_dis_B_quality"]
+        rows.append(
+            {
+                "panel": panel,
+                "groups": len(groups),
+                "people": int(sum(b.size for *_, b, _ in groups)),
+                "median_observed": obs_median,
+                "median_stored": float(stored.median()) if stored.len() else float("nan"),
+                "null_median_mean": float(np.mean(null_median)),
+                "null_median_p95": float(np.quantile(null_median, 0.95)),
+                "excess": obs_median - float(np.mean(null_median)),
+                "p_perm": float((1 + np.sum(null_median >= obs_median)) / (1 + draws)),
+                "groups_above_own_p95": int(np.sum(observed > per_group_p95)),
+                "groups_expected_above_p95": 0.05 * len(groups),
+                "draws": draws,
+            }
+        )
+    return pl.DataFrame(rows)
+
+
+def run_null(ctx: Context) -> list[Path]:
+    """``entropy-age figures clock_disagreement_null``: the shuffled-person null of the stored per-person table (light:
+    reads ``clock_disagreement/per_person`` and ``drift``, no methylation)."""
+    out = ctx.paths.output / "clock_disagreement"
+    need = [out / "per_person.parquet", out / "drift.parquet"]
+    missing = [str(p) for p in need if not p.exists()]
+    if missing:
+        print(
+            f"clock_disagreement_null: {', '.join(missing)} missing; run `entropy-age figures clock_disagreement` "
+            "first. Nothing was run.",
+            file=sys.stderr,
+        )
+        return []
+    table = shuffled_person_null(pl.read_parquet(need[0]), pl.read_parquet(need[1]), ctx.rng(9300))
+    return [write_table(table, out / "shuffled_null")]
+
+
 def run(ctx: Context) -> list[Path]:
     women, e_rows, e_frames, risk = epic_italy(ctx)
     s_rows, s_frames, s_risk = sjlife(ctx)

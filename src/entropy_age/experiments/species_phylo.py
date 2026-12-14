@@ -114,32 +114,100 @@ def jackknife(y: np.ndarray, x: np.ndarray, species: list[str], col: int = 1) ->
     }
 
 
-def run(ctx: Context) -> list[Path]:
+def _inputs(ctx: Context, name: str) -> tuple[pl.DataFrame, dict[str, list[str]]] | None:
+    """R12's species-tissue gaps with each species' organism, and the lineages; None (and a message) when missing.
+    The gaps are read from the parquet: ``write_table`` keeps no CSV of a table that large (species_gaps.csv was
+    removed on 2026-11-24, after which this module found no input)."""
     matrix, _ = layout(ctx.paths)
-    gaps_path = ctx.paths.output / "species_shield" / "species_gaps.csv"
+    gaps_path = ctx.paths.output / "species_shield" / "species_gaps.parquet"
     missing = [str(p) for p in (matrix, gaps_path, lineages_path(ctx.paths)) if not p.exists()]
     if missing:
         print(
-            f"species_phylo: inputs missing ({', '.join(missing)}); run `entropy-age fetch mammals`, "
+            f"{name}: inputs missing ({', '.join(missing)}); run `entropy-age fetch mammals`, "
             "`entropy-age figures species` and `entropy-age fetch taxonomy` first. Nothing run.",
             file=sys.stderr,
         )
-        return []
-    plots.apply_style()
-    out = ctx.out_dir("species_phylo")
+        return None
     names = organisms(matrix)
     lineage = {
         r["organism"]: r["lineage"].split(";") for r in pl.read_csv(lineages_path(ctx.paths)).iter_rows(named=True)
     }
     gaps = (
-        pl.read_csv(gaps_path)
+        pl.read_parquet(gaps_path)
         .join(names, on="species", how="left", maintain_order="left")
         .drop_nulls(["adult_weight"])
         .filter(pl.col("adult_weight") > 0)
     )
     unknown = sorted(set(gaps["organism"].to_list()) - set(lineage))
     if unknown:
-        raise ValueError(f"species_phylo: no lineage for {unknown}; run `entropy-age fetch taxonomy`")
+        raise ValueError(f"{name}: no lineage for {unknown}; run `entropy-age fetch taxonomy`")
+    return gaps, lineage
+
+
+#: the two designs of the rate fit: lifespan alone, and lifespan with body weight (theory run 02, "exponent -1.4")
+RATE_DESIGNS = {"lifespan": ("log max lifespan",), "lifespan + weight": ("log max lifespan", "log adult weight")}
+
+
+def rate_fits(gaps: pl.DataFrame, lineage: dict[str, list[str]]) -> pl.DataFrame:
+    """The look-alikes' yearly drift rate against lifespan with relatedness held (theory run 02: "lifespan sets the
+    yearly rate", refuted by a slope shallower than -0.8; "exponent -1.4", refuted by a slope of -1.0 or shallower or
+    a significant body weight). Per metric and gene set, log ``background_rate`` (groups with a rate above 0 only;
+    ``species_shield.outcomes`` does the same) on log maximum lifespan, alone and with log adult weight, tissue as
+    covariate, by OLS (λ = 0) and by GLS with Pagel's λ fitted on the grid. ``dropped`` counts groups left out for a
+    rate at or below 0. A jackknife over species gives the lifespan slope's range in the independent fit."""
+    rows = []
+    for (metric, group), sel in gaps.group_by("metric", "group", maintain_order=True):
+        positive = sel.filter(pl.col("background_rate") > 0)
+        if positive["species"].n_unique() < MIN_SPECIES:
+            continue
+        y = np.log(positive["background_rate"].to_numpy())
+        c = lineage_covariance([lineage[o] for o in positive["organism"].to_list()])
+        for design, terms in RATE_DESIGNS.items():
+            cols = [np.ones(y.size), np.log(positive["max_lifespan"].to_numpy())]
+            if "log adult weight" in terms:
+                cols.append(np.log(positive["adult_weight"].to_numpy()))
+            cols.append(dummies(positive["tissue"].to_numpy()))
+            x = np.column_stack(cols)
+            label = {
+                "metric": metric,
+                "group": group,
+                "design": design,
+                "groups": positive.height,
+                "dropped": sel.height - positive.height,
+                "species": positive["species"].n_unique(),
+            }
+            jack = jackknife(y, x, positive["species"].to_list())
+            for model, lam in (("independent", 0.0), ("phylogenetic", fit_lambda(y, x, c))):
+                coef, cov, _, dof = gls(y, x, c, lam)
+                for col, term in enumerate(terms, start=1):
+                    se = float(np.sqrt(cov[col, col]))
+                    rows.append(
+                        label
+                        | {"model": model, "lambda": lam, "term": term, "coef": float(coef[col]), "se": se}
+                        | {"low": float(coef[col] - stats.t.ppf(0.975, dof) * se)}
+                        | {"high": float(coef[col] + stats.t.ppf(0.975, dof) * se)}
+                        | {"p": float(2 * stats.t.sf(abs(coef[col] / se), dof))}
+                        | (jack if model == "independent" and term == "log max lifespan" else {})
+                    )
+    return pl.DataFrame(rows, infer_schema_length=None)
+
+
+def run_rate(ctx: Context) -> list[Path]:
+    """``entropy-age figures species_phylo_rate`` (light): ``rate_fits`` into ``species_phylo/rate_fits``."""
+    inputs = _inputs(ctx, "species_phylo_rate")
+    if inputs is None:
+        return []
+    out = ctx.out_dir("species_phylo")
+    return [write_table(rate_fits(*inputs), out / "rate_fits")]
+
+
+def run(ctx: Context) -> list[Path]:
+    inputs = _inputs(ctx, "species_phylo")
+    if inputs is None:
+        return []
+    gaps, lineage = inputs
+    plots.apply_style()
+    out = ctx.out_dir("species_phylo")
     rows = []
     for metric in ("entropy_slope", "dispersion_slope"):
         for group in SETS:

@@ -1,0 +1,19 @@
+tissue,treatment,treated,aged,shared_chips,treated_on_shared_chips,aged_on_shared_chips,within_chip_testable
+adipose,Aged_exenatide,13,13,4,8,8,true
+colon,Aged_exenatide,13,14,4,8,8,true
+frontal cortex,Aged_exenatide,13,13,0,0,0,false
+heart,Aged_exenatide,13,13,3,3,3,false
+hippocampus,Aged_exenatide,13,13,0,0,0,false
+hypothalamus,Aged_exenatide,5,4,3,4,3,false
+kidney,Aged_exenatide,8,9,4,8,8,true
+liver,Aged_exenatide,8,8,4,8,6,true
+skeletal muscle,Aged_exenatide,13,13,0,0,0,false
+spleen,Aged_exenatide,8,8,4,8,8,true
+white blood cells,Aged_exenatide,11,14,4,6,6,true
+adipose,Aged_rapamycin,5,13,0,0,0,false
+colon,Aged_rapamycin,5,14,0,0,0,false
+frontal cortex,Aged_rapamycin,5,13,0,0,0,false
+heart,Aged_rapamycin,5,13,2,2,2,false
+hippocampus,Aged_rapamycin,5,13,0,0,0,false
+skeletal muscle,Aged_rapamycin,5,13,0,0,0,false
+white blood cells,Aged_rapamycin,5,14,0,0,0,false

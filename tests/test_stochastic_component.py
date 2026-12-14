@@ -37,3 +37,31 @@ def test_deconvolution_recovers_mixture_fractions():
     truth = np.array([[0.6, 0.3, 0.1], [0.1, 0.1, 0.8]])
     x = truth @ reference.T
     assert np.allclose(deconvolve(x, reference), truth, atol=1e-6)
+
+
+def test_jaffe_samples_are_adult_controls_one_array_per_donor_measured_and_sorted_by_age(tmp_path):
+    """Theory run 03: the Jaffe run takes the donors ``tissue_contrast`` takes."""
+    import polars as pl
+
+    from entropy_age.data.cohorts import layout
+    from entropy_age.experiments.stochastic_component import cohort_samples
+    from entropy_age.paths import ProjectPaths
+
+    paths = ProjectPaths(root=tmp_path)
+    lay = layout("jaffe", paths)
+    lay.samples.parent.mkdir(parents=True, exist_ok=True)
+    pl.DataFrame(
+        {
+            "sample": ["a", "b", "c", "d", "e", "f"],
+            "donor": ["d1", "d1", "d2", "d3", "d4", "d5"],
+            "group": ["Control", "Control", "Control", "Schizo", "Control", "Control"],
+            "drop_sample": [False, False, False, False, False, False],
+            "age": [50.0, 50.0, 30.0, 40.0, 15.0, 60.0],
+            "best_qc": [0.5, 0.9, 0.8, 0.7, 0.9, 0.9],
+        }
+    ).write_parquet(lay.samples)
+    pl.DataFrame({"cpg": ["cg1"], "a": [0.1], "b": [0.2], "c": [0.3], "d": [0.4], "e": [0.5]}).write_parquet(lay.betas)
+    s = cohort_samples("jaffe", paths)
+    # f is not measured, d is not a control, e is under 20; donor d1 keeps its better array b
+    assert s["sample"].to_list() == ["c", "b"]
+    assert s["age"].to_list() == sorted(s["age"].to_list())

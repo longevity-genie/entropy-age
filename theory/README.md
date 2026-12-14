@@ -895,3 +895,319 @@ Where documents disagreed, the extractors followed the later run and said so in 
 - `run-02/papers/`: the evidence as imported.
 - `run-02/html/index.html`: the export.
 - `run-02/.gitignore` keeps out the importer's checkpoints and `__pycache__`.
+
+# Refuting tests, run 03: clocks and drift rate
+
+This section runs the refuting tests of run 02 for the questions "clocks, drift and each other" and "what sets the rate
+of drift", two of "interventions, disease and death" and two of "results no other question covers" (2026-12-14). All
+of them use data already on disk.
+
+Where a tracked table already answers a test, it is reused and named with the commit that last wrote it. Where new
+computation was needed, the module that owns the data was extended, with a test, and writes a small table.
+
+Each theory gets one of three verdicts:
+
+- **SURVIVES**: the refuting outcome did not occur.
+- **REFUTED**: it did.
+- **UNKNOWN**: the test could not be read, for the reason given.
+
+A survival is not a confirmation. It says only that the one outcome named in advance as fatal was not seen.
+
+| # | Theory | Verdict | Key number |
+|---|---|---|---|
+| 1 | Mitotic clocks read generic drift | SURVIVES | margin above 0.15 in 5 of 23 groups (epiTOC2) |
+| 2 | Age information everywhere | SURVIVES | noise R2 at most 0.14 of direction R2 |
+| 3 | Disagreement grows with noise | SURVIVES | median partial r 0.124, null 95th percentile 0.034 |
+| 4 | epiTOC counts noise | REFUTED | epiTOC2 +304 per 10 doublings at fixed B (178 to 466) |
+| 5 | Validity from active CpGs | SURVIVES (weak) | Spearman +0.35 (rule), +0.58 (empirical) |
+| 6 | Noise adds little beyond pace | SURVIVES | odds ratio 1.11 to 1.14, chip conditioned on |
+| 7a | Lifespan sets the yearly rate | SURVIVES | phylogenetic slope -1.25 to -1.44 (entropy, KL) |
+| 7b | Exponent -1.4 | SURVIVES (marginal) | -1.36 with weight (-1.76 to -0.95); weight p 0.92 |
+| 8 | Rate set by chromatin class | SURVIVES | muscle 0.010, cortex 0.005; blood 0.10, colon 0.15 |
+| 9 | Division drives the background | UNKNOWN | no solo-WCGW loss in blood with cells held |
+| 10a | Interventions leave drift in place | UNKNOWN | rapamycin shares no chip with aged controls (6 of 7 tissues) |
+| 10b | Rapamycin, not calorie restriction | SURVIVES (CR half) | CR raises B within chip (+0.0017) |
+| 11 | Reprogramming adds drift | SURVIVES | B +0.045, reprogrammed against failed cells |
+| 12 | Identity holds | SURVIVES | fidelity per decade -0.002, +0.017, +0.002 by purity tertile |
+| 13 | RNA noise runs opposite | SURVIVES | 5 of 52 cell types below -0.05 at 24 months |
+
+## 1. Mitotic clocks read generic drift: SURVIVES
+
+- **Test:** gene-balanced placebo promoter sets (`clock_drift_controls`, tracked `correlations.csv` at 2360fe9).
+  - The housekeeping margin measures how far the housekeeping promoters' link of a mitotic clock to the shield share
+    F exceeds the same link for placebo gene sets balanced on gene features.
+  - Refuted if the margin is above 0.15 in most groups.
+- **Numbers:** in the primary, non-brain, non-sensitivity groups, the gene-balanced cell-adjusted margin
+  (`margin_adj_gb`) is above 0.15 in:
+  - epiTOC2: 5 of 23 groups (median +0.086);
+  - EpiTOC1: 7 of 22 (+0.082);
+  - epiTOC3: 6 of 24 (+0.077);
+  - epiCMIT: 4 of 22;
+  - HypoClock: 2 of 19;
+  - RepliTali: 2 of 8 (the last three with medians near +0.04).
+
+  The margins without gene balancing exceed 0.15 in at most 2 groups for any clock, and the gene-balanced raw margin
+  in at most 6 (epiCMIT).
+- **Reading:** no clock exceeds the bar in most groups. The essential promoters add a little to the clocks' link to
+  drift, not most of it.
+
+## 2. Age information everywhere: SURVIVES
+
+- **Test:** clocks are retrained on simulated change carrying direction only, and on simulated change carrying
+  undirected noise only (`stochastic_component`, Tong et al.'s procedure).
+  - Hannum blood is the tracked table (`stochastic_component/fractions.csv`, 9394442, R38).
+  - Jaffe cortex is new: `figures stochastic_component_jaffe`, Slurm job 6865253 (4 min), written to
+    `data/output/stochastic_component_jaffe/fractions.csv`.
+  - Jaffe uses the adult controls, one array per donor, as `tissue_contrast` does. Cortex has no blood-cell
+    deconvolution, so `iaa_r` is NaN there.
+  - Refuted if the noise clock's R2 with age is over half the direction clock's.
+- **Numbers:** noise R2 over direction R2, for Horvath / PhenoAge / Zhang 2019:
+  - Hannum: 0.03 / 0.14 / 0.001 (direction R2 0.57 / 0.46 / 0.73);
+  - Jaffe: 0.002 / 0.12 / 0.10 (direction R2 0.62 / 0.39 / 0.59).
+- **Reading:** in both tissues, undirected noise carries at most a seventh of the age information that direction
+  carries. That information lies in each CpG's direction of change, not in its noise.
+
+## 3. Disagreement grows with noise: SURVIVES
+
+- **Test:** `clock_disagreement`'s per-person table (tracked `drift.csv` at eee83ab, and the per-person parquet of that
+  run).
+  - The disagreement is quality-adjusted: each clock's acceleration is residualised on chip, intensity, detection, its
+    measured weight share and, where stored, the cell fractions.
+  - Per headline group, the statistic is the partial correlation of that disagreement with B, given age and the mean
+    acceleration.
+  - The null permutes B across people within each group, 2,000 times (`clock_disagreement.shuffled_person_null`,
+    `figures clock_disagreement_null`, written to `data/output/clock_disagreement/shuffled_null.csv`).
+  - Refuted if there is no excess over the null.
+- **Numbers:** valid-clock panel, 32 groups, 4,012 people.
+  - The median partial r is 0.124. The null median is -0.004 and its 95th percentile 0.034; p is 0.0005, the
+    smallest value 2,000 draws allow.
+  - 11 of the 32 groups exceed their own null 95th percentile, where 1.6 are expected.
+  - The fixed Horvath-pair panel gives 0.084 (null 95th percentile 0.031). The panel with clocks outside their tissue
+    gives 0.289.
+- **Caveat:** the per-person table stores only the unadjusted mean acceleration, so the statistic holds that mean. The
+  stored statistic, which holds the quality-adjusted mean, is 0.147 on the same groups.
+
+## 4. epiTOC counts noise: REFUTED
+
+- **Test:** the mitotic clocks are scored on the rebuilt Sturm and Endicott passage arrays.
+  - Only the clocks' CpGs are read (`reprocessed.read_betas(probes=...)`). The coverage rule of `mitotic_clocks`
+    applies, and epiTOC2 passes it in both series.
+  - Each clock is fitted on doublings (per 10) and days (per 100), with one intercept per experiment. A second fit
+    adds B_housekeeping, the look-alike drift from `passaged_cells`.
+  - Intervals resample lines within each series, 2,000 draws (`culture_arms.clock_pace`, `figures culture_clocks`,
+    Slurm job 6865248, 5 min).
+  - The tables are `data/output/culture_pace/clock_effects.csv`, `clock_coverage.csv` and `clock_scores.csv`.
+  - Refuted if doublings predict epiTOC2 at fixed B.
+- **Numbers:** 623 arrays, 30 experiments, 16 lines.
+  - epiTOC2 per 10 doublings: +322 (236 to 422) without B, and **+304 (178 to 466) with B held**.
+  - Per series, with B held: Sturm +236 (123 to 408), Endicott +491 (291 to 706).
+  - B's own coefficient at fixed doublings is +1,430 (-7,994 to +10,497), indistinguishable from 0.
+  - The per-day term at fixed doublings and B is +121 (-109 to +254).
+  - RepliTali, Endicott et al.'s division clock, gives +8.5 per 10 doublings with B held (7.6 to 9.6).
+- **Reading:** in culture, epiTOC2 counts doublings, and look-alike promoter drift adds nothing to it at a given
+  doubling count. In vivo, epiTOC2 is linked to B (partial r +0.55 in SJLIFE, run 01's test 1), but that link is not
+  evidence that the clock reads noise. In culture the two separate, and the clock follows division.
+- **Caveat:** the culture B was built without keeping epiTOC2's CpGs out, unlike `clock_drift`'s. Shared CpGs would let
+  B absorb the clock's doubling term, which is the opposite of what is seen.
+
+## 5. Validity from active CpGs: SURVIVES (weakly)
+
+- **Test:** each clock's share of CpGs at housekeeping promoters (`clock_cpgs/composition.csv`, dcaf9c4) against its
+  validity across the clock atlas's groups (`clock_atlas/clocks.csv`, d75a8a4).
+  - The 16 clocks in both tables enter (`clock_atlas.housekeeping_validity`, `figures clock_atlas_housekeeping`,
+    written to `data/output/clock_atlas/housekeeping_validity.csv`).
+  - Refuted if the rank correlation is at or below 0.
+- **Numbers:** Spearman correlation with the housekeeping share:
+  - the atlas's validity share: +0.35 (p 0.18);
+  - the share of groups where the clock tracks age (r above 0.5): +0.58 (p 0.02);
+  - the same two over the 11 clocks trained on age: +0.49 and +0.19.
+- **Caveats:**
+  - The atlas's "valid" is a rule by training tissue, so pan-tissue clocks are valid everywhere by construction. The
+    empirical tracking share is the fairer measure, and it is also positive.
+  - The run-02 threshold does not hold: "over 15 % housekeeping CpGs, valid in over 90 % of groups". Lin (14 %),
+    PhenoAge (17 %) and StocP (17 %) are valid in almost no group. Only Horvath 2013 and StocH (22 %, the same CpGs)
+    reach it.
+  - The sign survives; the threshold law does not.
+
+## 6. Noise adds little beyond pace: SURVIVES
+
+- **Test:** the SJLIFE rebuild (R202, `shield_split_rsesame/b_checks.csv`, d237c71).
+  - The measure is the odds ratio of death per SD of B, beside DunedinPACE, with the chip conditioned on (a conditional
+    logistic regression with the chip as stratum).
+  - The table of `sjlife_deaths_rsesame` only centres the chip, so `b_checks` is the table that answers.
+  - Refuted if the odds ratio is above 1.3.
+- **Numbers:** housekeeping B beside DunedinPACE. All survivors enter (277 deaths; 1,518 survivors on informative
+  chips).
+  - No adjustment: 1.11 (0.98 to 1.25).
+  - Cells and mean beta held: 1.14 (0.98 to 1.32).
+  - Blood draws only: 1.12 (0.99 to 1.27).
+  - DunedinPACE beside B gives 1.85 to 1.89.
+- **Reading:** the point estimates sit below 1.3. The adjusted upper bound reaches 1.32, so an effect at the threshold
+  is not excluded.
+
+## 7. Lifespan sets the yearly rate, and the exponent -1.4: SURVIVES (7b marginally)
+
+- **Test:** log look-alike drift rate per year (`background_rate` of R12's `species_shield/species_gaps`) on log
+  maximum lifespan.
+  - Tissue is a covariate. A second model adds log adult weight.
+  - Each model is fitted by OLS, and by GLS with Pagel's lambda on the NCBI lineage covariance.
+  - The rate fit had not been phylogenetic before: `species_shield` fitted it with species independent (825e8a9).
+  - New: `species_phylo.rate_fits`, `figures species_phylo_rate`, written to
+    `data/output/species_phylo/rate_fits.csv`.
+  - 7a is refuted if the slope is shallower than -0.8. 7b is refuted if the slope is -1.0 or shallower, or if weight is
+    significant.
+- **Numbers:** phylogenetic slopes on lifespan alone, for the core-essential / housekeeping / non-essential
+  look-alikes (lambda 0 to 0.7):
+  - entropy: -1.38 / -1.34 / -1.31;
+  - KL: -1.30 / -1.44 / -1.25;
+  - dispersion: -1.20 / -1.31 / -1.18.
+- **Numbers with weight added:**
+  - entropy: -1.36 (-1.64 to -1.09); the housekeeping look-alikes -1.36 (-1.76 to -0.95);
+  - KL: -1.27 to -1.42;
+  - dispersion: -1.02 to -1.15 (intervals down to -0.57);
+  - weight is never significant (p 0.23 to 0.92).
+- **Reading:**
+  - 7a survives in every metric and set.
+  - 7b survives on entropy and KL, whose point estimates are -1.27 to -1.42. Dispersion sits at -1.0 to -1.15, and
+    every dispersion interval in the weight model reaches -1.0 or shallower.
+  - The exponent is steeper than -1.0 on its point estimates, but -1.0 is not excluded. -1.4 is a property of the
+    entropy metrics more than of drift in general.
+- **Dropped groups:** species-tissue groups whose rate is at or below 0 have no log and are dropped (column
+  `dropped`). That is 6 to 12 % of groups for entropy and KL, 41 to 47 % for dispersion.
+- **Fix found on the way:** `species_phylo` read `species_gaps.csv`, which `write_table` stopped writing on 2026-11-24
+  once the table outgrew the CSV limit. The module now reads the parquet. A rerun reproduces the tracked
+  `lifespan_fits.csv` value for value, in another row order, so that file is left as it was.
+
+## 8. Rate set by chromatin class: SURVIVES
+
+- **Test:** the timing slope of background drift in post-mitotic against renewing tissue (`timing_tissues/
+  effects_main.csv`, 95b725a, R203, all donors).
+  - The slope is the look-alikes' KL slope per SD of later replication, with island x decile held.
+  - Refuted if the slope is as steep in GTEx muscle and cortex as in blood and colon.
+- **Numbers:** per SD of later replication:
+  - skeletal muscle: +0.010 (-0.026 to +0.048);
+  - cortex: +0.005 (-0.015 to +0.027);
+  - Hannum blood: +0.100 (0.067 to 0.146);
+  - GTEx blood: +0.095;
+  - colon: +0.150.
+
+  Every renewing-minus-post-mitotic contrast excludes 0: colon minus muscle +0.141 (0.042 to 0.231), GTEx blood minus
+  muscle +0.086 (0.001 to 0.169).
+
+## 9. Division drives the background: UNKNOWN
+
+- **Test:** loss of methylation per decade of age at PMD solo-WCGW CpGs (HypoClock, 678 CpGs, under the coverage rule
+  of `mitotic_clocks`).
+  - Sorted neurons: the series groups of `neurons` and `neurons_parietal`, from the clock track.
+  - Blood: EPIC-Italy (GSE51032, the same clock track), with and without its 11 cell fractions; and Hannum (deposited
+    betas).
+  - Intervals resample people, 2,000 draws (`clock_drift.run_hypoclock_age`, `figures hypoclock_age`, Slurm job
+    6865252, 1 min).
+  - The tables are `data/output/clock_drift/hypoclock_age.csv` and `hypoclock_age_ratios.csv`.
+  - Refuted if neurons lose half as much as blood or more.
+- **Numbers:** loss in beta units per decade (above 0 = loss):
+  - neurons (GSE112179, every donor, 74 arrays, 23 to 77 years): +0.00050 (-0.00015 to +0.00110);
+  - EPIC-Italy blood, cells not held: +0.00116 (0.00026 to 0.00199);
+  - EPIC-Italy blood, cells held: +0.00014 (-0.00052 to +0.00078);
+  - Hannum blood: -0.00032 (-0.00109 to +0.00048).
+
+  Against EPIC-Italy with cells not held, the neuron-to-blood ratio is 0.43 (-0.14 to 1.91). Against the cell-held fit
+  and against Hannum it is undefined, because their blood loss is not above 0.
+- **Why unknown:** the comparator does not lose.
+  - Once cell mix is held, blood shows no solo-WCGW loss with age. Run 02 says the same: "HypoClock runs the other way
+    and is cell mix in blood".
+  - "Half as much as blood" therefore has no reference, and the one defined ratio spans both sides of 0.5.
+- **Coverage:** the parietal neurons (GSE267937, EPIC) and the GSE112179 controls on their own fail HypoClock's
+  coverage rule, so only one neuron group enters.
+- **What would decide it:** a sorted blood series with a resolved loss. MESA's monocytes (GSE56046, about 1,200 people)
+  are on disk as normalized text, not yet in a clock track.
+
+## 10. Interventions leave drift in place (UNKNOWN); rapamycin, not calorie restriction (CR half SURVIVES)
+
+- **Test:** both arms within chip.
+  - Rapamycin's noise reversal: `intervention_split/reversals.csv` (bb44ad3; Huang, GSE279437).
+  - Calorie restriction: the consortium's liver arm with same-chip controls (`mmc_interventions/effects.csv`, cb9fca3).
+  - New: the chip layout of the Huang arms (`intervention_split.chip_overlap`, `figures intervention_split_chips`,
+    written to `data/output/intervention_split/chip_overlap.csv`).
+- **Numbers:**
+  - Rapamycin arrays share no chip with an aged control in 6 of their 7 tissues. In heart, 2 rapamycin arrays and 2
+    aged arrays share 2 chips.
+  - Rapamycin's chips hold young controls and the exenatide knockdown arms instead.
+  - Exenatide can be tested within chip in 6 tissues.
+  - Calorie restriction within chip raises B: housekeeping +0.0017 (SE 0.0011), core-essential +0.0026 (0.0010),
+    non-essential +0.0035 (0.0013). B does not fall.
+- **Verdicts:**
+  - 10a: UNKNOWN. Rapamycin's noise reversal cannot be read within chip.
+    - The design puts rapamycin on chips shared with young controls and never with aged ones.
+    - The reported "7 of 8 tissues" is therefore fully confounded with chip. A chip effect shared with the young arm
+      would look like rejuvenation.
+  - 10b: its stated refutation fails, so the calorie-restriction half survives: CR does not lower B with the chip held.
+    - Its rapamycin half is unknown for the same reason as 10a.
+    - The two arms come from different array designs and pipelines (Huang against the consortium), so "one pipeline"
+      cannot be met on disk.
+
+## 11. Reprogramming adds drift: SURVIVES
+
+- **Test:** two series are read.
+  - Gill 2022 transient reprogramming, rebuilt from IDATs (`gill_reprogramming/effects.csv`, 65457ac, R65):
+    reprogrammed against failed cells within donor, with permutation p.
+  - `reprogramming_rsesame`, the folder the brief named, which holds Browder's in-vivo OSKM mice (bf5f312).
+  - Refuted if B falls in reprogrammed cells.
+- **Numbers:**
+  - Gill, reprogrammed minus failed: B +0.045 housekeeping, +0.036 core-essential, +0.125 non-essential (p 0.0002
+    each; 13 against 21 samples, 3 donors). Failed minus control is +0.010.
+  - Browder, treated against old per tissue: no B effect has p below 0.15. The housekeeping B effects run from -0.003
+    (kidney) to +0.012 (lung).
+- **Reading:** B falls nowhere, and in human fibroblasts reprogramming raises it.
+
+## 12. Identity holds: SURVIVES
+
+- **Test:** marker fidelity per decade of age within cell-type groups (Loyfer, GSE186458), split into tertiles of the
+  purity in Loyfer's Table S1.
+  - It reads the stored per-sample table, so no reads are counted again (`identity_loss.purity_tertile_rows`,
+    `figures identity_loss_purity`, written to `data/output/identity_loss/purity_tertiles.csv`).
+  - The rows with purity held and with purity cut are already tracked (`identity_loss/purity.csv`, 9d25798).
+  - Refuted if fidelity falls with age.
+- **Numbers:** own-marker fidelity per decade, by purity tertile, with donor intervals:
+  - purity 0.48 to 0.94: -0.002 (-0.162 to +0.048);
+  - purity 0.94 to 0.975: +0.017 (-0.019 to +0.042);
+  - purity 0.975 to 1: +0.002 (-0.017 to +0.013).
+
+  Held-out-marker fidelity is -0.001, +0.077 (+0.009 to +0.138 over samples) and -0.003. The tracked rows give +0.002
+  (-0.009 to +0.012) with purity held, and -0.000 at purity 0.95 or more.
+- **Reading:** no tertile shows a fall. The tertiles have 7, 8 and 12 groups whose samples span ages, so the
+  lowest-purity tertile is the noisiest.
+
+## 13. RNA noise runs opposite: SURVIVES
+
+- **Test:** the `tms_cell_noise` sensitivity contrasts (`tms_cell_noise/sensitivity_gaps.csv`, d3bb80c), per cell
+  type, male mice at 3 months against 24 months.
+  - Refuted if the housekeeping RNA-noise gap is below -0.05 in most cell types.
+- **Numbers:**
+  - The housekeeping gap is below -0.05 in 5 of 52 cell types, and below 0 in 12.
+  - The median is +0.069 and the mean +0.075 (0.044 to 0.097 over mouse resamples).
+  - Non-essential genes give -0.35.
+- **Caveat:** all the 24-month mice are male. The main contrast, which pools 18 to 24 months and both sexes, gives
+  housekeeping +0.021 (-0.016 to +0.055), so "opposite" rests on the old-male contrast.
+
+## What stays open
+
+- **Test 9** needs a blood comparator that loses solo-WCGW methylation with age once cells are held. Scoring HypoClock
+  on MESA's sorted monocytes and CD4+ T cells (normalized text on disk) would give one.
+- **The rapamycin parts of test 10** cannot be run within chip on the Huang design, and no other rapamycin arm is on
+  disk.
+
+## Files
+
+- **New tables:**
+  - `data/output/clock_disagreement/shuffled_null.csv`;
+  - `clock_atlas/housekeeping_validity.csv` and `housekeeping_validity_clocks.csv`;
+  - `species_phylo/rate_fits.csv`;
+  - `identity_loss/purity_tertiles.csv`;
+  - `culture_pace/clock_effects.csv`, `clock_coverage.csv` and `clock_scores.csv`;
+  - `stochastic_component_jaffe/fractions.csv`;
+  - `clock_drift/hypoclock_age.csv` and `hypoclock_age_ratios.csv`;
+  - `intervention_split/chip_overlap.csv`.
+- **New figure:** `docs/figures/stochastic_component_jaffe.png`.
+- **New figure names:** `clock_disagreement_null`, `clock_atlas_housekeeping`, `species_phylo_rate`,
+  `identity_loss_purity`, `culture_clocks`, `stochastic_component_jaffe`, `hypoclock_age`, `intervention_split_chips`.

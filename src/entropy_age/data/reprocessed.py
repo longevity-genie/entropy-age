@@ -8,6 +8,7 @@ sample, named by GSM where the IDAT names carry one), ``<GSE>.qc.csv`` (per-samp
 from __future__ import annotations
 
 import os
+from collections.abc import Iterable
 from pathlib import Path
 
 import numpy as np
@@ -97,12 +98,28 @@ def collapse_probes(frame: pl.DataFrame) -> pl.DataFrame:
     return keyed.group_by("probe", maintain_order=True).agg(pl.exclude("probe").mean())
 
 
-def read_betas(paths: ProjectPaths, gse: str, *, passed_only: bool = True, collapse: bool = True) -> pl.DataFrame:
-    """``probe`` plus one column per sample, chunks joined; failing samples left out unless ``passed_only`` is False."""
+def read_betas(
+    paths: ProjectPaths,
+    gse: str,
+    *,
+    passed_only: bool = True,
+    collapse: bool = True,
+    probes: Iterable[str] | None = None,
+) -> pl.DataFrame:
+    """``probe`` plus one column per sample, chunks joined; failing samples left out unless ``passed_only`` is False.
+    ``probes`` keeps only those CpGs (an EPIC v2 probe by its id before the suffix), read lazily from each chunk, so a
+    clock's few hundred CpGs come out of a large series without loading the whole matrix."""
     chunks = sorted(series_dir(paths, gse).glob(f"{gse}.betas.chunk*.parquet"))
-    frame = pl.read_parquet(chunks[0])
+    wanted = None if probes is None else sorted(set(probes))
+
+    def read(chunk: Path) -> pl.DataFrame:
+        if wanted is None:
+            return pl.read_parquet(chunk)
+        return pl.scan_parquet(chunk).filter(pl.col("probe").str.replace(r"_.*$", "").is_in(wanted)).collect()
+
+    frame = read(chunks[0])
     for c in chunks[1:]:
-        more = pl.read_parquet(c)
+        more = read(c)
         more = more.select("probe", *(n for n in more.columns[1:] if n not in frame.columns))  # one array per sample
         frame = frame.join(more, on="probe", how="full", coalesce=True, maintain_order="left")
     if passed_only:
