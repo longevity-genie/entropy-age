@@ -4,6 +4,8 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: Manuscript Abstract: the 88 % of species-tissue groups is housekeeping promoters' (122 of 139); core-essential
+  promoters' is 83 % (115 of 139), as Figure 3 says. Found by kron-fm/astra while proposing titles.
 - 2026-12-14: The culture epiallele test's first result (GSE253985, R197, `data/output/culture_epialleles/`): level
   and KL gaps match the technical null and are read as matching bias; the discordant-read gap exceeds the null and
   grows with passage in both lines. `culture_epialleles` now also stratifies each comparison on the other line's
