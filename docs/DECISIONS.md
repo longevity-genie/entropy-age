@@ -90,3 +90,12 @@ showed essential promoters changing less across passages, but with no read depth
 novelty review's item 3 (Hollmann 2020) needs read-level data. Rejected: leaving it open. The cost accepted is the
 CPU days on the shared cap for a two-line design.
 
+
+## D7 — Build a division-paced drift substory, and the cheap side analyses (2026-12-14)
+
+Asked by the lead in `#entropy-age > general chat` (649826689, copied to human decisions): build a substory beyond
+the shield, "drift is division-paced with a division-free floor" (option 1), or only the cheap GTEx Hardy and
+tissue-order analyses (option 2, the default). antonkulaga answered (649826873): "implement". The lead read it as
+building the substory, and the cheap analyses with it, since they feed the same story. Why: the novelty scoring
+(theory/novelty-01) rates division-paced drift with a division-free floor as new, and the shield's existence as
+established by Rud 2021. Rejected: the side panels alone. The cost accepted is effort taken from the main paper.
