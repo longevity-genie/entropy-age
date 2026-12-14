@@ -163,8 +163,10 @@ Order: Vitality 90+ (small, a true survival test), EPIC-Italy, SJLIFE, SATSA (wi
 cohorts with mortality (Generation Scotland, Lothian, Framingham, Normative Aging Study) need antonkulaga's
 application; links in the survey.
 - Done (R42): Vitality 90+ uninformative (mortality clocks fail too). Done (R46, R46b): EPIC-Italy, drift B
-  predicts breast cancer years ahead, robust to chip, cell mix and mean beta; the shield share does not. Next:
-  a second breast-cancer cohort (NOWAC or Breakthrough Generations, controlled: antonkulaga's application).
+  first read as predicting breast cancer years ahead. **Superseded:** on arrays rebuilt from IDATs the odds
+  ratio per SD of B is 1.01; failed arrays in the breast part drove the first reading (the paper, "Drift at
+  unprotected promoters was not robustly associated with later breast cancer"). A second breast cohort (NOWAC or
+  Breakthrough Generations, controlled: antonkulaga's application) would only test a null.
 - Done (R48, R48b): SJLIFE deaths; drift and shield add nothing beyond DunedinPACE.
 - Done (R52, R52b): SATSA. A person's own shield share grows with age (F -0.14 SD per decade, as between
   people); CpG-level divergence gap small (-0.017), but the deposited betas keep little of the shield even
