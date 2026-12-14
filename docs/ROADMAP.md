@@ -242,6 +242,27 @@ Left:
   does not replicate.
 - Interventions: **GSE280382** (rapamycin and exenatide) and **GSE131754** (eight liver interventions).
 
+## RM46 — Substory: drift paced by division, with a division-free floor (D7)
+
+**State:** building (outline and the shared model across culture series in `docs/DIVISION_PACED_DRIFT.md`) · **Owner:** lead
+
+The maintainers chose to build this beside the main paper (D7). Done: `figures passage_others` scores four more
+rebuilt culture series, and `figures culture_pace` fits one model across all of them. Results so far:
+
+- look-alike drift is +0.0094 per 10 doublings and +0.0122 per 100 days at fixed doublings, a floor of about a fifth to
+  a third of drift;
+- the housekeeping shield takes about half of both parts;
+- mortal BJ fibroblasts add drift that the shield does not cover.
+
+Left, in order:
+
+1. The primary model restricted to series whose arms separate doublings from days, by a rule written before the
+   rerun (the astrocytes split only by growth curvature).
+2. The per-arm form across series: drift per day = c0 + c1 × rate, with the c0 interval.
+3. epiTOC2 and RepliTali on the culture arrays: does a mitotic clock keep the per-day term?
+4. The outline turned into a short paper, once 1 to 3 are in. This item shares RM5's need for an arrest with more
+   drift.
+
 ## RM5 — Direct selection test: protection against division count in culture
 
 **State:** after RM4 · **Owner:** lead

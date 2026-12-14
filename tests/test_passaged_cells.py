@@ -11,6 +11,7 @@ from entropy_age.experiments.passaged_cells import (
     drift_coupling,
     matched_scores,
     noise_floor,
+    other_samples,
     score_samples,
 )
 from entropy_age.stochasticity import compare_groups
@@ -138,3 +139,39 @@ def test_noise_floor_is_the_replicate_variance():
 def test_deviations_scale_by_the_binomial_spread():
     d = deviations(np.array([[0.6, 0.0]]), np.array([0.5, 0.0]))
     assert d[0, 0] == pytest.approx(0.2) and d[0, 1] == 0.0
+
+
+def test_without_replicates_the_squared_scores_are_unknown_and_the_rest_unchanged():
+    samples, x, features, probes, membership = _culture(False, np.random.default_rng(4))
+    with_floor = score_samples(samples, x, features, probes, membership)
+    relaxed = score_samples(samples, x, features, probes, membership, floor_required=False)
+    assert relaxed.equals(with_floor)  # replicates present: the switch changes nothing
+    single = samples.with_row_index("i").filter(pl.col("i") % 2 == 0).drop("i")  # one array per day and arm
+    single = single.filter(~pl.col("sample").str.starts_with("M_"))
+    rows = [samples["sample"].to_list().index(s) for s in single["sample"].to_list()]
+    with pytest.raises(ValueError, match="noise floor"):
+        score_samples(single, x[rows], features, probes, membership)
+    none = score_samples(single, x[rows], features, probes, membership, floor_required=False)
+    assert none.height == single.height - 3  # each line's day-0 array is its reference
+    assert none["C_housekeeping"].is_nan().all() and none["Q_housekeeping"].is_nan().all()
+    assert none["B_housekeeping"].is_finite().all() and (none["B_housekeeping"] > 0).all()
+    assert none["noise_source"].str.starts_with("none").all()
+
+
+def test_other_samples_carries_doublings_as_time_only_where_days_are_missing():
+    table = pl.DataFrame(
+        {
+            "sample": ["a", "b", "c"],
+            "gse": ["G1", "G1", "G2"],
+            "subexperiment": ["hTERT", "mortal", "arrested"],
+            "donor": ["BJ A", "BJ A", "Donor #1"],
+            "arm": ["hTERT", "standard", "confluent, arrested"],
+            "doublings": [4.0, 8.0, 0.0],
+            "days": [None, None, 60.0],
+        }
+    )
+    out = other_samples(table)
+    assert out["days"].to_list() == [4.0, 8.0, 60.0]
+    assert out["days_recorded"].to_list() == [False, False, True]
+    assert out["vector"].to_list() == ["hTERT", "NA", "NA"]
+    assert out["agent"].to_list() == ["NA", "NA", "Contact_Inhibition"]

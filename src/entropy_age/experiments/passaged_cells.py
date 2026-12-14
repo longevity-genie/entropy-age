@@ -40,6 +40,7 @@ from entropy_age.data import reprocessed
 from entropy_age.data.annotation import AnnotationLayout
 from entropy_age.data.cohorts import layout as cohort_layout
 from entropy_age.data.matrix import FeatureMatrix
+from entropy_age.experiments.brain_replication import complete_matrix
 from entropy_age.experiments.common import Context, write_table
 from entropy_age.experiments.tissue_contrast import MAX_MISSING, SET_LABELS, SETS, _features, _matrix
 from entropy_age.protection import deviations, matched_scores
@@ -82,7 +83,13 @@ def _arm(row: dict) -> str:
 
 
 def score_samples(
-    samples: pl.DataFrame, x: np.ndarray, features: list[str], probes: pl.DataFrame, membership: pl.DataFrame
+    samples: pl.DataFrame,
+    x: np.ndarray,
+    features: list[str],
+    probes: pl.DataFrame,
+    membership: pl.DataFrame,
+    *,
+    floor_required: bool = True,
 ) -> pl.DataFrame:
     """One row per non-reference sample: experiment, arm, PD, days and the scores of every set.
 
@@ -91,7 +98,9 @@ def score_samples(
     ``m (1 - m)``, with ``v`` the per-CpG replicate variance (``noise_floor``) and ``k`` the reference
     samples. Array noise is the same for set and matched CpGs, so in ``F`` it pulls the fraction toward
     zero wherever deviations are small; ``G`` is free of that floor. An experiment without replicates
-    uses the floor pooled over the others (``noise_source``).
+    uses the floor pooled over the others (``noise_source``). When no experiment has replicates the call
+    raises, unless ``floor_required`` is False: then ``Q``, ``C`` and ``G`` are NaN (unknown, never a
+    floor of zero) and ``noise_source`` says so.
     """
     island = dict(probes.select("cpg", "cpg_island").iter_rows())
     islands = np.array([bool(island.get(f, False)) for f in features])
@@ -106,9 +115,11 @@ def score_samples(
         groups, day = _replicate_groups(unit)
         if groups:
             floors[key] = (noise_floor(x, groups), f"own replicates, day {day:g}")
-    if not floors:
+    if not floors and floor_required:
         raise ValueError("no experiment has replicate samples to estimate the noise floor from")
-    pooled = np.mean([v for v, _ in floors.values()], axis=0)
+    no_floor = np.full(x.shape[1], np.nan)
+    pooled = np.mean([v for v, _ in floors.values()], axis=0) if floors else no_floor
+    pooled_source = "pooled over experiments" if floors else "none: no replicates in the series, C and Q unknown"
     rows = []
     for key, unit in units:
         subexperiment, donor = key
@@ -120,7 +131,7 @@ def score_samples(
         reference = x[ref["row"].to_numpy()].mean(axis=0)
         strata = np.char.add(islands.astype(str), baseline_strata(reference, 10).astype(str))
         d = deviations(x[later["row"].to_numpy()], reference)
-        floor, source = floors.get(key, (pooled, "pooled over experiments"))
+        floor, source = floors.get(key, (pooled, pooled_source))
         m = np.clip(reference, 0.01, 0.99)
         sq = ((x[later["row"].to_numpy()] - reference) ** 2 - floor * (1 + 1 / ref.height)) / (m * (1 - m))
         out = later.select("sample", "arm", "doublings", "days").with_columns(
@@ -323,6 +334,82 @@ def run_pipelines(ctx: Context) -> list[Path]:
         out += _run(ctx, cohort, f"{name}_deposited_subset", source="deposited", subset=True, universe=common)
         out += _run(ctx, cohort, f"{name}_sesame", source="sesame", subset=True, universe=common)
     return out
+
+
+#: The other culture series rebuilt from IDATs (roadmap RM5, RM40), scored like the two above by ``run_others``.
+OTHER_SERIES = {
+    "GSE268145": "BJ fibroblasts, mortal and hTERT",
+    "GSE202554": "fetal astrocytes",
+    "GSE226079": "hTERT astrocytes",
+    "E-MTAB-15859": "confluent fibroblasts, six months",
+}
+
+
+def other_samples(table: pl.DataFrame) -> pl.DataFrame:
+    """``solo_wcgw_culture.cultures`` rows in the shape ``score_samples`` reads.
+
+    The arm label goes into the arm columns (``vector=hTERT``, ``agent=Contact_Inhibition`` for the confluent,
+    non-dividing cultures). Where a series records no days (GSE268145), ``days`` carries the doublings so that
+    ``score_samples`` takes the earliest doubling as reference; ``days_recorded`` says so and ``run_others`` puts
+    the days back to null after scoring, so no day is ever invented."""
+    arm = pl.col("arm")
+    return table.select(
+        "sample",
+        "gse",
+        "subexperiment",
+        "donor",
+        pl.col("doublings").cast(pl.Float64),
+        pl.coalesce(pl.col("days").cast(pl.Float64), pl.col("doublings").cast(pl.Float64)).alias("days"),
+        pl.col("days").is_not_null().alias("days_recorded"),
+        pl.lit("NA").alias("oxygen"),
+        pl.when(arm == "confluent, arrested").then(pl.lit("Contact_Inhibition")).otherwise(pl.lit("NA")).alias("agent"),
+        pl.lit("NA").alias("serum"),
+        pl.when(arm == "hTERT").then(pl.lit("hTERT")).otherwise(pl.lit("NA")).alias("vector"),
+    )
+
+
+def run_others(ctx: Context) -> list[Path]:
+    """The per-sample scores of ``score_samples`` for the other rebuilt culture series (``OTHER_SERIES``): BJ
+    fibroblasts mortal and with hTERT, fetal and hTERT astrocytes, and fibroblasts kept confluent for six months.
+    The sample tables are ``solo_wcgw_culture``'s (QC-passing arrays only); betas are the R SeSAMe rebuilds, CpGs
+    those measured in every array of a series. A series that is not rebuilt is named and left out, never replaced.
+    Output ``passaged_cells_others/sample_scores``, read by ``figures culture_pace``."""
+    from entropy_age.experiments import solo_wcgw_culture  # it imports this module
+
+    out = ctx.out_dir("passaged_cells_others")
+    missing = [g for g in OTHER_SERIES if not reprocessed.available(ctx.paths, g)]
+    for g in missing:
+        print(f"passaged_cells_others: no SeSAMe rebuild of {g} ({OTHER_SERIES[g]}); left out", file=sys.stderr)
+    table = solo_wcgw_culture.cultures(ctx.paths).filter(pl.col("gse").is_in(list(OTHER_SERIES)))
+    if table.height == 0:
+        print("passaged_cells_others: none of the other series is available. Nothing was run.", file=sys.stderr)
+        return []
+    features, probes, membership = _features(ctx.paths, ctx.rng(160_000))  # the stream passaged_cells uses
+    frames, sizes = [], []
+    for (gse,), s in (
+        other_samples(table)
+        .sort("gse", "subexperiment", "donor", "days", "sample")
+        .group_by("gse", maintain_order=True)
+    ):
+        betas = reprocessed.by_accession(ctx.paths, gse, {x: x for x in s["sample"].to_list()})
+        x, feats = complete_matrix(betas, features, s["sample"].to_list())
+        member = membership.filter(pl.col("feature").is_in(feats))
+        scored = score_samples(s, x, feats, probes, member, floor_required=False)
+        recorded = s.select("sample", "days_recorded")
+        scored = scored.join(recorded, on="sample", how="left").with_columns(
+            days=pl.when(pl.col("days_recorded")).then(pl.col("days")).otherwise(None),
+            noise_source=pl.when(pl.col("days_recorded"))
+            .then(pl.col("noise_source"))
+            .otherwise(pl.col("noise_source").str.replace(", day ", ", doubling ", literal=True)),
+            series=pl.lit(f"{OTHER_SERIES[gse]} ({gse})"),
+            gse=pl.lit(gse),
+        )
+        frames.append(scored)
+        sizes.append({"gse": gse, "arrays": s.height, "scored": scored.height, "cpgs": len(feats)})
+        print(f"passaged_cells_others: {gse}: {scored.height} arrays scored on {len(feats)} CpGs", file=sys.stderr)
+    write_table(pl.concat(frames, how="diagonal"), out / "sample_scores")
+    write_table(pl.DataFrame(sizes), out / "sizes")
+    return []
 
 
 def _common_complete(ctx: Context, cohort: str) -> list[str]:

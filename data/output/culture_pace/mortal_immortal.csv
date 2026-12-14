@@ -1,0 +1,121 @@
+gse,series,cells,window,group,measure,estimate,ci_low,ci_high,valid_draws,samples
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,housekeeping,C,0.004949407674719967,0.0036639858808019277,0.006089964914285808,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,housekeeping,Q,-0.0032158023375192858,-0.003984390188290368,-0.002360222929654017,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,housekeeping,B,0.010787179968485593,0.008836513455619735,0.012545439023372634,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,housekeeping,P,-0.006083080367748405,-0.006908489711172265,-0.005162186238175573,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,housekeeping,share_PB,-0.5639175748916707,-0.612397966594741,-0.5315455313578116,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,housekeeping,share_QC,-0.6497347862340382,-0.6649090781974021,-0.631746597439982,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,housekeeping,C,0.015323248116684467,0.00893458276070238,0.024411488859106326,2000,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,housekeeping,Q,-0.0050777373211784976,-0.0075208722627811255,-0.0024992303130579024,2000,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,housekeeping,B,0.017176037821459576,0.010592104736270622,0.027172421642465156,2000,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,housekeeping,P,-0.004480179217734037,-0.0061075933435610396,-0.0030206014381235647,2000,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,housekeeping,share_PB,-0.2608389236391029,-0.3079627553443887,-0.22638269932931024,1997,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,housekeeping,share_QC,-0.33137473742591733,-0.3911158441983989,-0.2636274547312003,1998,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,housekeeping,C,0.01192099719295596,0.008974768216738859,0.01460811528209717,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,housekeeping,Q,-0.003976846602016024,-0.004901838156188177,-0.0028356283575460745,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,housekeeping,B,0.014466394310504112,0.011451140904285059,0.017803982305898136,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,housekeeping,P,-0.00384024847126233,-0.00464767536151621,-0.002957373533245085,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,housekeeping,share_PB,-0.2654599611234092,-0.29355464281842975,-0.22649374085635182,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,housekeeping,share_QC,-0.33360016260769837,-0.35777957836771795,-0.296694227846536,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,housekeeping,C,0.004949407674719967,0.003708120399204483,0.006117076609303379,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,housekeeping,Q,-0.0032158023375192858,-0.004007110177993891,-0.002386601613613601,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,housekeeping,B,0.010787179968485593,0.008831032534612381,0.012548618721633181,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,housekeeping,P,-0.006083080367748405,-0.0069976107463783875,-0.005139032897316208,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,housekeeping,share_PB,-0.5639175748916707,-0.6125051888701762,-0.5296583323442592,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,housekeeping,share_QC,-0.6497347862340382,-0.665903497289149,-0.6311388739621444,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,housekeeping,C,0.013895246798026773,0.0018842301173719992,0.025311804481568452,2000,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,housekeeping,Q,-0.0043471493310243475,-0.007514982919818903,-0.001041331432505108,2000,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,housekeeping,B,0.01648907741186709,0.004969366776275334,0.029599379025618818,2000,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,housekeeping,P,-0.004262758695709033,-0.006529088530437944,-0.0022668601513521616,2000,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,housekeeping,share_PB,-0.2585201457445491,-0.3863138037330219,-0.2210699936919388,1988,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,housekeeping,share_QC,-0.31285153795481163,-0.47321230098617995,-0.25077342836419203,1990,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,housekeeping,C,0.013020817165423951,0.008140371100579436,0.017915320595044762,2000,14.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,housekeeping,Q,-0.003649132661625947,-0.005540778670213752,-0.002310207471652266,2000,14.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,housekeeping,B,0.017788570242519054,0.01219308274312151,0.025221349259973876,2000,14.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,housekeeping,P,-0.00366119921196217,-0.005817751196832542,-0.0025137983706906104,2000,14.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,housekeeping,share_PB,-0.20581750877375204,-0.25859510331893526,-0.1660859372638861,2000,14.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,housekeeping,share_QC,-0.28025373640265944,-0.3608487142847935,-0.2346165383133277,2000,14.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,housekeeping,C,0.015511641609143517,0.0058234099234653145,0.022124203680394534,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,housekeeping,Q,-0.007678700603205951,-0.010816569029270884,-0.0035648421906349214,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,housekeeping,B,0.021224100896757553,0.010569898900876602,0.029017895736241504,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,housekeeping,P,-0.009285667704739778,-0.012291931837118806,-0.007009854668882018,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,housekeeping,share_PB,-0.43750582179706693,-0.9139942640650479,-0.28665243006892915,1999,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,housekeeping,share_QC,-0.49502823728725476,-0.6353241421929642,-0.440672477904754,1999,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,housekeeping,C,0.061212000866022284,0.05546403782036827,0.0663353574283873,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,housekeeping,Q,-0.051460404973810436,-0.056154624975637946,-0.046061685201173846,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,housekeeping,B,0.02814954658910309,0.027459682673144168,0.029246185318132646,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,housekeeping,P,-0.020056885170314863,-0.020892613029718787,-0.019253723283305837,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,housekeeping,share_PB,-0.7125118376890319,-0.7307265525435149,-0.6882909405842722,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,housekeeping,share_QC,-0.840691437067126,-0.8509187721552854,-0.8258328689313655,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,housekeeping,C,0.015511641609143517,0.006516098413586316,0.02165368539507835,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,housekeeping,Q,-0.007678700603205951,-0.01045295397441831,-0.0038877553879452563,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,housekeeping,B,0.021224100896757553,0.01187188508660149,0.028292530138696984,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,housekeeping,P,-0.009285667704739778,-0.01208336015563903,-0.006941125300923854,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,housekeeping,share_PB,-0.43750582179706693,-0.7203693634243632,-0.2840435173989703,1998,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,housekeeping,share_QC,-0.49502823728725476,-0.6337893478896197,-0.4408673767809203,1998,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,housekeeping,C,0.012441745160253339,0.005849111170352496,0.03310557467536816,1997,5.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,housekeeping,Q,-0.0068964163615526505,-0.015285408342122206,-0.005203490615254502,1997,5.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,housekeeping,B,0.019185799758254466,-0.006792211942692381,0.051962950968376886,1997,5.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,housekeeping,P,-0.0074792632636577,-0.01979377901160541,-0.004716598622614822,1997,5.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,housekeeping,share_PB,-0.38983328075442014,-0.5276736308093699,-0.10075448014100812,1845,5.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,housekeeping,share_QC,-0.5542965454383432,-1.1781132395125185,-0.4511192143383435,1974,5.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,core_essential,C,0.0033194139333292635,0.002504650214470516,0.004105049262272926,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,core_essential,Q,-0.0017252893314755446,-0.0021123740954830366,-0.0013377077341769352,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,core_essential,B,0.007314886615283132,0.005738371174016469,0.008665700815606496,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,core_essential,P,-0.003451066384187039,-0.003870699868530342,-0.003018169339633172,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,core_essential,share_PB,-0.47178672284224615,-0.5409652807270459,-0.4330921229790257,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,all doublings,core_essential,share_QC,-0.5197572120043299,-0.5447728798188871,-0.5006978242061786,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,core_essential,C,0.011194200223930448,0.006837594227761488,0.019562328839144185,2000,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,core_essential,Q,-0.0035386859584073515,-0.005994156933566186,-0.002001096066265508,2000,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,core_essential,B,0.012439594359994813,0.007528849522962259,0.02095516126013895,2000,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,core_essential,P,-0.0030658059289544125,-0.004468307443909185,-0.0022148116067755123,2000,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,core_essential,share_PB,-0.24645545829162316,-0.2942830856620802,-0.20991834764269596,1998,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",all doublings,core_essential,share_QC,-0.3161178009700515,-0.3747860867684611,-0.26921620906480687,1998,12.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,core_essential,C,0.0087226819732831,0.0065223109674220296,0.010671383091468051,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,core_essential,Q,-0.002776406231289395,-0.0033879359063776694,-0.0020249523102929745,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,core_essential,B,0.010470679555020481,0.008142681101659773,0.012996245986599736,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,core_essential,P,-0.002423812115503612,-0.003004934451015573,-0.0018120653317127635,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,core_essential,share_PB,-0.23148565503959506,-0.26337943703621897,-0.18931220961682965,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",all doublings,core_essential,share_QC,-0.31829731266063727,-0.3445405187616022,-0.27930273125806776,2000,20.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,core_essential,C,0.0033194139333292635,0.0023886911959320302,0.004117572760852776,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,core_essential,Q,-0.0017252893314755446,-0.0021124433445165293,-0.0012810741017475796,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,core_essential,B,0.007314886615283132,0.00574204165952803,0.008692373215643825,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,core_essential,P,-0.003451066384187039,-0.003872862192755541,-0.00298530295973652,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,core_essential,share_PB,-0.47178672284224615,-0.5361795084367867,-0.432782877545729,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,doublings gained <= 36.0,core_essential,share_QC,-0.5197572120043299,-0.5473327134840968,-0.5009086212938416,2000,19.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,core_essential,C,0.010159721247076986,0.002050195229577494,0.01811732546762392,2000,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,core_essential,Q,-0.002869110107162991,-0.005021969931912467,-0.0008063685035293282,2000,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,core_essential,B,0.011949183861958212,0.0054371783381287064,0.0211025389075146,2000,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,core_essential,P,-0.0029309534438627213,-0.004564796942967597,-0.0018072623710880026,2000,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,core_essential,share_PB,-0.24528482260565046,-0.3551684556949956,-0.2074556021015128,1995,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",doublings gained <= 36.0,core_essential,share_QC,-0.2824004751103237,-0.324473178547118,-0.26158376633020225,1989,11.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,core_essential,C,0.00956231522300006,0.005759960982317601,0.013733185521195243,2000,14.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,core_essential,Q,-0.0024588454088197084,-0.004006091638977859,-0.0014932998658388924,2000,14.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,core_essential,B,0.012977717728988201,0.008607807135129692,0.019562218581236246,2000,14.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,core_essential,P,-0.002309941977989957,-0.004441892643693715,-0.0014259385138301567,2000,14.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,core_essential,share_PB,-0.17799292805007327,-0.26189754675815047,-0.12789848442955523,1998,14.0
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",doublings gained <= 36.0,core_essential,share_QC,-0.2571391291206855,-0.3324830489228788,-0.20728061169519385,1999,14.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,core_essential,C,0.010556644924280866,0.0037876067186408736,0.014933475080266328,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,core_essential,Q,-0.0046214588950411585,-0.006478605639516319,-0.002218443406439216,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,core_essential,B,0.014221038797835286,0.005871838644762652,0.020924602849831025,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,core_essential,P,-0.005467708572064202,-0.007020728427653231,-0.004308364599413203,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,core_essential,share_PB,-0.3844802513932029,-0.8621455428064608,-0.22030711578815865,1991,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,all doublings,core_essential,share_QC,-0.4377772415563157,-0.6949460743920689,-0.37735760082112246,1993,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,core_essential,C,0.03928476268819861,0.03577531485206776,0.0424415952897681,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,core_essential,Q,-0.03183113358136098,-0.034822705177302564,-0.02846494851068044,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,core_essential,B,0.01918864845837316,0.01869393953219794,0.01993199321607299,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,core_essential,P,-0.012657147125390985,-0.013258419686192425,-0.01208263383269235,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,core_essential,share_PB,-0.6596163952270391,-0.6858040474064032,-0.6279313656396457,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,all doublings,core_essential,share_QC,-0.8102666632863039,-0.8261007154255465,-0.7880990288905575,2000,33.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,core_essential,C,0.010556644924280866,0.0035577669019195455,0.01449907763151968,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,core_essential,Q,-0.0046214588950411585,-0.006347997495923346,-0.0023784264929515016,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,core_essential,B,0.014221038797835286,0.005679603993657039,0.020251079819583757,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,core_essential,P,-0.005467708572064202,-0.006900155474128807,-0.00433389320452909,2000,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,core_essential,share_PB,-0.3844802513932029,-0.8780777547401106,-0.22185896292055293,1989,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,doublings gained <= 22.6,core_essential,share_QC,-0.4377772415563157,-0.6929474618614526,-0.37921306774232894,1991,7.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,core_essential,C,0.008553154016574483,0.0016574554482148346,0.025151247010067292,1998,5.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,core_essential,Q,-0.0044815487158807255,-0.013363659817035373,-0.0030211798109888435,1998,5.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,core_essential,B,0.013911228803297928,-0.016741923857673965,0.04673382339908776,1998,5.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,core_essential,P,-0.004635367857678603,-0.012422957684431175,-0.003674342431175743,1998,5.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,core_essential,share_PB,-0.333210525340486,-0.5061811194591854,-0.08112011679013696,1866,5.0
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,doublings gained <= 22.6,core_essential,share_QC,-0.5239644588646815,-1.7508621192908773,-0.4806853768950154,1981,5.0

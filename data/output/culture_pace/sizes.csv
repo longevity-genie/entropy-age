@@ -1,0 +1,7 @@
+series,samples,experiments,lines,days_recorded,no_noise_floor,pd_left_share
+"BJ fibroblasts, mortal and hTERT (GSE268145)",51,6,2,false,false,NaN
+Endicott primary cells (GSE197512),269,12,7,true,false,0.0874998241707241
+Sturm dermal fibroblasts (GSE179847),371,18,9,true,false,0.5313916629411545
+"confluent fibroblasts, six months (E-MTAB-15859)",15,3,3,true,true,NaN
+fetal astrocytes (GSE202554),43,2,2,true,false,0.1776410476209781
+hTERT astrocytes (GSE226079),40,3,3,true,true,0.00351175484134969

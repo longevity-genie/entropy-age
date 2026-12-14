@@ -1,0 +1,6 @@
+gse,series,cells,arrays,loss_pmd_per_10_pd
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=Hygromycin B resistance,7,2.928432731297528
+GSE197512,"Endicott fetal skin fibroblasts, TERT course (GSE197512)",vector=TERT,32,1.361529249670372
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)",hTERT,19,1.5002678689653337
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, chips shared with hTERT",12,1.0795652465582735
+GSE268145,"BJ fibroblasts, mortal and hTERT (GSE268145)","mortal, earlier batch",20,1.031824428063262

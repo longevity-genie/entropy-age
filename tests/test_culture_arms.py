@@ -167,3 +167,209 @@ def test_joint_fit_refuses_aliased_terms():
     assert not _identified(s.with_columns(days=pl.lit(30.0)), "C_hk")  # days constant: the day term is aliased
     one_rate = s.with_columns(doublings=pl.col("days") * 0.5)  # doublings proportional to days everywhere
     assert not _identified(one_rate, "C_hk")
+
+
+# ----------------------------------------------------------------------------- one model across series
+from entropy_age.experiments.culture_arms import (  # noqa: E402
+    MIN_SAMPLES,
+    TERT_COURSE,
+    TERT_SERIES,
+    mitotic_loss,
+    mortal_immortal,
+    pace_effects,
+    pace_fit,
+    pace_quantities,
+    pace_samples,
+    pace_sizes,
+    pd_left_share,
+    per_doubling,
+)
+
+PER_PD, PER_DAY = 0.004, 0.002  # look-alike drift C per 10 doublings and per 100 days
+SHARE_PD, SHARE_DAY = -0.4, -0.1  # the set's gap as a share of each component, kept apart on purpose
+
+
+def _series(name, arms, lines, seed, days_recorded=True, jitter=0.0):
+    """Lines x arms of one series; C = PER_PD * PD/10 + PER_DAY * days/100 plus a line level, Q its shares."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    for line in range(lines):
+        level = 0.01 * line
+        for arm, rate in arms:
+            for k in range(6):
+                days = 8.0 + 15 * k
+                pd_ = rate * days * (1 + jitter * rng.normal()) + rng.normal(0, 0.05) if rate else 0.0
+                c_pd, c_day = PER_PD * pd_ / 10, PER_DAY * days / 100
+                rows.append(
+                    {
+                        "series": name,
+                        "subexperiment": "s",
+                        "donor": f"{name[0]}{line}",
+                        "arm": arm,
+                        "days": days if days_recorded else None,
+                        "doublings_gained": pd_,
+                        "C_hk": level + c_pd + c_day + rng.normal(0, 1e-5),
+                        "Q_hk": SHARE_PD * c_pd + SHARE_DAY * c_day + rng.normal(0, 1e-6),
+                        "B_hk": level + c_pd + c_day,
+                        "P_hk": SHARE_PD * c_pd + SHARE_DAY * c_day,
+                    }
+                )
+    return pl.DataFrame(rows, schema_overrides={"days": pl.Float64})
+
+
+def _pace():
+    return pl.concat(
+        [
+            _series("Arms", (("agent=control", 0.5), ("agent=slow", 0.1), ("agent=Contact_Inhibition", 0.002)), 4, 1),
+            _series("Passaged", (("standard", 0.3),), 3, 2, jitter=0.3),
+            _series("Confluent", (("agent=Contact_Inhibition", 0.0),), 2, 3),
+            _series("BJ", (("standard", 0.4),), 2, 4, days_recorded=False),
+        ],
+        how="diagonal_relaxed",
+    )
+
+
+def test_shared_fit_recovers_both_terms_and_series_without_spread_stay_unknown():
+    f = _pace()
+    shared = pace_fit(f, "C_hk")
+    assert shared["all|per_10_pd"] == pytest.approx(PER_PD, rel=0.02)
+    assert shared["all|per_100_days"] == pytest.approx(PER_DAY, rel=0.02)
+    assert shared["lines"] == 9  # BJ has no days and drops out of the days model
+    by = pace_fit(f, "C_hk", by_series=True)
+    assert np.isnan(by["Confluent|per_10_pd"])  # no doublings in confluent cultures: unknown, not 0
+    assert by["Confluent|per_100_days"] == pytest.approx(PER_DAY, rel=0.05)
+    assert "BJ|per_10_pd" not in by
+    pd_only = pace_fit(f, "C_hk", by_series=True, days=False)
+    assert pd_only["BJ|per_10_pd"] > PER_PD  # with days omitted, time drift loads on doublings
+    assert pd_only["Confluent|per_10_pd"] != pd_only["Confluent|per_10_pd"]  # NaN
+
+
+def test_floor_share_and_shield_share_per_component():
+    f = _pace()
+    rates = {"Arms": 0.5, "Passaged": 0.3}
+    q = pace_quantities(f, "hk", rates)
+    for series, r in rates.items():
+        expected = PER_DAY / (PER_DAY + 10 * r * PER_PD)
+        assert q[f"floor_share|C|{series}"] == pytest.approx(expected, rel=0.03)
+    assert q["shield_share|Q/C|per_10_pd"] == pytest.approx(SHARE_PD, abs=0.01)
+    assert q["shield_share|Q/C|per_100_days"] == pytest.approx(SHARE_DAY, abs=0.01)
+
+
+def test_pace_effects_intervals_cover_the_truth_and_leave_one_series_out():
+    e = pace_effects(_pace(), "hk", np.random.default_rng(0), draws=40)
+    row = e.filter((pl.col("model") == "shared") & (pl.col("score") == "C") & (pl.col("key") == "per_100_days"))
+    r = row.row(0, named=True)
+    assert r["ci_low"] <= PER_DAY <= r["ci_high"] and r["loso_low"] <= r["estimate"] <= r["loso_high"]
+    rates = dict(e.filter(pl.col("model") == "median_rate").select("key", "estimate").iter_rows())
+    assert rates["Arms"] == pytest.approx(0.3, abs=0.01)  # median of 0.5 and 0.1; the arrested arm is not dividing
+    assert np.isnan(rates["Confluent"]) and np.isnan(rates["BJ"])
+
+
+def test_pace_samples_keeps_the_agent_fits_selection():
+    f = _pace()
+    extra = f.head(6).with_columns(arm=pl.lit("agent=5-azacytidine"))
+    tert = f.head(6).with_columns(subexperiment=pl.lit(TERT_COURSE))
+    short = f.head(MIN_SAMPLES - 1).with_columns(arm=pl.lit("agent=rare"))
+    kept = pace_samples({"x": pl.concat([f, extra, tert, short])})
+    assert kept.height == f.height
+
+
+def test_per_doubling_shares_and_the_shared_window():
+    rng = np.random.default_rng(5)
+    rows = []
+    for cells, share, top in (("immortal", -0.4, 30.0), ("mortal", -0.1, 50.0)):
+        for line in ("A", "B"):
+            for pd_ in np.linspace(0, top, 9):
+                c = PER_PD * pd_ / 10
+                rows.append(
+                    {
+                        "series": "S",
+                        "cells": cells,
+                        "donor": line,
+                        "doublings_gained": pd_,
+                        "B_hk": 0.1 + c,
+                        "P_hk": share * c + rng.normal(0, 1e-6),
+                        "C_hk": c,
+                        "Q_hk": share * c,
+                    }
+                )
+    f = pl.DataFrame(rows)
+    assert per_doubling(f.filter(pl.col("cells") == "mortal"), "hk")["share_PB"] == pytest.approx(-0.1, abs=0.01)
+    m = mortal_immortal(f, "hk", np.random.default_rng(1), draws=20)
+    shared = m.filter(pl.col("window").str.starts_with("doublings") & (pl.col("measure") == "share_QC"))
+    assert dict(shared.select("cells", "samples").iter_rows()) == {"immortal": 18.0, "mortal": 10.0}
+    est = dict(shared.select("cells", "estimate").iter_rows())
+    assert est["immortal"] == pytest.approx(-0.4, abs=0.01) and est["mortal"] == pytest.approx(-0.1, abs=0.01)
+
+
+def test_pd_left_share_separates_arms_from_one_passaged_arm():
+    f = _pace()
+    assert pd_left_share(f.filter(pl.col("series") == "Arms")) > 0.3  # arms at different rates pull them apart
+    one = f.filter(pl.col("series") == "Arms", pl.col("arm") == "agent=control")
+    assert pd_left_share(one) < 0.01  # one arm at a constant rate: doublings follow days
+    assert np.isnan(pd_left_share(f.filter(pl.col("series") == "Confluent")))  # no doublings at all
+    assert np.isnan(pd_left_share(f.filter(pl.col("series") == "BJ")))  # no days recorded
+
+
+def test_pd_left_share_reads_within_experiments_only():
+    """Experiments started at different days but each at one constant rate: no spread is left within them, though
+    across them days and doublings are unrelated."""
+    rows = [
+        {"subexperiment": "s", "donor": f"L{u}", "days": 100.0 * u + d, "doublings_gained": 0.3 * d}
+        for u in range(4)
+        for d in (0.0, 10.0, 20.0, 30.0)
+    ]
+    assert pd_left_share(pl.DataFrame(rows)) < 1e-9
+
+
+def test_floor_share_only_for_series_whose_scores_entered_the_fit():
+    f = _pace()
+    unknown = _series("Unfloored", (("standard", 0.4),), 3, 6).with_columns(C_hk=pl.lit(float("nan")))
+    q = pace_quantities(pl.concat([f, unknown], how="diagonal_relaxed"), "hk", {"Arms": 0.5, "Unfloored": 0.4})
+    assert np.isfinite(q["floor_share|C|Arms"])
+    assert np.isnan(q["floor_share|C|Unfloored"])  # its C is unknown: no model-implied value
+    assert np.isfinite(q["floor_share|B|Unfloored"])  # its B entered the B fit
+
+
+def test_pace_effects_gives_no_interval_on_few_lines_and_none_for_counts():
+    e = pace_effects(_pace(), "hk", np.random.default_rng(0), draws=30)
+    few = e.filter((pl.col("model") == "series") & pl.col("key").str.starts_with("Passaged|"))  # 3 lines
+    assert few.height and few["ci_low"].is_nan().all() and (few["note"] == "too few lines").all()
+    arms = e.filter((pl.col("model") == "series") & pl.col("key").str.starts_with("Arms|"))  # 4 lines
+    assert (arms["lines"] == 4).all()
+    counts = e.filter(pl.col("key").is_in(["samples", "experiments", "lines"]))
+    assert counts.height and counts["ci_low"].is_null().all()
+
+
+def test_mitotic_loss_labels_join_the_mortal_table():
+    rows = []
+    for gse, series, sub, arm in (
+        ("GSE268145", "BJ fibroblasts, mortal and hTERT (GSE268145)", "hTERT", "hTERT"),
+        ("GSE197512", "Endicott fibroblasts and others (GSE197512)", TERT_COURSE, "vector=TERT"),
+        ("GSE197512", "Endicott fibroblasts and others (GSE197512)", "Baseline profiling", "standard"),
+        ("GSE999", "other", TERT_COURSE, "vector=TERT"),
+    ):
+        for k in range(4):
+            rows.append(
+                {
+                    "gse": gse,
+                    "series": series,
+                    "subexperiment": sub,
+                    "arm": arm,
+                    "unit": "u",
+                    "doublings_gained": 10.0 * k,
+                    "loss_pmd": (3.0 if gse == "GSE999" else 1.5) * k,
+                }
+            )
+    m = mitotic_loss(pl.DataFrame(rows))
+    assert set(m["series"].to_list()) == {"BJ fibroblasts, mortal and hTERT (GSE268145)", TERT_SERIES}
+    assert m["loss_pmd_per_10_pd"].to_list() == pytest.approx([1.5, 1.5])
+
+
+def test_pace_sizes_carries_the_split_diagnostic_per_series():
+    f = _pace()
+    sizes = pace_sizes(f)
+    left = dict(sizes.select("series", "pd_left_share").iter_rows())
+    assert left["Arms"] == pytest.approx(pd_left_share(f.filter(pl.col("series") == "Arms")))
+    assert np.isnan(left["BJ"]) and np.isnan(left["Confluent"])
+    assert sizes["samples"].sum() == f.height

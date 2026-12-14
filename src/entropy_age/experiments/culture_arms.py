@@ -759,3 +759,415 @@ def _figure(ctx: Context, arms: pl.DataFrame, arrest: pl.DataFrame, pairs: pl.Da
     )
     fig.tight_layout()
     return plots.save(fig, ctx.figure_path("culture_arms"))
+
+
+# ----------------------------------------------------------------------------- one model across series (culture_pace)
+#: Rebuilt per-sample scores read by ``run_pace``: the two series above and ``passage_others``' four.
+PACE_SOURCES = {
+    "Sturm dermal fibroblasts (GSE179847)": "passaged_cells_sturm_sesame",
+    "Endicott primary cells (GSE197512)": "passaged_cells_sesame",
+}
+OTHERS = "passaged_cells_others"
+PACE_SCORES = ("C", "Q", "B", "P")
+TERMS = ("per_10_pd", "per_100_days")
+TERT_COURSE = "TERT immortalization"
+ENDICOTT_GSE = "GSE197512"
+COUNTS = ("samples", "experiments", "lines")
+MIN_LINES_CI = 5  # a series with fewer lines gets per-series estimates without a resampling interval
+UNDEFINED_SHARE = 0.975  # a ratio's interval needs its denominator above 0 in this share of draws
+
+
+def pace_samples(frames: dict[str, pl.DataFrame]) -> pl.DataFrame:
+    """Every series' per-sample scores in one frame, with ``series`` and the arms the agent fits keep: excluded
+    agents out (``excluded``), arms under ``MIN_SAMPLES`` samples out, Endicott's TERT course out (it is the
+    mortal-against-immortal contrast, not a growth-rate arm). ``days`` stays null where a series records none."""
+    parts = []
+    for series, f in frames.items():
+        if "series" not in f.columns:
+            f = f.with_columns(series=pl.lit(series))
+        parts.append(f)
+    s = pl.concat(parts, how="diagonal_relaxed").filter(pl.col("subexperiment") != TERT_COURSE)
+    s = s.filter(~pl.col("arm").map_elements(lambda a: excluded(agent_of(a)), return_dtype=pl.Boolean))
+    n = pl.len().over("series", "subexperiment", "donor", "arm")
+    return s.filter(n >= MIN_SAMPLES)
+
+
+def _demean(values: np.ndarray, units: np.ndarray) -> np.ndarray:
+    """Columns of ``values`` less their mean within each unit (one intercept per unit, by Frisch-Waugh)."""
+    out = values.astype(float).copy()
+    for u in np.unique(units):
+        m = units == u
+        out[m] -= out[m].mean(axis=0)
+    return out
+
+
+def pace_fit(frame: pl.DataFrame, y: str, *, by_series: bool = False, days: bool = True) -> dict[str, float]:
+    """``y`` on doublings (per 10) and days (per 100), one intercept per experiment (series x sub-experiment x
+    line). Shared slopes, or with ``by_series`` one pair per series (keys ``series|term``). With ``days`` False the
+    fit is on doublings alone (the total per-doubling slope, defined also where days are not recorded). A slope a
+    series' data cannot identify (no spread left within its experiments, as doublings in confluent cultures, or a
+    column aliased with another) is NaN, never 0; rows with a null are left out."""
+    need = ["doublings_gained", y] + (["days"] if days else [])
+    f = frame.drop_nulls(need).filter(pl.all_horizontal(pl.col(c).is_finite() for c in need))
+    nan = float("nan")
+    if f.height < 10:
+        return {}
+    units = (f["series"] + "|" + f["subexperiment"] + "|" + f["donor"]).to_numpy()
+    groups = sorted(set(f["series"].to_list())) if by_series else ["all"]
+    series = f["series"].to_numpy()
+    cols, names = [], []
+    for g in groups:
+        mask = np.ones(f.height) if g == "all" else (series == g).astype(float)
+        cols.append(mask * f["doublings_gained"].to_numpy() / 10)
+        names.append(f"{g}|per_10_pd")
+        if days:
+            cols.append(mask * f["days"].to_numpy() / 100)
+            names.append(f"{g}|per_100_days")
+    x = _demean(np.column_stack(cols), units)
+    v = _demean(f[y].to_numpy()[:, None], units)[:, 0]
+    scale = np.abs(np.column_stack(cols)).max(axis=0)
+    live = np.array([np.ptp(x[:, j]) > 1e-9 * max(s, 1.0) for j, s in enumerate(scale)])
+    out = {n: nan for n in names}
+    if not live.any():
+        return out
+    xl = x[:, live]
+    if np.linalg.matrix_rank(xl) < xl.shape[1] or f.height - len(set(units)) <= xl.shape[1]:
+        return out
+    coef, *_ = np.linalg.lstsq(xl, v, rcond=None)
+    for n, c in zip([n for n, k in zip(names, live, strict=True) if k], coef, strict=True):
+        out[n] = float(c)
+    out["samples"] = float(f.height)
+    out["experiments"] = float(len(set(units)))
+    out["lines"] = float(f.select(pl.concat_str("series", "donor")).n_unique())
+    return out
+
+
+def pd_left_share(frame: pl.DataFrame) -> float:
+    """The share of the doublings' within-experiment variance that days do not explain (1 - R^2 of doublings on
+    days, both less their experiment means): near 0, a series splits drift into a per-doubling and a per-day part
+    only through the curvature of its growth, and the split is not to be trusted; NaN without days or doublings."""
+    f = frame.drop_nulls(["days", "doublings_gained"])
+    if f.height < 3:
+        return float("nan")
+    keys = [c for c in ("series", "subexperiment", "donor") if c in f.columns]
+    units = f.select(pl.concat_str(keys, separator="|")).to_series().to_numpy()
+    z = _demean(f.select("doublings_gained", "days").to_numpy(), units)
+    pd_, days = z[:, 0], z[:, 1]
+    if pd_ @ pd_ <= 0:
+        return float("nan")
+    if days @ days <= 0:
+        return 1.0
+    fitted = days * (days @ pd_) / (days @ days)
+    return float(1 - (fitted @ fitted) / (pd_ @ pd_))
+
+
+def _resample_within_series(frame: pl.DataFrame, rng: np.random.Generator) -> pl.DataFrame:
+    """Lines drawn with replacement inside each series (``_resample_lines`` per series), so every draw keeps every
+    series and its weight in lines."""
+    return pl.concat(
+        [_resample_lines(part, rng) for _, part in frame.group_by("series", maintain_order=True)], how="diagonal"
+    )
+
+
+def median_rates(frame: pl.DataFrame) -> dict[str, float]:
+    """Per series, the median division rate (doublings per day, OLS within an arm) over its dividing arms
+    (rate above ``DIVIDING``); NaN for a series without days or without a dividing arm."""
+    out = {}
+    for (series,), s in frame.group_by("series", maintain_order=True):
+        rates = []
+        for _, arm in s.drop_nulls("days").group_by("subexperiment", "donor", "arm"):
+            r, _ = _fit(arm["days"].to_numpy(), arm["doublings_gained"].to_numpy())
+            if np.isfinite(r) and r > DIVIDING:
+                rates.append(r)
+        out[series] = float(np.median(rates)) if rates else float("nan")
+    return out
+
+
+def pace_quantities(frame: pl.DataFrame, group: str, rates: dict[str, float]) -> dict[str, float]:
+    """Everything ``pace_effects`` reports, from one frame: per score, the shared and per-series slopes, the
+    doublings-only slopes; the share of look-alike drift per 100 days that accrues without division at each series'
+    median rate (``floor_share``: per-day term over the drift per 100 days the shared fit predicts at that rate, a
+    model-implied value, given only for a series whose own scores entered that fit, else NaN); and
+    the shield's share of each component (gap over look-alike drift, per doubling and per day; below 0 = the set
+    lacks that fraction)."""
+    out: dict[str, float] = {}
+    for s in PACE_SCORES:
+        y = f"{s}_{group}"
+        if y not in frame.columns:
+            continue
+        shared = pace_fit(frame, y)
+        out |= {f"shared|{s}|{k.split('|')[1]}": v for k, v in shared.items() if "|" in k}
+        out |= {f"shared|{s}|{k}": v for k, v in shared.items() if "|" not in k}
+        out |= {f"series|{s}|{k}": v for k, v in pace_fit(frame, y, by_series=True).items() if "|" in k}
+        out |= {f"pd_only|{s}|{k}": v for k, v in pace_fit(frame, y, by_series=True, days=False).items() if "|" in k}
+    for drift, gap in (("C", "Q"), ("B", "P")):
+        pd_, day = out.get(f"shared|{drift}|per_10_pd", np.nan), out.get(f"shared|{drift}|per_100_days", np.nan)
+        col = f"{drift}_{group}"
+        fitted = (
+            set(frame.filter(pl.col(col).is_finite() & pl.col("days").is_not_null())["series"].to_list())
+            if col in frame.columns
+            else set()
+        )
+        for series, r in rates.items():
+            if series not in fitted:
+                out[f"floor_share|{drift}|{series}"] = np.nan
+                continue
+            total = day + 10 * r * pd_  # drift per 100 days at r doublings a day: 100 r / 10 lots of 10 doublings
+            out[f"floor_share|{drift}|{series}"] = day / total if np.isfinite(total) and total > 0 else np.nan
+        for term in TERMS:
+            den = out.get(f"shared|{drift}|{term}", np.nan)
+            num = out.get(f"shared|{gap}|{term}", np.nan)
+            out[f"shield_share|{gap}/{drift}|{term}"] = num / den if np.isfinite(den) and den > 0 else np.nan
+    return out
+
+
+def pace_effects(frame: pl.DataFrame, group: str, rng: np.random.Generator, draws: int = DRAWS) -> pl.DataFrame:
+    """``pace_quantities`` with 95 % intervals from resampling lines within each series, and for the shared terms
+    the range over fits that leave one series out. The median rates stay those of the data (a property of the
+    series, not of the fit)."""
+    rates = median_rates(frame)
+    lines = {n: f["donor"].n_unique() for (n,), f in frame.group_by("series")}
+    point = pace_quantities(frame, group, rates)
+    boot = [pace_quantities(_resample_within_series(frame, rng), group, rates) for _ in range(draws)]
+    names = sorted(set(frame["series"].to_list()))
+    loso = {n: pace_quantities(frame.filter(pl.col("series") != n), group, rates) for n in names}
+    rows = []
+    for k, v in point.items():
+        model, score, rest = k.split("|", 2)
+        series = rest.split("|")[0] if model in ("series", "pd_only") else rest if model == "floor_share" else ""
+        n_lines = lines.get(series, 0) if series else sum(lines.values())
+        row = {"model": model, "score": score, "key": rest, "group": group, "estimate": v, "lines": n_lines}
+        if rest in COUNTS:  # sizes of the fit, not estimates: no interval
+            rows.append(row)
+            continue
+        if series and n_lines < MIN_LINES_CI:  # a handful of distinct resamples: no honest interval
+            rows.append(row | {"ci_low": np.nan, "ci_high": np.nan, "valid_draws": 0, "note": "too few lines"})
+            continue
+        d = np.array([b.get(k, np.nan) for b in boot], dtype=float)
+        lo, hi, valid = _ci(d, v)
+        row |= {"ci_low": lo, "ci_high": hi, "valid_draws": valid}
+        if model in ("shield_share", "floor_share") and valid < UNDEFINED_SHARE * len(boot):
+            row |= {"ci_low": np.nan, "ci_high": np.nan, "note": "denominator not above 0 in too many draws"}
+        if model == "shared":
+            left = [loso[n].get(k, np.nan) for n in names]
+            finite = [x for x in left if np.isfinite(x)]
+            row |= {"loso_low": min(finite) if finite else np.nan, "loso_high": max(finite) if finite else np.nan}
+        rows.append(row)
+    rate_rows = [
+        {"model": "median_rate", "score": "", "key": n, "group": group, "estimate": r} for n, r in rates.items()
+    ]
+    return pl.concat([pl.DataFrame(rows), pl.DataFrame(rate_rows)], how="diagonal")
+
+
+# ----------------------------------------------------------------------------- mortal against immortal
+BJ_GSE = "GSE268145"
+TERT_SERIES = "Endicott fetal skin fibroblasts, TERT course (GSE197512)"
+
+
+def per_doubling(frame: pl.DataFrame, group: str, unit: str = "donor") -> dict[str, float]:
+    """Per 10 doublings, with one intercept per ``unit``: each score's slope, and the shares ``P/B`` and ``Q/C``
+    (undefined where the look-alike slope is not above 0)."""
+    units = frame[unit].to_numpy()
+    x = _demean(frame["doublings_gained"].to_numpy()[:, None] / 10, units)[:, 0]
+    out = {"samples": float(frame.height)}
+    den = x @ x
+    for s in PACE_SCORES:
+        col = f"{s}_{group}"
+        y = frame[col].to_numpy() if col in frame.columns else np.full(frame.height, np.nan)
+        ok = np.isfinite(y)
+        if ok.sum() < 3 or den <= 0:
+            out[s] = float("nan")
+            continue
+        yd = _demean(y[ok][:, None], units[ok])[:, 0]
+        xd = _demean(frame["doublings_gained"].to_numpy()[ok][:, None] / 10, units[ok])[:, 0]
+        out[s] = float(xd @ yd / (xd @ xd)) if xd @ xd > 0 else float("nan")
+    for gap, drift in (("P", "B"), ("Q", "C")):
+        out[f"share_{gap}{drift}"] = out[gap] / out[drift] if out[drift] > 0 else float("nan")
+    return out
+
+
+def mortal_immortal(frame: pl.DataFrame, group: str, rng: np.random.Generator, draws: int = DRAWS) -> pl.DataFrame:
+    """Per cell group of a mortal-against-immortal series (BJ: hTERT, mortal on the same chips, mortal of an
+    earlier batch; Endicott's TERT course: TERT and its hygromycin vector arm), the slopes per 10 doublings and the
+    shares, over all doublings and over the doublings every group of the series covers. Intervals resample samples
+    within each line (trajectory or arm): time points are not independent cultures, so they are narrow at best."""
+    rows = []
+    for (series,), s in frame.group_by("series", maintain_order=True):
+        cells = s.group_by("cells", maintain_order=True)
+        hi = min(float(c["doublings_gained"].max()) for _, c in cells)
+        for window, sub in (
+            ("all doublings", s),
+            (f"doublings gained <= {hi:.1f}", s.filter(pl.col("doublings_gained") <= hi)),
+        ):
+            for (cell,), c in sub.group_by("cells", maintain_order=True):
+                point = per_doubling(c, group)
+                parts = c.partition_by("donor")
+                boot = []
+                for _ in range(draws):
+                    boot.append(per_doubling(pl.concat([p[rng.integers(0, p.height, p.height)] for p in parts]), group))
+                for k, v in point.items():
+                    if k == "samples":
+                        continue
+                    lo, hi_, valid = _ci(np.array([b[k] for b in boot], dtype=float), v)
+                    rows.append(
+                        {"gse": c["gse"][0] if "gse" in c.columns else None, "series": series, "cells": cell}
+                        | {"window": window, "group": group, "measure": k}
+                        | {
+                            "estimate": v,
+                            "ci_low": lo,
+                            "ci_high": hi_,
+                            "valid_draws": valid,
+                            "samples": point["samples"],
+                        }
+                    )
+    return pl.DataFrame(rows)
+
+
+def mortal_frames(others: pl.DataFrame, endicott: pl.DataFrame) -> pl.DataFrame:
+    """The two mortal-against-immortal series with a ``cells`` label: BJ's three groups (its sub-experiments) and
+    Endicott's TERT course by arm."""
+    bj = others.filter(pl.col("gse") == BJ_GSE).with_columns(cells=pl.col("subexperiment"))
+    tert = endicott.filter(pl.col("subexperiment") == TERT_COURSE).with_columns(
+        series=pl.lit(TERT_SERIES), gse=pl.lit(ENDICOTT_GSE), cells=pl.col("arm")
+    )
+    return pl.concat([bj, tert], how="diagonal_relaxed")
+
+
+def mitotic_loss(array_scores: pl.DataFrame) -> pl.DataFrame:
+    """From ``solo_wcgw_culture``'s saved array scores: loss of methylation at PMD solo-WCGW CpGs (a division
+    counter) per 10 doublings in each BJ group and in Endicott's TERT course arms, one intercept per unit; series
+    labelled as in ``mortal_frames`` so the two tables join on ``gse``, ``series`` and ``cells``."""
+    tert = (pl.col("gse") == ENDICOTT_GSE) & (pl.col("subexperiment") == TERT_COURSE)
+    s = (
+        array_scores.filter((pl.col("gse") == BJ_GSE) | tert)
+        .with_columns(series=pl.when(tert).then(pl.lit(TERT_SERIES)).otherwise(pl.col("series")))
+        .drop_nulls(["doublings_gained", "loss_pmd"])
+    )
+    rows = []
+    for (series, cell), c in s.group_by(
+        "series", pl.when(pl.col("gse") == BJ_GSE).then("subexperiment").otherwise("arm"), maintain_order=True
+    ):
+        units = c["unit"].to_numpy()
+        x = _demean(c["doublings_gained"].to_numpy()[:, None] / 10, units)[:, 0]
+        y = _demean(c["loss_pmd"].to_numpy()[:, None], units)[:, 0]
+        rows.append(
+            {
+                "gse": c["gse"][0],
+                "series": series,
+                "cells": cell,
+                "arrays": c.height,
+                "loss_pmd_per_10_pd": float(x @ y / (x @ x)) if x @ x > 0 else float("nan"),
+            }
+        )
+    return pl.DataFrame(rows)
+
+
+def pace_sizes(pooled: pl.DataFrame) -> pl.DataFrame:
+    """Per series: samples, experiments, lines, whether days are recorded, whether any array lacks a noise floor
+    (its C and Q unknown), and ``pd_left_share`` (how far its experiments separate doublings from days)."""
+    no_floor = (
+        pl.col("noise_source").str.starts_with("none").any() if "noise_source" in pooled.columns else pl.lit(None)
+    )
+    sizes = (
+        pooled.group_by("series")
+        .agg(
+            pl.len().alias("samples"),
+            pl.concat_str("subexperiment", "donor").n_unique().alias("experiments"),
+            pl.col("donor").n_unique().alias("lines"),
+            pl.col("days").is_not_null().all().alias("days_recorded"),
+            no_floor.alias("no_noise_floor"),
+        )
+        .sort("series")
+    )
+    left = {n: pd_left_share(f) for (n,), f in pooled.group_by("series")}
+    return sizes.with_columns(pd_left_share=pl.col("series").replace_strict(left, return_dtype=pl.Float64))
+
+
+def run_pace(ctx: Context) -> list[Path]:
+    """``entropy-age figures culture_pace`` (after ``figures passage_pipelines`` and ``figures passage_others``):
+    the model of look-alike drift and the housekeeping gap on doublings and days shared by every rebuilt culture
+    series, and the mortal-against-immortal contrasts."""
+    out = ctx.out_dir("culture_pace")
+    paths = {s: ctx.paths.output / f / "sample_scores.parquet" for s, f in PACE_SOURCES.items()}
+    others_path = ctx.paths.output / OTHERS / "sample_scores.parquet"
+    missing = [str(p) for p in [*paths.values(), others_path] if not p.exists()]
+    if missing:
+        print(
+            f"culture_pace: per-sample scores missing ({', '.join(missing)}); run `entropy-age figures "
+            "passage_pipelines passage_others` first. Nothing was run.",
+            file=sys.stderr,
+        )
+        return []
+    frames = {s: pl.read_parquet(p) for s, p in paths.items()}
+    others = pl.read_parquet(others_path)
+    frames |= {n: f for (n,), f in others.group_by("series", maintain_order=True)}
+    pooled = pace_samples(frames)
+    no_days = pooled.filter(pl.col("days").is_null())["series"].unique().sort().to_list()
+    if no_days:
+        print(f"culture_pace: no days recorded in {', '.join(no_days)}: doublings-only fits there", file=sys.stderr)
+    effects, mortal = [], []
+    endicott = frames["Endicott primary cells (GSE197512)"]
+    for j, group in enumerate(GROUPS):
+        effects.append(pace_effects(pooled, group, ctx.rng(5000 + j)))
+        mortal.append(mortal_immortal(mortal_frames(others, endicott), group, ctx.rng(5100 + j)))
+        print(f"culture_pace: {group} done", file=sys.stderr, flush=True)
+    effects_t, mortal_t = pl.concat(effects, how="diagonal"), pl.concat(mortal, how="diagonal")
+    write_table(effects_t, out / "pace_effects")
+    write_table(mortal_t, out / "mortal_immortal")
+    write_table(pace_sizes(pooled), out / "sizes")
+    solo = ctx.paths.output / "solo_wcgw_culture" / "array_scores.parquet"
+    if solo.exists():
+        write_table(mitotic_loss(pl.read_parquet(solo)), out / "mitotic_loss")
+    else:
+        print(f"culture_pace: {solo} missing; the mitotic-loss check is NOT run", file=sys.stderr)
+    return [_pace_figure(ctx, pooled, effects_t, mortal_t)]
+
+
+def _pace_figure(ctx: Context, pooled: pl.DataFrame, effects: pl.DataFrame, mortal: pl.DataFrame) -> Path:
+    plots.apply_style()
+    fig, axes = plots.panels(3, ncols=3, size=4.2)
+    e = effects.filter((pl.col("group") == "housekeeping") & (pl.col("score") == "C"))
+    for ax, term, title in (
+        (axes[0], "per_10_pd", "Look-alike drift C per 10 doublings"),
+        (axes[1], "per_100_days", "C per 100 days at fixed doublings"),
+    ):
+        rows = e.filter((pl.col("model") == "series") & pl.col("key").str.ends_with(term))
+        shared = e.filter((pl.col("model") == "shared") & (pl.col("key") == term))
+        labels = []
+        for i, r in enumerate(rows.iter_rows(named=True)):
+            labels.append(r["key"].split("|")[0].split(" (")[0][:28])
+            if r["ci_low"] is not None and np.isfinite(r["ci_low"]):
+                ax.plot([r["ci_low"], r["ci_high"]], [i, i], color=plots.PALETTE[0], lw=0.9)
+            ax.scatter([r["estimate"]], [i], s=14, color=plots.PALETTE[0])
+        if shared.height:
+            r = shared.row(0, named=True)
+            i = rows.height
+            labels.append("shared model")
+            ax.plot([r["ci_low"], r["ci_high"]], [i, i], color=plots.ACCENT, lw=1.2)
+            ax.scatter([r["estimate"]], [i], s=18, color=plots.ACCENT, marker="D")
+        ax.set_yticks(range(len(labels)), labels, fontsize=6)
+        ax.axvline(0, color=plots.MUTED, lw=0.6)
+        ax.set_title(title, fontsize=9)
+    ax = axes[2]
+    m = mortal.filter(
+        (pl.col("group") == "housekeeping")
+        & (pl.col("measure") == "share_PB")
+        & pl.col("window").str.starts_with("doublings")
+    )
+    for i, r in enumerate(m.iter_rows(named=True)):
+        if r["ci_low"] is not None and np.isfinite(r["ci_low"]):
+            ax.plot([r["ci_low"], r["ci_high"]], [i, i], color=plots.PALETTE[2], lw=0.9)
+        ax.scatter([r["estimate"]], [i], s=14, color=plots.PALETTE[2])
+    ax.set_yticks(
+        range(m.height), [f"{r['series'][:10]} {r['cells'][:24]}" for r in m.iter_rows(named=True)], fontsize=6
+    )
+    ax.axvline(0, color=plots.MUTED, lw=0.6)
+    ax.set(xlabel="Gap over look-alike drift per doubling (P/B)")
+    ax.set_title("Mortal against immortal, shared doublings", fontsize=9)
+    for ax, letter in zip(axes, "abc", strict=True):
+        plots.label_panel(ax, letter)
+    fig.suptitle(
+        "Drift paced by division, with a part that accrues per day", x=0.02, ha="left", fontsize=11, fontweight="bold"
+    )
+    fig.tight_layout()
+    return plots.save(fig, ctx.figure_path("culture_pace"))

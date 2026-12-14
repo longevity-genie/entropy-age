@@ -4,6 +4,30 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: Division-paced drift (D7, RM46): `figures passage_others` and `figures culture_pace`, Slurm 6859891 and
+  6862773. Outline in `docs/DIVISION_PACED_DRIFT.md`.
+  - Code: `passaged_cells.run_others` scores BJ, fetal and hTERT astrocyte, and six-months-confluent arrays with
+    `score_samples`. Its new `floor_required=False` leaves C and Q unknown where a series has no replicate arrays.
+    `culture_arms.run_pace` fits one model across every culture series (doublings and days, one intercept per
+    experiment, lines resampled within series, each series left out in turn) and compares mortal with immortal
+    cells. Tests were checked by breaking the code they guard.
+  - A review before the numbers were read led to these changes:
+    - no floor share for a series whose own scores did not enter the fit;
+    - no resampling interval for series with fewer than 5 lines, nor for counts;
+    - a ratio's interval is undefined when its denominator falls to 0 or below in over 2.5 % of draws;
+    - one series label and a `gse` column across the mortal tables;
+    - `pd_left_share` (how far a series can split doublings from days) written to `sizes.csv`.
+  - Shared model, housekeeping, look-alike drift C: +0.0094 per 10 doublings (+0.0068 to +0.0126) and +0.0122 per
+    100 days at fixed doublings (+0.0071 to +0.0209; leaving out one series, +0.0091 to +0.083). That is 30 % of
+    drift at Sturm's median rate and 23 % at Endicott's.
+  - The shield's share is −0.50 (−0.58 to −0.38) of the per-doubling part and −0.60 (−0.80 to −0.29) of the per-day
+    part.
+  - The BJ mortal-against-hTERT gap (−0.029 against −0.134 SD) is extra, unshielded drift in mortal cells: C per 10
+    doublings is +0.012 and +0.015 against +0.005, with the same absolute gap. Q/C is −0.33 against −0.65.
+    Solo-WCGW loss is lower in mortal cells (1.03 to 1.08 against 1.50). Endicott's TERT pair does not repeat the
+    difference (5 and 7 arrays).
+  - Without Sturm, the shared doubling term falls to −0.003. In the astrocyte series, only growth curvature splits
+    doublings from days.
 - 2026-12-14: Culture epialleles rerun with the independent stratifier (job 6859063): level and KL gaps stay in the
   technical null's range and are not read; the discordant-read gap stays near zero in the null and grows with passage
   in both lines (housekeeping −0.04 to −0.16 SD): essential promoters gain discordant reads more slowly as cells divide.

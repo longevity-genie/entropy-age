@@ -1,0 +1,189 @@
+model,score,key,group,estimate,lines,ci_low,ci_high,valid_draws,loso_low,loso_high,note
+shared,C,per_10_pd,housekeeping,0.00938877938384891,26,0.006829931907506916,0.012644998379205394,2000,-0.0026597110101319837,0.009911570211390991,
+shared,C,per_100_days,housekeeping,0.012210252163571354,26,0.0070824336564078265,0.02087958071731713,2000,0.00908907221177348,0.08259392416474524,
+shared,C,samples,housekeeping,683.0,26,,,,,,
+shared,C,experiments,housekeeping,32.0,26,,,,,,
+shared,C,lines,housekeeping,18.0,26,,,,,,
+series,C,Endicott primary cells (GSE197512)|per_10_pd,housekeeping,0.0007740234841510527,7,-0.013995257419437718,0.011073646721336624,2000,,,
+series,C,Endicott primary cells (GSE197512)|per_100_days,housekeeping,0.06378177649159518,7,0.016281377864704173,0.16210100841005506,2000,,,
+series,C,Sturm dermal fibroblasts (GSE179847)|per_10_pd,housekeeping,0.0091273386769277,9,0.007243377390588091,0.013049301118060701,2000,,,
+series,C,Sturm dermal fibroblasts (GSE179847)|per_100_days,housekeeping,0.007924483021688885,9,0.001036502721605809,0.009355934840892064,2000,,,
+series,C,fetal astrocytes (GSE202554)|per_10_pd,housekeeping,-0.028924467736704176,2,NaN,NaN,0,,,too few lines
+series,C,fetal astrocytes (GSE202554)|per_100_days,housekeeping,0.12858724340553204,2,NaN,NaN,0,,,too few lines
+pd_only,C,"BJ fibroblasts, mortal and hTERT (GSE268145)|per_10_pd",housekeeping,0.010577000827667599,2,NaN,NaN,0,,,too few lines
+pd_only,C,Endicott primary cells (GSE197512)|per_10_pd,housekeeping,0.012564103477575512,7,0.009274835279088347,0.019216048364451576,2000,,,
+pd_only,C,Sturm dermal fibroblasts (GSE179847)|per_10_pd,housekeeping,0.011325387953198623,9,0.008886271140369667,0.015180198410280364,2000,,,
+pd_only,C,fetal astrocytes (GSE202554)|per_10_pd,housekeeping,0.058552781448126874,2,NaN,NaN,0,,,too few lines
+shared,Q,per_10_pd,housekeeping,-0.0047193332327665,26,-0.006432736149685503,-0.003026796029791908,2000,-0.005007605886927142,0.0006541858092142278,
+shared,Q,per_100_days,housekeeping,-0.007303075299953899,26,-0.011403715469856704,-0.003247165413204084,2000,-0.03862579946181328,-0.005571849383960359,
+shared,Q,samples,housekeeping,683.0,26,,,,,,
+shared,Q,experiments,housekeeping,32.0,26,,,,,,
+shared,Q,lines,housekeeping,18.0,26,,,,,,
+series,Q,Endicott primary cells (GSE197512)|per_10_pd,housekeeping,-0.002557173740727785,7,-0.0055717492301513875,0.002672744848641889,2000,,,
+series,Q,Endicott primary cells (GSE197512)|per_100_days,housekeeping,-0.020919215465754447,7,-0.04844048799476185,-0.00968172035025821,2000,,,
+series,Q,Sturm dermal fibroblasts (GSE179847)|per_10_pd,housekeeping,-0.004620046638189558,9,-0.007152714999172317,-0.0026844497353735826,2000,,,
+series,Q,Sturm dermal fibroblasts (GSE179847)|per_100_days,housekeeping,-0.005382309325577902,9,-0.007270219260889265,0.00037290649351526923,2000,,,
+series,Q,fetal astrocytes (GSE202554)|per_10_pd,housekeeping,0.01503163741470479,2,NaN,NaN,0,,,too few lines
+series,Q,fetal astrocytes (GSE202554)|per_100_days,housekeeping,-0.07018954959554136,2,NaN,NaN,0,,,too few lines
+pd_only,Q,"BJ fibroblasts, mortal and hTERT (GSE268145)|per_10_pd",housekeeping,-0.003991948258523991,2,NaN,NaN,0,,,too few lines
+pd_only,Q,Endicott primary cells (GSE197512)|per_10_pd,housekeeping,-0.00642409682295689,7,-0.00769703269018213,-0.004613539581866918,2000,,,
+pd_only,Q,Sturm dermal fibroblasts (GSE179847)|per_10_pd,housekeeping,-0.006112961833461355,9,-0.008378501229096811,-0.00332795568990889,2000,,,
+pd_only,Q,fetal astrocytes (GSE202554)|per_10_pd,housekeeping,-0.03271795700483058,2,NaN,NaN,0,,,too few lines
+shared,B,per_10_pd,housekeeping,0.012146591331769872,26,0.010550104887075173,0.014660149914018318,2000,0.009695977630720137,0.012651426621441262,
+shared,B,per_100_days,housekeeping,0.010390176108776098,26,0.005555056592403677,0.016805635973818272,2000,0.007213520508178046,0.027741400535489,
+shared,B,samples,housekeeping,738.0,26,,,,,,
+shared,B,experiments,housekeeping,38.0,26,,,,,,
+shared,B,lines,housekeeping,24.0,26,,,,,,
+series,B,Endicott primary cells (GSE197512)|per_10_pd,housekeeping,0.01004258905787561,7,0.0014517250027955059,0.02220288224579066,2000,,,
+series,B,Endicott primary cells (GSE197512)|per_100_days,housekeeping,0.028353878475142882,7,-0.01081133331256553,0.07719123583883922,2000,,,
+series,B,Sturm dermal fibroblasts (GSE179847)|per_10_pd,housekeeping,0.01162584810454675,9,0.00976682550262369,0.015384418991915024,2000,,,
+series,B,Sturm dermal fibroblasts (GSE179847)|per_100_days,housekeeping,0.008011759234250706,9,0.003965225254027478,0.010001644384360448,2000,,,
+series,B,"confluent fibroblasts, six months (E-MTAB-15859)|per_10_pd",housekeeping,NaN,3,NaN,NaN,0,,,too few lines
+series,B,"confluent fibroblasts, six months (E-MTAB-15859)|per_100_days",housekeeping,0.002321962923066858,3,NaN,NaN,0,,,too few lines
+series,B,fetal astrocytes (GSE202554)|per_10_pd,housekeeping,-0.011939699426787753,2,NaN,NaN,0,,,too few lines
+series,B,fetal astrocytes (GSE202554)|per_100_days,housekeeping,0.12042733847486897,2,NaN,NaN,0,,,too few lines
+series,B,hTERT astrocytes (GSE226079)|per_10_pd,housekeeping,-0.023306068691178378,3,NaN,NaN,0,,,too few lines
+series,B,hTERT astrocytes (GSE226079)|per_100_days,housekeeping,0.14728537615443973,3,NaN,NaN,0,,,too few lines
+pd_only,B,"BJ fibroblasts, mortal and hTERT (GSE268145)|per_10_pd",housekeeping,0.013959882385437968,2,NaN,NaN,0,,,too few lines
+pd_only,B,Endicott primary cells (GSE197512)|per_10_pd,housekeeping,0.015283811766525346,7,0.013471676508189546,0.021055779770488562,2000,,,
+pd_only,B,Sturm dermal fibroblasts (GSE179847)|per_10_pd,housekeeping,0.013848105573999746,9,0.012072198371630987,0.017072393611269495,2000,,,
+pd_only,B,"confluent fibroblasts, six months (E-MTAB-15859)|per_10_pd",housekeeping,NaN,3,NaN,NaN,0,,,too few lines
+pd_only,B,fetal astrocytes (GSE202554)|per_10_pd,housekeeping,0.06998640784038837,2,NaN,NaN,0,,,too few lines
+pd_only,B,hTERT astrocytes (GSE226079)|per_10_pd,housekeeping,0.00991241522163595,3,NaN,NaN,0,,,too few lines
+shared,P,per_10_pd,housekeeping,-0.0051958471341268485,26,-0.006277733023817342,-0.004332932750849692,2000,-0.005370301727836172,-0.004487481639799385,
+shared,P,per_100_days,housekeeping,-0.004991981145922865,26,-0.007354841781987201,-0.0011802962814895209,2000,-0.009872162073881151,-0.003867698808131488,
+shared,P,samples,housekeeping,738.0,26,,,,,,
+shared,P,experiments,housekeeping,38.0,26,,,,,,
+shared,P,lines,housekeeping,24.0,26,,,,,,
+series,P,Endicott primary cells (GSE197512)|per_10_pd,housekeeping,-0.004776895886534356,7,-0.006686956598750018,-0.0028511242635291746,2000,,,
+series,P,Endicott primary cells (GSE197512)|per_100_days,housekeeping,-0.008037557361893797,7,-0.018766201763715802,0.002931654655563017,2000,,,
+series,P,Sturm dermal fibroblasts (GSE179847)|per_10_pd,housekeeping,-0.005080931253539066,9,-0.007690919098934881,-0.00332806908287368,2000,,,
+series,P,Sturm dermal fibroblasts (GSE179847)|per_100_days,housekeeping,-0.004299073785239901,9,-0.006456957889298962,0.001712162609371904,2000,,,
+series,P,"confluent fibroblasts, six months (E-MTAB-15859)|per_10_pd",housekeeping,NaN,3,NaN,NaN,0,,,too few lines
+series,P,"confluent fibroblasts, six months (E-MTAB-15859)|per_100_days",housekeeping,-0.00022428440180849546,3,NaN,NaN,0,,,too few lines
+series,P,fetal astrocytes (GSE202554)|per_10_pd,housekeeping,-0.0006535171529894206,2,NaN,NaN,0,,,too few lines
+series,P,fetal astrocytes (GSE202554)|per_100_days,housekeeping,-0.03951794445282952,2,NaN,NaN,0,,,too few lines
+series,P,hTERT astrocytes (GSE226079)|per_10_pd,housekeeping,0.00672313848260099,3,NaN,NaN,0,,,too few lines
+series,P,hTERT astrocytes (GSE226079)|per_100_days,housekeeping,-0.056562366522145864,3,NaN,NaN,0,,,too few lines
+pd_only,P,"BJ fibroblasts, mortal and hTERT (GSE268145)|per_10_pd",housekeeping,-0.004657370924504284,2,NaN,NaN,0,,,too few lines
+pd_only,P,Endicott primary cells (GSE197512)|per_10_pd,housekeeping,-0.006262640709915891,7,-0.007080570162228324,-0.005925121558530301,2000,,,
+pd_only,P,Sturm dermal fibroblasts (GSE179847)|per_10_pd,housekeeping,-0.006273384565183351,9,-0.007895885742723284,-0.00436306658701175,2000,,,
+pd_only,P,"confluent fibroblasts, six months (E-MTAB-15859)|per_10_pd",housekeeping,NaN,3,NaN,NaN,0,,,too few lines
+pd_only,P,fetal astrocytes (GSE202554)|per_10_pd,housekeeping,-0.027537374234132488,2,NaN,NaN,0,,,too few lines
+pd_only,P,hTERT astrocytes (GSE226079)|per_10_pd,housekeeping,-0.006033837881545483,3,NaN,NaN,0,,,too few lines
+floor_share,C,Sturm dermal fibroblasts (GSE179847),housekeeping,0.29964489620057255,9,0.16915446611339813,0.4827783115338746,2000,,,
+floor_share,C,Endicott primary cells (GSE197512),housekeeping,0.2267691605256601,7,0.12246546880799164,0.39017674311539935,2000,,,
+floor_share,C,"confluent fibroblasts, six months (E-MTAB-15859)",housekeeping,NaN,3,NaN,NaN,0,,,too few lines
+floor_share,C,fetal astrocytes (GSE202554),housekeeping,0.49629828650586727,2,NaN,NaN,0,,,too few lines
+floor_share,C,hTERT astrocytes (GSE226079),housekeeping,NaN,3,NaN,NaN,0,,,too few lines
+floor_share,C,"BJ fibroblasts, mortal and hTERT (GSE268145)",housekeeping,NaN,2,NaN,NaN,0,,,too few lines
+shield_share,Q/C,per_10_pd,housekeeping,-0.5026567394782919,26,-0.5779296474890329,-0.3763827863044723,2000,,,
+shield_share,Q/C,per_100_days,housekeeping,-0.5981101128887609,26,-0.8008101306748454,-0.2855263430024712,2000,,,
+floor_share,B,Sturm dermal fibroblasts (GSE179847),housekeeping,0.21961045797061188,9,0.11433370626876078,0.33374762423330706,2000,,,
+floor_share,B,Endicott primary cells (GSE197512),housekeeping,0.1617053877500418,7,0.08129545621697402,0.25560489495399324,2000,,,
+floor_share,B,"confluent fibroblasts, six months (E-MTAB-15859)",housekeeping,NaN,3,NaN,NaN,0,,,too few lines
+floor_share,B,fetal astrocytes (GSE202554),housekeeping,0.39322988700406697,2,NaN,NaN,0,,,too few lines
+floor_share,B,hTERT astrocytes (GSE226079),housekeeping,0.16348433623257633,3,NaN,NaN,0,,,too few lines
+floor_share,B,"BJ fibroblasts, mortal and hTERT (GSE268145)",housekeeping,NaN,2,NaN,NaN,0,,,too few lines
+shield_share,P/B,per_10_pd,housekeeping,-0.4277617474901714,26,-0.49223306869227695,-0.36259838798766836,2000,,,
+shield_share,P/B,per_100_days,housekeeping,-0.48045202445667606,26,-0.7438855889778224,-0.12506198386741801,2000,,,
+median_rate,"",Sturm dermal fibroblasts (GSE179847),housekeeping,0.3039673321952971,,,,,,,
+median_rate,"",Endicott primary cells (GSE197512),housekeeping,0.4434459302777778,,,,,,,
+median_rate,"","confluent fibroblasts, six months (E-MTAB-15859)",housekeeping,NaN,,,,,,,
+median_rate,"",fetal astrocytes (GSE202554),housekeeping,0.13199155680269425,,,,,,,
+median_rate,"",hTERT astrocytes (GSE226079),housekeeping,0.4376897919570761,,,,,,,
+median_rate,"","BJ fibroblasts, mortal and hTERT (GSE268145)",housekeeping,NaN,,,,,,,
+shared,C,per_10_pd,core_essential,0.006330590122583803,26,0.0046560415059335855,0.008622380644488604,2000,-0.0018779484484560823,0.0066995908237599735,
+shared,C,per_100_days,core_essential,0.008290292600234074,26,0.0047008410907221805,0.014410377367445633,2000,0.006090301061779279,0.056575980782512254,
+shared,C,samples,core_essential,683.0,26,,,,,,
+shared,C,experiments,core_essential,32.0,26,,,,,,
+shared,C,lines,core_essential,18.0,26,,,,,,
+series,C,Endicott primary cells (GSE197512)|per_10_pd,core_essential,0.0007506721507378071,7,-0.009331904440400328,0.007906544577877048,2000,,,
+series,C,Endicott primary cells (GSE197512)|per_100_days,core_essential,0.04216519719822716,7,0.009308707985956052,0.10927802805513742,2000,,,
+series,C,Sturm dermal fibroblasts (GSE179847)|per_10_pd,core_essential,0.006067171380127313,9,0.004813435261777453,0.008605594502795312,2000,,,
+series,C,Sturm dermal fibroblasts (GSE179847)|per_100_days,core_essential,0.00541650489506506,9,0.0015992522053532134,0.006442562681517717,2000,,,
+series,C,fetal astrocytes (GSE202554)|per_10_pd,core_essential,-0.02112117679089245,2,NaN,NaN,0,,,too few lines
+series,C,fetal astrocytes (GSE202554)|per_100_days,core_essential,0.09081481838472953,2,NaN,NaN,0,,,too few lines
+pd_only,C,"BJ fibroblasts, mortal and hTERT (GSE268145)|per_10_pd",core_essential,0.007644347695181316,2,NaN,NaN,0,,,too few lines
+pd_only,C,Endicott primary cells (GSE197512)|per_10_pd,core_essential,0.00854492115493612,7,0.006324659028865824,0.013310567036895933,2000,,,
+pd_only,C,Sturm dermal fibroblasts (GSE179847)|per_10_pd,core_essential,0.007569571553353792,9,0.005931124793401782,0.010047750476085594,2000,,,
+pd_only,C,fetal astrocytes (GSE202554)|per_10_pd,core_essential,0.04065968332492823,2,NaN,NaN,0,,,too few lines
+shared,Q,per_10_pd,core_essential,-0.002308979107733353,26,-0.0033660203210619313,-0.001045366319050644,2000,-0.0025371276409373957,0.002097448026660894,
+shared,Q,per_100_days,core_essential,-0.00516120086134676,26,-0.00847283851494096,-0.0017226772880984196,2000,-0.029331313259488245,-0.0037803262799255576,
+shared,Q,samples,core_essential,683.0,26,,,,,,
+shared,Q,experiments,core_essential,32.0,26,,,,,,
+shared,Q,lines,core_essential,18.0,26,,,,,,
+series,Q,Endicott primary cells (GSE197512)|per_10_pd,core_essential,-0.0006667478898962876,7,-0.0028130956524980177,0.002283129707849193,2000,,,
+series,Q,Endicott primary cells (GSE197512)|per_100_days,core_essential,-0.01406148908231301,7,-0.02588759857104231,-0.004981126996962325,2000,,,
+series,Q,Sturm dermal fibroblasts (GSE179847)|per_10_pd,core_essential,-0.002614727580030152,9,-0.00419575408515976,-0.0005385150072838579,2000,,,
+series,Q,Sturm dermal fibroblasts (GSE179847)|per_100_days,core_essential,-0.0033770104308275886,9,-0.005287675258334669,0.000889449568749732,2000,,,
+series,Q,fetal astrocytes (GSE202554)|per_10_pd,core_essential,0.011872543140159777,2,NaN,NaN,0,,,too few lines
+series,Q,fetal astrocytes (GSE202554)|per_100_days,core_essential,-0.05357678275825445,2,NaN,NaN,0,,,too few lines
+pd_only,Q,"BJ fibroblasts, mortal and hTERT (GSE268145)|per_10_pd",core_essential,-0.0026290741793152024,2,NaN,NaN,0,,,too few lines
+pd_only,Q,Endicott primary cells (GSE197512)|per_10_pd,core_essential,-0.003266018249337931,7,-0.0041583958596936735,-0.0022696555229336697,2000,,,
+pd_only,Q,Sturm dermal fibroblasts (GSE179847)|per_10_pd,core_essential,-0.0035514240576582853,9,-0.004925110149583934,-0.0011473917719002778,2000,,,
+pd_only,Q,fetal astrocytes (GSE202554)|per_10_pd,core_essential,-0.02457547029990244,2,NaN,NaN,0,,,too few lines
+shared,B,per_10_pd,core_essential,0.008476793043291063,26,0.007177022219750356,0.010377108623621163,2000,0.006790797587870575,0.008850652024203683,
+shared,B,per_100_days,core_essential,0.007141311780904331,26,0.003657624351903653,0.012453793127274416,2000,0.004794983209877293,0.019595516884912127,
+shared,B,samples,core_essential,738.0,26,,,,,,
+shared,B,experiments,core_essential,38.0,26,,,,,,
+shared,B,lines,core_essential,24.0,26,,,,,,
+series,B,Endicott primary cells (GSE197512)|per_10_pd,core_essential,0.007718226852832759,7,0.0014471432729370882,0.016689060222086407,2000,,,
+series,B,Endicott primary cells (GSE197512)|per_100_days,core_essential,0.016422076352389497,7,-0.012159122586477555,0.04915243179470943,2000,,,
+series,B,Sturm dermal fibroblasts (GSE179847)|per_10_pd,core_essential,0.007982529473249176,9,0.006778438259621074,0.010336849824916219,2000,,,
+series,B,Sturm dermal fibroblasts (GSE179847)|per_100_days,core_essential,0.005525652382911975,9,0.002791432583013371,0.00673524546012989,2000,,,
+series,B,"confluent fibroblasts, six months (E-MTAB-15859)|per_10_pd",core_essential,NaN,3,NaN,NaN,0,,,too few lines
+series,B,"confluent fibroblasts, six months (E-MTAB-15859)|per_100_days",core_essential,0.002053573484476604,3,NaN,NaN,0,,,too few lines
+series,B,fetal astrocytes (GSE202554)|per_10_pd,core_essential,-0.010238827016238822,2,NaN,NaN,0,,,too few lines
+series,B,fetal astrocytes (GSE202554)|per_100_days,core_essential,0.08944292843762142,2,NaN,NaN,0,,,too few lines
+series,B,hTERT astrocytes (GSE226079)|per_10_pd,core_essential,-0.017104254945272717,3,NaN,NaN,0,,,too few lines
+series,B,hTERT astrocytes (GSE226079)|per_100_days,core_essential,0.10575207696377925,3,NaN,NaN,0,,,too few lines
+pd_only,B,"BJ fibroblasts, mortal and hTERT (GSE268145)|per_10_pd",core_essential,0.00995742530804478,2,NaN,NaN,0,,,too few lines
+pd_only,B,Endicott primary cells (GSE197512)|per_10_pd,core_essential,0.010753852457872316,7,0.009254137704604676,0.01529872105080677,2000,,,
+pd_only,B,Sturm dermal fibroblasts (GSE179847)|per_10_pd,core_essential,0.009515204373042931,9,0.008284773890089074,0.011605172753121323,2000,,,
+pd_only,B,"confluent fibroblasts, six months (E-MTAB-15859)|per_10_pd",core_essential,NaN,3,NaN,NaN,0,,,too few lines
+pd_only,B,fetal astrocytes (GSE202554)|per_10_pd,core_essential,0.05060874333009159,2,NaN,NaN,0,,,too few lines
+pd_only,B,hTERT astrocytes (GSE226079)|per_10_pd,core_essential,0.006746881936670273,3,NaN,NaN,0,,,too few lines
+shared,P,per_10_pd,core_essential,-0.0029550319708434316,26,-0.003724935470421343,-0.00237400983530411,2000,-0.0030737383729276106,-0.0024096545755138235,
+shared,P,per_100_days,core_essential,-0.003268431762976956,26,-0.004955513564919652,-0.0004060523049223882,2000,-0.006313422580776605,-0.0024958223695569826,
+shared,P,samples,core_essential,738.0,26,,,,,,
+shared,P,experiments,core_essential,38.0,26,,,,,,
+shared,P,lines,core_essential,24.0,26,,,,,,
+series,P,Endicott primary cells (GSE197512)|per_10_pd,core_essential,-0.0028685689658356555,7,-0.005138013363840335,-0.0014173859720960054,2000,,,
+series,P,Endicott primary cells (GSE197512)|per_100_days,core_essential,-0.003476329527747632,7,-0.011711443520822408,0.01067636611574909,2000,,,
+series,P,Sturm dermal fibroblasts (GSE179847)|per_10_pd,core_essential,-0.00305402088284525,9,-0.004783948843750983,-0.0014962207348245319,2000,,,
+series,P,Sturm dermal fibroblasts (GSE179847)|per_100_days,core_essential,-0.0027064698637662187,9,-0.004391111794604238,0.0014971858809432197,2000,,,
+series,P,"confluent fibroblasts, six months (E-MTAB-15859)|per_10_pd",core_essential,NaN,3,NaN,NaN,0,,,too few lines
+series,P,"confluent fibroblasts, six months (E-MTAB-15859)|per_100_days",core_essential,-2.9956509996198415e-6,3,NaN,NaN,0,,,too few lines
+series,P,fetal astrocytes (GSE202554)|per_10_pd,core_essential,-0.0009471550570387295,2,NaN,NaN,0,,,too few lines
+series,P,fetal astrocytes (GSE202554)|per_100_days,core_essential,-0.02575917480350679,2,NaN,NaN,0,,,too few lines
+series,P,hTERT astrocytes (GSE226079)|per_10_pd,core_essential,0.0018829975892034328,3,NaN,NaN,0,,,too few lines
+series,P,hTERT astrocytes (GSE226079)|per_100_days,core_essential,-0.02414417667253514,3,NaN,NaN,0,,,too few lines
+pd_only,P,"BJ fibroblasts, mortal and hTERT (GSE268145)|per_10_pd",core_essential,-0.002875460634721315,2,NaN,NaN,0,,,too few lines
+pd_only,P,Endicott primary cells (GSE197512)|per_10_pd,core_essential,-0.003511169493292725,7,-0.00407659973144682,-0.0032765348898482,2000,,,
+pd_only,P,Sturm dermal fibroblasts (GSE179847)|per_10_pd,core_essential,-0.0038047265262315024,9,-0.004928569247843995,-0.002173222853364187,2000,,,
+pd_only,P,"confluent fibroblasts, six months (E-MTAB-15859)|per_10_pd",core_essential,NaN,3,NaN,NaN,0,,,too few lines
+pd_only,P,fetal astrocytes (GSE202554)|per_10_pd,core_essential,-0.018470990963338613,2,NaN,NaN,0,,,too few lines
+pd_only,P,hTERT astrocytes (GSE226079)|per_10_pd,core_essential,-0.0035624374249541425,3,NaN,NaN,0,,,too few lines
+floor_share,C,Sturm dermal fibroblasts (GSE179847),core_essential,0.3011014712211676,9,0.17180554992594382,0.4742340415879635,2000,,,
+floor_share,C,Endicott primary cells (GSE197512),core_essential,0.2279868051679316,7,0.12449446211867511,0.3820606735638547,2000,,,
+floor_share,C,"confluent fibroblasts, six months (E-MTAB-15859)",core_essential,NaN,3,NaN,NaN,0,,,too few lines
+floor_share,C,fetal astrocytes (GSE202554),core_essential,0.4980310189344788,2,NaN,NaN,0,,,too few lines
+floor_share,C,hTERT astrocytes (GSE226079),core_essential,NaN,3,NaN,NaN,0,,,too few lines
+floor_share,C,"BJ fibroblasts, mortal and hTERT (GSE268145)",core_essential,NaN,2,NaN,NaN,0,,,too few lines
+shield_share,Q/C,per_10_pd,core_essential,-0.3647336287807168,26,-0.45903138305638197,-0.1937064616672584,2000,,,
+shield_share,Q/C,per_100_days,core_essential,-0.6225595537123786,26,-0.9048398790511882,-0.24984303519375795,2000,,,
+floor_share,B,Sturm dermal fibroblasts (GSE179847),core_essential,0.21700842355176989,9,0.11110044465353906,0.347556016444158,2000,,,
+floor_share,B,Endicott primary cells (GSE197512),core_essential,0.1596490800611654,7,0.07891324453918733,0.26747819128681577,2000,,,
+floor_share,B,"confluent fibroblasts, six months (E-MTAB-15859)",core_essential,NaN,3,NaN,NaN,0,,,too few lines
+floor_share,B,fetal astrocytes (GSE202554),core_essential,0.38959772179794017,2,NaN,NaN,0,,,too few lines
+floor_share,B,hTERT astrocytes (GSE226079),core_essential,0.1614097624744672,3,NaN,NaN,0,,,too few lines
+floor_share,B,"BJ fibroblasts, mortal and hTERT (GSE268145)",core_essential,NaN,2,NaN,NaN,0,,,too few lines
+shield_share,P/B,per_10_pd,core_essential,-0.3486025854060675,26,-0.4241164149169131,-0.27429753086456105,2000,,,
+shield_share,P/B,per_100_days,core_essential,-0.45767946607745813,26,-0.7921155983944458,-0.056701402016129256,2000,,,
+median_rate,"",Sturm dermal fibroblasts (GSE179847),core_essential,0.3039673321952971,,,,,,,
+median_rate,"",Endicott primary cells (GSE197512),core_essential,0.4434459302777778,,,,,,,
+median_rate,"","confluent fibroblasts, six months (E-MTAB-15859)",core_essential,NaN,,,,,,,
+median_rate,"",fetal astrocytes (GSE202554),core_essential,0.13199155680269425,,,,,,,
+median_rate,"",hTERT astrocytes (GSE226079),core_essential,0.4376897919570761,,,,,,,
+median_rate,"","BJ fibroblasts, mortal and hTERT (GSE268145)",core_essential,NaN,,,,,,,
