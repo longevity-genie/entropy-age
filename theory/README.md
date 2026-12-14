@@ -895,3 +895,236 @@ Where documents disagreed, the extractors followed the later run and said so in 
 - `run-02/papers/`: the evidence as imported.
 - `run-02/html/index.html`: the export.
 - `run-02/.gitignore` keeps out the importer's checkpoints and `__pycache__`.
+
+# Refuting tests, run 03
+
+Run 03 takes the refuting tests of run 02 ("The sharpest refuting test for each theory, on data already on disk") for
+ten of its theories, all under "Why some promoters drift less" and "Results no other question covers", plus "Lung
+exposures erode the shield" and "Disease spares the shield". It runs them on data already on disk, and gives each
+theory one of three verdicts:
+
+- **SURVIVES**: the test ran and its refuting condition was not met;
+- **REFUTED**: the test ran and the condition was met;
+- **UNKNOWN**: the test could not run, and the reason is given.
+
+An existing table was reused wherever one already answered the test; it is named with the commit that last wrote it.
+New computation extends an existing module with a test, and writes a small tracked table. Where a theory's falsifier
+names a threshold, the threshold is applied as written; where it does not say whether an interval must exclude it,
+the point estimate and the interval are both given. Gaps are in SD of the measure, relative entropy (`kl_slope`) and
+island x young-level matching unless said otherwise; below zero, the set drifts less than its look-alikes.
+
+## The fixed fraction of local drift: REFUTED
+
+- **Test.** Fit gap = c + k x B (+ k_m x B x modifier, the modifier centred) with cluster-robust errors.
+  - Species: the 139 species-tissue groups of `species_shield/species_gaps.parquet`, written with
+    `lifespan_fits.csv` at 825e8a9. Clusters are 65 species; modifiers log maximum lifespan and log adult weight.
+  - Culture: the arms of `culture_arms/arms.csv` (a00e7ff), rebuilt arrays. Clusters are donors; the modifier is
+    doublings per day.
+  - New code: `figures fraction_law` (`species_shield.run_fraction`), commit 02a1829. Table
+    `data/output/fraction_law/fits.csv`.
+- **Species, relative entropy: the law holds.** Housekeeping c = -0.00001 (SE 0.00008; 3 % of a typical gap), k =
+  -0.53 (SE 0.09). The fraction does not move with lifespan (k x log lifespan +0.15, SE 0.16, p 0.37) or weight
+  (-0.03, p 0.65). Core-essential: c not resolved (p 0.20), k -0.53.
+- **Species, the other two measures: the intercept is not 0.** Binary entropy, housekeeping: c = -0.0009 (p 0.001),
+  65 % of a typical gap. Dispersion: c carries the whole gap (p 0.002) and k is not resolved (-0.32, p 0.08).
+- **Culture: the intercept is not 0, and the fraction depends on division rate.**
+  - Per 10 doublings (Sturm, housekeeping, 49 arms of 9 donors): c = -0.0042 (SE 0.0007, p 0.0005), 2.7 times the
+    typical k x B; k is only -0.12. Endicott: c = -0.0071 (p 0.004), k 0.00.
+  - Per 100 days, arrested arms included: the fraction grows with division rate. k x doublings per day is -0.53
+    (SE 0.13, p 0.003) in Sturm and -0.54 (SE 0.15, p 0.01) in Endicott.
+  - Already on disk: the shield share P/B is -0.56 in hTERT BJ and -0.26 in mortal BJ on the chips both share
+    (`culture_pace/mortal_immortal.csv`, 814aead).
+- **Across tissues.** GTEx testis drifts faster than blood and has no gap (next section): a fraction near 0 at a high
+  rate.
+- **Verdict: REFUTED.** In culture c is clearly not 0, and k depends on division rate. The law survives only as a
+  description of the species groups on relative entropy.
+
+## Unmethylated in every lineage: SURVIVES (on a small remainder)
+
+- **Test.** In MESA CD14+ monocytes (1,202 people), add the Loyfer atlas all-types variability quintile, or the
+  breadth class, to a matching that already holds the gene's monocyte expression decile. Each finer matching is paired
+  with its twin on the same set CpGs. Intervals resample genes.
+  - New code: `figures mesa_breadth` (`mesa_expression.run_breadth`), commit ed3aeb1, job 6865244. Tables in
+    `data/output/mesa_breadth/`.
+- **Housekeeping (37,562 CpGs).**
+  - Island x level: -0.109.
+  - Expression added: -0.026 (-0.034 to -0.018). Expression removes 76 %.
+  - Variability added: +0.011. It removes all that expression left (share 1.42, 1.09 to 2.15).
+  - Breadth added instead: +0.008 (share 1.30, 0.97 to 1.92).
+- **Core-essential.** Expression alone takes the gap to +0.010. Nothing is left for variability to remove, so this
+  set cannot test the theory.
+- **Verdict: SURVIVES.** At fixed expression, variability does add something. The remainder it removes is a quarter of
+  the gap.
+
+## Breadth, not level: REFUTED
+
+- **Test.** In the same run, take the top monocyte-expression decile and split it by breadth: the number of the 33
+  atlas groups where the CpG is unmethylated (group mean below 10 %).
+  - Narrow is under 15 groups; broad is 30 or more.
+  - Narrow cells: 620 CpGs in no gene set; 533 CpGs (257 genes) of housekeeping genes.
+- **Relative entropy.**
+  - Narrow-breadth top-decile CpGs in no gene set: -0.310 (-0.423 to -0.177).
+  - The housekeeping set under the same matching: -0.101 (-0.110 to -0.092).
+  - Dispersion alike: -0.353 against -0.146.
+  - Binary entropy differs: +0.008 (-0.079 to +0.116), no shield.
+  - Narrow top-decile CpGs inside the gene sets are not shielded: housekeeping -0.024 (-0.196 to +0.123).
+  - Broad top-decile CpGs are shielded in every group, about -0.13.
+- **Verdict: REFUTED.** On the headline measure and on dispersion, highly expressed narrow-breadth promoters outside
+  the sets are shielded at least as much as housekeeping genes. The theory's own threshold ("unmethylated in fewer
+  than 15 carry none") fails there. Binary entropy disagrees, and the intervals resample genes only.
+
+## Essential promoters do not move, and constant deviation: both REFUTED
+
+- **Test.** Score the 62 same-day SJLIFE replicate arrays on another chip (rebuild, 91,240 drift CpGs) against the
+  reference fitted on everyone's first draw. Then:
+  - correlate A (the set's own deviation P), B and A residualised on B across the pairs;
+  - in the 4,512 first draws, relate A given B to treatment, epiTOC2 and death.
+  - New code: `figures sjlife_replicates` (`sjlife_deaths.run_replicates`), commit b2c0e2d, job 6865182. Tables
+    `data/output/sjlife_deaths_rsesame/replicates.csv` and `replicate_links.csv`.
+- **Reliability across the 62 pairs.**
+  - Housekeeping: A 0.86, B 0.61, A given B **0.56 (0.26 to 0.80)**.
+  - Core-essential: A 0.86, B 0.39, A given B **0.68 (0.42 to 0.87)**.
+- **Links of A given B, per SD.**
+  - Anthracyclines: +0.26 (housekeeping) and +0.31 (core-essential).
+  - Alkylating agents: -0.24 and -0.25.
+  - epiTOC2, age and sex held: -0.56 and -0.61.
+  - Death among survivors, chip, cells and mean beta held: odds ratio 0.85 (0.76 to 0.95) and 0.83 (0.74 to 0.93).
+- **Verdicts.**
+  - Constant deviation (bound 0.2, refuted above 0.4 if linked to exposure): **REFUTED**.
+  - Essential promoters do not move (refuted if A has reliable variance beyond B linked to treatment, epiTOC2 or
+    death): **REFUTED**.
+- **Limits.**
+  - Replicates share the person's cell mix, so a reliable A given B may be a composition trait.
+  - The housekeeping interval reaches 0.26.
+  - The epiTOC2 CpGs were not taken out of the drift CpGs.
+
+## Robust gaps, fragile contrasts: UNKNOWN
+
+- **Test asked.** Lunnon blood minus brain within chips carrying both tissues.
+- **Why it could not run.** In Lunnon's sample sheet (`data/interim/cohorts/lunnon_samples.parquet`, column `slide`):
+  - the 80 blood arrays sit on 8 slides;
+  - the 451 brain arrays (four regions) sit on 40 slides;
+  - no slide carries both tissues.
+
+  The joint normalisation (`tissue_contrast_lunnonjoint`, b342af1) changes the normalisation, not the chips, as R127
+  already said.
+- **What it would take.** A cohort with blood and brain on shared chips, which is not on disk. A weaker substitute is
+  a tissue contrast within shared chips of another multi-tissue series. GTEx EPIC is not one: its sample table has
+  plates but no chip ids.
+
+## Resting level at zero: SURVIVES (on wide intervals)
+
+- **Test.** The housekeeping and core-essential gaps on promoter CpGs whose young level is 20-80 %, with donor
+  intervals, in renewing tissue: GTEx colon and lung, healthy lung (GSE175458) and colon mucosa. The falsifier is a
+  renewing tissue with a 20-80 % gap below -0.05 SD whose donor interval excludes zero.
+  - New code: a 20-80 % band in the series runner (`series.SERIES_BANDS`; the existing bands' rows are unchanged) and
+    `figures floor_check_gtex` (`floor_check.run_gtex`), commit df9d831, jobs 6865245, 6865246 and 6865247.
+  - Tables: `data/output/floor_check_gtex/gaps_by_band.csv`, `series_lung_healthy/gaps.csv` and
+    `series_colon_mucosa/gaps.csv` (band "20-80 %").
+- **Housekeeping, 20-80 %, with donor intervals.**
+  - GTEx colon: -0.083 (-0.179 to +0.017), 3,192 CpGs.
+  - GTEx lung: +0.006 (-0.081 to +0.075), 3,000 CpGs.
+  - Healthy lung: -0.050 (-0.122 to +0.022); with chip held -0.061 (-0.152 to +0.031).
+  - Colon mucosa: -0.091 (-0.194 to +0.052); with chip held -0.102 (-0.210 to +0.012).
+- **Core-essential.** Every gap lies between -0.06 and +0.05, every interval including zero.
+- **Verdict: SURVIVES**, because no donor interval excludes zero. The test is weak. Three point estimates sit below
+  -0.05, more negative than the theory's own prediction ("no stronger than -0.03"). In colon mucosa the gene-resampling
+  interval excludes zero (-0.144 to -0.050). A larger renewing-tissue cohort could still refute it.
+
+## Shieldless tissues: REFUTED (testis)
+
+- **Test.** Look-alike drift rate in the shieldless tissues against blood, on one pipeline.
+  - Rate: GTEx EPIC (`gtex_tissues/point_estimates.csv`, e1c9e64). It is the median age slope of promoter CpGs
+    outside the gene sets, the pace that `tissue_pace/paces.csv` (3145593) uses. It is not a matched look-alike
+    rate; the GTEx tables keep no matched rate.
+  - Gaps: the same table.
+- **Relative-entropy pace, per year.**
+  - Blood 2.1 x 10^-5.
+  - Testis 3.8 x 10^-5, gap +0.001.
+  - Breast 0.2 x 10^-5, gap -0.062.
+  - Skeletal muscle 0.02 x 10^-5, gap -0.003.
+- **Other paces.**
+  - Dispersion: testis 4.4 x 10^-4 against blood 2.6 x 10^-4.
+  - Directed change (`abs_slope`): every tissue within 0.8 to 1.3 times blood.
+- **Myometrium.** Its series (`series_myometrium_epic`, 94a5760) keep gaps (+0.002, +0.019 with chip) but no
+  background rate, so its rate is unknown.
+- **Verdict: REFUTED for testis.** It drifts faster than blood on relative entropy and dispersion, with no gap. Breast
+  and muscle drift far slower than blood, as the theory says.
+
+## Hormone-cycled tissues: SURVIVES
+
+- **Test.** Breast, myometrium, testis, ovary and prostate gaps. GTEx scores four of them on one pipeline
+  (e1c9e64). Myometrium is only on the series runner, as are two breast series.
+- **GTEx, relative entropy.**
+  - Breast -0.062 (binary entropy -0.070, dispersion -0.041).
+  - Testis +0.001.
+  - Ovary -0.088.
+  - Prostate -0.117.
+- **Series runner, chip held.**
+  - Myometrium +0.019 (EPIC) and -0.039 (EPICv2).
+  - Healthy breast -0.038 (Komen, 5f162a7); cancer-free breast +0.001.
+  - Breast next to a tumour (GSE225845, b0d99e7): -0.304 (-0.806 to +0.072) with covariates held, +0.462 with chip
+    held.
+- **Verdict: SURVIVES.** No breast, myometrium or testis gap is resolved below -0.08. The one point estimate below it,
+  breast next to a tumour, has an interval reaching +0.07 and changes sign with chip.
+  - Ovary (-0.088) and prostate (-0.117) are hormone-cycled and do sit below -0.08. Run 02 listed both as conflicts,
+    but the falsifier leaves them out.
+
+## Lung exposures erode the shield: SURVIVES (uninformative)
+
+- **Test.** Exposed lung groups with chip or reference-free components held, beside TCGA kidney and colon.
+  - Components: `ipf_shield/gaps.csv` (2a19f9f).
+  - Chip: `series_lung_smoking` (67995ba) and the TCGA series.
+- **With components held** (5 and 10 components), every exposed lung group lies between -0.05 and +0.03.
+  - Fibrosis: +0.007 and +0.023.
+  - GSE314841 lungs next to a tumour: +0.023 and +0.026 (450k); -0.028 and -0.019 (EPIC).
+  - TCGA-LUAD: -0.049 and -0.007.
+  - TCGA-LUSC: +0.002 and +0.029.
+- **With chip held.**
+  - Ever-smokers -0.161 (no donor interval). With covariates only they are -0.191, the one number below -0.18.
+  - Ever-smokers were not run with components.
+- **Kidney and colon.**
+  - TCGA-KIRC next to a tumour -0.127, against normal kidney -0.098 (a9a823e): not weaker.
+  - Colon within one series:
+    - GSE199057: next to a tumour -0.084, healthy -0.094 (chip held).
+    - GSE166427: -0.006 against -0.058 (7bf8a83), 0.05 weaker, but both intervals span about 0.6.
+- **Verdict: SURVIVES** the falsifier as written: no exposed lung group falls below -0.18 with chip or components
+  held. The test cannot support the theory's positive claim, because components also remove the gap of lungs without
+  disease (-0.253 to +0.044 and -0.002). With components held, nothing is left to erode.
+
+## Disease spares the shield: SURVIVES
+
+- **Test.** Adjusted S for breast cancer in EPIC-Italy on rebuilt arrays with the failed arrays out, chip conditioned
+  on. Each case is matched to controls on its own chip only and fitted by conditional logistic regression, with mean
+  beta and 11 cell fractions held.
+  - New code: `cancer_matched` `odds_ratios_same_chip`, commit 361751f, job 6865183. Table
+    `data/output/cancer_matched_rsesame/odds_ratios_same_chip.csv`.
+- **The 0.56.** It is S core-essential, cases diagnosed over 2 years after the draw, adjusted with chip centred:
+  0.56 (0.37 to 0.87) in `incident_cancer_rsesame/effects.csv` (6cc7b9a).
+- **Chip conditioned on.**
+  - S core-essential: 0.70 (0.40 to 1.24; 93 sets, 129 controls, p 0.22).
+  - All cases: 0.79 (0.51 to 1.23).
+  - S housekeeping: 0.70 and 0.76.
+  - Resampling sets gives 0.32 to 1.46.
+- **Verdict: SURVIVES.** With chip conditioned on, S no longer predicts breast cancer independently. The interval still
+  holds 0.56, so the earlier value is not excluded either: the test weakens the association and does not measure it
+  away.
+- **Beside it, B.** Look-alike drift B (housekeeping) predicts breast cancer within chip: 1.59 (1.06 to 2.38) over
+  all cases with mean beta and cells held, 1.49 (0.93 to 2.39) over 2 years. That bears on "pace clocks, not the
+  shield, carry risk": the drift side of it, not the shield.
+
+## Summary
+
+| Theory | Verdict | Key number |
+|---|---|---|
+| Fixed fraction of local drift | REFUTED | culture intercept -0.0042 per 10 doublings, 2.7x k x B; k x division rate -0.53 |
+| Unmethylated in every lineage | SURVIVES | at fixed expression, variability removes the remaining -0.026 |
+| Breadth, not level | REFUTED | narrow-breadth top-decile -0.310 against housekeeping -0.101 |
+| Essential promoters do not move | REFUTED | A given B reliability 0.56 and 0.68, linked to treatment, epiTOC2, death |
+| Constant deviation | REFUTED | the same, above the 0.4 bound |
+| Robust gaps, fragile contrasts | UNKNOWN | Lunnon: no slide carries both blood and brain |
+| Resting level at zero | SURVIVES (wide intervals) | colon -0.083 to -0.102, no donor interval excludes zero |
+| Shieldless tissues | REFUTED (testis) | testis pace 1.8x blood, gap +0.001 |
+| Hormone-cycled tissues | SURVIVES | no breast, myometrium or testis gap resolved below -0.08 |
+| Lung exposures erode the shield | SURVIVES (uninformative) | components held: exposed lung -0.05 to +0.03 |
+| Disease spares the shield | SURVIVES | S 0.70 (0.40 to 1.24) with chip conditioned on |
