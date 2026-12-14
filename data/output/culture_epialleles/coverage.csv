@@ -1,6 +1,11 @@
-line,comparison,cpgs,cpgs_pdr,median_depth_min
-NEO,P2 -> P5,190528,167132,19.0
-NEO,P2 -> P8,190240,166678,19.0
-OLD,P2 -> P5,187767,159493,15.0
-OLD,P2 -> P8,188274,159993,15.0
-OLD,P2 run A -> run B (null),51411,46419,6.0
+line,comparison,stratifier,cpgs,cpgs_pdr,median_depth_min
+NEO,P2 -> P5,start level,190528,167132,19.0
+NEO,P2 -> P5,other line's P2,188410,165771,19.0
+NEO,P2 -> P8,start level,190240,166678,19.0
+NEO,P2 -> P8,other line's P2,188160,165345,19.0
+OLD,P2 -> P5,start level,187767,159493,15.0
+OLD,P2 -> P5,other line's P2,187043,158823,15.0
+OLD,P2 -> P8,start level,188274,159993,15.0
+OLD,P2 -> P8,other line's P2,187495,159263,16.0
+OLD,P2 run A -> run B (null),start level,51411,46419,6.0
+OLD,P2 run A -> run B (null),other line's P2,51383,46391,6.0

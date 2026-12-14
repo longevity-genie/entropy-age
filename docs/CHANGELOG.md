@@ -4,6 +4,9 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: Culture epialleles rerun with the independent stratifier (job 6859063): level and KL gaps stay in the
+  technical null's range and are not read; the discordant-read gap stays near zero in the null and grows with passage
+  in both lines (housekeeping −0.04 to −0.16 SD): essential promoters gain discordant reads more slowly as cells divide.
 - 2026-12-14: `theory/run-02/`: asta-theorizer run 02, bottom-up from 347 records of our own results only, five
   questions (the shield, clocks, the rate of drift, interventions and disease, uncovered results), each in the accuracy-
   and novelty-focused styles; laws need two or more records, each theory has its sharpest test on data at hand.
