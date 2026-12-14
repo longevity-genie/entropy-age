@@ -4,6 +4,12 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: The paper takes the culture read-level result (RM13 item 3 b): a Results paragraph after the
+  culture shield (discordant reads gained more slowly at housekeeping promoters, -0.10 and -0.16 SD by passage 8 in
+  the two lines, technical null -0.015), its method and the regression-to-mean reading of the level measures in
+  Supplementary Note 11, and a row in the results index. The chromatin-writer paragraph of the supplement now says
+  that clock studies find Kabuki carriers younger and Weaver carriers unchanged, and that drift and clock age part
+  there. References added: Moqri 2024, Martin-Herranz 2019, Jeffries 2019.
 - 2026-12-14: The Hardy runs (`figures gtex_hardy`, job 6862571; `figures rna_gtex_hardy`, job 6862572; at 4a7cc5b):
   the shield does not move with how donors died (methylation housekeeping gap, fast minus slow, +0.03 SD, -0.01 to
   +0.07, over colon, lung and ovary; RNA 0 of 132 tissue intervals exclude zero); RNA background spread grows faster

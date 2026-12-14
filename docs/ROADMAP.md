@@ -106,8 +106,8 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
   (P8) in the neonatal line, −0.099 and −0.163 in the old; core-essential −0.032, −0.090, −0.102, −0.137. Mean PDR
   rises with passage (old line 0.240, 0.273, 0.278). Reading: essential promoters gain discordant reads more slowly
   than matched CpGs as fibroblasts divide, and the gap grows with doublings in both lines. Left as caveats: the null
-  runs at depth 6 against 15-24, and two lines only. Next: into the paper's culture paragraph as a read-level result
-  (lead).
+  runs at depth 6 against 15-24, and two lines only. In the paper since 2026-12-14 (Results, after the culture
+  shield; Supplementary Note 11).
 - (5) done (R60): slide batch explains 36 % of B against 13 % by chance, 20-23 % of F and S; smoking moves only S;
   chemotherapy moves F against B (alkylating F −0.16, anthracyclines +0.21). Batch must be held in every use.
 

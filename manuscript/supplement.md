@@ -69,7 +69,10 @@ PhenoAge's acceleration and 4.9 % of StocP's (R38).
 
 **Chromatin writers and DNMT3A gain of function.** Blood of carriers against controls (5 composition components;
 R18; on arrays rebuilt from raw IDATs, R95, every drift effect within 0.002 and the F effects 0.01-0.02 stronger): Sotos drift B +0.021 (p 10⁻⁴²), F −0.043; other NSD1 variants F −0.039; Weaver F −0.037; Kabuki B +0.011, F
-+0.003 (n.s.); CHARGE F −0.012; KMT2D and CHD7 variant carriers ≈ 0. GSE74432 has no ages. Dnmt3a W326R/+ against
++0.003 (n.s.); CHARGE F −0.012; KMT2D and CHD7 variant carriers ≈ 0. GSE74432 has no ages. Clock studies of
+the same syndromes find Sotos carriers older and Kabuki carriers younger on Horvath's clock, and Weaver carriers
+unchanged (Martin-Herranz et al. 2019; Jeffries et al. 2019). Drift here is distance from the young state at promoter
+CpGs, not clock age, and in Kabuki and Weaver carriers the two part. Dnmt3a W326R/+ against
 littermates (R37): F −0.53 to −0.61 for essential and housekeeping sets in bone marrow, intestine and liver, +0.56 to
 +0.67 for non-essential; S −0.06 to −0.09 and +0.07 to +0.09; B +0.06 to +0.10.
 
@@ -502,6 +505,7 @@ Source: `docs/PROVENANCE.md`, `docs/extension.md`.
 | Essentiality beyond expression in dividing and arrested cultures (+0.042, late minus early −0.002; Supplementary Note 17) | — | R198 | `data/output/essentiality_culture/essentiality.csv` |
 | Read-level gap in post-mitotic and renewing cell types (−0.090 and −0.090; Supplementary Note 17) | — | R205 | `data/output/read_entropy_classes/classes.csv`, `differences.csv`, `leave_one_block_out.csv` |
 | Within-person directed and divergent change, SJLIFE and SATSA (SJLIFE with chip held −0.132; Supplementary Note 17) | — | R209 | `data/output/within_person_split/gaps.csv`, `differences.csv`, `shares.csv` |
+| Discordant reads in passaged fibroblasts (housekeeping −0.10 and −0.16 by passage 8, null −0.015; Supplementary Note 11) | — | R197 | `data/output/culture_epialleles/gaps.csv`, `coverage.csv`, `samples.csv` |
 | Mitotic-clock link to F with 11 blood-cell fractions held (epiTOC2 −0.38 to −0.62; Supplementary Note 17) | — | R201 | `data/output/clock_composition/partial.csv`, `fractions_r2.csv` |
 
 ## Supplementary Table S4. Provenance of every comparison

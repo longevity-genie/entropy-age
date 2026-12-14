@@ -305,6 +305,17 @@ difference of drift slopes on population doublings. In the two donors whose arra
 fibroblasts held confluent for six months showed no drift, and no gap exceeded 0.02 SD. The same fibroblast line without telomerase,
 whose cells stay mortal, carried only a small gap, which we cannot explain (Supplementary Note 11).
 
+**On single reads, the shield grows with passage.** Moqri et al. (2024) sequenced two fibroblast lines (neonatal
+foreskin; dermis of an 86-year-old donor) at passages 2, 5 and 8 by enzymatic whole-genome methylation sequencing.
+In these data we counted, at each promoter CpG, the share of reads covering four or more CpGs whose CpGs disagree
+(discordant reads). Housekeeping promoter CpGs gained discordant reads more slowly from passage 2 than CpGs matched
+on island status and level, with the level read in the other line so that the matching does not share the noise of
+the change. The gap was −0.04 SD by passage 5 and −0.10 by passage 8 in the neonatal line, and −0.10 and −0.16 in the
+old line (each outside 1,000 within-stratum shuffles). Non-essential promoters gained discordant reads faster (+0.07
+to +0.15). Two sequencing runs of one sample, compared the same way, gave −0.015 (p 0.12). The study has two lines, and
+its technical null runs at lower depth (6 reads against 15 to 24), so we read it as a first read-level indication that
+the shield builds within molecules as cells divide (Supplementary Note 11).
+
 **Division-linked loss of methylation spares housekeeping promoters.** The mitotic clock HypoClock reads solo-WCGW
 CpGs (isolated CpGs flanked by A or T on both sides), which lose methylation with each division. At these CpGs, loss
 rose with population doublings in all six culture series, and arrested cultures
@@ -815,6 +826,8 @@ Huang J, et al. 2025. Body-wide multi-omic counteraction of aging with GLP-1R ag
 
 Jaffe AE, et al. 2016. Mapping DNA methylation across development, genotype and schizophrenia in the human frontal cortex. Nat Neurosci 19:40-47. doi:10.1038/nn.4181.
 
+Jeffries AR, et al. 2019. Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging. Genome Res 29:1057-1066. doi:10.1101/gr.243584.118.
+
 Jin SG, et al. 2016. Tet3 reads 5-carboxylcytosine through its CXXC domain and is a potential guardian against neurodegeneration. Cell Rep 14:493-505. doi:10.1016/j.celrep.2015.12.044.
 
 Krepelova A, et al. 2025. Iron homeostasis and cell clonality drive cancer-associated intestinal DNA methylation drift in aging. Nat Aging 5:2432-2448. doi:10.1038/s43587-025-01021-x.
@@ -834,9 +847,14 @@ Luo Q, et al. 2023. A meta-analysis of immune-cell fractions at high resolution 
 Meer MV, et al. 2018. A whole lifespan mouse multi-tissue DNA methylation clock. eLife 7:e40675. doi:10.7554/eLife.40675.
 
 Mao W, Chen KM, et al. 2026. A framework for genome-wide characterization of DNA methylation and variant effect prediction. Nat Genet 58:2859. doi:10.1038/s41588-026-02807-4.
+
+Martin-Herranz DE, et al. 2019. Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1. Genome Biol 20:146. doi:10.1186/s13059-019-1753-9.
+
 Meyer DH, Schumacher B. 2024. Aging clocks based on accumulating stochastic variation. Nat Aging 4:871-885. doi:10.1038/s43587-024-00619-x.
 
 Minteer CJ, et al. 2023. More than bad luck: cancer and aging are linked to replication-driven changes to the epigenome. Sci Adv 9:eadf4163. doi:10.1126/sciadv.adf4163.
+
+Moqri M, et al. 2024. PRC2-AgeIndex as a universal biomarker of aging and rejuvenation. Nat Commun 15:5956. doi:10.1038/s41467-024-50098-2.
 
 Morandini F, et al. 2024. ATAC-clock: an aging clock based on chromatin accessibility. GeroScience 46:1789-1806. doi:10.1007/s11357-023-00986-0.
 

@@ -397,6 +397,23 @@ between-person dispersion of −0.04 to −0.11 SD. Without chip in the model, t
 +0.039, every interval including zero; 32 to 43 donors per pair). Swabs mix epithelial cells and leukocytes in
 proportions that were not held.
 
+*Discordant reads in passaged fibroblasts.* GSE253985 (Moqri et al. 2024; BioProject PRJNA1068062): enzymatic
+whole-genome methylation sequencing of a neonatal foreskin and an 86-year-old dermal fibroblast line at passages 2,
+5 and 8, aligned with Bismark (median depth 15 to 24 at about 190,000 promoter CpGs of the 450k design per
+comparison). Per CpG, the discordant-read share is the fraction of read pairs carrying four or more CpGs whose calls
+disagree. Each set's change from passage 2 was compared with CpGs matched on island status, level decile and depth
+tertile, and the gap is given in SD of the matched CpGs' change, with 1,000 shuffles of set labels within strata as
+the null. Stratified on each line's own passage-2 level, level change and relative entropy show gaps of −0.06 to
+−0.11 SD, but so does the technical null (the old line's two passage-2 runs against each other; −0.07 to −0.11,
+p 0.001). That is regression to the mean: a set that truly sits low regresses less than controls picked by a noisy
+low reading. Stratified instead on the other line's passage-2 level, the level and relative-entropy nulls shrink
+only part way (housekeeping −0.082 and −0.059, p 0.001), so those two measures stay unreadable, as a true difference
+in level predicts. The discordant-read null stays near zero (housekeeping −0.015, p 0.12; core-essential +0.037),
+and the discordant-read gap remains: housekeeping −0.041 (P5) and −0.098 (P8) in the neonatal line, −0.099 and
+−0.163 in the old line; core-essential −0.032, −0.090, −0.102 and −0.137; non-essential +0.073, +0.150, +0.099 and
++0.139 (all p 0.001). Limits: two lines, three passages, and a null at depth 6. Table:
+`data/output/culture_epialleles/gaps.csv`; code `culture_epialleles`.
+
 In these series promoter drift in culture follows division more than time (about a fifth of it accrues with time at
 a fixed number of doublings; Supplementary Note 17), and where there is drift the shield is there. It was larger in the dividing member of each contrast, but across all tissue series of this paper its size
 does not order by turnover (testis and muscle in GTEx, muscle and blood in Thompson's series, Huang's tissues
