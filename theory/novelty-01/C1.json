@@ -7,6 +7,18 @@
  },
  "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
  "per_paper": {
+  "choufani2020_ezh2_signature": {
+   "novelty_evaluation": {
+    "paper_title": "DNA Methylation Signature for EZH2 Functionally Classifies Sequence Variants in Three PRC2 Complex Genes.",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
   "crofts2026_scarlet": {
    "novelty_evaluation": {
     "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals.",
@@ -80,6 +92,50 @@
     "empirical_synthesis_meta_regulariry": null
    }
   },
+  "jacques2026_17tissue_atlas": {
+   "novelty_evaluation": {
+    "paper_title": "Meta-analysis of DNA methylation aging signatures in 17 human tissues.",
+    "phenomenon_effect": {
+     "what_is_known": "Meta-analysis of >15,000 methylomes, 131 datasets, 17 human tissues: DMPs, VMPs and Shannon entropy per tissue; cell-type adjustment barely changes DMPs (r 0.81-0.99); the direction of age change depends on young-state methylation (low and intermediate CpGs gain); hypo-DMP genes are enriched for mitochondrial and macromolecule metabolism pathways in all tissues but breast and colon; VMPs are rare and tissue-specific.",
+     "what_introduced": "A 'shield': essential and housekeeping promoter CpGs move away from their young-state methylation more slowly with age than CpGs matched on CpG-island status and starting methylation; placebo gene sets show none.",
+     "what_novel": "No gene-class or matched comparison; mitochondrial and metabolic (housekeeping-like) genes are enriched among hypomethylated DMPs, which sits uneasily with a shield rather than anticipating it.",
+     "degree_of_novelty": "genuinely_new"
+    },
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": {
+     "what_is_known": "Meta-analysis of >15,000 methylomes, 131 datasets, 17 human tissues: DMPs, VMPs and Shannon entropy per tissue; cell-type adjustment barely changes DMPs (r 0.81-0.99); the direction of age change depends on young-state methylation (low and intermediate CpGs gain); hypo-DMP genes are enriched for mitochondrial and macromolecule metabolism pathways in all tissues but breast and colon; VMPs are rare and tissue-specific.",
+     "what_introduced": "The shield holds as a matched age slope in most human tissues, most mouse organs and 88% of species-tissue groups across 65 mammals (56 series), and survives cell-composition adjustment, probe masking and raw reprocessing.",
+     "what_novel": "17 human tissues with cell-type robustness, but for age DMPs in general, not for a matched gene-class shield; no other species.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": {
+     "what_is_known": "Age change is read as a mixture of drift toward intermediate states and tissue-specific remodelling, with baseline methylation shaping the trajectory.",
+     "what_introduced": "Names the deficit a 'shield' and measures it as the age slope of distance from the young state relative to look-alike CpGs.",
+     "what_novel": "The baseline dependence motivates matching on starting level; the shield lens is absent.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "empirical_synthesis_meta_regulariry": {
+     "what_is_known": "Meta-analysis of >15,000 methylomes, 131 datasets, 17 human tissues: DMPs, VMPs and Shannon entropy per tissue; cell-type adjustment barely changes DMPs (r 0.81-0.99); the direction of age change depends on young-state methylation (low and intermediate CpGs gain); hypo-DMP genes are enriched for mitochondrial and macromolecule metabolism pathways in all tissues but breast and colon; VMPs are rare and tissue-specific.",
+     "what_introduced": "A regularity asserted across 56 independent series, many tissues and 65 species.",
+     "what_novel": "A cross-dataset synthesis in the same space, but its regularities are DMP counts, entropy and pathways, not a housekeeping deficit.",
+     "degree_of_novelty": "derivable_unstated"
+    }
+   }
+  },
+  "jeffries2019_growth_epigenetic_aging": {
+   "novelty_evaluation": {
+    "paper_title": "Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging.",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
   "jenkinson2017_entropy": {
    "novelty_evaluation": {
     "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
@@ -133,6 +189,23 @@
      "what_novel": "The concept is stated in passing for in-vitro evolution; attaching it to essential promoters in ageing is new.",
      "degree_of_novelty": "explicit_peripheral"
     },
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "martinherranz2019_sotos": {
+   "novelty_evaluation": {
+    "paper_title": "Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1.",
+    "phenomenon_effect": {
+     "what_is_known": "Hypomethylated DMPs shared by ageing and Sotos are enriched at enhancers and depleted at 'active TSS' and 'strong transcription' states and gene bodies, with lower RNA and H3K36me3 around them; hyper-ageing/hypo-Sotos DMPs sit at bivalent and Polycomb states.",
+     "what_introduced": "A 'shield': essential and housekeeping promoter CpGs move away from their young-state methylation more slowly with age than CpGs matched on CpG-island status and starting methylation; placebo gene sets show none.",
+     "what_novel": "Active TSS are under-represented among blood ageing hypo-DMPs; essential or housekeeping sets, matching and placebo sets are absent.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
     "empirical_synthesis_meta_regulariry": null
    }
   },
@@ -292,17 +365,17 @@
    "novelty_evaluation": {
     "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer.",
     "phenomenon_effect": {
-     "what_is_known": "Stem-cell Polycomb target promoters are far more likely than non-targets to gain methylation with age (OR 5.3), across tissues and platforms. (Abstract only: no full text, so methods such as CpG matching cannot be checked.)",
+     "what_is_known": "Full text: 69 PCGT CpGs gain methylation with age in 261 bloods (OR ~5; OR 4.2 within CpG islands), validated in further blood, ovarian cancer, cervix, GoldenGate pleura and lung, and cultured bone-marrow MSCs; the hypomethylation signature tracks blood cell composition.",
      "what_introduced": "A 'shield': essential and housekeeping promoter CpGs move away from their young-state methylation more slowly with age than CpGs matched on CpG-island status and starting methylation; placebo gene sets show none.",
-     "what_novel": "The converse (non-PRC2, active promoters drift less) is implied, but not for housekeeping/essential sets matched on CGI status and starting level.",
+     "what_novel": "The converse (non-Polycomb, active promoters drift less) is implied; housekeeping or essential sets matched on CGI status and starting level are not tested.",
      "degree_of_novelty": "derivable_unstated"
     },
     "explanatory_mechanistic": null,
     "unification": null,
     "generalization_scope_expansion": {
-     "what_is_known": "Blood plus seven validation sets including solid tissues; human. (Abstract only: no full text, so methods such as CpG matching cannot be checked.)",
+     "what_is_known": "Full text: 69 PCGT CpGs gain methylation with age in 261 bloods (OR ~5; OR 4.2 within CpG islands), validated in further blood, ovarian cancer, cervix, GoldenGate pleura and lung, and cultured bone-marrow MSCs; the hypomethylation signature tracks blood cell composition. Human only.",
      "what_introduced": "The shield holds as a matched age slope in most human tissues, most mouse organs and 88% of species-tissue groups across 65 mammals (56 series), and survives cell-composition adjustment, probe masking and raw reprocessing.",
-     "what_novel": "Mammal-wide breadth absent.",
+     "what_novel": "Mammal-wide breadth and a gene-class shield are absent.",
      "degree_of_novelty": "derivable_unstated"
     },
     "constraint_limitation": null,
@@ -387,30 +460,30 @@
    "novelty_evaluation": {
     "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome.",
     "phenomenon_effect": {
-     "what_is_known": "Age-associated drift occurs preferentially in genes at peripheral, low-connectivity positions of the protein interaction network, unlike longevity, disease or age-expression genes. (Abstract only: no full text, so methods such as CpG matching cannot be checked.)",
+     "what_is_known": "Full text, Discussion: 'natural selection would weed out any age-associated epigenetic silencing of integral housekeeping genes ... allow age-associated epigenetic drift to occur only at genes of low connectivity'; hubs are called essential and housekeeping. Results: low connectivity of drift genes (GAMPs) in 12 Infinium 27k sets (five blood, cerebellum, frontal and temporal cortex, pons, skin, buccal, ovarian cancer), a paediatric blood set, and 450k TSS200 probes.",
      "what_introduced": "A 'shield': essential and housekeeping promoter CpGs move away from their young-state methylation more slowly with age than CpGs matched on CpG-island status and starting methylation; placebo gene sets show none.",
-     "what_novel": "Reading low connectivity as non-housekeeping needs the hub-essentiality link (made by Teschendorff 2013); gene-set comparison against matched CpGs and an age slope of distance are not described.",
-     "degree_of_novelty": "derivable_unstated"
+     "what_novel": "The paper states the protection of housekeeping hubs as a selection model in its Discussion, as an inference from topology; it does not test essential or housekeeping gene sets against matched CpGs or measure an age slope of distance.",
+     "degree_of_novelty": "explicit_peripheral"
     },
     "explanatory_mechanistic": null,
     "unification": null,
     "generalization_scope_expansion": {
-     "what_is_known": "Human data only, as far as the abstract shows. (Abstract only: no full text, so methods such as CpG matching cannot be checked.)",
+     "what_is_known": "Full text, Discussion: 'natural selection would weed out any age-associated epigenetic silencing of integral housekeeping genes ... allow age-associated epigenetic drift to occur only at genes of low connectivity'; hubs are called essential and housekeeping. Results: low connectivity of drift genes (GAMPs) in 12 Infinium 27k sets (five blood, cerebellum, frontal and temporal cortex, pons, skin, buccal, ovarian cancer), a paediatric blood set, and 450k TSS200 probes. Human only.",
      "what_introduced": "The shield holds as a matched age slope in most human tissues, most mouse organs and 88% of species-tissue groups across 65 mammals (56 series), and survives cell-composition adjustment, probe masking and raw reprocessing.",
-     "what_novel": "Tissue and species breadth is absent.",
+     "what_novel": "Breadth across many human tissues is shown for topology, not for a matched shield; mouse organs and 65 mammals are absent.",
      "degree_of_novelty": "derivable_unstated"
     },
     "constraint_limitation": null,
     "conceptual_reframing_abstraction": {
-     "what_is_known": "A network-topology lens on drift (periphery vs hubs). (Abstract only: no full text, so methods such as CpG matching cannot be checked.)",
+     "what_is_known": "Drift is cast as confined by selection to network positions 'not central to an organism's (cell's) survival'.",
      "what_introduced": "Names the deficit a 'shield' and measures it as the age slope of distance from the young state relative to look-alike CpGs.",
-     "what_novel": "Gene-function sets and a matched shield replace topology; modest reframing.",
-     "degree_of_novelty": "derivable_unstated"
+     "what_novel": "The shield frames the same sparing as a matched gene-class deficit; the selection lens is already written here, though not as the paper's headline result.",
+     "degree_of_novelty": "explicit_peripheral"
     },
     "empirical_synthesis_meta_regulariry": {
-     "what_is_known": "Single systems analysis. (Abstract only: no full text, so methods such as CpG matching cannot be checked.)",
+     "what_is_known": "12 datasets analysed in one study, one platform family, human.",
      "what_introduced": "A regularity asserted across 56 independent series, many tissues and 65 species.",
-     "what_novel": "Cross-series regularity absent.",
+     "what_novel": "No cross-series quantitative regularity of a matched deficit.",
      "degree_of_novelty": "derivable_unstated"
     }
    }
@@ -452,9 +525,9 @@
  },
  "aggregated": {
   "novelty_evaluation": {
-   "paper_title": "Aggregated over 21 papers (C1)",
+   "paper_title": "Aggregated over 25 papers (C1)",
    "phenomenon_effect": {
-    "what_is_known": "That essential/functional genes drift less is the titled main result of Rud 2021 (DepMap essential genes preferentially conserved between replicate cell lines, clones and same-person crypts), and Teschendorff 2013 states that housekeeping, high-connectivity genes 'appear to be more protected from epigenetic drift' (from West 2013). Day 2013, Slieker 2016 and the Polycomb papers show age change concentrated at non-expressed, repressed promoters.",
+    "what_is_known": "That essential/functional genes drift less is the titled main result of Rud 2021 (DepMap essential genes preferentially conserved between replicate cell lines, clones and same-person crypts), and Teschendorff 2013 states that housekeeping, high-connectivity genes 'appear to be more protected from epigenetic drift' (from West 2013). Day 2013, Slieker 2016 and the Polycomb papers show age change concentrated at non-expressed, repressed promoters. West 2013 (full text) states the selection model in its Discussion: natural selection would 'weed out' drift at 'integral housekeeping genes'. The 17-tissue atlas (Jacques 2026) finds mitochondrial and metabolic genes enriched among hypomethylated DMPs, without a matched test.",
     "what_introduced": "A 'shield': essential and housekeeping promoter CpGs move away from their young-state methylation more slowly with age than CpGs matched on CpG-island status and starting methylation; placebo gene sets show none.",
     "what_novel": "The matching on CpG-island status and starting methylation, the age-slope-of-distance metric and placebo gene sets refine a known effect; they rule out a confound the earlier work did not, but the effect itself is already stated.",
     "degree_of_novelty": "explicit_established",
@@ -464,20 +537,24 @@
      "West 2013 interactome topology": "west2013_connectivity",
      "Day 2013 tissue drift": "day2013_tissue_drift",
      "Slieker 2016 aVMPs": "slieker2016_variability",
-     "Meyer 2024 side remark": "meyer2024_stochastic_variation"
+     "Meyer 2024 side remark": "meyer2024_stochastic_variation",
+     "West 2013 (full text)": "west2013_connectivity",
+     "Jacques 2026 17-tissue atlas": "jacques2026_17tissue_atlas"
     }
    },
    "explanatory_mechanistic": null,
    "unification": null,
    "generalization_scope_expansion": {
-    "what_is_known": "Rud 2021 shows conservation in human cell lines and crypts/glands of a few donors, with no matching and a non-significant age trend; Teschendorff 2013 infers protection from human 27k interactome data; Moqri 2024 and the Polycomb papers establish pan-tissue, cross-species PRC2 gain, not a housekeeping deficit.",
+    "what_is_known": "Rud 2021 shows conservation in human cell lines and crypts/glands of a few donors, with no matching and a non-significant age trend; Teschendorff 2013 infers protection from human 27k interactome data; Moqri 2024 and the Polycomb papers establish pan-tissue, cross-species PRC2 gain, not a housekeeping deficit. The 17-tissue atlas (Jacques 2026; >15,000 methylomes) shows age DMPs across 17 human tissues robust to cell-type adjustment, but tests no gene class; West 2013's topology result spans blood, four brain regions, skin and buccal cells.",
     "what_introduced": "The shield holds as a matched age slope in most human tissues, most mouse organs and 88% of species-tissue groups across 65 mammals (56 series), and survives cell-composition adjustment, probe masking and raw reprocessing.",
     "what_novel": "No paper shows the shield as a matched age slope across many human tissues, mouse organs and 65 mammals, or its robustness to composition, probe masking and reprocessing; experts would expect it from the selection argument, but it was not stated or shown.",
     "degree_of_novelty": "derivable_unstated",
     "references": {
      "Rud 2021": "rud2021_epigenetic_conservation",
      "Teschendorff 2013": "teschendorff2013_thrift",
-     "Moqri 2024 PRC2-AgeIndex": "moqri2024_prc2_ageindex"
+     "Moqri 2024 PRC2-AgeIndex": "moqri2024_prc2_ageindex",
+     "Jacques 2026 17-tissue atlas": "jacques2026_17tissue_atlas",
+     "West 2013": "west2013_connectivity"
     }
    },
    "constraint_limitation": null,
@@ -494,13 +571,14 @@
     }
    },
    "empirical_synthesis_meta_regulariry": {
-    "what_is_known": "Teschendorff 2013 states the protection in a narrative review; single studies (Rud 2021, Day 2013, Slieker 2016) each report one slice.",
+    "what_is_known": "Teschendorff 2013 states the protection in a narrative review; single studies (Rud 2021, Day 2013, Slieker 2016) each report one slice. The atlas (Jacques 2026) is a 131-dataset synthesis of age DMPs, VMPs and entropy, but no housekeeping deficit is among its regularities.",
     "what_introduced": "A regularity asserted across 56 independent series, many tissues and 65 species.",
     "what_novel": "A quantitative regularity across 56 series and 65 species is new as a synthesis, though its direction is expected from the single studies.",
     "degree_of_novelty": "derivable_unstated",
     "references": {
      "Teschendorff 2013": "teschendorff2013_thrift",
-     "Rud 2021": "rud2021_epigenetic_conservation"
+     "Rud 2021": "rud2021_epigenetic_conservation",
+     "Jacques 2026": "jacques2026_17tissue_atlas"
     }
    }
   }
@@ -514,5 +592,5 @@
   "conceptual_reframing_abstraction": "not_novel",
   "empirical_synthesis_meta_regulariry": "novel"
  },
- "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism, teschendorff2010_polycomb, west2013_connectivity."
+ "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. 25 papers. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism (paywalled, no open copy found). west2013_connectivity and teschendorff2010_polycomb were upgraded to full text (PMC web pages) on 2026-12-14; martinherranz2019_sotos, jeffries2019_growth_epigenetic_aging, choufani2020_ezh2_signature and jacques2026_17tissue_atlas (the published version of bioRxiv 10.1101/2025.07.21.665830) were added in full."
 }

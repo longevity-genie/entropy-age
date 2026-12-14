@@ -7,6 +7,28 @@
   },
   "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
   "per_paper": {
+    "choufani2020_ezh2_signature": {
+      "novelty_evaluation": {
+        "paper_title": "DNA Methylation Signature for EZH2 Functionally Classifies Sequence Variants in Three PRC2 Complex Genes.",
+        "phenomenon_effect": {
+          "what_is_known": "EZH2 (Weaver) variants give a 229-CpG EPIC blood signature, 81 % hypomethylated, shared by EED and SUZ12 variants; age is only a covariate, and drift, clocks and gene classes are not studied.",
+          "what_introduced": "Germline Tet3 heterozygosity removes the essential-promoter shield in mouse brain, while germline NSD1, EZH2 and KMT2D variants raise overall drift but keep the shield.",
+          "what_novel": "Neither half of the claim is addressed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Human EPIC blood, ages under 50, EZH2, EED and SUZ12 variants.",
+          "what_introduced": "Extends to germline carriers (human syndromes, Tet3 heterozygous mice), to brain, and to a genome-wide gene-class contrast.",
+          "what_novel": "No age-drift analysis.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "crofts2026_scarlet": {
       "novelty_evaluation": {
         "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (Crofts et al. 2026; abstract only)",
@@ -56,6 +78,50 @@
         "unification": null,
         "generalization_scope_expansion": null,
         "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jacques2026_17tissue_atlas": {
+      "novelty_evaluation": {
+        "paper_title": "Meta-analysis of DNA methylation aging signatures in 17 human tissues.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jeffries2019_growth_epigenetic_aging": {
+      "novelty_evaluation": {
+        "paper_title": "Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging.",
+        "phenomenon_effect": {
+          "what_is_known": "DNMT3A carriers (TBRS) show accelerated Horvath age, cumulative over life in the Amish family; Sotos (NSD1) ~40 % acceleration; Kabuki (KMT2D) ~40 % deceleration. The authors attribute the shifts to methyltransferase activity plus cell turnover from overgrowth or growth deficiency. TBRS DMPs are 99 % hypomethylated, at shores, enhancers, developmental genes, and active-TSS and Polycomb chromatin states.",
+          "what_introduced": "Germline Tet3 heterozygosity removes the essential-promoter shield in mouse brain, while germline NSD1, EZH2 and KMT2D variants raise overall drift but keep the shield.",
+          "what_novel": "Writer and DNMT3A variants shift clock age in both directions; no shield test, no Tet3.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "DNMT3A carriers (TBRS) show accelerated Horvath age, cumulative over life in the Amish family; Sotos (NSD1) ~40 % acceleration; Kabuki (KMT2D) ~40 % deceleration. The authors attribute the shifts to methyltransferase activity plus cell turnover from overgrowth or growth deficiency. TBRS DMPs are 99 % hypomethylated, at shores, enhancers, developmental genes, and active-TSS and Polycomb chromatin states.",
+          "what_introduced": "Implicitly, the shield needs eraser (TET3) activity but not writer dosage.",
+          "what_novel": "Methyltransferase activity and turnover explain clock shifts; the shield is not addressed.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Human blood, 450k, TBRS, Sotos and Kabuki.",
+          "what_introduced": "Extends to germline carriers (human syndromes, Tet3 heterozygous mice), to brain, and to a genome-wide gene-class contrast.",
+          "what_novel": "Mouse and the eraser contrast absent.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "constraint_limitation": {
+          "what_is_known": "Kabuki is ~40 % decelerated on Horvath's clock.",
+          "what_introduced": "Raising overall drift (writer syndromes) does not erode the shield; only Tet3 loss does.",
+          "what_novel": "Runs against reading KMT2D carriers as drifting more, unless clock age and drift distance part; not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
         "conceptual_reframing_abstraction": null,
         "empirical_synthesis_meta_regulariry": null
       }
@@ -133,6 +199,43 @@
         "generalization_scope_expansion": null,
         "constraint_limitation": null,
         "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "martinherranz2019_sotos": {
+      "novelty_evaluation": {
+        "paper_title": "Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1.",
+        "phenomenon_effect": {
+          "what_is_known": "Horvath-clock screen of 450k blood from 367 patients with 14 developmental disorders: Sotos (NSD1) +7.6 y, confirmed on Hannum, Lin and skin-blood clocks, rising with age (driven by one 41-year-old); Kabuki (KMT2D) -1.8 y; Weaver (EZH2, n = 7) no change; pcgtAge mitotic-clock trend up in Sotos. Hypomethylated DMPs shared by ageing and Sotos are enriched at enhancers and depleted at 'active TSS' and 'strong transcription' states and gene bodies, with lower RNA and H3K36me3 around them; hyper-ageing/hypo-Sotos DMPs sit at bivalent and Polycomb states.",
+          "what_introduced": "Germline Tet3 heterozygosity removes the essential-promoter shield in mouse brain, while germline NSD1, EZH2 and KMT2D variants raise overall drift but keep the shield.",
+          "what_novel": "The writer half is foreshadowed: NSD1 loss speeds clocks while ageing and Sotos hypomethylation avoid active TSS. The paper does not test a gene-class shield, finds Kabuki younger and Weaver unchanged on clocks, and has nothing on Tet3.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "H3K36me2/3 loss redirects DNMT3A: hypomethylation at enhancers, hypermethylation at DNA methylation valleys and Polycomb regions.",
+          "what_introduced": "Implicitly, the shield needs eraser (TET3) activity but not writer dosage.",
+          "what_novel": "A mechanism for writer-syndrome drift; it does not say why the shield survives or why TET loss would remove it.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Human blood, 450k, ages 0-55.",
+          "what_introduced": "Extends to germline carriers (human syndromes, Tet3 heterozygous mice), to brain, and to a genome-wide gene-class contrast.",
+          "what_novel": "Mouse Tet3 and the eraser contrast are absent.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "constraint_limitation": {
+          "what_is_known": "Kabuki reads younger and Weaver unchanged on Horvath's clock; the authors note small samples.",
+          "what_introduced": "Raising overall drift (writer syndromes) does not erode the shield; only Tet3 loss does.",
+          "what_novel": "That KMT2D and EZH2 carriers drift more overall is not anticipated by their clock readouts; a clock and a distance from the young state are different measures.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Frames NSD1 as part of Horvath's 'epigenetic maintenance system'.",
+          "what_introduced": "Frames the shield as a machinery-dependent property, separable from the overall drift rate.",
+          "what_novel": "Eraser-needed versus writer-dispensable is not a frame here.",
+          "degree_of_novelty": "derivable_unstated"
+        },
         "empirical_synthesis_meta_regulariry": null
       }
     },
@@ -285,7 +388,7 @@
     },
     "teschendorff2010_polycomb": {
       "novelty_evaluation": {
-        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (Teschendorff et al. 2010; abstract only)",
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer.",
         "phenomenon_effect": null,
         "explanatory_mechanistic": null,
         "unification": null,
@@ -355,7 +458,7 @@
     },
     "west2013_connectivity": {
       "novelty_evaluation": {
-        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (West, Widschwendter & Teschendorff 2013; abstract only)",
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome.",
         "phenomenon_effect": null,
         "explanatory_mechanistic": null,
         "unification": null,
@@ -412,9 +515,9 @@
   },
   "aggregated": {
     "phenomenon_effect": {
-      "what_is_known": "Machinery loss alters age-related methylation: somatic TET2/DNMT3A CHIP accelerates clocks (Nachun 2021), NSD1-mutant tumours lose methylation (Zhou 2018, side remark), TET2/3 activity keeps specific intestinal promoters unmethylated (Krepelova 2025), PRC2 component expression tracks variability (Slieker 2016); Meyer 2024 found Tet3-mutant mouse brain looks younger on stochastic clocks in the same consortium data; Rud 2021 shows essential-gene conservation recovers after drug-induced demethylation.",
+      "what_is_known": "Machinery loss alters age-related methylation: somatic TET2/DNMT3A CHIP accelerates clocks (Nachun 2021); germline NSD1 loss (Sotos) accelerates Horvath and other clocks by ~7 years (Martin-Herranz 2019; ~40 % in Jeffries 2019), and germline DNMT3A loss (TBRS) accelerates them more (Jeffries 2019); Kabuki (KMT2D) reads younger (both papers) and Weaver (EZH2) unchanged (Martin-Herranz, n = 7); EZH2 variants give a mostly hypomethylated blood signature (Choufani 2020). Ageing and Sotos hypomethylation share a context depleted at active TSS and strong transcription (Martin-Herranz 2019). TET2/3 keep intestinal promoters unmethylated (Krepelova 2025); Meyer 2024 found Tet3-mutant brain younger on stochastic clocks.",
       "what_introduced": "Germline Tet3 heterozygosity removes the essential-promoter shield in mouse brain, while germline NSD1, EZH2 and KMT2D variants raise overall drift but keep the shield.",
-      "what_novel": "No paper tests gene-class protection under genetic loss of machinery; the eraser-needed/writers-dispensable split, and shield loss in Tet3 brain (where Meyer reports a younger-looking stochastic readout), would not be predicted from the set. Within the 21 papers only; Sotos/Weaver/Kabuki methylation literature outside the set was not assessed.",
+      "what_novel": "The writer half is now partly foreshadowed: NSD1 loss speeds clocks and its hypomethylation avoids active TSS, from which 'writers raise drift but spare active promoters' could be guessed for Sotos; for KMT2D and EZH2 the clocks point the other way or nowhere. No paper tests a gene-class shield under machinery loss, and shield loss in Tet3 brain, against Meyer's younger-looking readout, is anticipated nowhere. The Tet3 half keeps the claim genuinely new.",
       "degree_of_novelty": "genuinely_new",
       "references": {
         "Meyer 2024 (Tet3 mutant, same data)": "meyer2024_stochastic_variation",
@@ -422,11 +525,14 @@
         "Nachun 2021 (CHIP TET2/DNMT3A)": "nachun2021_chip_clocks",
         "Zhou 2018 (NSD1 tumours)": "zhou2018_solo_wcgw",
         "Rud 2021 (AZA recovery)": "rud2021_epigenetic_conservation",
-        "Slieker 2016 (PRC2 expression)": "slieker2016_variability"
+        "Slieker 2016 (PRC2 expression)": "slieker2016_variability",
+        "Martin-Herranz 2019 (Sotos clocks)": "martinherranz2019_sotos",
+        "Jeffries 2019 (TBRS, Sotos, Kabuki clocks)": "jeffries2019_growth_epigenetic_aging",
+        "Choufani 2020 (EZH2 signature)": "choufani2020_ezh2_signature"
       }
     },
     "explanatory_mechanistic": {
-      "what_is_known": "TET-mediated demethylation protects some promoters from ageing drift (Krepelova 2025); Moqri 2024 proposes R-loops for active and TET1 for repressed LMRs; H3K36me3/DNMT3B maintains gene-body methylation (Zhou 2018); Rud 2021 explains conservation by purifying selection; chromatin features correlate with resistance to methylation gain (Landan 2012 abstract, Day 2013).",
+      "what_is_known": "TET-mediated demethylation protects some promoters from ageing drift (Krepelova 2025); Moqri 2024 proposes R-loops for active and TET1 for repressed LMRs; H3K36me3/DNMT3B maintains gene-body methylation (Zhou 2018); Rud 2021 explains conservation by purifying selection; chromatin features correlate with resistance to methylation gain (Landan 2012 abstract, Day 2013). Martin-Herranz 2019 proposes H3K36me2/3 loss redirecting DNMT3A; Jeffries 2019 invokes methyltransferase activity and turnover; neither addresses a gene-class shield.",
       "what_introduced": "Implicitly, the shield needs eraser (TET3) activity but not writer dosage.",
       "what_novel": "Each element exists separately; their combination for essential promoters is unstated but follows in hindsight from Krepelova and Zhou.",
       "degree_of_novelty": "derivable_unstated",
@@ -435,8 +541,10 @@
         "Moqri 2024": "moqri2024_prc2_ageindex",
         "Zhou 2018": "zhou2018_solo_wcgw",
         "Rud 2021": "rud2021_epigenetic_conservation",
-        "Landan 2012 (abstract)": "landan2012_epipolymorphism",
-        "Day 2013": "day2013_tissue_drift"
+        "Landan 2012": "landan2012_epipolymorphism",
+        "Day 2013": "day2013_tissue_drift",
+        "Martin-Herranz 2019": "martinherranz2019_sotos",
+        "Jeffries 2019": "jeffries2019_growth_epigenetic_aging"
       }
     },
     "unification": null,
@@ -452,14 +560,16 @@
       }
     },
     "constraint_limitation": {
-      "what_is_known": "Rud 2021 shows preferential conservation recovers after drug-induced demethylation in vitro; Zhou 2018 locates NSD1/H3K36 maintenance at gene bodies; Meyer 2024 predicts drift amount sets the pace of ageing; no paper separates drift amount from protection under genetic loss.",
+      "what_is_known": "Rud 2021 shows preferential conservation recovers after drug-induced demethylation in vitro; Zhou 2018 locates NSD1/H3K36 maintenance at gene bodies; Meyer 2024 predicts drift amount sets the pace of ageing; no paper separates drift amount from protection under genetic loss. Both syndrome clock papers (Martin-Herranz 2019, Jeffries 2019) find Kabuki carriers younger and Weaver carriers unchanged on Horvath's clock, so the claim's 'drift more overall' for KMT2D and EZH2 rests on a distance measure that parts from clock age; this is not stated in either paper.",
       "what_introduced": "Raising overall drift (writer syndromes) does not erode the shield; only Tet3 loss does.",
       "what_novel": "The dissociation is unstated; it has an in vitro pharmacological analogue (Rud) and fits Zhou's gene-body locus, so it is derivable in hindsight rather than wholly new.",
       "degree_of_novelty": "derivable_unstated",
       "references": {
         "Rud 2021": "rud2021_epigenetic_conservation",
         "Zhou 2018": "zhou2018_solo_wcgw",
-        "Meyer 2024": "meyer2024_stochastic_variation"
+        "Meyer 2024": "meyer2024_stochastic_variation",
+        "Martin-Herranz 2019": "martinherranz2019_sotos",
+        "Jeffries 2019": "jeffries2019_growth_epigenetic_aging"
       }
     },
     "conceptual_reframing_abstraction": {
@@ -482,5 +592,6 @@
     "constraint_limitation": "novel",
     "conceptual_reframing_abstraction": "novel",
     "empirical_synthesis_meta_regulariry": null
-  }
+  },
+  "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. 25 papers. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism (paywalled, no open copy found). west2013_connectivity and teschendorff2010_polycomb were upgraded to full text (PMC web pages) on 2026-12-14; martinherranz2019_sotos, jeffries2019_growth_epigenetic_aging, choufani2020_ezh2_signature and jacques2026_17tissue_atlas (the published version of bioRxiv 10.1101/2025.07.21.665830) were added in full."
 }

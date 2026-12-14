@@ -7,6 +7,18 @@
   },
   "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
   "per_paper": {
+    "choufani2020_ezh2_signature": {
+      "novelty_evaluation": {
+        "paper_title": "DNA Methylation Signature for EZH2 Functionally Classifies Sequence Variants in Three PRC2 Complex Genes.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "crofts2026_scarlet": {
       "novelty_evaluation": {
         "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (abstract only)",
@@ -110,6 +122,45 @@
         "empirical_synthesis_meta_regulariry": null
       }
     },
+    "jacques2026_17tissue_atlas": {
+      "novelty_evaluation": {
+        "paper_title": "Meta-analysis of DNA methylation aging signatures in 17 human tissues.",
+        "phenomenon_effect": {
+          "what_is_known": "Own-tissue programmes move with age in their own tissue: skeletal muscle loses methylation at muscle development and differentiation pathways, brain gains it at synaptic modules; most modules are tissue-specific. Meta-analysis of >15,000 methylomes, 131 datasets, 17 human tissues: DMPs, VMPs and Shannon entropy per tissue; cell-type adjustment barely changes DMPs (r 0.81-0.99); the direction of age change depends on young-state methylation (low and intermediate CpGs gain); hypo-DMP genes are enriched for mitochondrial and macromolecule metabolism pathways in all tissues but breast and colon; VMPs are rare and tissue-specific.",
+          "what_introduced": "Own-tissue highly expressed genes show no shield against matched CpGs in that tissue (GTEx), and matching on between-cell-type methylation variability removes most of the housekeeping gap, even within sorted monocytes.",
+          "what_novel": "That own-tissue genes are not exempt from age change in their own tissue follows in hindsight; no matched shield test, no expression data.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Per-tissue analysis in 17 tissues.",
+          "what_introduced": "More tissues (GTEx) and a sorted cell type with reference methylomes.",
+          "what_novel": "Tissue breadth for DMPs, not for the expression shield.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "constraint_limitation": {
+          "what_is_known": "Own-tissue programmes move with age in their own tissue: skeletal muscle loses methylation at muscle development and differentiation pathways, brain gains it at synaptic modules; most modules are tissue-specific.",
+          "what_introduced": "A limiting condition on the expression shield: tissue-restricted high expression gives none; protection needs broad use and is largely accounted for by low between-cell-type variability, even in one sorted cell type.",
+          "what_novel": "Shows own-tissue programmes changing with age, which runs against Day 2013's expectation that tissue-specific expression protects; it does not state a limit of protection, compare with matched CpGs or test between-cell-type variability.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jeffries2019_growth_epigenetic_aging": {
+      "novelty_evaluation": {
+        "paper_title": "Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "jenkinson2017_entropy": {
       "novelty_evaluation": {
         "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
@@ -154,6 +205,18 @@
           "what_novel": "Chromatin-linked resistance is stated; its dependence on breadth of use is not.",
           "degree_of_novelty": "derivable_unstated"
         },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "martinherranz2019_sotos": {
+      "novelty_evaluation": {
+        "paper_title": "Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
         "unification": null,
         "generalization_scope_expansion": null,
         "constraint_limitation": null,
@@ -290,11 +353,11 @@
     },
     "teschendorff2010_polycomb": {
       "novelty_evaluation": {
-        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (abstract only)",
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer.",
         "phenomenon_effect": {
-          "what_is_known": "Abstract only (limits this verdict): stem-cell Polycomb targets gain methylation with age independently of tissue type.",
-          "what_introduced": "C3's breadth-of-use shield.",
-          "what_novel": "Not addressed.",
+          "what_is_known": "Full text: 69 PCGT CpGs gain methylation with age in 261 bloods (OR ~5; OR 4.2 within CpG islands), validated in further blood, ovarian cancer, cervix, GoldenGate pleura and lung, and cultured bone-marrow MSCs; the hypomethylation signature tracks blood cell composition.",
+          "what_introduced": "Own-tissue highly expressed genes show no shield against matched CpGs in that tissue (GTEx), and matching on between-cell-type methylation variability removes most of the housekeeping gap, even within sorted monocytes.",
+          "what_novel": "Tissue-specific expression and breadth of use are not addressed.",
           "degree_of_novelty": "genuinely_new"
         },
         "explanatory_mechanistic": null,
@@ -385,11 +448,11 @@
     },
     "west2013_connectivity": {
       "novelty_evaluation": {
-        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (abstract only)",
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome.",
         "phenomenon_effect": {
-          "what_is_known": "Abstract only (full text unavailable, which limits this verdict): age-associated drift occurs preferentially in genes at peripheral network positions of low connectivity.",
-          "what_introduced": "C3's breadth-of-use requirement and the null for tissue-restricted genes.",
-          "what_novel": "Low-connectivity genes tend to be tissue-restricted, so a breadth effect is loosely compatible, but neither expression breadth nor tissue-restricted genes are addressed in the abstract.",
+          "what_is_known": "Full text: hubs are called housekeeping and essential; the interactome is assumed tissue-independent, which the authors call 'clearly invalid'; no tissue-restricted genes are tested.",
+          "what_introduced": "Own-tissue highly expressed genes show no shield against matched CpGs in that tissue (GTEx), and matching on between-cell-type methylation variability removes most of the housekeeping gap, even within sorted monocytes.",
+          "what_novel": "Breadth of use as the condition of protection, and own-tissue genes without a shield, are not addressed.",
           "degree_of_novelty": "derivable_unstated"
         },
         "explanatory_mechanistic": null,
@@ -397,8 +460,8 @@
         "generalization_scope_expansion": null,
         "constraint_limitation": null,
         "conceptual_reframing_abstraction": {
-          "what_is_known": "Abstract only: frames drift targets by interactome topology.",
-          "what_introduced": "C3 frames protection by breadth of constitutive use.",
+          "what_is_known": "Frames drift targets by interactome topology.",
+          "what_introduced": "Protection organised by breadth of constitutive use, measured as between-cell-type methylation variability.",
           "what_novel": "Different lens; not stated.",
           "degree_of_novelty": "derivable_unstated"
         },
@@ -442,7 +505,7 @@
   },
   "aggregated": {
     "novelty_evaluation": {
-      "paper_title": "C3: aggregated over 21 prior papers",
+      "paper_title": "C3: aggregated over 25 prior papers",
       "phenomenon_effect": {
         "what_is_known": "Day 2013 shows tissue-specific ageCGs concentrate near genes expressed in that tissue while common CGI hypermethylation avoids expressed genes; Teschendorff 2013 (citing West 2013) states housekeeping genes are more protected. Against C3, Endicott 2022 finds cell-type-specific expression protects PMD solo-WCGWs in the expressing cell type and Rud 2021 finds tissue-specific conservation of homeobox genes; Slieker 2016 finds cell-type-variable CpGs not enriched among blood aVMPs.",
         "what_introduced": "Own-tissue highly expressed genes show no shield against matched CpGs in that tissue (GTEx), and matching on between-cell-type methylation variability removes most of the housekeeping gap, even within sorted monocytes.",
@@ -493,14 +556,15 @@
         }
       },
       "constraint_limitation": {
-        "what_is_known": "Day 2013 concludes tissue-specific expression may protect against common age-dependent methylation; Endicott 2022 finds cell-type-specific expression protective; Rud 2021 expects tissue-important genes to be conserved in their tissue.",
+        "what_is_known": "Day 2013 concludes tissue-specific expression may protect against common age-dependent methylation; Endicott 2022 finds cell-type-specific expression protective; Rud 2021 expects tissue-important genes to be conserved in their tissue. The 17-tissue atlas (Jacques 2026) shows own-tissue programmes changing with age in their tissue (muscle development genes lose methylation in muscle, synaptic modules gain it in brain), which weakens Day's expectation but states no limit of protection and makes no matched comparison; the degree stays.",
         "what_introduced": "A limiting condition on the expression shield: tissue-restricted high expression gives none; protection needs broad use and is largely accounted for by low between-cell-type variability, even in one sorted cell type.",
         "what_novel": "Not stated in any paper and contrary to the stated expectations of Day, Endicott and Rud.",
         "degree_of_novelty": "genuinely_new",
         "references": {
           "Day 2013": "day2013_tissue_drift",
           "Endicott 2022": "endicott2022_replitali",
-          "Rud 2021": "rud2021_epigenetic_conservation"
+          "Rud 2021": "rud2021_epigenetic_conservation",
+          "Jacques 2026 17-tissue atlas": "jacques2026_17tissue_atlas"
         }
       },
       "conceptual_reframing_abstraction": {
@@ -532,5 +596,6 @@
     "constraint_limitation": "novel",
     "conceptual_reframing_abstraction": "novel",
     "empirical_synthesis_meta_regulariry": "novel"
-  }
+  },
+  "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. 25 papers. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism (paywalled, no open copy found). west2013_connectivity and teschendorff2010_polycomb were upgraded to full text (PMC web pages) on 2026-12-14; martinherranz2019_sotos, jeffries2019_growth_epigenetic_aging, choufani2020_ezh2_signature and jacques2026_17tissue_atlas (the published version of bioRxiv 10.1101/2025.07.21.665830) were added in full."
 }

@@ -7,6 +7,18 @@
   },
   "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
   "per_paper": {
+    "choufani2020_ezh2_signature": {
+      "novelty_evaluation": {
+        "paper_title": "DNA Methylation Signature for EZH2 Functionally Classifies Sequence Variants in Three PRC2 Complex Genes.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "crofts2026_scarlet": {
       "novelty_evaluation": {
         "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (abstract only)",
@@ -100,6 +112,45 @@
         "empirical_synthesis_meta_regulariry": null
       }
     },
+    "jacques2026_17tissue_atlas": {
+      "novelty_evaluation": {
+        "paper_title": "Meta-analysis of DNA methylation aging signatures in 17 human tissues.",
+        "phenomenon_effect": {
+          "what_is_known": "Entropy rises preferentially at DMPs in adipose, breast and kidney, read as drift in 'metabolically active and proliferative tissues'; brain differs.",
+          "what_introduced": "The same pace law at matched look-alike promoter CpGs, plus the dissociation: the essential-promoter shield is as large in post-mitotic as in renewing cell types and partly kept in contact-inhibited cells.",
+          "what_novel": "No division measure and no shield.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jeffries2019_growth_epigenetic_aging": {
+      "novelty_evaluation": {
+        "paper_title": "Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging.",
+        "phenomenon_effect": {
+          "what_is_known": "DNMT3A carriers (TBRS) show accelerated Horvath age, cumulative over life in the Amish family; Sotos (NSD1) ~40 % acceleration; Kabuki (KMT2D) ~40 % deceleration. The authors attribute the shifts to methyltransferase activity plus cell turnover from overgrowth or growth deficiency. TBRS DMPs are 99 % hypomethylated, at shores, enhancers, developmental genes, and active-TSS and Polycomb chromatin states.",
+          "what_introduced": "The same pace law at matched look-alike promoter CpGs, plus the dissociation: the essential-promoter shield is as large in post-mitotic as in renewing cell types and partly kept in contact-inhibited cells.",
+          "what_novel": "Turnover as a driver of clock shifts is suggested, not measured; the shield half is absent.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "DNMT3A carriers (TBRS) show accelerated Horvath age, cumulative over life in the Amish family; Sotos (NSD1) ~40 % acceleration; Kabuki (KMT2D) ~40 % deceleration. The authors attribute the shifts to methyltransferase activity plus cell turnover from overgrowth or growth deficiency. TBRS DMPs are 99 % hypomethylated, at shores, enhancers, developmental genes, and active-TSS and Polycomb chromatin states.",
+          "what_introduced": "Two separate causes: division sets the pace; protection is not produced by division.",
+          "what_novel": "Division as a pace-setter is offered as a speculation for syndromes; the dissociation from the shield is absent.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "jenkinson2017_entropy": {
       "novelty_evaluation": {
         "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
@@ -152,6 +203,23 @@
           "what_introduced": "C4's division-paced drift and division-independent shield.",
           "what_novel": "Generation-linked stochastic drift in culture is stated; locus resistance is tied to chromatin, not division; non-dividing cells are not studied.",
           "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "martinherranz2019_sotos": {
+      "novelty_evaluation": {
+        "paper_title": "Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1.",
+        "phenomenon_effect": {
+          "what_is_known": "pcgtAge (a Polycomb mitotic clock) trends up in Sotos, read as more divisions linked to overgrowth.",
+          "what_introduced": "The same pace law at matched look-alike promoter CpGs, plus the dissociation: the essential-promoter shield is as large in post-mitotic as in renewing cell types and partly kept in contact-inhibited cells.",
+          "what_novel": "Nothing on the shield or on division in culture.",
+          "degree_of_novelty": "genuinely_new"
         },
         "explanatory_mechanistic": null,
         "unification": null,
@@ -285,11 +353,11 @@
     },
     "teschendorff2010_polycomb": {
       "novelty_evaluation": {
-        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (abstract only)",
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer.",
         "phenomenon_effect": {
-          "what_is_known": "Abstract only (limits this verdict): Polycomb-target promoters gain methylation with age across tissues, including mesenchymal stem cells.",
-          "what_introduced": "C4's division-paced drift and division-independent shield.",
-          "what_novel": "Division is not discussed in the abstract.",
+          "what_is_known": "Full text: 69 PCGT CpGs gain methylation with age in 261 bloods (OR ~5; OR 4.2 within CpG islands), validated in further blood, ovarian cancer, cervix, GoldenGate pleura and lung, and cultured bone-marrow MSCs; the hypomethylation signature tracks blood cell composition.",
+          "what_introduced": "The same pace law at matched look-alike promoter CpGs, plus the dissociation: the essential-promoter shield is as large in post-mitotic as in renewing cell types and partly kept in contact-inhibited cells.",
+          "what_novel": "Division is not analysed; the MSC culture set is cross-sectional by donor age.",
           "degree_of_novelty": "genuinely_new"
         },
         "explanatory_mechanistic": null,
@@ -405,17 +473,22 @@
     },
     "west2013_connectivity": {
       "novelty_evaluation": {
-        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (abstract only)",
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome.",
         "phenomenon_effect": {
-          "what_is_known": "The paper does not report on cell division as a driver of methylation drift, nor on a promoter shield in dividing versus non-dividing cells. (abstract only)",
-          "what_introduced": "C4's division-paced drift and division-independent shield.",
-          "what_novel": "Nothing in this paper bears on it.",
-          "degree_of_novelty": "genuinely_new"
+          "what_is_known": "Full text: the low connectivity of drift genes holds in four brain regions (cerebellum, frontal cortex, pons, temporal cortex) as in blood, skin and buccal cells, and the Discussion explains the sparing of housekeeping hubs by germline natural selection against heritable drift, not by selection among dividing somatic cells.",
+          "what_introduced": "The same pace law at matched look-alike promoter CpGs, plus the dissociation: the essential-promoter shield is as large in post-mitotic as in renewing cell types and partly kept in contact-inhibited cells.",
+          "what_novel": "Sparing of hubs in mostly post-mitotic brain tissue is shown for topology; the shield's size in post-mitotic versus renewing types, and under contact inhibition, is not compared; division is not discussed.",
+          "degree_of_novelty": "derivable_unstated"
         },
         "explanatory_mechanistic": null,
         "unification": null,
         "generalization_scope_expansion": null,
-        "constraint_limitation": null,
+        "constraint_limitation": {
+          "what_is_known": "Full text: the low connectivity of drift genes holds in four brain regions (cerebellum, frontal cortex, pons, temporal cortex) as in blood, skin and buccal cells, and the Discussion explains the sparing of housekeeping hubs by germline natural selection against heritable drift, not by selection among dividing somatic cells.",
+          "what_introduced": "The shield does not require division: equal in post-mitotic and renewing types, partly kept under contact inhibition.",
+          "what_novel": "A germline-selection account, with the pattern in brain, implies protection needs no somatic division; the paper does not state this as a limit of proliferation-based selection.",
+          "degree_of_novelty": "derivable_unstated"
+        },
         "conceptual_reframing_abstraction": null,
         "empirical_synthesis_meta_regulariry": null
       }
@@ -472,9 +545,9 @@
   },
   "aggregated": {
     "novelty_evaluation": {
-      "paper_title": "C4: aggregated over 21 prior papers",
+      "paper_title": "C4: aggregated over 25 prior papers",
       "phenomenon_effect": {
-        "what_is_known": "That division sets the pace of methylation drift is shown directly in culture by Endicott 2022 (proportional slowing with serum deprivation, arrest by mitomycin C, some loss without replication) and in vivo by Vaidya 2023, Teschendorff 2020, Yang 2016, Zhou 2018 and Moqri 2024 (no gain in post-mitotic oligodendrocytes); Krepelova 2025 shows drift not driven by division.",
+        "what_is_known": "That division sets the pace of methylation drift is shown directly in culture by Endicott 2022 (proportional slowing with serum deprivation, arrest by mitomycin C, some loss without replication) and in vivo by Vaidya 2023, Teschendorff 2020, Yang 2016, Zhou 2018 and Moqri 2024 (no gain in post-mitotic oligodendrocytes); Krepelova 2025 shows drift not driven by division. West 2013 (full text) shows the sparing of housekeeping hubs in four brain regions as in blood, for network topology; the size of the shield in post-mitotic versus renewing cells and its partial retention under contact inhibition remain unshown, so the degree stays.",
         "what_introduced": "The same pace law at matched look-alike promoter CpGs, plus the dissociation: the essential-promoter shield is as large in post-mitotic as in renewing cell types and partly kept in contact-inhibited cells.",
         "what_novel": "The division-pace half is established; the shield's independence of division and its equal size in post-mitotic cells are stated nowhere and run against Rud 2021's proliferation-dependent selection account and Vaidya's replication-only reading.",
         "degree_of_novelty": "genuinely_new",
@@ -486,7 +559,8 @@
           "Zhou 2018": "zhou2018_solo_wcgw",
           "Moqri 2024": "moqri2024_prc2_ageindex",
           "Krepelova 2025": "krepelova2025_tet_iron",
-          "Rud 2021": "rud2021_epigenetic_conservation"
+          "Rud 2021": "rud2021_epigenetic_conservation",
+          "West 2013 (full text)": "west2013_connectivity"
         }
       },
       "explanatory_mechanistic": {
@@ -529,15 +603,16 @@
         }
       },
       "constraint_limitation": {
-        "what_is_known": "Endicott 2022 and Krepelova 2025 state that some drift occurs without division; Vaidya 2023 concludes drift is primarily replication-driven; Rud 2021's conservation requires selection among dividing cells.",
+        "what_is_known": "Endicott 2022 and Krepelova 2025 state that some drift occurs without division; Vaidya 2023 concludes drift is primarily replication-driven; Rud 2021's conservation requires selection among dividing cells. West 2013 (full text) explains the sparing of housekeeping hubs by germline natural selection against heritable drift, not by selection among dividing somatic cells, and finds that sparing in four brain regions as in blood.",
         "what_introduced": "The shield does not require division: equal in post-mitotic and renewing types, partly kept under contact inhibition.",
-        "what_novel": "The 'part without division' clause is established; the division independence of the shield is new and limits proliferation-based selection accounts.",
-        "degree_of_novelty": "genuinely_new",
+        "what_novel": "The 'part without division' clause is established. That the shield needs no division follows in hindsight from West 2013's germline-selection account and its brain data, though West does not state it as a limit, and Rud's proliferation-based account is the one it limits. Not stated, but derivable.",
+        "degree_of_novelty": "derivable_unstated",
         "references": {
           "Endicott 2022": "endicott2022_replitali",
           "Krepelova 2025": "krepelova2025_tet_iron",
           "Vaidya 2023": "vaidya2023_entropy_division",
-          "Rud 2021": "rud2021_epigenetic_conservation"
+          "Rud 2021": "rud2021_epigenetic_conservation",
+          "West 2013 (full text)": "west2013_connectivity"
         }
       },
       "conceptual_reframing_abstraction": {
@@ -574,5 +649,6 @@
     "constraint_limitation": "novel",
     "conceptual_reframing_abstraction": "novel",
     "empirical_synthesis_meta_regulariry": "not_novel"
-  }
+  },
+  "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. 25 papers. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism (paywalled, no open copy found). west2013_connectivity and teschendorff2010_polycomb were upgraded to full text (PMC web pages) on 2026-12-14; martinherranz2019_sotos, jeffries2019_growth_epigenetic_aging, choufani2020_ezh2_signature and jacques2026_17tissue_atlas (the published version of bioRxiv 10.1101/2025.07.21.665830) were added in full."
 }

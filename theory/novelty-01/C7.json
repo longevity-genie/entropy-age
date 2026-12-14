@@ -7,6 +7,18 @@
   },
   "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
   "per_paper": {
+    "choufani2020_ezh2_signature": {
+      "novelty_evaluation": {
+        "paper_title": "DNA Methylation Signature for EZH2 Functionally Classifies Sequence Variants in Three PRC2 Complex Genes.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "crofts2026_scarlet": {
       "novelty_evaluation": {
         "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (abstract only)",
@@ -65,6 +77,30 @@
         "empirical_synthesis_meta_regulariry": null
       }
     },
+    "jacques2026_17tissue_atlas": {
+      "novelty_evaluation": {
+        "paper_title": "Meta-analysis of DNA methylation aging signatures in 17 human tissues.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jeffries2019_growth_epigenetic_aging": {
+      "novelty_evaluation": {
+        "paper_title": "Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "jenkinson2017_entropy": {
       "novelty_evaluation": {
         "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
@@ -102,6 +138,18 @@
     "landan2012_epipolymorphism": {
       "novelty_evaluation": {
         "paper_title": "Epigenetic polymorphism and the stochastic formation of differentially methylated regions in normal and cancerous tissues (abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "martinherranz2019_sotos": {
+      "novelty_evaluation": {
+        "paper_title": "Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1.",
         "phenomenon_effect": null,
         "explanatory_mechanistic": null,
         "unification": null,
@@ -210,7 +258,7 @@
     },
     "teschendorff2010_polycomb": {
       "novelty_evaluation": {
-        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (abstract only)",
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer.",
         "phenomenon_effect": null,
         "explanatory_mechanistic": null,
         "unification": null,
@@ -290,20 +338,20 @@
     },
     "west2013_connectivity": {
       "novelty_evaluation": {
-        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (abstract only)",
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome.",
         "phenomenon_effect": {
-          "what_is_known": "Abstract only. States that age-associated methylation drift falls preferentially on genes of exceptionally low interactome connectivity, 'in contrast to' genes undergoing age-associated changes in gene expression (which are not peripheral). This is a methylation-versus-expression dissociation for central (housekeeping-like) genes, but concerns mean expression change, not expression spread, and has no accessibility data.",
-          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
-          "what_novel": "Part of C7's RNA half is foreshadowed: central genes avoid methylation drift while expression-change genes do not show this topology. The specific claim about essential genes and age-related expression spread, and the accessibility reversal, are not stated; the full text was not available to check further.",
+          "what_is_known": "Full text: genes whose expression changes with age have higher connectivity than the rest (as do longevity and disease genes), while methylation drift genes have lower; the two sets do not overlap.",
+          "what_introduced": "C7 asserts the shield is specific to methylation: no essential-gene shield in age-related RNA-expression spread (GTEx, rodent atlases, Tabula Muris Senis) or accessibility spread (362-donor cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "Central genes avoid methylation drift but not age-related expression change; this foreshadows a methylation-specific sparing, but for mean expression change, not expression spread, and with no accessibility.",
           "degree_of_novelty": "derivable_unstated"
         },
         "explanatory_mechanistic": null,
         "unification": null,
         "generalization_scope_expansion": null,
         "constraint_limitation": {
-          "what_is_known": "Implies, via the contrast with expression-change genes, that the peripheral-gene bias is specific to methylation drift, without stating it as a limitation.",
-          "what_introduced": "C7 sets a limit on the essential-gene drift protection: it does not transfer from DNA methylation to RNA-expression spread or to accessibility spread, and reverses in accessibility.",
-          "what_novel": "The methylation-specificity of a protection of central genes can be read out of the contrast in this abstract only by inference; accessibility is untouched.",
+          "what_is_known": "The contrast with expression-change genes is stated as a contrast, not as a limit.",
+          "what_introduced": "C7 states a failure regime of the protection: it does not hold in RNA-expression spread and reverses in accessibility spread.",
+          "what_novel": "The methylation specificity can be read out only by inference; accessibility is untouched.",
           "degree_of_novelty": "derivable_unstated"
         },
         "conceptual_reframing_abstraction": null,
@@ -337,9 +385,9 @@
   },
   "aggregated": {
     "novelty_evaluation": {
-      "paper_title": "Aggregated over 21 papers",
+      "paper_title": "Aggregated over 25 papers",
       "phenomenon_effect": {
-        "what_is_known": "Several papers show that functionally central genes drift less in DNA methylation (Rud 2021: DepMap essential genes conserved in culture and crypts; Teschendorff 2013 and West 2013: housekeeping/high-connectivity genes protected), and Meyer 2024 and Slieker 2016 show that RNA expression also accumulates age-related variability. Only West 2013 (abstract only) contrasts methylation-drift genes with expression-change genes, finding central genes avoid the former but not the latter.",
+        "what_is_known": "Several papers show that functionally central genes drift less in DNA methylation (Rud 2021: DepMap essential genes conserved in culture and crypts; Teschendorff 2013 and West 2013: housekeeping/high-connectivity genes protected), and Meyer 2024 and Slieker 2016 show that RNA expression also accumulates age-related variability. Only West 2013 (full text) contrasts methylation-drift genes with expression-change genes, finding central genes avoid the former but not the latter.",
         "what_introduced": "C7 asserts the shield is specific to methylation: no essential-gene shield in age-related RNA-expression spread (GTEx, rodent atlases, Tabula Muris Senis) or accessibility spread (362-donor cortex snATAC), where essential promoters spread more than matched regions.",
         "what_novel": "No paper tests an essential-gene shield in RNA or accessibility spread; West 2013's methylation-versus-expression contrast (mean change, not spread) foreshadows the RNA half only by inference, and the accessibility reversal has no antecedent in these 21 papers.",
         "degree_of_novelty": "genuinely_new",
@@ -355,7 +403,7 @@
       "unification": null,
       "generalization_scope_expansion": null,
       "constraint_limitation": {
-        "what_is_known": "Prior accounts of the protection are layer-agnostic: Rud 2021 attributes methylation conservation to selection on an expression-controlling configuration, and Meyer 2024 treats any omics layer as an equivalent substrate for stochastic drift. West 2013's abstract implies the central-gene bias is specific to methylation drift without stating it.",
+        "what_is_known": "Prior accounts of the protection are layer-agnostic: Rud 2021 attributes methylation conservation to selection on an expression-controlling configuration, and Meyer 2024 treats any omics layer as an equivalent substrate for stochastic drift. West 2013 (full text) implies the central-gene bias is specific to methylation drift without stating it.",
         "what_introduced": "C7 states a failure regime of the protection: it does not hold in RNA-expression spread and reverses in accessibility spread.",
         "what_novel": "The limit is not stated in any paper and is only weakly inferable from West 2013 for mean expression change; it runs against the selection-on-function reading in Rud 2021, which would predict conserved expression too.",
         "degree_of_novelty": "genuinely_new",
@@ -377,5 +425,6 @@
     "constraint_limitation": "novel",
     "conceptual_reframing_abstraction": null,
     "empirical_synthesis_meta_regulariry": null
-  }
+  },
+  "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. 25 papers. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism (paywalled, no open copy found). west2013_connectivity and teschendorff2010_polycomb were upgraded to full text (PMC web pages) on 2026-12-14; martinherranz2019_sotos, jeffries2019_growth_epigenetic_aging, choufani2020_ezh2_signature and jacques2026_17tissue_atlas (the published version of bioRxiv 10.1101/2025.07.21.665830) were added in full."
 }

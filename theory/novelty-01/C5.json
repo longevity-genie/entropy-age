@@ -7,6 +7,18 @@
   },
   "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
   "per_paper": {
+    "choufani2020_ezh2_signature": {
+      "novelty_evaluation": {
+        "paper_title": "DNA Methylation Signature for EZH2 Functionally Classifies Sequence Variants in Three PRC2 Complex Genes.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "crofts2026_scarlet": {
       "novelty_evaluation": {
         "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (Crofts et al. 2026; abstract only)",
@@ -95,6 +107,35 @@
         "empirical_synthesis_meta_regulariry": null
       }
     },
+    "jacques2026_17tissue_atlas": {
+      "novelty_evaluation": {
+        "paper_title": "Meta-analysis of DNA methylation aging signatures in 17 human tissues.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jeffries2019_growth_epigenetic_aging": {
+      "novelty_evaluation": {
+        "paper_title": "Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging.",
+        "phenomenon_effect": {
+          "what_is_known": "DNMT3A carriers (TBRS) show accelerated Horvath age, cumulative over life in the Amish family; Sotos (NSD1) ~40 % acceleration; Kabuki (KMT2D) ~40 % deceleration. The authors attribute the shifts to methyltransferase activity plus cell turnover from overgrowth or growth deficiency. TBRS DMPs are 99 % hypomethylated, at shores, enhancers, developmental genes, and active-TSS and Polycomb chromatin states.",
+          "what_introduced": "The shield share per person correlates with epiTOC2 after blood-cell fractions, only weakly with DunedinPACE, and rises within persons in SATSA and SJLIFE, carried by directed change.",
+          "what_novel": "A within-family, cumulative per-person clock acceleration; not a shield share and not longitudinal within persons.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "jenkinson2017_entropy": {
       "novelty_evaluation": {
         "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome (Jenkinson et al. 2017)",
@@ -154,6 +195,23 @@
           "what_novel": "Resistance as a locus property is stated; its erosion per person with mitotic age is not.",
           "degree_of_novelty": "derivable_unstated"
         },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "martinherranz2019_sotos": {
+      "novelty_evaluation": {
+        "paper_title": "Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1.",
+        "phenomenon_effect": {
+          "what_is_known": "Horvath-clock screen of 450k blood from 367 patients with 14 developmental disorders: Sotos (NSD1) +7.6 y, confirmed on Hannum, Lin and skin-blood clocks, rising with age (driven by one 41-year-old); Kabuki (KMT2D) -1.8 y; Weaver (EZH2, n = 7) no change; pcgtAge mitotic-clock trend up in Sotos.",
+          "what_introduced": "The shield share per person correlates with epiTOC2 after blood-cell fractions, only weakly with DunedinPACE, and rises within persons in SATSA and SJLIFE, carried by directed change.",
+          "what_novel": "Per-person clock acceleration in syndromes, with a mitotic-clock trend; not a shield share.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
         "unification": null,
         "generalization_scope_expansion": null,
         "constraint_limitation": null,
@@ -330,11 +388,11 @@
     },
     "teschendorff2010_polycomb": {
       "novelty_evaluation": {
-        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (Teschendorff et al. 2010; abstract only)",
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer.",
         "phenomenon_effect": {
-          "what_is_known": "Abstract only: stem-cell Polycomb target promoters gain methylation with age in blood and other tissues (OR 5.3).",
-          "what_introduced": "Shield share at essential promoters and its links to epiTOC2, DunedinPACE and longitudinal age.",
-          "what_novel": "Not addressed in the abstract; full text unavailable.",
+          "what_is_known": "Full text: 69 PCGT CpGs gain methylation with age in 261 bloods (OR ~5; OR 4.2 within CpG islands), validated in further blood, ovarian cancer, cervix, GoldenGate pleura and lung, and cultured bone-marrow MSCs; the hypomethylation signature tracks blood cell composition.",
+          "what_introduced": "The shield share per person correlates with epiTOC2 after blood-cell fractions, only weakly with DunedinPACE, and rises within persons in SATSA and SJLIFE, carried by directed change.",
+          "what_novel": "No per-person contrast between gene classes.",
           "degree_of_novelty": "genuinely_new"
         },
         "explanatory_mechanistic": null,
@@ -475,11 +533,11 @@
     },
     "west2013_connectivity": {
       "novelty_evaluation": {
-        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (West, Widschwendter & Teschendorff 2013; abstract only)",
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome.",
         "phenomenon_effect": {
-          "what_is_known": "Abstract only: age-associated drift preferentially hits genes of low interactome connectivity.",
-          "what_introduced": "A per-person shield share linked to mitotic and pace clocks and longitudinal age.",
-          "what_novel": "Protection of central genes is known; its person-level variation and correlates are not in the abstract.",
+          "what_is_known": "Full text: the topology of drift genes is the same in a paediatric (3-17 y) and an older (50+) blood cohort.",
+          "what_introduced": "The shield share per person correlates with epiTOC2 after blood-cell fractions, only weakly with DunedinPACE, and rises within persons in SATSA and SJLIFE, carried by directed change.",
+          "what_novel": "Person-level shield share and its correlates are absent.",
           "degree_of_novelty": "genuinely_new"
         },
         "explanatory_mechanistic": null,
@@ -487,8 +545,8 @@
         "generalization_scope_expansion": null,
         "constraint_limitation": null,
         "conceptual_reframing_abstraction": {
-          "what_is_known": "Abstract only: drift contrasted between gene classes defined by network position.",
-          "what_introduced": "A person-level drift ratio between gene classes.",
+          "what_is_known": "Drift contrasted between gene classes defined by network position.",
+          "what_introduced": "Shield share: a per-person essential-to-look-alike drift ratio as an ageing readout.",
           "what_novel": "Gene-class contrast known; as a per-person readout it is not.",
           "degree_of_novelty": "derivable_unstated"
         },
@@ -547,7 +605,7 @@
   },
   "aggregated": {
     "phenomenon_effect": {
-      "what_is_known": "Protection of housekeeping/essential genes from drift is known (Teschendorff 2013 review; West 2013 abstract; Rud 2021), and Rud already measures a per-person essential-vs-other contrast, finding it stable with age (n.s. trend). Tong 2024 shows stochastic drift tracks mitotic-age (EpiTOC2) but not biological-age acceleration after immune-cell adjustment; Seeboth 2020 shows a per-person stochastic burden rising within persons longitudinally.",
+      "what_is_known": "Protection of housekeeping/essential genes from drift is known (Teschendorff 2013 review; West 2013; Rud 2021), and Rud already measures a per-person essential-vs-other contrast, finding it stable with age (n.s. trend). Tong 2024 shows stochastic drift tracks mitotic-age (EpiTOC2) but not biological-age acceleration after immune-cell adjustment; Seeboth 2020 shows a per-person stochastic burden rising within persons longitudinally.",
       "what_introduced": "The shield share per person correlates with epiTOC2 after blood-cell fractions, only weakly with DunedinPACE, and rises within persons in SATSA and SJLIFE, carried by directed change.",
       "what_novel": "No paper states the shield-share associations; they follow in hindsight from Tong plus the protection literature, while the significant longitudinal rise goes beyond Rud's stable-with-age result and the directed-change component is not anticipated anywhere.",
       "degree_of_novelty": "derivable_unstated",
@@ -556,7 +614,7 @@
         "Rud 2021 epigenetic conservation": "rud2021_epigenetic_conservation",
         "Seeboth 2020 outlier burden": "seeboth2020_outliers",
         "Teschendorff 2013 thrift review": "teschendorff2013_thrift",
-        "West 2013 connectivity (abstract)": "west2013_connectivity"
+        "West 2013 connectivity": "west2013_connectivity"
       }
     },
     "explanatory_mechanistic": {
@@ -581,7 +639,7 @@
       "references": {
         "Tong 2024": "tong2024_stochastic_clocks",
         "Teschendorff 2013": "teschendorff2013_thrift",
-        "Crofts 2026 SCARLET (abstract)": "crofts2026_scarlet"
+        "Crofts 2026 SCARLET": "crofts2026_scarlet"
       }
     },
     "generalization_scope_expansion": {
@@ -638,5 +696,6 @@
     "constraint_limitation": "novel",
     "conceptual_reframing_abstraction": "not_novel",
     "empirical_synthesis_meta_regulariry": "novel"
-  }
+  },
+  "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. 25 papers. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism (paywalled, no open copy found). west2013_connectivity and teschendorff2010_polycomb were upgraded to full text (PMC web pages) on 2026-12-14; martinherranz2019_sotos, jeffries2019_growth_epigenetic_aging, choufani2020_ezh2_signature and jacques2026_17tissue_atlas (the published version of bioRxiv 10.1101/2025.07.21.665830) were added in full."
 }

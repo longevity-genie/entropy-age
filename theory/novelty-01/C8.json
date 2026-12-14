@@ -7,6 +7,18 @@
   },
   "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
   "per_paper": {
+    "choufani2020_ezh2_signature": {
+      "novelty_evaluation": {
+        "paper_title": "DNA Methylation Signature for EZH2 Functionally Classifies Sequence Variants in Three PRC2 Complex Genes.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "crofts2026_scarlet": {
       "novelty_evaluation": {
         "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (abstract only)",
@@ -80,6 +92,35 @@
         "empirical_synthesis_meta_regulariry": null
       }
     },
+    "jacques2026_17tissue_atlas": {
+      "novelty_evaluation": {
+        "paper_title": "Meta-analysis of DNA methylation aging signatures in 17 human tissues.",
+        "phenomenon_effect": {
+          "what_is_known": "Hyper-DMPs fall in CpG islands and TF and development pathways in all tissues; hypo-DMPs in mitochondrial and metabolic pathways.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap nearly doubles at non-Polycomb islands, and that replication timing barely explains housekeeping drift at fixed expression.",
+          "what_novel": "No stratification of a gene-class gap by Polycomb status; no replication timing.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jeffries2019_growth_epigenetic_aging": {
+      "novelty_evaluation": {
+        "paper_title": "Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging.",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
     "jenkinson2017_entropy": {
       "novelty_evaluation": {
         "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
@@ -119,6 +160,23 @@
           "what_novel": "A chromatin-state basis for susceptibility is stated generically; the specific exclusion of Polycomb and RT for the shield is not, and the full text was not available.",
           "degree_of_novelty": "derivable_unstated"
         },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "martinherranz2019_sotos": {
+      "novelty_evaluation": {
+        "paper_title": "Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1.",
+        "phenomenon_effect": {
+          "what_is_known": "Hypomethylated DMPs shared by ageing and Sotos are enriched at enhancers and depleted at 'active TSS' and 'strong transcription' states and gene bodies, with lower RNA and H3K36me3 around them; hyper-ageing/hypo-Sotos DMPs sit at bivalent and Polycomb states.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap nearly doubles at non-Polycomb islands, and that replication timing barely explains housekeeping drift at fixed expression.",
+          "what_novel": "Ageing hypomethylation avoids active TSS and hypermethylation sits at Polycomb states; the essential-gene gap is not stratified by Polycomb status.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
         "unification": null,
         "generalization_scope_expansion": null,
         "constraint_limitation": null,
@@ -250,11 +308,11 @@
     },
     "teschendorff2010_polycomb": {
       "novelty_evaluation": {
-        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (abstract only)",
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer.",
         "phenomenon_effect": {
-          "what_is_known": "Abstract only. Stem-cell PcG target promoters are far more likely to gain methylation with age than non-targets (OR 5.3), across tissues and platforms.",
-          "what_introduced": "C8 asserts the essential-promoter drift gap is not Polycomb drift (it nearly doubles at non-Polycomb islands) and that replication timing barely explains housekeeping drift once expression is fixed.",
-          "what_novel": "No contrast of essential genes within non-targets and no replication timing; the full text was not available to check further.",
+          "what_is_known": "Full text: 69 PCGT CpGs gain methylation with age in 261 bloods (OR ~5; OR 4.2 within CpG islands), validated in further blood, ovarian cancer, cervix, GoldenGate pleura and lung, and cultured bone-marrow MSCs; the hypomethylation signature tracks blood cell composition.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap nearly doubles at non-Polycomb islands, and that replication timing barely explains housekeeping drift at fixed expression.",
+          "what_novel": "No contrast of essential genes within non-targets and no replication timing.",
           "degree_of_novelty": "genuinely_new"
         },
         "explanatory_mechanistic": null,
@@ -263,7 +321,7 @@
         "constraint_limitation": null,
         "conceptual_reframing_abstraction": {
           "what_is_known": "Establishes PcG-target hypermethylation as a distinct age signature.",
-          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift'.",
           "what_novel": "The Polycomb-drift category is established here.",
           "degree_of_novelty": "explicit_established"
         },
@@ -355,13 +413,23 @@
     },
     "west2013_connectivity": {
       "novelty_evaluation": {
-        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (abstract only)",
-        "phenomenon_effect": null,
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome.",
+        "phenomenon_effect": {
+          "what_is_known": "Full text, 'GAMP Interactome Topology Is Independent of Transcription Factor Enrichment': age-hypermethylated GAMPs are enriched for Polycomb targets, many of them TFs; non-TF GAMPs still have lower connectivity than non-GAMPs (the gap shrinks), and hyper- and hypomethylated GAMPs differ in topology in only 3 of 12 sets; the authors conclude low connectivity is 'an intrinsic property of GAMPs and not necessarily driven by their role in gene regulation'.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap nearly doubles at non-Polycomb islands, and that replication timing barely explains housekeeping drift at fixed expression.",
+          "what_novel": "The sparing of central genes is shown to persist outside the TF (Polycomb-proxy) class, so 'not only Polycomb drift' is written; the paper finds the gap smaller outside TFs, not doubled, does not use Polycomb annotation or essential sets, and has nothing on replication timing.",
+          "degree_of_novelty": "derivable_unstated"
+        },
         "explanatory_mechanistic": null,
         "unification": null,
         "generalization_scope_expansion": null,
         "constraint_limitation": null,
-        "conceptual_reframing_abstraction": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Treats Polycomb-target hypermethylation as a distinct class and separates the topology of drift genes from it.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift'.",
+          "what_novel": "Separation by TF status, not by Polycomb islands.",
+          "degree_of_novelty": "derivable_unstated"
+        },
         "empirical_synthesis_meta_regulariry": null
       }
     },
@@ -417,12 +485,12 @@
   },
   "aggregated": {
     "novelty_evaluation": {
-      "paper_title": "Aggregated over 21 papers",
+      "paper_title": "Aggregated over 25 papers",
       "phenomenon_effect": {
-        "what_is_known": "Polycomb-target hypermethylation with age is established (Teschendorff 2010, Yang 2016, Teschendorff 2020, Slieker 2016, Moqri 2024: ~90% of age gain at PRC2 LMRs), and drift outside Polycomb exists (Slieker 2016 loss class, Day 2013 active-chromatin CpGs). Replication timing drives loss at PMD solo-WCGWs outside CGIs, with expression/H3K36me3 protective independently (Zhou 2018, Endicott 2022).",
+        "what_is_known": "Polycomb-target hypermethylation with age is established (Teschendorff 2010, Yang 2016, Teschendorff 2020, Slieker 2016, Moqri 2024: ~90% of age gain at PRC2 LMRs), and drift outside Polycomb exists (Slieker 2016 loss class, Day 2013 active-chromatin CpGs). West 2013 (full text) shows the sparing of central, housekeeping genes persists outside the TF class that carries the Polycomb targets, and calls it 'an intrinsic property' of drift genes, 'not necessarily driven by their role in gene regulation'. Replication timing drives loss at PMD solo-WCGWs outside CGIs, with expression/H3K36me3 protective independently (Zhou 2018, Endicott 2022).",
         "what_introduced": "C8 asserts the essential-promoter drift gap nearly doubles at non-Polycomb islands, and that replication timing barely explains housekeeping drift at fixed expression.",
-        "what_novel": "The Polycomb half is not shown or implied in any paper: none stratifies the essential-gene gap by Polycomb status. The replication-timing half is derivable in hindsight from Zhou 2018 and Endicott 2022, whose RT mechanism acts on PMD solo-WCGWs that housekeeping CGI promoters are not.",
-        "degree_of_novelty": "genuinely_new",
+        "what_novel": "That the sparing of central genes is not just Polycomb drift is written, with a TF proxy, in West 2013, where the gap shrinks outside TFs; the draft's stratification of the essential-promoter gap by Polycomb islands, and its near doubling there, are new data but follow the same idea. The replication-timing half is derivable in hindsight from Zhou 2018 and Endicott 2022, whose RT mechanism acts on PMD solo-WCGWs that housekeeping CGI promoters are not.",
+        "degree_of_novelty": "derivable_unstated",
         "references": {
           "Moqri 2024": "moqri2024_prc2_ageindex",
           "Teschendorff 2010": "teschendorff2010_polycomb",
@@ -431,7 +499,8 @@
           "Slieker 2016": "slieker2016_variability",
           "Day 2013": "day2013_tissue_drift",
           "Zhou 2018": "zhou2018_solo_wcgw",
-          "Endicott 2022": "endicott2022_replitali"
+          "Endicott 2022": "endicott2022_replitali",
+          "West 2013 (full text)": "west2013_connectivity"
         }
       },
       "explanatory_mechanistic": {
@@ -487,5 +556,6 @@
     "constraint_limitation": "novel",
     "conceptual_reframing_abstraction": "not_novel",
     "empirical_synthesis_meta_regulariry": null
-  }
+  },
+  "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. 25 papers. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism (paywalled, no open copy found). west2013_connectivity and teschendorff2010_polycomb were upgraded to full text (PMC web pages) on 2026-12-14; martinherranz2019_sotos, jeffries2019_growth_epigenetic_aging, choufani2020_ezh2_signature and jacques2026_17tissue_atlas (the published version of bioRxiv 10.1101/2025.07.21.665830) were added in full."
 }

@@ -7,6 +7,18 @@
  },
  "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
  "per_paper": {
+  "choufani2020_ezh2_signature": {
+   "novelty_evaluation": {
+    "paper_title": "DNA Methylation Signature for EZH2 Functionally Classifies Sequence Variants in Three PRC2 Complex Genes.",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
   "crofts2026_scarlet": {
    "novelty_evaluation": {
     "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals.",
@@ -110,6 +122,30 @@
     "empirical_synthesis_meta_regulariry": null
    }
   },
+  "jacques2026_17tissue_atlas": {
+   "novelty_evaluation": {
+    "paper_title": "Meta-analysis of DNA methylation aging signatures in 17 human tissues.",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "jeffries2019_growth_epigenetic_aging": {
+   "novelty_evaluation": {
+    "paper_title": "Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging.",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
   "jenkinson2017_entropy": {
    "novelty_evaluation": {
     "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
@@ -142,6 +178,28 @@
      "what_is_known": "Changes in resistance to methylation accumulation correlate with histone modification and CTCF occupancy. (Abstract only: no full text, so methods such as CpG matching cannot be checked.)",
      "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
      "what_novel": "Expression/promoter use as the variable is not named.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "martinherranz2019_sotos": {
+   "novelty_evaluation": {
+    "paper_title": "Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1.",
+    "phenomenon_effect": {
+     "what_is_known": "Hypomethylated DMPs shared by ageing and Sotos are enriched at enhancers and depleted at 'active TSS' and 'strong transcription' states and gene bodies, with lower RNA and H3K36me3 around them; hyper-ageing/hypo-Sotos DMPs sit at bivalent and Polycomb states.",
+     "what_introduced": "In samples with paired methylation and expression, matching look-alike CpGs on that expression removes most of the housekeeping shield.",
+     "what_novel": "Low drift at active, transcribed loci is consistent with the claim, but expression-matched shield removal is not tested.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "explanatory_mechanistic": {
+     "what_is_known": "Proposes H3K36me2/3 loss reducing DNMT3A recruitment as a mechanism of age and Sotos hypomethylation.",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "Promoter use as the explanation of a gene-class gap is not stated.",
      "degree_of_novelty": "derivable_unstated"
     },
     "unification": null,
@@ -382,7 +440,12 @@
    "novelty_evaluation": {
     "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome.",
     "phenomenon_effect": null,
-    "explanatory_mechanistic": null,
+    "explanatory_mechanistic": {
+     "what_is_known": "Full text: drift genes do not overlap genes whose expression changes with age; the sparing of hubs is explained by germline selection, not by how strongly a promoter is used.",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "Use as the cause of the shield is not proposed; the paper offers a different explanation.",
+     "degree_of_novelty": "derivable_unstated"
+    },
     "unification": null,
     "generalization_scope_expansion": null,
     "constraint_limitation": null,
@@ -422,7 +485,7 @@
  },
  "aggregated": {
   "novelty_evaluation": {
-   "paper_title": "Aggregated over 21 papers (C2)",
+   "paper_title": "Aggregated over 25 papers (C2)",
    "phenomenon_effect": {
     "what_is_known": "Day 2013 shows age-CpGs enriched near non-expressed genes (external expression atlas); Endicott 2022 shows, with same-culture RNA-seq, that high expression protects PMD CpGs from division-driven loss; Rud 2021 notes that expression correlates with conservation and that essential genes are highly expressed, without testing mediation.",
     "what_introduced": "In samples with paired methylation and expression, matching look-alike CpGs on that expression removes most of the housekeeping shield.",
@@ -509,5 +572,5 @@
   "conceptual_reframing_abstraction": "novel",
   "empirical_synthesis_meta_regulariry": "novel"
  },
- "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism, teschendorff2010_polycomb, west2013_connectivity."
+ "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. 25 papers. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism (paywalled, no open copy found). west2013_connectivity and teschendorff2010_polycomb were upgraded to full text (PMC web pages) on 2026-12-14; martinherranz2019_sotos, jeffries2019_growth_epigenetic_aging, choufani2020_ezh2_signature and jacques2026_17tissue_atlas (the published version of bioRxiv 10.1101/2025.07.21.665830) were added in full."
 }
