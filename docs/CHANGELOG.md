@@ -5,7 +5,9 @@ Newest first.
 ## Unreleased
 
 - 2026-12-14: Refuting tests of run 03, for clocks and the drift rate (theory/README.md, "Refuting tests, run 03:
-  clocks and drift rate"). Thirteen run-02 theories were tested: 10 survive, 1 is refuted and 2 are unknown.
+  clocks and drift rate"). The 13 numbered tests give 15 verdicts, because tests 7 and 10 each split into two
+  theories: 12 survive, 1 is refuted and 2 are unknown. Of the 12, two survive only weakly or marginally, and one
+  survives only for its calorie-restriction half.
   - **Refuted:** "epiTOC counts noise". On the Sturm and Endicott culture arrays, epiTOC2 rises +304 per 10 doublings
     with look-alike drift held (178 to 466), and look-alike drift adds nothing.
   - **Unknown:**
