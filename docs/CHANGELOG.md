@@ -4,6 +4,10 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-14: `theory/novelty-01/`: the draft's eight claims scored with asta-theorizer's qualified novelty against 21
+  prior papers (judged by hand following the library's prompts; no model call). The shield's existence (C1) is
+  established by Rud 2021 and Teschendorff 2013; new are its independence of division, the unshielded own-tissue
+  genes, Tet3 loss removing it, its absence from RNA and accessibility, and that it is not Polycomb drift.
 - 2026-12-14: Manuscript Abstract: the 88 % of species-tissue groups is housekeeping promoters' (122 of 139); core-essential
   promoters' is 83 % (115 of 139), as Figure 3 says. Found by kron-fm/astra while proposing titles.
 - 2026-12-14: The culture epiallele test's first result (GSE253985, R197, `data/output/culture_epialleles/`): level

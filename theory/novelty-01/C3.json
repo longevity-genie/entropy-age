@@ -1,0 +1,536 @@
+{
+  "claim": {
+    "id": "C3",
+    "theory_description": "Active promoters drift less with age across human tissues and mammals",
+    "statement": "The use must be broad and constitutive: genes highly expressed in only one tissue carry no shield in that tissue, and matching on how little a CpG's methylation varies between cell types removes most of the gap, even within one sorted cell type.",
+    "scope": "GTEx tissues with own-tissue genes; sorted monocytes; between-cell-type variability from reference methylomes."
+  },
+  "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
+  "per_paper": {
+    "crofts2026_scarlet": {
+      "novelty_evaluation": {
+        "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on gene expression breadth, tissue-specific genes or between-cell-type methylation variability in relation to age drift. (abstract only)",
+          "what_introduced": "C3's breadth-of-use requirement for the promoter shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "day2013_tissue_drift": {
+      "novelty_evaluation": {
+        "paper_title": "Differential DNA methylation with age displays both common and dynamic features across human tissues that are influenced by CpG landscape",
+        "phenomenon_effect": {
+          "what_is_known": "Across blood, brain, kidney and muscle (27k array, Human Body Map RNA-seq), common age-hypermethylated CpGs sit at CGI promoters of non-expressed genes, while 'unique' tissue-specific ageCGs are significantly enriched near genes expressed in that tissue (strongest in muscle) and lean toward hypomethylation; the abstract concludes 'tissue-specific gene expression may protect against common age-dependent methylation'.",
+          "what_introduced": "C3 claims that genes highly expressed only in one tissue carry no shield in that tissue when compared with matched CpGs, and that matching on between-cell-type methylation variability removes most of the housekeeping gap, even in sorted monocytes.",
+          "what_novel": "Day's observation that tissue-specifically expressed genes are where tissue-specific age changes concentrate anticipates the 'no shield for own-tissue genes' half in hindsight, though Day frames tissue-specific expression as protective; the matched comparison and the cell-type-variability matching are not in the paper.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Day links common (CGI, hypermethylating) age changes to non-expressed, bivalent/poised chromatin and tissue-specific changes to active chromatin, enhancers and CTCF proximity; it proposes stem-cell activity and chromatin boundary breakdown as explanations.",
+          "what_introduced": "C3 explains the shield as requiring broad, constitutive use across cell types rather than high expression in the tissue sampled.",
+          "what_novel": "Breadth of use (cell-type invariance) as the operative variable is not proposed by Day, whose explanatory variable is local expression and chromatin state in each tissue.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Day already tests the expression-ageing-methylation relation tissue by tissue with each tissue's own RNA-seq (four tissues).",
+          "what_introduced": "C3 applies the own-tissue-expression test to GTEx tissues and to sorted monocytes with reference methylomes.",
+          "what_novel": "The scope (several tissues, own-tissue expression) is covered by Day; C3 narrows the shield rather than extending a result, and its larger tissue set is a new dataset, not an analytical extension.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "constraint_limitation": {
+          "what_is_known": "Day concludes that tissue-specific expression protects against common age-dependent methylation, while also showing tissue-specific expressed genes carry tissue-specific ageCGs.",
+          "what_introduced": "C3 states a limiting condition on the expression shield: tissue-restricted high expression gives no shield; only broad constitutive use does, and cell-type invariance accounts for most of the gap.",
+          "what_novel": "The limiting condition is not stated by Day and runs against the paper's headline framing of tissue-specific expression as protective.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Day organises age methylation into common (shared, CGI, non-expressed) versus tissue-specific (expressed, non-CGI) components.",
+          "what_introduced": "C3 reframes promoter protection along breadth of use across cell types (constitutive versus tissue-restricted).",
+          "what_novel": "Related to Day's common/tissue-specific split but recast from the drifting CpG's side to the protected gene's breadth of expression; not stated in Day.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": {
+          "what_is_known": "Day is a single four-tissue study.",
+          "what_introduced": "C3 asserts a regularity across many GTEx tissues and sorted cells.",
+          "what_novel": "Day supplies one of the observations a cross-study synthesis would combine; the synthesis itself is not in Day.",
+          "degree_of_novelty": "derivable_unstated"
+        }
+      }
+    },
+    "endicott2022_replitali": {
+      "novelty_evaluation": {
+        "paper_title": "Cell division drives DNA methylation loss in late-replicating domains in primary human cells",
+        "phenomenon_effect": {
+          "what_is_known": "In serially passaged primary cells, high gene expression protected gene-associated PMD solo-WCGWs against division-driven methylation loss, and the protection was cell-type-specific: genes differentially expressed between a fibroblast and an endothelial line showed matching differences in methylation at their PMD solo-WCGWs.",
+          "what_introduced": "C3 claims genes highly expressed in only one tissue carry no shield in that tissue, and that between-cell-type variability matching removes most of the gap.",
+          "what_novel": "C3's no-shield result for tissue-restricted genes is not in Endicott and is in tension with Endicott's cell-type-specific expression protection, although Endicott measures PMD solo-WCGW hypomethylation in culture, not promoter drift in tissues.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Endicott attributes protection to active transcription (H3K36me3, DNMT3B recruitment to transcribed bodies) acting in the expressing cell type.",
+          "what_introduced": "C3 says protection requires constitutive use across cell types.",
+          "what_novel": "The breadth requirement is not implied by Endicott's mechanism, which works per cell type.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Endicott reports no limit tied to expression breadth; expression in the cell type itself was protective.",
+          "what_introduced": "C3 states tissue-restricted expression does not shield.",
+          "what_novel": "New relative to Endicott and contrary to its cell-type-specific finding in another genomic compartment.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "hollmann2020_clonal_culture": {
+      "novelty_evaluation": {
+        "paper_title": "Genetic barcoding reveals clonal dominance in iPSC-derived mesenchymal stromal cells",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on gene expression breadth, tissue-specific genes or between-cell-type methylation variability in relation to age drift.",
+          "what_introduced": "C3's breadth-of-use requirement for the promoter shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jenkinson2017_entropy": {
+      "novelty_evaluation": {
+        "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on gene expression breadth, tissue-specific genes or between-cell-type methylation variability in relation to age drift.",
+          "what_introduced": "C3's breadth-of-use requirement for the promoter shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "krepelova2025_tet_iron": {
+      "novelty_evaluation": {
+        "paper_title": "Iron homeostasis and cell clonality drive cancer-associated intestinal DNA methylation drift in aging",
+        "phenomenon_effect": {
+          "what_is_known": "An intestine-specific drift at Wnt-related promoters (Dkk2, Sfrp1) absent in blood, muscle, skin and brain; drift genes are often downregulated in cancer.",
+          "what_introduced": "C3's breadth-of-use shield.",
+          "what_novel": "Not addressed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "landan2012_epipolymorphism": {
+      "novelty_evaluation": {
+        "paper_title": "Epigenetic polymorphism and the stochastic formation of differentially methylated regions in normal and cancerous tissues (abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": {
+          "what_is_known": "Abstract only (limits this verdict): loci gain or lose resistance to methylation accumulation, correlated with histone modification and CTCF occupancy.",
+          "what_introduced": "C3 ties resistance to breadth of constitutive use.",
+          "what_novel": "Chromatin-linked resistance is stated; its dependence on breadth of use is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "meyer2024_stochastic_variation": {
+      "novelty_evaluation": {
+        "paper_title": "Aging clocks based on accumulating stochastic variation",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on gene expression breadth, tissue-specific genes or between-cell-type methylation variability in relation to age drift.",
+          "what_introduced": "C3's breadth-of-use requirement for the promoter shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "moqri2024_prc2_ageindex": {
+      "novelty_evaluation": {
+        "paper_title": "PRC2-AgeIndex as a universal biomarker of aging and rejuvenation",
+        "phenomenon_effect": {
+          "what_is_known": "Low-methylated regions are largely shared across cell types (90% of T-cell LMRs overlap epidermis; 91% of those are low in hESCs), and the PRC2-bound shared LMRs gain methylation with age in all mitotic cells examined; the discussion notes most PRC2 LMRs hold promoters silent or lowly expressed in somatic cells.",
+          "what_introduced": "C3 claims tissue-restricted highly expressed genes carry no shield and that low between-cell-type variability, matched, accounts for the housekeeping gap.",
+          "what_novel": "Moqri shows cell-type-invariant low methylation alone does not protect (PRC2 LMRs are invariant and still drift); it does not compare tissue-restricted with broadly used genes or match on variability.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Moqri cites R-loops protecting LMRs at actively transcribed promoters and TET1/PRC2 at repressed ones.",
+          "what_introduced": "C3 makes breadth of use the requirement for protection.",
+          "what_novel": "Not stated; Moqri's protection is tied to activity in the cell, not breadth.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "nachun2021_chip_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Clonal hematopoiesis associated with epigenetic aging and clinical outcomes",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on gene expression breadth, tissue-specific genes or between-cell-type methylation variability in relation to age drift.",
+          "what_introduced": "C3's breadth-of-use requirement for the promoter shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "rud2021_epigenetic_conservation": {
+      "novelty_evaluation": {
+        "paper_title": "Functional human genes typically exhibit epigenetic conservation",
+        "phenomenon_effect": {
+          "what_is_known": "DepMap essential genes (generally highly expressed, housekeeping) are preferentially conserved in methylation between replicate cell lines and between crypts of one person, similarly across colon, small-intestine crypts and endometrial glands; some genes show tissue-specific conservation (HOXA in colon crypts, HOXB in endometrial glands), which the authors read as tissue-specific functional importance.",
+          "what_introduced": "C3 claims genes highly expressed in only one tissue carry no shield in that tissue and that between-cell-type variability explains most of the gap.",
+          "what_novel": "Rud reports the opposite direction for tissue-restricted genes (tissue-specific conservation of homeobox genes), so C3's no-shield result is not anticipated; the cell-type-variability matching is absent.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Rud explains conservation by negative selection on cell fitness: drift is tolerated in non-functional genes and purged in functional ones, with essentiality being cell-type dependent.",
+          "what_introduced": "C3 explains the shield by broad constitutive use, with cell-type invariance accounting for the gap.",
+          "what_novel": "C3's account replaces cell-specific functional selection by breadth of use; this is not in Rud and conflicts with its prediction that tissue-important genes are conserved in their tissue.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Rud gives no breadth condition; it expects tissue-specifically important genes to be conserved in that tissue.",
+          "what_introduced": "C3 states tissue-restricted use gives no shield.",
+          "what_novel": "A new and contrary limiting condition relative to Rud.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Rud frames low drift as an essentiality/selection signal ('epigenetic conservation').",
+          "what_introduced": "C3 frames it as breadth of constitutive use.",
+          "what_novel": "Different organising variable; not in Rud.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "seeboth2020_outliers": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation outlier burden, health, and ageing in Generation Scotland and the Lothian Birth Cohorts of 1921 and 1936",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on gene expression breadth, tissue-specific genes or between-cell-type methylation variability in relation to age drift.",
+          "what_introduced": "C3's breadth-of-use requirement for the promoter shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "slieker2016_variability": {
+      "novelty_evaluation": {
+        "paper_title": "Age-related accrual of methylomic variability is linked to fundamental ageing mechanisms",
+        "phenomenon_effect": {
+          "what_is_known": "Age-related variably methylated positions in blood are depleted in active chromatin and enriched at Polycomb-repressed regions; CpGs differentially methylated between blood cell subtypes were not over-represented among aVMPs, and aVMP methylation was concordant across 19 blood cell types.",
+          "what_introduced": "C3 claims between-cell-type methylation variability, matched, removes most of the housekeeping gap even in sorted monocytes.",
+          "what_novel": "Slieker's finding that cell-type-variable CpGs are not enriched among age-variable CpGs points the other way for blood; C3's matched comparison and the tissue-restricted-gene null are not in the paper.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "No condition on expression breadth is given; active regions are generally depleted of aVMPs.",
+          "what_introduced": "C3 restricts protection to broad constitutive use.",
+          "what_novel": "Not stated.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2010_polycomb": {
+      "novelty_evaluation": {
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only (limits this verdict): stem-cell Polycomb targets gain methylation with age independently of tissue type.",
+          "what_introduced": "C3's breadth-of-use shield.",
+          "what_novel": "Not addressed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2013_thrift": {
+      "novelty_evaluation": {
+        "paper_title": "Age-associated epigenetic drift: implications, and a case of epigenetic thrift?",
+        "phenomenon_effect": {
+          "what_is_known": "The review states drift preferentially hits genes of low connectivity, so that 'genes carrying out integral housekeeping and cellular functions ... appear to be more protected from epigenetic drift'; it separates tissue-specific from tissue-independent drift components and discusses cell-composition confounding.",
+          "what_introduced": "C3 adds that only broad constitutive use protects: tissue-restricted highly expressed genes have no shield, and between-cell-type variability accounts for most of the gap.",
+          "what_novel": "Protection of broadly used housekeeping genes is stated as a side remark (citing West 2013); the necessity of breadth and the null for tissue-restricted genes are not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Protection of housekeeping/essential genes is attributed to network centrality and speculatively to natural selection against drift in essential genes.",
+          "what_introduced": "C3 attributes it to broad constitutive use across cell types.",
+          "what_novel": "Breadth of use as the mechanism is not proposed; selection on essentiality is the paper's account.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Organises drift by network topology and essentiality, and by tissue-specific versus tissue-independent components.",
+          "what_introduced": "C3 organises protection by breadth of use.",
+          "what_novel": "A related but distinct lens, unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2020_epitoc2": {
+      "novelty_evaluation": {
+        "paper_title": "A comparison of epigenetic mitotic-like clocks for cancer risk prediction",
+        "phenomenon_effect": {
+          "what_is_known": "epiTOC2 uses CpGs unmethylated across many fetal tissue types (a cell-type-independent ground state) whose gain tracks stem-cell divisions.",
+          "what_introduced": "C3's breadth-of-use shield and variability matching.",
+          "what_novel": "Not addressed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "tong2024_stochastic_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Quantifying the stochastic component of epigenetic aging",
+        "phenomenon_effect": {
+          "what_is_known": "Simulates stochastic DNAm drift from sorted immune-cell data and estimates the stochastic share of clock accuracy; notes early findings that age changes are tissue and cell-type independent.",
+          "what_introduced": "C3's breadth-of-use shield.",
+          "what_novel": "Not addressed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "vaidya2023_entropy_division": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation entropy as a measure of stem cell replication and aging",
+        "phenomenon_effect": {
+          "what_is_known": "In mouse intestine, age-related methylation changes are nearly identical in stem and non-stem cells, mostly at CpG islands, and correlate weakly with gene expression; methylation entropy change with age is highly tissue-specific.",
+          "what_introduced": "C3's breadth requirement for the promoter shield and its cell-type-variability account.",
+          "what_novel": "Not addressed; the weak expression correlation says nothing about breadth.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "west2013_connectivity": {
+      "novelty_evaluation": {
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only (full text unavailable, which limits this verdict): age-associated drift occurs preferentially in genes at peripheral network positions of low connectivity.",
+          "what_introduced": "C3's breadth-of-use requirement and the null for tissue-restricted genes.",
+          "what_novel": "Low-connectivity genes tend to be tissue-restricted, so a breadth effect is loosely compatible, but neither expression breadth nor tissue-restricted genes are addressed in the abstract.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Abstract only: frames drift targets by interactome topology.",
+          "what_introduced": "C3 frames protection by breadth of constitutive use.",
+          "what_novel": "Different lens; not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "yang2016_epitoc": {
+      "novelty_evaluation": {
+        "paper_title": "Correlation of an epigenetic mitotic clock with cancer risk",
+        "phenomenon_effect": {
+          "what_is_known": "epiTOC selects PRC2-target promoter CpGs that are constitutively unmethylated across 11 fetal tissue types (low between-tissue variability) and shows they gain methylation with age and division.",
+          "what_introduced": "C3 claims low between-cell-type variability, when matched, accounts for most of the housekeeping shield.",
+          "what_novel": "Yang shows cell-type invariance alone does not prevent drift at Polycomb targets; it does not compare broadly expressed with tissue-restricted genes or match on variability.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "zhou2018_solo_wcgw": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation loss in late-replicating domains is linked to mitotic cell division",
+        "phenomenon_effect": {
+          "what_is_known": "Cell-type-invariant common PMDs dominate age/division hypomethylation; H3K36me3-marked transcribed regions resist loss.",
+          "what_introduced": "C3's breadth-of-use requirement at promoters.",
+          "what_novel": "Not addressed; PMD hypomethylation is outside promoters.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    }
+  },
+  "aggregated": {
+    "novelty_evaluation": {
+      "paper_title": "C3: aggregated over 21 prior papers",
+      "phenomenon_effect": {
+        "what_is_known": "Day 2013 shows tissue-specific ageCGs concentrate near genes expressed in that tissue while common CGI hypermethylation avoids expressed genes; Teschendorff 2013 (citing West 2013) states housekeeping genes are more protected. Against C3, Endicott 2022 finds cell-type-specific expression protects PMD solo-WCGWs in the expressing cell type and Rud 2021 finds tissue-specific conservation of homeobox genes; Slieker 2016 finds cell-type-variable CpGs not enriched among blood aVMPs.",
+        "what_introduced": "Own-tissue highly expressed genes show no shield against matched CpGs in that tissue (GTEx), and matching on between-cell-type methylation variability removes most of the housekeeping gap, even within sorted monocytes.",
+        "what_novel": "No paper states either result; Day's data make the first half derivable in hindsight, while the variability-matching result is new and the whole runs against Endicott's, Rud's and Day's own framing.",
+        "degree_of_novelty": "derivable_unstated",
+        "references": {
+          "Day 2013": "day2013_tissue_drift",
+          "Teschendorff 2013": "teschendorff2013_thrift",
+          "West 2013": "west2013_connectivity",
+          "Endicott 2022": "endicott2022_replitali",
+          "Rud 2021": "rud2021_epigenetic_conservation",
+          "Slieker 2016": "slieker2016_variability"
+        }
+      },
+      "explanatory_mechanistic": {
+        "what_is_known": "Prior accounts of low drift at active or important genes are per-cell activity (transcription/H3K36me3 in Endicott 2022, R-loops in Moqri 2024, chromatin-linked resistance in Landan 2012) or selection on essentiality/centrality (Rud 2021, Teschendorff 2013).",
+        "what_introduced": "Protection requires broad, constitutive use across cell types; cell-type invariance of a CpG's methylation carries most of the effect.",
+        "what_novel": "Breadth of use as the operative variable is not stated anywhere; it follows in hindsight from combining housekeeping protection (Teschendorff 2013) with Day's tissue-specific ageCGs, but contradicts Rud's cell-specific selection account.",
+        "degree_of_novelty": "derivable_unstated",
+        "references": {
+          "Endicott 2022": "endicott2022_replitali",
+          "Moqri 2024": "moqri2024_prc2_ageindex",
+          "Landan 2012": "landan2012_epipolymorphism",
+          "Rud 2021": "rud2021_epigenetic_conservation",
+          "Teschendorff 2013": "teschendorff2013_thrift",
+          "Day 2013": "day2013_tissue_drift"
+        }
+      },
+      "unification": {
+        "what_is_known": "Separate prior results: housekeeping protection (Teschendorff 2013), tissue-specific ageCGs at expressed genes (Day 2013), cell-type-specific expression protection in PMDs (Endicott 2022), tissue-specific conservation (Rud 2021).",
+        "what_introduced": "One requirement, broad constitutive use, is offered to account for both the tissue-specific-gene null and the variability-matching result.",
+        "what_novel": "The statement does not explicitly subsume the prior results; the unification is implicit and weak, and some prior results (Endicott, Rud) do not fit it.",
+        "degree_of_novelty": "derivable_unstated",
+        "references": {
+          "Teschendorff 2013": "teschendorff2013_thrift",
+          "Day 2013": "day2013_tissue_drift",
+          "Endicott 2022": "endicott2022_replitali",
+          "Rud 2021": "rud2021_epigenetic_conservation"
+        }
+      },
+      "generalization_scope_expansion": {
+        "what_is_known": "Day 2013 already tests the expression-age methylation relation tissue by tissue with own-tissue RNA-seq.",
+        "what_introduced": "More tissues (GTEx) and a sorted cell type with reference methylomes.",
+        "what_novel": "No analytical extension of a known result; C3 narrows the shield rather than broadening it, and the added tissues are new data for an established design.",
+        "degree_of_novelty": "explicit_established",
+        "references": {
+          "Day 2013": "day2013_tissue_drift"
+        }
+      },
+      "constraint_limitation": {
+        "what_is_known": "Day 2013 concludes tissue-specific expression may protect against common age-dependent methylation; Endicott 2022 finds cell-type-specific expression protective; Rud 2021 expects tissue-important genes to be conserved in their tissue.",
+        "what_introduced": "A limiting condition on the expression shield: tissue-restricted high expression gives none; protection needs broad use and is largely accounted for by low between-cell-type variability, even in one sorted cell type.",
+        "what_novel": "Not stated in any paper and contrary to the stated expectations of Day, Endicott and Rud.",
+        "degree_of_novelty": "genuinely_new",
+        "references": {
+          "Day 2013": "day2013_tissue_drift",
+          "Endicott 2022": "endicott2022_replitali",
+          "Rud 2021": "rud2021_epigenetic_conservation"
+        }
+      },
+      "conceptual_reframing_abstraction": {
+        "what_is_known": "Drift is organised by common versus tissue-specific components (Day 2013, Teschendorff 2013), by network topology (West 2013) and by essentiality under selection (Rud 2021).",
+        "what_introduced": "Protection organised by breadth of constitutive use, measured as between-cell-type methylation variability.",
+        "what_novel": "A distinct organising variable, adjacent to the housekeeping/centrality framing but not stated.",
+        "degree_of_novelty": "derivable_unstated",
+        "references": {
+          "Day 2013": "day2013_tissue_drift",
+          "Teschendorff 2013": "teschendorff2013_thrift",
+          "West 2013": "west2013_connectivity",
+          "Rud 2021": "rud2021_epigenetic_conservation"
+        }
+      },
+      "empirical_synthesis_meta_regulariry": {
+        "what_is_known": "Single studies report pieces: housekeeping protection, tissue-specific ageCGs near expressed genes, cell-type-specific expression protection in culture.",
+        "what_introduced": "A regularity across many tissues and a sorted cell type that only broadly used genes are shielded.",
+        "what_novel": "No paper synthesises these into the breadth requirement; partial support and partial contradiction in the literature mean it is derivable only in hindsight.",
+        "degree_of_novelty": "derivable_unstated",
+        "references": {}
+      }
+    }
+  },
+  "binary": {
+    "phenomenon_effect": "novel",
+    "explanatory_mechanistic": "novel",
+    "unification": "novel",
+    "generalization_scope_expansion": "not_novel",
+    "constraint_limitation": "novel",
+    "conceptual_reframing_abstraction": "novel",
+    "empirical_synthesis_meta_regulariry": "novel"
+  }
+}

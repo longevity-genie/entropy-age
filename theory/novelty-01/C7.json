@@ -1,0 +1,381 @@
+{
+  "claim": {
+    "id": "C7",
+    "statement": "The shield is specific to DNA methylation: no comparable shield of essential genes is seen in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or in chromatin accessibility spread (362-donor cortex snATAC); essential promoters' accessibility spreads more with age than matched regions.",
+    "scope": "Human and rodent bulk RNA-seq, single-cell RNA, single-nucleus ATAC.",
+    "theory_description": "Active promoters drift less with age across human tissues and mammals"
+  },
+  "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
+  "per_paper": {
+    "crofts2026_scarlet": {
+      "novelty_evaluation": {
+        "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "day2013_tissue_drift": {
+      "novelty_evaluation": {
+        "paper_title": "Differential DNA methylation with age displays both common and dynamic features across human tissues that are influenced by CpG landscape",
+        "phenomenon_effect": {
+          "what_is_known": "Age-associated CpGs are enriched near poorly expressed genes and the authors propose that expression protects against common age-dependent methylation; expression (Body Map) is a covariate, not an aging outcome, and accessibility is not measured.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "Absence of a shield in expression or accessibility spread is not addressed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "endicott2022_replitali": {
+      "novelty_evaluation": {
+        "paper_title": "Cell division drives DNA methylation loss in late-replicating domains in primary human cells",
+        "phenomenon_effect": {
+          "what_is_known": "High gene expression protects PMD solo-WCGWs from replication-linked methylation loss in culture; chromatin inaccessibility is suggested as a co-feature of late replication. Nothing on age-related spread of RNA or accessibility.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "No evidence on whether the essential-gene protection appears in RNA or accessibility spread.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "hollmann2020_clonal_culture": {
+      "novelty_evaluation": {
+        "paper_title": "Genetic barcoding reveals clonal dominance in iPSC-derived mesenchymal stromal cells",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jenkinson2017_entropy": {
+      "novelty_evaluation": {
+        "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
+        "phenomenon_effect": {
+          "what_is_known": "Methylation entropy rises with age in skin and blood and its informational properties predict A/B compartments (open versus closed chromatin); accessibility spread with age and gene classes are not analysed.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "No test of essential-promoter accessibility or RNA spread with age.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "krepelova2025_tet_iron": {
+      "novelty_evaluation": {
+        "paper_title": "Iron homeostasis and cell clonality drive cancer-associated intestinal DNA methylation drift in aging",
+        "phenomenon_effect": {
+          "what_is_known": "Single-crypt RNA-seq shows high-methylation-drift crypts with a more scattered transcriptome and impaired iron metabolism; no essential-gene contrast or accessibility spread.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "The cross-layer shield claim is absent.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "landan2012_epipolymorphism": {
+      "novelty_evaluation": {
+        "paper_title": "Epigenetic polymorphism and the stochastic formation of differentially methylated regions in normal and cancerous tissues (abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "meyer2024_stochastic_variation": {
+      "novelty_evaluation": {
+        "paper_title": "Aging clocks based on accumulating stochastic variation",
+        "phenomenon_effect": {
+          "what_is_known": "Shows that accumulating stochastic variation builds aging clocks in both DNA methylation and transcriptomic data (C. elegans BiT-age, 993 RNA-seq samples), and cites mianserin reducing 'transcriptional drift'; RNA and methylation are treated as interchangeable substrates. No gene class (essential, housekeeping) is contrasted in either layer.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "The paper never compares gene classes, so a methylation-only shield and its absence (or reversal) in RNA and accessibility spread is not present or derivable here.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Its framing is that any omics layer with a ground state at age zero accumulates stochastic variation equivalently; no layer-specific constraint is stated.",
+          "what_introduced": "C7 sets a limit on the essential-gene drift protection: it does not transfer from DNA methylation to RNA-expression spread or to accessibility spread, and reverses in accessibility.",
+          "what_novel": "A layer-specific failure of the essential-gene protection runs against the paper's layer-agnostic framing and is not stated or implied there.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "moqri2024_prc2_ageindex": {
+      "novelty_evaluation": {
+        "paper_title": "PRC2-AgeIndex as a universal biomarker of aging and rejuvenation",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "nachun2021_chip_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Clonal hematopoiesis associated with epigenetic aging and clinical outcomes",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "rud2021_epigenetic_conservation": {
+      "novelty_evaluation": {
+        "paper_title": "Functional human genes typically exhibit epigenetic conservation",
+        "phenomenon_effect": {
+          "what_is_known": "Shows explicitly that DepMap essential genes are preferentially conserved in DNA methylation (smaller pairwise differences) in replicate cell lines, serially passaged clones and colon crypts, and notes essential genes are highly expressed with housekeeping functions. Only methylation is measured; no RNA or accessibility spread.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "The methylation premise of C7 is explicit here; its cross-layer specificity (no RNA shield, reversed accessibility) is absent and not derivable from a methylation-only study.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Explains conservation by negative selection on an epigenetic configuration that controls expression; this account would, if anything, predict conserved expression of essential genes too, but it is not tested.",
+          "what_introduced": "C7 sets a limit on the essential-gene drift protection: it does not transfer from DNA methylation to RNA-expression spread or to accessibility spread, and reverses in accessibility.",
+          "what_novel": "That the conservation is confined to the methylation layer is a limitation of the paper's result it neither states nor tests.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "seeboth2020_outliers": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation outlier burden, health, and ageing in Generation Scotland and the Lothian Birth Cohorts of 1921 and 1936",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "slieker2016_variability": {
+      "novelty_evaluation": {
+        "paper_title": "Age-related accrual of methylomic variability is linked to fundamental ageing mechanisms",
+        "phenomenon_effect": {
+          "what_is_known": "Age-related variably methylated positions are depleted at strongly transcribed segments (0.04-fold) and enriched at Polycomb-repressed regions; with matched RNA-seq, 733 trans genes show variably upregulated expression with age. RNA variability is studied only as a trans correlate of methylation, not by essential-gene class.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "Shows age-related RNA variability exists but does not test whether essential genes are shielded in it; no accessibility.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2010_polycomb": {
+      "novelty_evaluation": {
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2013_thrift": {
+      "novelty_evaluation": {
+        "paper_title": "Age-associated epigenetic drift: implications, and a case of epigenetic thrift?",
+        "phenomenon_effect": {
+          "what_is_known": "Review stating, from the interactome work, that housekeeping and highly connected genes 'appear to be more protected from epigenetic drift', with a speculative selection argument; all of it concerns DNA methylation.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "Methylation-level protection of housekeeping genes is stated (as a side argument); its absence in RNA and accessibility spread is not discussed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "No statement on whether the protection holds in other molecular layers.",
+          "what_introduced": "C7 sets a limit on the essential-gene drift protection: it does not transfer from DNA methylation to RNA-expression spread or to accessibility spread, and reverses in accessibility.",
+          "what_novel": "The layer-specific limit is not present.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2020_epitoc2": {
+      "novelty_evaluation": {
+        "paper_title": "A comparison of epigenetic mitotic-like clocks for cancer risk prediction",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "tong2024_stochastic_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Quantifying the stochastic component of epigenetic aging",
+        "phenomenon_effect": {
+          "what_is_known": "Quantifies the stochastic share of DNAm clocks in sorted immune cells; names scATAC-seq and scRNA-seq only as future data for mechanistic models. No gene-class comparison in any layer.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "No RNA or accessibility analysis; the cross-layer claim is absent.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "vaidya2023_entropy_division": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation entropy as a measure of stem cell replication and aging",
+        "phenomenon_effect": {
+          "what_is_known": "Mouse intestinal RNA-seq at 4, 12 and 24 months shows few differentially expressed genes, and age-related methylation change correlates weakly with expression; expression spread by gene class is not analysed.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "No test of an essential-gene shield in RNA or accessibility spread.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "west2013_connectivity": {
+      "novelty_evaluation": {
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only. States that age-associated methylation drift falls preferentially on genes of exceptionally low interactome connectivity, 'in contrast to' genes undergoing age-associated changes in gene expression (which are not peripheral). This is a methylation-versus-expression dissociation for central (housekeeping-like) genes, but concerns mean expression change, not expression spread, and has no accessibility data.",
+          "what_introduced": "C7 asserts that the essential-gene shield seen in DNA methylation drift has no counterpart in the age-related spread of RNA expression (GTEx, rodent atlases, Tabula Muris Senis) or of chromatin accessibility (cortex snATAC), where essential promoters spread more than matched regions.",
+          "what_novel": "Part of C7's RNA half is foreshadowed: central genes avoid methylation drift while expression-change genes do not show this topology. The specific claim about essential genes and age-related expression spread, and the accessibility reversal, are not stated; the full text was not available to check further.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Implies, via the contrast with expression-change genes, that the peripheral-gene bias is specific to methylation drift, without stating it as a limitation.",
+          "what_introduced": "C7 sets a limit on the essential-gene drift protection: it does not transfer from DNA methylation to RNA-expression spread or to accessibility spread, and reverses in accessibility.",
+          "what_novel": "The methylation-specificity of a protection of central genes can be read out of the contrast in this abstract only by inference; accessibility is untouched.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "yang2016_epitoc": {
+      "novelty_evaluation": {
+        "paper_title": "Correlation of an epigenetic mitotic clock with cancer risk",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "zhou2018_solo_wcgw": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation loss in late-replicating domains is linked to mitotic cell division",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    }
+  },
+  "aggregated": {
+    "novelty_evaluation": {
+      "paper_title": "Aggregated over 21 papers",
+      "phenomenon_effect": {
+        "what_is_known": "Several papers show that functionally central genes drift less in DNA methylation (Rud 2021: DepMap essential genes conserved in culture and crypts; Teschendorff 2013 and West 2013: housekeeping/high-connectivity genes protected), and Meyer 2024 and Slieker 2016 show that RNA expression also accumulates age-related variability. Only West 2013 (abstract only) contrasts methylation-drift genes with expression-change genes, finding central genes avoid the former but not the latter.",
+        "what_introduced": "C7 asserts the shield is specific to methylation: no essential-gene shield in age-related RNA-expression spread (GTEx, rodent atlases, Tabula Muris Senis) or accessibility spread (362-donor cortex snATAC), where essential promoters spread more than matched regions.",
+        "what_novel": "No paper tests an essential-gene shield in RNA or accessibility spread; West 2013's methylation-versus-expression contrast (mean change, not spread) foreshadows the RNA half only by inference, and the accessibility reversal has no antecedent in these 21 papers.",
+        "degree_of_novelty": "genuinely_new",
+        "references": {
+          "Rud 2021": "rud2021_epigenetic_conservation",
+          "Teschendorff 2013": "teschendorff2013_thrift",
+          "West 2013": "west2013_connectivity",
+          "Meyer 2024": "meyer2024_stochastic_variation",
+          "Slieker 2016": "slieker2016_variability"
+        }
+      },
+      "explanatory_mechanistic": null,
+      "unification": null,
+      "generalization_scope_expansion": null,
+      "constraint_limitation": {
+        "what_is_known": "Prior accounts of the protection are layer-agnostic: Rud 2021 attributes methylation conservation to selection on an expression-controlling configuration, and Meyer 2024 treats any omics layer as an equivalent substrate for stochastic drift. West 2013's abstract implies the central-gene bias is specific to methylation drift without stating it.",
+        "what_introduced": "C7 states a failure regime of the protection: it does not hold in RNA-expression spread and reverses in accessibility spread.",
+        "what_novel": "The limit is not stated in any paper and is only weakly inferable from West 2013 for mean expression change; it runs against the selection-on-function reading in Rud 2021, which would predict conserved expression too.",
+        "degree_of_novelty": "genuinely_new",
+        "references": {
+          "Rud 2021": "rud2021_epigenetic_conservation",
+          "Meyer 2024": "meyer2024_stochastic_variation",
+          "West 2013": "west2013_connectivity"
+        }
+      },
+      "conceptual_reframing_abstraction": null,
+      "empirical_synthesis_meta_regulariry": null
+    }
+  },
+  "binary": {
+    "phenomenon_effect": "novel",
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": "novel",
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+  }
+}

@@ -1,0 +1,513 @@
+{
+ "claim": {
+  "id": "C2",
+  "statement": "In systems where expression was measured in the same samples, matching on that expression removes most of the housekeeping shield: the shield follows how strongly a promoter is used.",
+  "scope": "Three datasets with paired methylation and expression (e.g. MESA monocytes).",
+  "theory_description": "Active promoters drift less with age across human tissues and mammals"
+ },
+ "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
+ "per_paper": {
+  "crofts2026_scarlet": {
+   "novelty_evaluation": {
+    "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals.",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "day2013_tissue_drift": {
+   "novelty_evaluation": {
+    "paper_title": "Differential DNA methylation with age displays both common and dynamic features across human tissues that are influenced by CpG landscape",
+    "phenomenon_effect": {
+     "what_is_known": "Age-associated CpGs are enriched near non-expressed genes (Body Map RNA-seq from other people) in three of four tissues; abstract: 'tissue-specific gene expression may protect against common age-dependent methylation'.",
+     "what_introduced": "In samples with paired methylation and expression, matching look-alike CpGs on that expression removes most of the housekeeping shield.",
+     "what_novel": "The mediation test (matching removes the housekeeping gap) with same-sample expression is not done.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "explanatory_mechanistic": {
+     "what_is_known": "States as an abstract-level conclusion that gene expression protects CpGs against common age-dependent methylation; also notes CGIs sit mostly at housekeeping promoters.",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "Only its application to the housekeeping/essential gap is new; the principle that use protects is the paper's conclusion.",
+     "degree_of_novelty": "explicit_established"
+    },
+    "unification": {
+     "what_is_known": "Links expression and age methylation but never treats housekeeping/essential gene sets.",
+     "what_introduced": "Subsumes the essential/housekeeping-gene shield under a single variable, promoter use.",
+     "what_novel": "The reduction of the housekeeping shield to expression follows in hindsight.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "generalization_scope_expansion": {
+     "what_is_known": "Four human tissues, 27k array, external expression atlas, enrichment of age-CpGs rather than matched drift.",
+     "what_introduced": "Moves the expression test from external expression atlases or culture to same-sample paired data in three datasets (e.g. MESA monocytes), on matched drift slopes.",
+     "what_novel": "Paired same-sample data and matched slopes are new.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "constraint_limitation": {
+     "what_is_known": "Argues a simple drift model is insufficient; does not test essentiality against expression.",
+     "what_introduced": "Limits the function/selection reading: once expression is matched, essential status adds little.",
+     "what_novel": "Not stated.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "conceptual_reframing_abstraction": {
+     "what_is_known": "Protection-by-expression lens for tissue-specific genes.",
+     "what_introduced": "Recasts an 'essential-gene shield' as a 'promoter-use shield'.",
+     "what_novel": "Applying the lens to the essential-gene shield is a small step.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "empirical_synthesis_meta_regulariry": {
+     "what_is_known": "Single study.",
+     "what_introduced": "A pattern asserted across three paired datasets.",
+     "what_novel": "Absent.",
+     "degree_of_novelty": "derivable_unstated"
+    }
+   }
+  },
+  "endicott2022_replitali": {
+   "novelty_evaluation": {
+    "paper_title": "Cell division drives DNA methylation loss in late-replicating domains in primary human cells",
+    "phenomenon_effect": {
+     "what_is_known": "With RNA-seq from the same cultures, 'high gene expression was protective against methylation loss' at PMD solo-WCGWs, cell-type-specifically; H3K36me3 also protective.",
+     "what_introduced": "In samples with paired methylation and expression, matching look-alike CpGs on that expression removes most of the housekeeping shield.",
+     "what_novel": "Same-sample expression protects, but for division-driven loss at late-replicating CpGs, not for promoter drift in ageing or the housekeeping gap.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "explanatory_mechanistic": {
+     "what_is_known": "'Active transcription protects against replication-associated methylation loss' - a side result in a different compartment.",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "Extension to promoter drift and the housekeeping shield is new.",
+     "degree_of_novelty": "explicit_peripheral"
+    },
+    "unification": {
+     "what_is_known": "Not addressed beyond PMDs.",
+     "what_introduced": "Subsumes the essential/housekeeping-gene shield under a single variable, promoter use.",
+     "what_novel": "Unstated.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "generalization_scope_expansion": {
+     "what_is_known": "Paired expression in two primary cell types in culture.",
+     "what_introduced": "Moves the expression test from external expression atlases or culture to same-sample paired data in three datasets (e.g. MESA monocytes), on matched drift slopes.",
+     "what_novel": "In-vivo ageing, promoters, three datasets are new.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "hollmann2020_clonal_culture": {
+   "novelty_evaluation": {
+    "paper_title": "Genetic barcoding reveals clonal dominance in iPSC-derived mesenchymal stromal cells",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "jenkinson2017_entropy": {
+   "novelty_evaluation": {
+    "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "krepelova2025_tet_iron": {
+   "novelty_evaluation": {
+    "paper_title": "Iron homeostasis and cell clonality drive cancer-associated intestinal DNA methylation drift in aging",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "landan2012_epipolymorphism": {
+   "novelty_evaluation": {
+    "paper_title": "Epigenetic polymorphism and the stochastic formation of differentially methylated regions in normal and cancerous tissues.",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": {
+     "what_is_known": "Changes in resistance to methylation accumulation correlate with histone modification and CTCF occupancy. (Abstract only: no full text, so methods such as CpG matching cannot be checked.)",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "Expression/promoter use as the variable is not named.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "meyer2024_stochastic_variation": {
+   "novelty_evaluation": {
+    "paper_title": "Aging clocks based on accumulating stochastic variation",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": {
+     "what_is_known": "Faster-drifting sites are 'likely less efficiently maintained and less important for cell survival' - maintenance and importance, not use.",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "Use as the variable is unstated.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "moqri2024_prc2_ageindex": {
+   "novelty_evaluation": {
+    "paper_title": "PRC2-AgeIndex as a universal biomarker of aging and rejuvenation",
+    "phenomenon_effect": {
+     "what_is_known": "Repressed PRC2 LMRs gain methylation with age; no expression measured.",
+     "what_introduced": "In samples with paired methylation and expression, matching look-alike CpGs on that expression removes most of the housekeeping shield.",
+     "what_novel": "Absent.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "explanatory_mechanistic": {
+     "what_is_known": "Intro (cited): 'LMRs at actively transcribed promoters are proposed to remain devoid of DNAm through ... R-loops'; Discussion: silent PRC2 promoters 'might afford to gain marginal DNAm'.",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "Activity protecting promoters is mentioned in passing, not tested, and not tied to a housekeeping gap.",
+     "degree_of_novelty": "explicit_peripheral"
+    },
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": {
+     "what_is_known": "Offers both a tolerance (selection-like) and an activity (R-loop) account without separating them.",
+     "what_introduced": "Limits the function/selection reading: once expression is matched, essential status adds little.",
+     "what_novel": "Separating them by expression matching is new.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "nachun2021_chip_clocks": {
+   "novelty_evaluation": {
+    "paper_title": "Clonal hematopoiesis associated with epigenetic aging and clinical outcomes",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "rud2021_epigenetic_conservation": {
+   "novelty_evaluation": {
+    "paper_title": "Functional human genes typically exhibit epigenetic conservation",
+    "phenomenon_effect": {
+     "what_is_known": "Intro: 'We have previously used DNA methylation to illustrate that gene expression correlates with epigenetic conservation'; Discussion: 'Essential DepMap genes are generally expressed at high levels'. No expression matching is done.",
+     "what_introduced": "In samples with paired methylation and expression, matching look-alike CpGs on that expression removes most of the housekeeping shield.",
+     "what_novel": "Both ingredients are stated; the test that expression accounts for the essential-gene gap is not.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "explanatory_mechanistic": {
+     "what_is_known": "Explains preferential conservation of essential genes by drift plus negative (purifying) selection on cell fitness, supported by recovery after azacitidine; expression is mentioned only in passing.",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "C2 replaces selection on function by promoter use; a competing explanation the paper's own remarks make derivable but which it does not state.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "unification": {
+     "what_is_known": "Treats DepMap essential and curated functional genes as one class under selection.",
+     "what_introduced": "Subsumes the essential/housekeeping-gene shield under a single variable, promoter use.",
+     "what_novel": "Use as the common variable is unstated.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "generalization_scope_expansion": {
+     "what_is_known": "No paired expression analysis.",
+     "what_introduced": "Moves the expression test from external expression atlases or culture to same-sample paired data in three datasets (e.g. MESA monocytes), on matched drift slopes.",
+     "what_novel": "New relative to the paper.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "constraint_limitation": {
+     "what_is_known": "Acknowledges low specificity: many non-essential genes are conserved, which 'may reflect epigenetic stability' or 'less epigenetic drift'.",
+     "what_introduced": "Limits the function/selection reading: once expression is matched, essential status adds little.",
+     "what_novel": "That the essential-gene gap itself is mostly expression is not said; the caveat concerns other genes.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "conceptual_reframing_abstraction": {
+     "what_is_known": "Conservation as a beacon of gene function.",
+     "what_introduced": "Recasts an 'essential-gene shield' as a 'promoter-use shield'.",
+     "what_novel": "Beacon of use instead of function is unstated.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "empirical_synthesis_meta_regulariry": {
+     "what_is_known": "Single study.",
+     "what_introduced": "A pattern asserted across three paired datasets.",
+     "what_novel": "Absent.",
+     "degree_of_novelty": "derivable_unstated"
+    }
+   }
+  },
+  "seeboth2020_outliers": {
+   "novelty_evaluation": {
+    "paper_title": "DNA methylation outlier burden, health, and ageing in Generation Scotland and the Lothian Birth Cohorts of 1921 and 1936",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "slieker2016_variability": {
+   "novelty_evaluation": {
+    "paper_title": "Age-related accrual of methylomic variability is linked to fundamental ageing mechanisms",
+    "phenomenon_effect": {
+     "what_is_known": "aVMPs are depleted from strongly transcribed segments; paired RNA-seq (2044 people) is used for cis/trans associations, not to match drift on expression.",
+     "what_introduced": "In samples with paired methylation and expression, matching look-alike CpGs on that expression removes most of the housekeeping shield.",
+     "what_novel": "The mediation test is absent.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "explanatory_mechanistic": {
+     "what_is_known": "Attributes age variability to Polycomb/PRC2 regulation and DNA-damage response.",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "Use as the explanation for a housekeeping gap is unstated.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "unification": null,
+    "generalization_scope_expansion": {
+     "what_is_known": "Has paired blood methylation and RNA-seq.",
+     "what_introduced": "Moves the expression test from external expression atlases or culture to same-sample paired data in three datasets (e.g. MESA monocytes), on matched drift slopes.",
+     "what_novel": "Not used for this question.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "teschendorff2010_polycomb": {
+   "novelty_evaluation": {
+    "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer.",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "teschendorff2013_thrift": {
+   "novelty_evaluation": {
+    "paper_title": "Age-associated epigenetic drift: implications, and a case of epigenetic thrift?",
+    "phenomenon_effect": {
+     "what_is_known": "Housekeeping/high-connectivity genes protected from drift; association of age DNAm with expression 'at the very best, only marginal'.",
+     "what_introduced": "In samples with paired methylation and expression, matching look-alike CpGs on that expression removes most of the housekeeping shield.",
+     "what_novel": "The expression-mediation result is absent.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "explanatory_mechanistic": {
+     "what_is_known": "Explains protection of essential genes by natural selection weeding out drift (thrift hypothesis).",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "Use rather than selection is a competing account the review does not give.",
+     "degree_of_novelty": "genuinely_new"
+    },
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": {
+     "what_is_known": "Selection account offered without limits.",
+     "what_introduced": "Limits the function/selection reading: once expression is matched, essential status adds little.",
+     "what_novel": "Limiting it is new relative to the review.",
+     "degree_of_novelty": "genuinely_new"
+    },
+    "conceptual_reframing_abstraction": {
+     "what_is_known": "Evolutionary (thrift, bet-hedging) lens.",
+     "what_introduced": "Recasts an 'essential-gene shield' as a 'promoter-use shield'.",
+     "what_novel": "Use lens absent.",
+     "degree_of_novelty": "genuinely_new"
+    },
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "teschendorff2020_epitoc2": {
+   "novelty_evaluation": {
+    "paper_title": "A comparison of epigenetic mitotic-like clocks for cancer risk prediction",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "tong2024_stochastic_clocks": {
+   "novelty_evaluation": {
+    "paper_title": "Quantifying the stochastic component of epigenetic aging",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "vaidya2023_entropy_division": {
+   "novelty_evaluation": {
+    "paper_title": "DNA methylation entropy as a measure of stem cell replication and aging",
+    "phenomenon_effect": {
+     "what_is_known": "Mouse intestine: baseline promoter methylation inversely tracks expression; age methylation change correlates weakly with expression change (r about -0.17); no test of baseline expression slowing drift.",
+     "what_introduced": "In samples with paired methylation and expression, matching look-alike CpGs on that expression removes most of the housekeeping shield.",
+     "what_novel": "The matched mediation test is absent.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "west2013_connectivity": {
+   "novelty_evaluation": {
+    "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome.",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "yang2016_epitoc": {
+   "novelty_evaluation": {
+    "paper_title": "Correlation of an epigenetic mitotic clock with cancer risk",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": null,
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  },
+  "zhou2018_solo_wcgw": {
+   "novelty_evaluation": {
+    "paper_title": "DNA methylation loss in late-replicating domains is linked to mitotic cell division",
+    "phenomenon_effect": null,
+    "explanatory_mechanistic": {
+     "what_is_known": "Transcription-linked H3K36me3 recruits DNMT3B and keeps gene-body CpGs methylated against late-replication loss.",
+     "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+     "what_novel": "Gene-body maintenance, opposite in direction to promoter protection; promoter use unaddressed.",
+     "degree_of_novelty": "derivable_unstated"
+    },
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": null,
+    "conceptual_reframing_abstraction": null,
+    "empirical_synthesis_meta_regulariry": null
+   }
+  }
+ },
+ "aggregated": {
+  "novelty_evaluation": {
+   "paper_title": "Aggregated over 21 papers (C2)",
+   "phenomenon_effect": {
+    "what_is_known": "Day 2013 shows age-CpGs enriched near non-expressed genes (external expression atlas); Endicott 2022 shows, with same-culture RNA-seq, that high expression protects PMD CpGs from division-driven loss; Rud 2021 notes that expression correlates with conservation and that essential genes are highly expressed, without testing mediation.",
+    "what_introduced": "In samples with paired methylation and expression, matching look-alike CpGs on that expression removes most of the housekeeping shield.",
+    "what_novel": "No paper matches look-alike CpGs on same-sample expression and shows the essential/housekeeping gap largely disappears; the result follows in hindsight from Day 2013 plus Rud 2021 but was not stated or shown.",
+    "degree_of_novelty": "derivable_unstated",
+    "references": {
+     "Day 2013": "day2013_tissue_drift",
+     "Endicott 2022": "endicott2022_replitali",
+     "Rud 2021": "rud2021_epigenetic_conservation"
+    }
+   },
+   "explanatory_mechanistic": {
+    "what_is_known": "That expression protects CpGs against common age-dependent methylation is Day 2013's abstract-level conclusion; Endicott 2022 shows active transcription protects against replication-associated loss; Moqri 2024 cites R-loops keeping active promoters unmethylated. Rud 2021 and Teschendorff 2013 explain the essential-gene effect instead by selection.",
+    "what_introduced": "The shield follows how strongly a promoter is used (expression), not essentiality as such.",
+    "what_novel": "The mechanism (use protects a promoter) is stated before; what is new is applying it to the essential/housekeeping gap in place of the selection account.",
+    "degree_of_novelty": "explicit_established",
+    "references": {
+     "Day 2013": "day2013_tissue_drift",
+     "Endicott 2022": "endicott2022_replitali",
+     "Moqri 2024": "moqri2024_prc2_ageindex",
+     "Rud 2021": "rud2021_epigenetic_conservation",
+     "Teschendorff 2013": "teschendorff2013_thrift"
+    }
+   },
+   "unification": {
+    "what_is_known": "Essential-gene conservation (Rud 2021), housekeeping protection (Teschendorff 2013, West 2013) and expression protection (Day 2013, Endicott 2022) are separate lines.",
+    "what_introduced": "Subsumes the essential/housekeeping-gene shield under a single variable, promoter use.",
+    "what_novel": "Joining them under promoter use is unstated anywhere, though it follows in hindsight.",
+    "degree_of_novelty": "derivable_unstated",
+    "references": {
+     "Rud 2021": "rud2021_epigenetic_conservation",
+     "Teschendorff 2013": "teschendorff2013_thrift",
+     "Day 2013": "day2013_tissue_drift",
+     "Endicott 2022": "endicott2022_replitali"
+    }
+   },
+   "generalization_scope_expansion": {
+    "what_is_known": "Day 2013 used an external expression atlas on 27k arrays; Endicott 2022 used paired data in culture for PMD CpGs; Slieker 2016 had paired blood RNA-seq but did not ask this.",
+    "what_introduced": "Moves the expression test from external expression atlases or culture to same-sample paired data in three datasets (e.g. MESA monocytes), on matched drift slopes.",
+    "what_novel": "Same-sample matching on matched drift slopes in ageing tissue is new; narrow (three datasets).",
+    "degree_of_novelty": "derivable_unstated",
+    "references": {
+     "Day 2013": "day2013_tissue_drift",
+     "Endicott 2022": "endicott2022_replitali",
+     "Slieker 2016": "slieker2016_variability"
+    }
+   },
+   "constraint_limitation": {
+    "what_is_known": "Rud 2021 concedes low specificity (many non-essential genes also conserved, possibly from less drift); Moqri 2024 offers tolerance and activity accounts side by side.",
+    "what_introduced": "Limits the function/selection reading: once expression is matched, essential status adds little.",
+    "what_novel": "That essential status adds little once expression is matched is not stated by any paper.",
+    "degree_of_novelty": "derivable_unstated",
+    "references": {
+     "Rud 2021": "rud2021_epigenetic_conservation",
+     "Moqri 2024": "moqri2024_prc2_ageindex"
+    }
+   },
+   "conceptual_reframing_abstraction": {
+    "what_is_known": "Rud 2021 frames conservation as a beacon of function; Teschendorff 2013 frames protection evolutionarily; Day 2013 frames expression as protective.",
+    "what_introduced": "Recasts an 'essential-gene shield' as a 'promoter-use shield'.",
+    "what_novel": "Recasting the essential-gene shield as a use shield is unstated; modest in hindsight.",
+    "degree_of_novelty": "derivable_unstated",
+    "references": {
+     "Rud 2021": "rud2021_epigenetic_conservation",
+     "Teschendorff 2013": "teschendorff2013_thrift",
+     "Day 2013": "day2013_tissue_drift"
+    }
+   },
+   "empirical_synthesis_meta_regulariry": {
+    "what_is_known": "No paper synthesizes paired-data mediation across datasets.",
+    "what_introduced": "A pattern asserted across three paired datasets.",
+    "what_novel": "Three datasets only; a weak synthesis claim.",
+    "degree_of_novelty": "derivable_unstated",
+    "references": {}
+   }
+  }
+ },
+ "binary": {
+  "phenomenon_effect": "novel",
+  "explanatory_mechanistic": "not_novel",
+  "unification": "novel",
+  "generalization_scope_expansion": "novel",
+  "constraint_limitation": "novel",
+  "conceptual_reframing_abstraction": "novel",
+  "empirical_synthesis_meta_regulariry": "novel"
+ },
+ "notes": "null means the statement makes no claim on that type (aggregated) or the paper gives nothing relevant to it (per paper); a null aggregated type is mapped to not_novel. Abstract-only papers: crofts2026_scarlet, landan2012_epipolymorphism, teschendorff2010_polycomb, west2013_connectivity."
+}

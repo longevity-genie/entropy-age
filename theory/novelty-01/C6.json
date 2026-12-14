@@ -1,0 +1,486 @@
+{
+  "claim": {
+    "id": "C6",
+    "statement": "Genetic loss of chromatin machinery can remove the shield: Tet3 heterozygous mouse brain loses it against same-chip wild types, while people carrying constitutional variants in chromatin writers (NSD1/Sotos, EZH2/Weaver, KMT2D/Kabuki) drift more overall but keep the shield.",
+    "scope": "Mouse brain (mammalian array), human blood of syndrome carriers.",
+    "theory_description": "Active promoters drift less with age across human tissues and mammals"
+  },
+  "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
+  "per_paper": {
+    "crofts2026_scarlet": {
+      "novelty_evaluation": {
+        "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (Crofts et al. 2026; abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "day2013_tissue_drift": {
+      "novelty_evaluation": {
+        "paper_title": "Differential DNA methylation with age displays both common and dynamic features across human tissues that are influenced by CpG landscape (Day et al. 2013)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": {
+          "what_is_known": "Chromatin states mark age effects: common age-gained CpGs sit in poised/Polycomb states, tissue-specific age-lost CpGs in active promoter/enhancer states; tissue-specific expression may protect against common age methylation.",
+          "what_introduced": "That the shield depends on chromatin machinery (TET3 needed; NSD1, EZH2, KMT2D dispensable).",
+          "what_novel": "Chromatin context is correlated with age effects, but no genetic perturbation is tested; the machinery dependence is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "endicott2022_replitali": {
+      "novelty_evaluation": {
+        "paper_title": "Cell division drives DNA methylation loss in late-replicating domains in primary human cells (Endicott et al. 2022)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "hollmann2020_clonal_culture": {
+      "novelty_evaluation": {
+        "paper_title": "Genetic barcoding reveals clonal dominance in iPSC-derived mesenchymal stromal cells (Hollmann et al. 2020)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jenkinson2017_entropy": {
+      "novelty_evaluation": {
+        "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome (Jenkinson et al. 2017)",
+        "phenomenon_effect": {
+          "what_is_known": "Entropy and entropic sensitivity vary by tissue and with chromatin organisation; Tet3 is mentioned only as a synaptic-activity sensor of active demethylation in brain.",
+          "what_introduced": "Tet3 heterozygous mouse brain loses the shield; human chromatin-writer syndromes keep it while drifting more.",
+          "what_novel": "No genetic loss-of-function test of drift or gene-class protection.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Methylation stochasticity is linked to chromatin structure; Tet3-mediated active demethylation in neurons is cited in passing.",
+          "what_introduced": "Shield maintenance in brain requires TET3.",
+          "what_novel": "A side remark on Tet3 in brain does not state a role in protecting active promoters.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "krepelova2025_tet_iron": {
+      "novelty_evaluation": {
+        "paper_title": "Iron homeostasis and cell clonality drive cancer-associated intestinal DNA methylation drift in aging (Krepelova et al. 2025)",
+        "phenomenon_effect": {
+          "what_is_known": "Impaired TET activity (TET2/TET3 bind the Dkk2/Sfrp1 promoters) underlies ageing promoter hypermethylation drift in mouse intestinal stem cells; restoring iron uptake (Tfrc) raises TET activity and lowers promoter methylation.",
+          "what_introduced": "Constitutional Tet3 heterozygosity removes the essential-promoter shield in mouse brain against same-chip wild types.",
+          "what_novel": "TET loss driving promoter drift is shown at Wnt-inhibitor genes in gut; loss of the shield at essential promoters in brain is not, though it follows in hindsight.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "TET-mediated demethylation is necessary to keep certain promoters hypomethylated; its age-related impairment drives their drift.",
+          "what_introduced": "The essential-promoter shield depends on TET3 activity.",
+          "what_novel": "Eraser-dependent protection is explicit for other promoters; its role in the essential-gene shield is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Shown for one gene family in intestinal epithelium, with pharmacological/genetic rescue in organoids.",
+          "what_introduced": "Extends TET-dependence to a genome-wide gene class, to brain and to a germline heterozygous model.",
+          "what_novel": "Scope extension is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Frames ageing drift at specific promoters as a failure of active demethylation capacity.",
+          "what_introduced": "Frames the shield as requiring eraser activity but not writer dosage.",
+          "what_novel": "The eraser/writer split applied to the shield is not in the paper.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "landan2012_epipolymorphism": {
+      "novelty_evaluation": {
+        "paper_title": "Epigenetic polymorphism and the stochastic formation of differentially methylated regions in normal and cancerous tissues (Landan et al. 2012; abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only: stochastic methylation aberrations in long-term fibroblast culture; loci gain or lose resistance to methylation accumulation.",
+          "what_introduced": "Genetic Tet3 loss removes the shield; writer-gene variants do not.",
+          "what_novel": "No genetic perturbation in the abstract; full text unavailable.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Abstract only: changes in susceptibility to methylation accumulation correlate with histone modification and CTCF occupancy.",
+          "what_introduced": "Shield depends on specific chromatin machinery.",
+          "what_novel": "Chromatin correlates of resistance are stated; causal genetic dependence is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "meyer2024_stochastic_variation": {
+      "novelty_evaluation": {
+        "paper_title": "Aging clocks based on accumulating stochastic variation (Meyer & Schumacher 2024)",
+        "phenomenon_effect": {
+          "what_is_known": "On the Mammalian Methylation Consortium intervention data (Lu et al.), stochastic-data clocks call Tet3-mutant mouse striatum/cortex significantly younger (cortex Cohen's d 3.7 for clock 1), as for GHRKO and CR.",
+          "what_introduced": "Tet3 heterozygous brain loses the essential-promoter shield against same-chip wild types.",
+          "what_novel": "Meyer shows Tet3 mutation shifts a stochastic-drift readout (towards younger) but does not examine gene-class protection; shield loss is not stated or derivable from it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Reads Tet3 mutation as age deceleration on stochastic clocks; predicts stochasticity sets the pace of ageing.",
+          "what_introduced": "Overall drift amount and the shield dissociate under genetic perturbation (writers: more drift, shield kept; Tet3: shield lost).",
+          "what_novel": "The dissociation is not in the paper.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Discussion remark: faster-drifting CpGs are likely less efficiently maintained and less important for cell survival.",
+          "what_introduced": "The shield as a machinery-dependent property separable from overall drift.",
+          "what_novel": "The importance-vs-maintenance idea is peripheral; machinery dependence is not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "moqri2024_prc2_ageindex": {
+      "novelty_evaluation": {
+        "paper_title": "PRC2-AgeIndex as a universal biomarker of aging and rejuvenation (Moqri et al. 2024)",
+        "phenomenon_effect": {
+          "what_is_known": "EZH2 binding at high-PRC2 LMRs does not change between neonatal and old fibroblasts; the authors state that loss- and gain-of-function experiments are needed to test causality.",
+          "what_introduced": "Genetic Tet3 loss removes the shield; EZH2 and other writer variants do not.",
+          "what_novel": "No genetic perturbation is analysed; the paper names this as open.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Proposes that active-promoter LMRs stay unmethylated through R-loops and repressed LMRs through TET1 activity with PRC2 binding.",
+          "what_introduced": "Active essential promoters' shield depends on TET3.",
+          "what_novel": "Assigns TET-dependence to repressed rather than active promoters, so the claim is not derivable from Moqri alone; with Krepelova it becomes plausible.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "nachun2021_chip_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Clonal hematopoiesis associated with epigenetic aging and clinical outcomes (Nachun et al. 2021)",
+        "phenomenon_effect": {
+          "what_is_known": "Somatic CHIP mutations, mostly in DNMT3A (writer) and TET2 (eraser), associate with epigenetic age acceleration; both mutations mainly cause hypomethylation at clock CpGs and give similar methylation states despite opposing enzymology.",
+          "what_introduced": "Germline chromatin-writer variants raise overall drift but keep the shield; germline Tet3 loss removes the shield.",
+          "what_novel": "That machinery mutations change age-related methylation is established for somatic clones; the shield-specific split (eraser loses it, writers keep it) is new and runs against Nachun's convergence of TET2 and DNMT3A effects.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Proposes clonal expansion/proliferation of mutant HSCs as a cause of intrinsic age acceleration.",
+          "what_introduced": "Shield depends on TET activity, not on writer dosage.",
+          "what_novel": "Not addressed.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Somatic, clonal mutations in blood; clock residuals as outcome.",
+          "what_introduced": "Constitutional variants (NSD1, EZH2, KMT2D) and germline Tet3, with drift and shield as outcomes.",
+          "what_novel": "Extension from somatic clones to germline carriers and to a gene-class contrast is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "constraint_limitation": {
+          "what_is_known": "More mutations give more age acceleration; DDR-gene CHIP gives none.",
+          "what_introduced": "Higher overall drift in writer-syndrome carriers does not erode the shield.",
+          "what_novel": "A dissociation between drift amount and protection not addressed by the paper.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "rud2021_epigenetic_conservation": {
+      "novelty_evaluation": {
+        "paper_title": "Functional human genes typically exhibit epigenetic conservation (Rud et al. 2021)",
+        "phenomenon_effect": {
+          "what_is_known": "Pharmacological DNMT inhibition (5-azacytidine) in colorectal cancer lines first erases conservation of essential and other genes, then conservation returns toward the original epigenome over 21-68 days as fitter cells are selected.",
+          "what_introduced": "Germline writer variants raise drift but keep the shield; germline Tet3 loss removes it.",
+          "what_novel": "A shield surviving perturbation of methylation machinery has an in vitro pharmacological analogue; the genetic, in vivo and Tet3 results are not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Preferential conservation is maintained by purifying selection acting on drift.",
+          "what_introduced": "Shield depends on specific machinery (TET3), not on writer dosage.",
+          "what_novel": "Selection would predict the shield survives most perturbations; a machinery-specific loss is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Global demethylation does not permanently remove preferential conservation; it recovers under selection.",
+          "what_introduced": "More overall drift (writer syndromes) need not erode the shield.",
+          "what_novel": "Analogous robustness shown in vitro with a drug; the germline case is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "seeboth2020_outliers": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation outlier burden, health, and ageing in Generation Scotland and the Lothian Birth Cohorts of 1921 and 1936 (Seeboth et al. 2020)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "slieker2016_variability": {
+      "novelty_evaluation": {
+        "paper_title": "Age-related accrual of methylomic variability is linked to fundamental ageing mechanisms (Slieker et al. 2016)",
+        "phenomenon_effect": {
+          "what_is_known": "Methylation at age-related variably methylated positions (Polycomb/EZH2-bound CpG islands) associates in trans with expression of PRC2 components EZH2, EED and SUZ12.",
+          "what_introduced": "EZH2/Weaver carriers drift more overall but keep the shield.",
+          "what_novel": "PRC2 dosage relating to variability is correlative and in the general population; germline EZH2 loss and the shield are not studied.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Suggests PRC2 recruitment and genomic stress drive age-related variability at Polycomb CpG islands.",
+          "what_introduced": "Writer loss raises drift without touching the essential-promoter shield.",
+          "what_novel": "Unstated; the paper's loci are Polycomb targets, not essential promoters.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "No statement on protected gene classes under PRC2 perturbation.",
+          "what_introduced": "Shield is preserved despite EZH2 haploinsufficiency.",
+          "what_novel": "Not addressed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2010_polycomb": {
+      "novelty_evaluation": {
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (Teschendorff et al. 2010; abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2013_thrift": {
+      "novelty_evaluation": {
+        "paper_title": "Age-associated epigenetic drift: implications, and a case of epigenetic thrift? (Teschendorff, West & Beck 2013)",
+        "phenomenon_effect": {
+          "what_is_known": "Reviews that genotype influences age-related DNAm change (twins, Icelandic families) and that MBD4 seems implicated in modulating drift rate; mechanisms are named as an open question.",
+          "what_introduced": "Specific machinery genes (Tet3; NSD1, EZH2, KMT2D) tested for effects on drift and on the shield.",
+          "what_novel": "Genetic modulation of drift is stated generally; the machinery-specific shield results are not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Lists DNMT expression, sirtuins, MBD proteins and loss of histone marks per division as candidate drift mechanisms; also selection protecting essential genes.",
+          "what_introduced": "Shield requires an eraser (TET3), not writer dosage.",
+          "what_novel": "Candidate mechanisms only; no test of which machinery the protection needs.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2020_epitoc2": {
+      "novelty_evaluation": {
+        "paper_title": "A comparison of epigenetic mitotic-like clocks for cancer risk prediction (Teschendorff 2020)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "tong2024_stochastic_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Quantifying the stochastic component of epigenetic aging (Tong et al. 2024)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "vaidya2023_entropy_division": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation entropy as a measure of stem cell replication and aging (Vaidya et al. 2023)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "west2013_connectivity": {
+      "novelty_evaluation": {
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (West, Widschwendter & Teschendorff 2013; abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "yang2016_epitoc": {
+      "novelty_evaluation": {
+        "paper_title": "Correlation of an epigenetic mitotic clock with cancer risk (Yang et al. 2016)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "zhou2018_solo_wcgw": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation loss in late-replicating domains is linked to mitotic cell division (Zhou, Dinh et al. 2018)",
+        "phenomenon_effect": {
+          "what_is_known": "Side remark with a supplementary figure: head and neck carcinomas with NSD1 mutations (reduced H3K36me2/3) show substantial methylation loss in the highly methylated compartment; H3K36me3/DNMT3B recruitment maintains gene-body methylation.",
+          "what_introduced": "Constitutional NSD1 (Sotos) carriers drift more overall but keep the essential-promoter shield.",
+          "what_novel": "NSD1 loss altering genome methylation is stated peripherally for tumours; the germline drift and shield results are not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Methylation maintenance at active gene bodies relies on H3K36me3-guided DNMT3B, independent of replication timing.",
+          "what_introduced": "Writer loss raises drift outside the promoter shield, which stays intact.",
+          "what_novel": "Consistent with a gene-body (not promoter) role of NSD1/H3K36 methylation; the shield implication is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Somatic NSD1-mutant tumours.",
+          "what_introduced": "Germline NSD1 variants in blood of Sotos carriers.",
+          "what_novel": "Unstated extension.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "constraint_limitation": {
+          "what_is_known": "NSD1 loss affects maintenance of methylated, H3K36-marked regions.",
+          "what_introduced": "NSD1 loss does not remove the promoter shield.",
+          "what_novel": "Derivable in hindsight from the gene-body locus of H3K36 maintenance; not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    }
+  },
+  "aggregated": {
+    "phenomenon_effect": {
+      "what_is_known": "Machinery loss alters age-related methylation: somatic TET2/DNMT3A CHIP accelerates clocks (Nachun 2021), NSD1-mutant tumours lose methylation (Zhou 2018, side remark), TET2/3 activity keeps specific intestinal promoters unmethylated (Krepelova 2025), PRC2 component expression tracks variability (Slieker 2016); Meyer 2024 found Tet3-mutant mouse brain looks younger on stochastic clocks in the same consortium data; Rud 2021 shows essential-gene conservation recovers after drug-induced demethylation.",
+      "what_introduced": "Germline Tet3 heterozygosity removes the essential-promoter shield in mouse brain, while germline NSD1, EZH2 and KMT2D variants raise overall drift but keep the shield.",
+      "what_novel": "No paper tests gene-class protection under genetic loss of machinery; the eraser-needed/writers-dispensable split, and shield loss in Tet3 brain (where Meyer reports a younger-looking stochastic readout), would not be predicted from the set. Within the 21 papers only; Sotos/Weaver/Kabuki methylation literature outside the set was not assessed.",
+      "degree_of_novelty": "genuinely_new",
+      "references": {
+        "Meyer 2024 (Tet3 mutant, same data)": "meyer2024_stochastic_variation",
+        "Krepelova 2025 (TET keeps promoters unmethylated)": "krepelova2025_tet_iron",
+        "Nachun 2021 (CHIP TET2/DNMT3A)": "nachun2021_chip_clocks",
+        "Zhou 2018 (NSD1 tumours)": "zhou2018_solo_wcgw",
+        "Rud 2021 (AZA recovery)": "rud2021_epigenetic_conservation",
+        "Slieker 2016 (PRC2 expression)": "slieker2016_variability"
+      }
+    },
+    "explanatory_mechanistic": {
+      "what_is_known": "TET-mediated demethylation protects some promoters from ageing drift (Krepelova 2025); Moqri 2024 proposes R-loops for active and TET1 for repressed LMRs; H3K36me3/DNMT3B maintains gene-body methylation (Zhou 2018); Rud 2021 explains conservation by purifying selection; chromatin features correlate with resistance to methylation gain (Landan 2012 abstract, Day 2013).",
+      "what_introduced": "Implicitly, the shield needs eraser (TET3) activity but not writer dosage.",
+      "what_novel": "Each element exists separately; their combination for essential promoters is unstated but follows in hindsight from Krepelova and Zhou.",
+      "degree_of_novelty": "derivable_unstated",
+      "references": {
+        "Krepelova 2025": "krepelova2025_tet_iron",
+        "Moqri 2024": "moqri2024_prc2_ageindex",
+        "Zhou 2018": "zhou2018_solo_wcgw",
+        "Rud 2021": "rud2021_epigenetic_conservation",
+        "Landan 2012 (abstract)": "landan2012_epipolymorphism",
+        "Day 2013": "day2013_tissue_drift"
+      }
+    },
+    "unification": null,
+    "generalization_scope_expansion": {
+      "what_is_known": "Machinery effects are shown for somatic clones in blood (Nachun 2021), tumours (Zhou 2018) and gut stem cells with one gene family (Krepelova 2025).",
+      "what_introduced": "Extends to germline carriers (human syndromes, Tet3 heterozygous mice), to brain, and to a genome-wide gene-class contrast.",
+      "what_novel": "Scope extension not stated by any paper.",
+      "degree_of_novelty": "derivable_unstated",
+      "references": {
+        "Nachun 2021": "nachun2021_chip_clocks",
+        "Zhou 2018": "zhou2018_solo_wcgw",
+        "Krepelova 2025": "krepelova2025_tet_iron"
+      }
+    },
+    "constraint_limitation": {
+      "what_is_known": "Rud 2021 shows preferential conservation recovers after drug-induced demethylation in vitro; Zhou 2018 locates NSD1/H3K36 maintenance at gene bodies; Meyer 2024 predicts drift amount sets the pace of ageing; no paper separates drift amount from protection under genetic loss.",
+      "what_introduced": "Raising overall drift (writer syndromes) does not erode the shield; only Tet3 loss does.",
+      "what_novel": "The dissociation is unstated; it has an in vitro pharmacological analogue (Rud) and fits Zhou's gene-body locus, so it is derivable in hindsight rather than wholly new.",
+      "degree_of_novelty": "derivable_unstated",
+      "references": {
+        "Rud 2021": "rud2021_epigenetic_conservation",
+        "Zhou 2018": "zhou2018_solo_wcgw",
+        "Meyer 2024": "meyer2024_stochastic_variation"
+      }
+    },
+    "conceptual_reframing_abstraction": {
+      "what_is_known": "Krepelova 2025 frames promoter drift as failing active demethylation; Meyer 2024 remarks that important CpGs are better maintained.",
+      "what_introduced": "Frames the shield as a machinery-dependent property, separable from the overall drift rate.",
+      "what_novel": "Unstated reframing assembled from known parts.",
+      "degree_of_novelty": "derivable_unstated",
+      "references": {
+        "Krepelova 2025": "krepelova2025_tet_iron",
+        "Meyer 2024": "meyer2024_stochastic_variation"
+      }
+    },
+    "empirical_synthesis_meta_regulariry": null
+  },
+  "binary": {
+    "phenomenon_effect": "novel",
+    "explanatory_mechanistic": "novel",
+    "unification": null,
+    "generalization_scope_expansion": "novel",
+    "constraint_limitation": "novel",
+    "conceptual_reframing_abstraction": "novel",
+    "empirical_synthesis_meta_regulariry": null
+  }
+}

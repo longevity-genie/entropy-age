@@ -1,0 +1,642 @@
+{
+  "claim": {
+    "id": "C5",
+    "statement": "A person's shield share (essential-promoter drift relative to look-alike drift) is linked to mitotic-clock readouts (epiTOC2) and the link survives blood-cell fractions; pace-of-ageing clocks such as DunedinPACE show at most a weak link to it; the shield share grows with age within a person (longitudinal SATSA, SJLIFE), carried by directed change.",
+    "scope": "Human blood, cross-sectional and longitudinal cohorts (SATSA, SJLIFE, EPIC-Italy).",
+    "theory_description": "Active promoters drift less with age across human tissues and mammals"
+  },
+  "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
+  "per_paper": {
+    "crofts2026_scarlet": {
+      "novelty_evaluation": {
+        "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (Crofts et al. 2026; abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only. SCARLET models blood methylation change as arising from haematopoietic stem cell divisions; individuals with accelerated epigenetic ageing show a lower stem-cell pool size to division rate ratio (N/s).",
+          "what_introduced": "A person-level contrast (essential-promoter drift over matched look-alike drift) that tracks the epiTOC2 mitotic readout, survives cell fractions, is weakly tied to DunedinPACE and rises longitudinally.",
+          "what_novel": "The abstract ties person-level methylation ageing to stem-cell division dynamics but says nothing of gene-class protection; the shield share and its correlates are absent. Full text unavailable, so a closer statement cannot be excluded.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Abstract only: stem-cell division dynamics are proposed as the unifying driver of age-related methylation patterns in blood.",
+          "what_introduced": "Implicitly, that a person's shield erosion follows their mitotic history rather than their pace of ageing.",
+          "what_novel": "Consistent with SCARLET's division-centred account; the shield-specific consequence is not stated in the abstract.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": {
+          "what_is_known": "Abstract only: claims one stem-cell model explains seemingly distinct methylation-ageing patterns.",
+          "what_introduced": "Places the shield share alongside mitotic-clock readouts.",
+          "what_novel": "No gene-class shield is among the patterns SCARLET is said to unify (abstract only).",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "day2013_tissue_drift": {
+      "novelty_evaluation": {
+        "paper_title": "Differential DNA methylation with age displays both common and dynamic features across human tissues that are influenced by CpG landscape (Day et al. 2013)",
+        "phenomenon_effect": {
+          "what_is_known": "Age-associated CpGs are enriched at poorly expressed genes and tissue-specific expression may protect against common age-dependent methylation; analysis is cross-sectional across tissues.",
+          "what_introduced": "A per-person shield share linked to epiTOC2, weakly to DunedinPACE, and rising within persons over time.",
+          "what_novel": "Nothing on person-level variation of the protection, mitotic clocks, pace clocks or longitudinal change.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "endicott2022_replitali": {
+      "novelty_evaluation": {
+        "paper_title": "Cell division drives DNA methylation loss in late-replicating domains in primary human cells (Endicott et al. 2022)",
+        "phenomenon_effect": {
+          "what_is_known": "PMD solo-WCGW methylation loss tracks cumulative population doublings in primary cultures; hypermethylation-based mitotic clocks (epiTOC2, pcgtAge) are reported to be vulnerable to cell-type differences in culture.",
+          "what_introduced": "A person's shield share correlates with epiTOC2 in blood, robust to blood-cell fractions.",
+          "what_novel": "Division-coupled drift is shown, but not at essential promoters and not as a per-person contrast; the link is derivable only in hindsight.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Replication-coupled DNA synthesis directly drives methylation loss at late-replicating CpGs (shown by cell-cycle slowing and Mitomycin C block).",
+          "what_introduced": "Implies shield erosion scales with mitotic history.",
+          "what_novel": "Applies the division-drives-drift mechanism to a gene-class contrast; not stated in the paper.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Reports epiTOC2 and pcgtAge as cell-type sensitive in cultured cells.",
+          "what_introduced": "States that the shield-share/epiTOC2 link survives adjustment for blood-cell fractions.",
+          "what_novel": "A robustness claim for a new pairing; not addressed by the paper.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "hollmann2020_clonal_culture": {
+      "novelty_evaluation": {
+        "paper_title": "Genetic barcoding reveals clonal dominance in iPSC-derived mesenchymal stromal cells (Hollmann et al. 2020)",
+        "phenomenon_effect": {
+          "what_is_known": "Stochastically acquired DNA methylation at senescence-associated regions did not clearly reflect clonal dynamics of MSC/iPSC/iMSC cultures.",
+          "what_introduced": "A person-level shield share linked to mitotic clocks and rising with age in blood cohorts.",
+          "what_novel": "No relevant content on gene-class protection, mitotic clocks in people or longitudinal cohorts.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jenkinson2017_entropy": {
+      "novelty_evaluation": {
+        "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome (Jenkinson et al. 2017)",
+        "phenomenon_effect": {
+          "what_is_known": "Methylation entropy and entropic sensitivity differ by tissue and change in older CD4+ T cells and keratinocytes; stochasticity is associated with chromatin organisation.",
+          "what_introduced": "Shield share per person and its association with epiTOC2, DunedinPACE and longitudinal age.",
+          "what_novel": "None of the shield-share associations appear.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Introduces an information-theoretic lens (energy landscapes, methylation channels, entropy) on methylation maintenance.",
+          "what_introduced": "A ratio of drift between essential and matched promoters as a person-level readout.",
+          "what_novel": "A different abstraction; the paper does not define gene-class drift contrasts per person.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "krepelova2025_tet_iron": {
+      "novelty_evaluation": {
+        "paper_title": "Iron homeostasis and cell clonality drive cancer-associated intestinal DNA methylation drift in aging (Krepelova et al. 2025)",
+        "phenomenon_effect": {
+          "what_is_known": "An ageing/colon-cancer promoter hypermethylation drift in intestinal stem cells is cell-intrinsic and not driven by cell division (slower organoid growth increased drift); EpiTOC2 is cited only as an existing mitotic clock.",
+          "what_introduced": "Shield share linked to the mitotic clock epiTOC2 in human blood.",
+          "what_novel": "Not addressed; the paper's drift at Wnt-inhibitor promoters is shown to be non-mitotic, a different locus class and tissue.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Drift is attributed to inflammation and reduced Wnt signalling impairing iron metabolism and TET activity, not to division.",
+          "what_introduced": "Implies the person-level shield erosion is coupled to mitotic history.",
+          "what_novel": "Not derivable from this paper, which argues for a non-mitotic driver at its loci.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "landan2012_epipolymorphism": {
+      "novelty_evaluation": {
+        "paper_title": "Epigenetic polymorphism and the stochastic formation of differentially methylated regions in normal and cancerous tissues (Landan et al. 2012; abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only: over 300 generations of fibroblast culture, population methylation changes arise from a stochastic stream of local aberrations; loci gain or lose resistance to methylation accumulation.",
+          "what_introduced": "Per-person shield share tied to epiTOC2 and rising longitudinally in blood.",
+          "what_novel": "No person-level, clock or longitudinal-cohort content in the abstract; full text unavailable.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Abstract only: locus-level resistance to methylation accumulation correlates with histone modification and CTCF occupancy.",
+          "what_introduced": "Implicitly, essential promoters keep resistance and lose it with mitotic history.",
+          "what_novel": "Resistance as a locus property is stated; its erosion per person with mitotic age is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "meyer2024_stochastic_variation": {
+      "novelty_evaluation": {
+        "paper_title": "Aging clocks based on accumulating stochastic variation (Meyer & Schumacher 2024)",
+        "phenomenon_effect": {
+          "what_is_known": "Clocks built from simulated stochastic variation predict chronological and biological age, including intervention effects (GHRKO, Tet3 mutant, CR, smoking) and reprogramming.",
+          "what_introduced": "A person-level shield share linked to epiTOC2, weakly to DunedinPACE, rising longitudinally.",
+          "what_novel": "No gene-class contrast, mitotic clock or longitudinal person-level analysis appears.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "The paper predicts that the level of stochasticity sets the pace of ageing.",
+          "what_introduced": "Pace-of-ageing clocks (DunedinPACE) show at most a weak link to the shield share.",
+          "what_novel": "A limitation on the stochasticity-sets-pace prediction as applied to selective protection; not in the paper.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Ageing clocks reframed as readouts of accumulated stochastic variation; the discussion remarks that faster-drifting CpGs are likely less efficiently maintained and less important for cell survival.",
+          "what_introduced": "Shield share as a person-level summary of selective protection.",
+          "what_novel": "The importance-vs-drift idea is a side remark; turning it into a per-person contrast is not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "moqri2024_prc2_ageindex": {
+      "novelty_evaluation": {
+        "paper_title": "PRC2-AgeIndex as a universal biomarker of aging and rejuvenation (Moqri et al. 2024)",
+        "phenomenon_effect": {
+          "what_is_known": "A per-sample index (PRC2-AgeIndex) of methylation gain at PRC2-bound LMRs rises with age, passage number and in cancer, not in post-mitotic oligodendrocytes, and is lowered by CR in mouse liver.",
+          "what_introduced": "Per-person shield share at essential promoters tied to epiTOC2 and rising longitudinally.",
+          "what_novel": "A replication-dependent per-sample index exists for PRC2 regions; the essential-promoter shield share is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Points to replication-dependent methylation gain; proposes active promoters stay unmethylated via R-loops and that silent PRC2 promoters can 'afford' marginal gain.",
+          "what_introduced": "Division-coupled erosion of protection at essential promoters.",
+          "what_novel": "The protection idea is a discussion remark; its division-dependent erosion per person is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Region-level index ranked by a chromatin feature instead of selected clock CpGs.",
+          "what_introduced": "A ratio of drift between essential and matched promoters per person.",
+          "what_novel": "Related but different abstraction.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "nachun2021_chip_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Clonal hematopoiesis associated with epigenetic aging and clinical outcomes (Nachun et al. 2021)",
+        "phenomenon_effect": {
+          "what_is_known": "CHIP is associated with epigenetic age acceleration in many clocks, strongest for intrinsic clocks; blood-count surrogates were examined.",
+          "what_introduced": "Shield share linked to epiTOC2 and weakly to DunedinPACE.",
+          "what_novel": "No gene-class shield, mitotic clock or DunedinPACE analysis.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Proposes that intrinsic age acceleration in CHIP may reflect increased proliferation/self-renewal of HSC clones (cites fibroblast population doublings).",
+          "what_introduced": "Shield erosion tied to mitotic history.",
+          "what_novel": "A proliferation account of person-level epigenetic ageing is hypothesised; its extension to the shield is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "rud2021_epigenetic_conservation": {
+      "novelty_evaluation": {
+        "paper_title": "Functional human genes typically exhibit epigenetic conservation (Rud et al. 2021)",
+        "phenomenon_effect": {
+          "what_is_known": "DepMap-essential genes are preferentially conserved (less drift) between clonal cultures and between crypts of one individual; across differently aged people the preferential conservation is 'largely maintained over a lifetime', with a non-significant trend to less conservation with age.",
+          "what_introduced": "The essential-vs-look-alike drift ratio grows with age within persons (longitudinal) and tracks epiTOC2.",
+          "what_novel": "Rud measures the same kind of within-person contrast but reports it stable with age (n.s. trend); a significant longitudinal rise and the mitotic-clock link are beyond the paper.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Drift accrues in all genes and purifying selection removes cells whose essential genes drift, so conservation reflects selection.",
+          "what_introduced": "The share rises with age, carried by directed (mean) change.",
+          "what_novel": "Rud's selection-on-random-drift account does not predict a directed component; unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Shown in cell lines and colon/SI crypts and endometrial glands, cross-sectionally for age.",
+          "what_introduced": "Extends to blood, to longitudinal cohorts and to clock correlates.",
+          "what_novel": "Scope extension is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Introduces epigenetic conservation of essential vs other genes, measured within an individual between two samples, as a readout (of gene function), and plots it against donor age.",
+          "what_introduced": "Shield share, the per-person essential-to-look-alike drift ratio, as a readout of a person's ageing.",
+          "what_novel": "The per-person essential-vs-other drift contrast is stated in Rud, though used to infer gene function rather than as a person-level ageing marker.",
+          "degree_of_novelty": "explicit_peripheral"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "seeboth2020_outliers": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation outlier burden, health, and ageing in Generation Scotland and the Lothian Birth Cohorts of 1921 and 1936 (Seeboth et al. 2020)",
+        "phenomenon_effect": {
+          "what_is_known": "A per-person stochastic measure (methylation outlier burden) rises with age cross-sectionally (n=7010) and within persons longitudinally (LBC1921 significant after cell-count adjustment; LBC1936 n.s.), and associates with Hannum, GrimAge and IEAA acceleration; SATSA (Wang et al.) reported the same.",
+          "what_introduced": "A different per-person measure, the essential-to-look-alike drift ratio, rising within persons (SATSA, SJLIFE) and linked to epiTOC2.",
+          "what_novel": "Within-person growth of a stochastic burden index is known; the shield-share index, its epiTOC2 link and its carriage by directed change are not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Longitudinal person-level drift indices in older adults (LBC, SATSA) are established.",
+          "what_introduced": "Extends person-level longitudinal analysis to a protected-vs-unprotected contrast and to SJLIFE.",
+          "what_novel": "New measure in a known design; derivable rather than stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "constraint_limitation": {
+          "what_is_known": "Outlier burden is heavily associated with estimated white-cell proportions and technical factors.",
+          "what_introduced": "The shield-share/epiTOC2 link survives blood-cell fractions.",
+          "what_novel": "A robustness claim for a new measure; the paper shows cell composition is the main confounder to rule out.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "A per-person count of stochastic epimutations is treated as a candidate biological-age marker.",
+          "what_introduced": "A per-person ratio of drift at essential promoters to matched promoters.",
+          "what_novel": "A new contrast within the established idea of person-level stochastic-drift biomarkers.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": {
+          "what_is_known": "Replicates rising outlier burden across GS, LBC1921, LBC1936 and the earlier SATSA report.",
+          "what_introduced": "Shield-share growth across SATSA and SJLIFE.",
+          "what_novel": "A cross-cohort regularity of a new index; not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        }
+      }
+    },
+    "slieker2016_variability": {
+      "novelty_evaluation": {
+        "paper_title": "Age-related accrual of methylomic variability is linked to fundamental ageing mechanisms (Slieker et al. 2016)",
+        "phenomenon_effect": {
+          "what_is_known": "Age-related variably methylated positions accrue at Polycomb-repressed CpGs; individuals with an 'aged methylome' show up-regulated DNA repair/apoptosis genes.",
+          "what_introduced": "Shield share at essential promoters linked to epiTOC2 and rising longitudinally.",
+          "what_novel": "Nothing on essential promoters or mitotic clocks.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Suggests genomic stress from hyperproliferation or DNA damage drives PRC2-associated variability.",
+          "what_introduced": "Mitotic coupling of shield erosion.",
+          "what_novel": "Hyperproliferation is a speculative driver for variability; not tied to essential promoters.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2010_polycomb": {
+      "novelty_evaluation": {
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (Teschendorff et al. 2010; abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only: stem-cell Polycomb target promoters gain methylation with age in blood and other tissues (OR 5.3).",
+          "what_introduced": "Shield share at essential promoters and its links to epiTOC2, DunedinPACE and longitudinal age.",
+          "what_novel": "Not addressed in the abstract; full text unavailable.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2013_thrift": {
+      "novelty_evaluation": {
+        "paper_title": "Age-associated epigenetic drift: implications, and a case of epigenetic thrift? (Teschendorff, West & Beck 2013)",
+        "phenomenon_effect": {
+          "what_is_known": "Reviews that genes with integral housekeeping functions (high interactome connectivity) appear protected from drift, and that drift has an intrinsic component reflecting stem-cell divisions and extrinsic/genetic components.",
+          "what_introduced": "A measured per-person shield share that follows the mitotic clock and grows within persons.",
+          "what_novel": "Protection and a division-driven intrinsic clock are both stated; that a person's protection erodes with mitotic history is derivable from the two but not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Proposes natural selection weeding out drift at essential genes; separates division-driven intrinsic drift from environmental and genetic components; MBD4 may modulate drift rate.",
+          "what_introduced": "Implies shield erosion is division-linked rather than pace-linked.",
+          "what_novel": "A hindsight synthesis of the review's two threads.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": {
+          "what_is_known": "Calls for dissecting drift into an intrinsic (stem-cell division) clock and extrinsic/genetic components as an open question.",
+          "what_introduced": "Assigns the shield share to the mitotic component, not the pace component.",
+          "what_novel": "The decomposition is proposed; placing the shield in it is new.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Introduces 'biological age' as the overall DNAm deregulation in an individual's genome.",
+          "what_introduced": "A person-level contrast between protected and unprotected promoters.",
+          "what_novel": "A refinement of the person-level deregulation notion; not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2020_epitoc2": {
+      "novelty_evaluation": {
+        "paper_title": "A comparison of epigenetic mitotic-like clocks for cancer risk prediction (Teschendorff 2020)",
+        "phenomenon_effect": {
+          "what_is_known": "epiTOC2 estimates cumulative stem-cell divisions from PRC2-promoter CpG gain; its CpGs are shown not to be confounded by blood cell-type heterogeneity, unlike solo-WCGWs.",
+          "what_introduced": "The shield share at essential promoters correlates with epiTOC2 across people.",
+          "what_novel": "Not addressed; follows in hindsight if shield erosion is division-driven.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Formal model: de novo methylation errors per division accumulate at unmethylated CpG-rich promoters.",
+          "what_introduced": "Shield erosion as a by-product of mitotic history.",
+          "what_novel": "Mechanism established for PRC2 CpGs; its application to essential promoters is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "epiTOC2 CpGs are robust to cell-type heterogeneity.",
+          "what_introduced": "The shield-share/epiTOC2 link survives blood-cell fractions.",
+          "what_novel": "Robustness of the new pairing is not in the paper.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "tong2024_stochastic_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Quantifying the stochastic component of epigenetic aging (Tong et al. 2024)",
+        "phenomenon_effect": {
+          "what_is_known": "In 25 cohorts, stochastic analogs reproduce most chronological-age accuracy; biological-age acceleration (PhenoAge in smokers and COVID-19; Horvath in males) is not driven by an increased stochastic rate, while mitotic age acceleration (EpiTOC2 and its stochastic analog StocM) is; immune-cell fractions (12 types) were accounted for.",
+          "what_introduced": "A person-level shield share linked to epiTOC2, robust to cell fractions, weakly linked to DunedinPACE.",
+          "what_novel": "The dichotomy 'stochastic drift tracks mitotic age, not biological-age acceleration' is the paper's central result; its instance for the shield share and for DunedinPACE is derivable, not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "States that DNAm changes after stem-cell division accrue quasi-stochastically, so faster division equals a faster stochastic rate; biological-age acceleration is attributed to nonstochastic processes.",
+          "what_introduced": "Shield erosion is division-coupled stochastic drift.",
+          "what_novel": "Mechanism explicit for clock CpGs; extension to a protected gene class is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": {
+          "what_is_known": "Explicitly unifies stochastic DNAm drift with mitotic clocks and separates both from biological-age clocks.",
+          "what_introduced": "Places the shield share on the mitotic side and off the pace side.",
+          "what_novel": "Adds no new unifying link beyond the paper's own; only a new member of an established grouping.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "generalization_scope_expansion": {
+          "what_is_known": "Shown for Horvath, Zhang, PhenoAge and EpiTOC2 CpGs in sorted cells and whole blood.",
+          "what_introduced": "Extends the stochastic/mitotic vs pace split to a gene-class contrast, to DunedinPACE and to longitudinal cohorts.",
+          "what_novel": "Scope extension is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "constraint_limitation": {
+          "what_is_known": "Concludes biological-age acceleration is driven by nonstochastic processes, with mitotic age the exception.",
+          "what_introduced": "DunedinPACE shows at most a weak link to the shield share.",
+          "what_novel": "DunedinPACE is not tested; the constraint follows in hindsight from the paper's conclusion.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Frames clocks by their stochastic fraction via stochastic analog clocks.",
+          "what_introduced": "Frames a person by the drift ratio between protected and matched promoters.",
+          "what_novel": "A different, compatible abstraction.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": {
+          "what_is_known": "Synthesises 25 cohorts (>22,000 samples) into a regularity: accuracy of chronological clocks is largely stochastic, mitotic acceleration is stochastic, biological acceleration is not.",
+          "what_introduced": "A cross-cohort regularity for the shield share.",
+          "what_novel": "Same direction as Tong's regularity; not stated for the shield.",
+          "degree_of_novelty": "derivable_unstated"
+        }
+      }
+    },
+    "vaidya2023_entropy_division": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation entropy as a measure of stem cell replication and aging (Vaidya et al. 2023)",
+        "phenomenon_effect": {
+          "what_is_known": "Methylation entropy (JSD) with age correlates with tissue-specific stem-cell division rates across 9 mouse tissues; drift is identical in stem and non-stem intestinal cells.",
+          "what_introduced": "Per-person shield share linked to epiTOC2 in human blood.",
+          "what_novel": "Division-driven drift across tissues is explicit; the per-person gene-class contrast is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Concludes drift and entropy are primarily caused by stem-cell replication errors; CR and inflammation modulate it via turnover.",
+          "what_introduced": "Shield erosion follows mitotic history.",
+          "what_novel": "Mechanism explicit; its consequence for a protected gene class is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "west2013_connectivity": {
+      "novelty_evaluation": {
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (West, Widschwendter & Teschendorff 2013; abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only: age-associated drift preferentially hits genes of low interactome connectivity.",
+          "what_introduced": "A per-person shield share linked to mitotic and pace clocks and longitudinal age.",
+          "what_novel": "Protection of central genes is known; its person-level variation and correlates are not in the abstract.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Abstract only: drift contrasted between gene classes defined by network position.",
+          "what_introduced": "A person-level drift ratio between gene classes.",
+          "what_novel": "Gene-class contrast known; as a per-person readout it is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "yang2016_epitoc": {
+      "novelty_evaluation": {
+        "paper_title": "Correlation of an epigenetic mitotic clock with cancer risk (Yang et al. 2016)",
+        "phenomenon_effect": {
+          "what_is_known": "epiTOC (pcgtAge) tick rate tracks stem-cell divisions, is corrected for blood composition and validated in sorted cells, and rises with smoking in buccal cells.",
+          "what_introduced": "Shield share correlates with epiTOC2.",
+          "what_novel": "A person-level mitotic readout exists; its correlation with the shield is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "PRC2-promoter hypermethylation is modelled as cell-replication errors in the stem-cell pool.",
+          "what_introduced": "Shield erosion as a replication-error consequence.",
+          "what_novel": "Extension to essential promoters is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "States Horvath's clock is not a mitotic clock and reflects a process unrelated to cell division.",
+          "what_introduced": "Pace clocks are only weakly tied to the shield share.",
+          "what_novel": "An analogous non-mitotic/clock separation, not shown for DunedinPACE or the shield.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "zhou2018_solo_wcgw": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation loss in late-replicating domains is linked to mitotic cell division (Zhou, Dinh et al. 2018)",
+        "phenomenon_effect": {
+          "what_is_known": "PMD solo-WCGW hypomethylation increases with age and tracks cell divisions; proposed as a mitotic clock.",
+          "what_introduced": "Shield share at essential promoters linked to epiTOC2.",
+          "what_novel": "Different loci (late-replicating PMDs) and no person-level gene-class contrast.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Late replication causes progressive maintenance failure per division.",
+          "what_introduced": "Division-coupled shield erosion.",
+          "what_novel": "Mechanism for PMDs; not for promoters.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    }
+  },
+  "aggregated": {
+    "phenomenon_effect": {
+      "what_is_known": "Protection of housekeeping/essential genes from drift is known (Teschendorff 2013 review; West 2013 abstract; Rud 2021), and Rud already measures a per-person essential-vs-other contrast, finding it stable with age (n.s. trend). Tong 2024 shows stochastic drift tracks mitotic-age (EpiTOC2) but not biological-age acceleration after immune-cell adjustment; Seeboth 2020 shows a per-person stochastic burden rising within persons longitudinally.",
+      "what_introduced": "The shield share per person correlates with epiTOC2 after blood-cell fractions, only weakly with DunedinPACE, and rises within persons in SATSA and SJLIFE, carried by directed change.",
+      "what_novel": "No paper states the shield-share associations; they follow in hindsight from Tong plus the protection literature, while the significant longitudinal rise goes beyond Rud's stable-with-age result and the directed-change component is not anticipated anywhere.",
+      "degree_of_novelty": "derivable_unstated",
+      "references": {
+        "Tong 2024 stochastic vs mitotic clocks": "tong2024_stochastic_clocks",
+        "Rud 2021 epigenetic conservation": "rud2021_epigenetic_conservation",
+        "Seeboth 2020 outlier burden": "seeboth2020_outliers",
+        "Teschendorff 2013 thrift review": "teschendorff2013_thrift",
+        "West 2013 connectivity (abstract)": "west2013_connectivity"
+      }
+    },
+    "explanatory_mechanistic": {
+      "what_is_known": "Division-coupled drift is established (Yang 2016, Teschendorff 2020, Vaidya 2023, Tong 2024, Endicott 2022, Zhou 2018); Rud 2021 explains preferential conservation by purifying selection on random drift; Krepelova 2025 shows some promoter drift is non-mitotic (TET/iron).",
+      "what_introduced": "Implicitly, that a person's shield erodes with mitotic history and through directed change, not with pace of ageing.",
+      "what_novel": "A hindsight consequence of the division-drives-drift literature; the directed-change part is not predicted by Rud's selection account. Explanatory content of the statement is thin.",
+      "degree_of_novelty": "derivable_unstated",
+      "references": {
+        "Tong 2024": "tong2024_stochastic_clocks",
+        "Vaidya 2023": "vaidya2023_entropy_division",
+        "Rud 2021": "rud2021_epigenetic_conservation",
+        "Krepelova 2025": "krepelova2025_tet_iron",
+        "Yang 2016 epiTOC": "yang2016_epitoc",
+        "Teschendorff 2020 epiTOC2": "teschendorff2020_epitoc2"
+      }
+    },
+    "unification": {
+      "what_is_known": "Tong 2024 explicitly groups stochastic DNAm drift with mitotic clocks (EpiTOC2/StocM) and separates both from biological-age clocks; Teschendorff 2013 proposed splitting drift into intrinsic (division) and extrinsic components; Crofts 2026 (abstract) unifies methylation-ageing patterns under stem-cell dynamics.",
+      "what_introduced": "Places the shield share on the mitotic side, off the pace side.",
+      "what_novel": "No new unifying link: the shield share joins a grouping Tong already states as a central result.",
+      "degree_of_novelty": "explicit_established",
+      "references": {
+        "Tong 2024": "tong2024_stochastic_clocks",
+        "Teschendorff 2013": "teschendorff2013_thrift",
+        "Crofts 2026 SCARLET (abstract)": "crofts2026_scarlet"
+      }
+    },
+    "generalization_scope_expansion": {
+      "what_is_known": "Person-level longitudinal drift indices exist (Seeboth 2020, citing SATSA); Rud 2021's within-person essential contrast is shown in crypts and cell lines, cross-sectionally; Tong 2024's stochastic/mitotic split covers Horvath, Zhang, PhenoAge and EpiTOC2 CpGs.",
+      "what_introduced": "Extends the essential-promoter contrast to blood, to longitudinal cohorts (SATSA, SJLIFE) and to clock correlates incl. DunedinPACE.",
+      "what_novel": "Scope extension of known pieces; unstated.",
+      "degree_of_novelty": "derivable_unstated",
+      "references": {
+        "Seeboth 2020": "seeboth2020_outliers",
+        "Rud 2021": "rud2021_epigenetic_conservation",
+        "Tong 2024": "tong2024_stochastic_clocks"
+      }
+    },
+    "constraint_limitation": {
+      "what_is_known": "Tong 2024 concludes biological-age acceleration is nonstochastic except for mitotic age; Yang 2016 states Horvath's clock is not mitotic; Meyer 2024 instead predicts stochasticity sets the pace of ageing; Endicott 2022 and Seeboth 2020 flag cell-type confounding of mitotic clocks and drift burdens.",
+      "what_introduced": "DunedinPACE is at most weakly tied to the shield share; the epiTOC2 link survives blood-cell fractions.",
+      "what_novel": "DunedinPACE is not tested in any paper; the constraint follows in hindsight from Tong and runs against Meyer's prediction.",
+      "degree_of_novelty": "derivable_unstated",
+      "references": {
+        "Tong 2024": "tong2024_stochastic_clocks",
+        "Meyer 2024": "meyer2024_stochastic_variation",
+        "Yang 2016": "yang2016_epitoc",
+        "Endicott 2022": "endicott2022_replitali",
+        "Seeboth 2020": "seeboth2020_outliers"
+      }
+    },
+    "conceptual_reframing_abstraction": {
+      "what_is_known": "Rud 2021 already defines a within-person contrast of drift between essential and other genes and plots it against donor age, though to infer gene function; Seeboth 2020 treats a per-person stochastic burden as a biological-age marker; Teschendorff 2013 defines biological age as a person's overall DNAm deregulation.",
+      "what_introduced": "Shield share: a per-person essential-to-look-alike drift ratio as an ageing readout.",
+      "what_novel": "The abstraction is stated in Rud as a method/side analysis rather than as a person-level ageing marker; recasting it as such is a weak, peripheral novelty.",
+      "degree_of_novelty": "explicit_peripheral",
+      "references": {
+        "Rud 2021": "rud2021_epigenetic_conservation",
+        "Seeboth 2020": "seeboth2020_outliers",
+        "Teschendorff 2013": "teschendorff2013_thrift"
+      }
+    },
+    "empirical_synthesis_meta_regulariry": {
+      "what_is_known": "Tong 2024 synthesises 25 cohorts into a stochastic/mitotic vs biological regularity; Seeboth 2020 replicates rising per-person burden across GS, LBC and SATSA.",
+      "what_introduced": "Shield-share growth and its clock correlates across SATSA, SJLIFE and EPIC-Italy.",
+      "what_novel": "A cross-cohort regularity of a new index; consistent with but not stated by prior syntheses.",
+      "degree_of_novelty": "derivable_unstated",
+      "references": {
+        "Tong 2024": "tong2024_stochastic_clocks",
+        "Seeboth 2020": "seeboth2020_outliers"
+      }
+    }
+  },
+  "binary": {
+    "phenomenon_effect": "novel",
+    "explanatory_mechanistic": "novel",
+    "unification": "not_novel",
+    "generalization_scope_expansion": "novel",
+    "constraint_limitation": "novel",
+    "conceptual_reframing_abstraction": "not_novel",
+    "empirical_synthesis_meta_regulariry": "novel"
+  }
+}

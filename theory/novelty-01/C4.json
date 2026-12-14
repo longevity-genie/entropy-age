@@ -1,0 +1,578 @@
+{
+  "claim": {
+    "id": "C4",
+    "theory_description": "Active promoters drift less with age across human tissues and mammals",
+    "statement": "Cell division sets the pace of drift at the matched (look-alike) promoter CpGs: across 44 culture arms, drift per day rises in proportion to the division rate, with part accruing without division; but the shield itself does not need division: it is as large in post-mitotic as in renewing cell types, and contact-inhibited cells keep part of it.",
+    "scope": "Cultured primary cells (Endicott 2022 culture arms), sorted post-mitotic and renewing cell types."
+  },
+  "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
+  "per_paper": {
+    "crofts2026_scarlet": {
+      "novelty_evaluation": {
+        "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only (limits this verdict): a model of haematopoietic stem-cell divisions (pool size to division rate) explains several age methylation patterns in blood and across 11 mammals.",
+          "what_introduced": "C4's division-paced drift with a division-independent shield.",
+          "what_novel": "Division as a driver of age methylation is explicit in the abstract; a shield independent of division is not mentioned.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Abstract only: stem-cell dynamics proposed as the unifying driver of age methylation patterns.",
+          "what_introduced": "C4 claims the shield is not set by division.",
+          "what_novel": "Counter to a pure division account; cannot be checked against the full text.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "day2013_tissue_drift": {
+      "novelty_evaluation": {
+        "paper_title": "Differential DNA methylation with age displays both common and dynamic features across human tissues that are influenced by CpG landscape",
+        "phenomenon_effect": {
+          "what_is_known": "In the discussion Day cites that age methylation errors increase in mitotic cells while non-mitotic tissue stays unchanged, and proposes adult stem-cell activity as a driver.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Division-linked drift appears as a cited side remark; the shield is not addressed.",
+          "degree_of_novelty": "explicit_peripheral"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "endicott2022_replitali": {
+      "novelty_evaluation": {
+        "paper_title": "Cell division drives DNA methylation loss in late-replicating domains in primary human cells",
+        "phenomenon_effect": {
+          "what_is_known": "In serially passaged primary cells, PMD solo-WCGW methylation loss tracks population doublings; serum deprivation slows division and proportionally slows loss; mitomycin C arrest halts it in two of three lines (one loses ~5x less); ambient oxygen speeds loss, attributed to unscheduled DNA synthesis; contact-inhibited fibroblasts in an external series were stable on RepliTali. High expression protects gene-associated PMD solo-WCGWs from this division-driven loss.",
+          "what_introduced": "C4 states that division sets the pace of drift at matched look-alike promoter CpGs across 44 culture arms (drift per day proportional to division rate, part without division), and that the essential-promoter shield does not need division: as large in post-mitotic as renewing cell types, partly kept in contact-inhibited cells.",
+          "what_novel": "The division-pace half is shown directly by Endicott for PMD solo-WCGWs in the same culture system; the claim that the shield is division-independent and equally large in post-mitotic cells is not in the paper.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Endicott's mechanism: incomplete maintenance remethylation at replication (late replication, low CpG density), plus loss during repair synthesis; transcription (H3K36me3) protects.",
+          "what_introduced": "C4 separates the cause of drift pace (division) from the cause of protection (not division).",
+          "what_novel": "The separation is not stated; Endicott shows protection operating within dividing cells, which hints at but does not establish independence from division.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Division-proportional drift with a residual non-division component is established by Endicott in these very culture arms, for PMD solo-WCGWs.",
+          "what_introduced": "C4 measures the same relation at matched promoter CpGs using a distance-from-young drift metric.",
+          "what_novel": "Re-measuring a known relation at another CpG class on the same data is an application to a new feature set, not an analytical extension.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "constraint_limitation": {
+          "what_is_known": "Endicott notes that some loss occurs without scheduled replication (oxygen/UDS caveat) and that one MMC-arrested line still lost methylation.",
+          "what_introduced": "C4 states the shield does not require division.",
+          "what_novel": "The 'part without division' caveat is explicit in Endicott; the shield's division independence is not.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": {
+          "what_is_known": "Endicott, a single study, establishes drift proportional to division in culture.",
+          "what_introduced": "C4 restates this across 44 arms.",
+          "what_novel": "Reanalysis of Endicott's own arms; no cross-study synthesis beyond it.",
+          "degree_of_novelty": "explicit_established"
+        }
+      }
+    },
+    "hollmann2020_clonal_culture": {
+      "novelty_evaluation": {
+        "paper_title": "Genetic barcoding reveals clonal dominance in iPSC-derived mesenchymal stromal cells",
+        "phenomenon_effect": {
+          "what_is_known": "Stochastically acquired methylation at senescence-associated regions in cultured MSCs/iPSCs did not clearly reflect clonal dynamics.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Not addressed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jenkinson2017_entropy": {
+      "novelty_evaluation": {
+        "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on cell division as a driver of methylation drift, nor on a promoter shield in dividing versus non-dividing cells.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "krepelova2025_tet_iron": {
+      "novelty_evaluation": {
+        "paper_title": "Iron homeostasis and cell clonality drive cancer-associated intestinal DNA methylation drift in aging",
+        "phenomenon_effect": {
+          "what_is_known": "Intestinal age drift at Wnt-related promoters persists in organoids and is 'not driven by cell division': organoids grown slower (reduced ENR, R-spondin, EGF, glucose) showed equal or more drift; the discussion classifies drift into tissue-independent, mitotic and non-mitotic kinds.",
+          "what_introduced": "C4: division paces drift at look-alike CpGs with a part accruing without division; the shield is division-independent.",
+          "what_novel": "Division-independent drift is explicitly shown for one locus class; division-paced drift and the shield's division independence are not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Non-mitotic drift is driven by inflammation and reduced Wnt signalling impairing iron homeostasis and TET activity.",
+          "what_introduced": "C4 assigns pace to division and protection to something other than division.",
+          "what_novel": "Krepelova shows a non-division mechanism for drift, not for protection.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Krepelova explicitly partitions age drift into tissue-independent, mitotic and non-mitotic components.",
+          "what_introduced": "C4 partitions pace of drift (division) from the shield (division-independent).",
+          "what_novel": "Partitioning drift by mitotic dependence is established; partitioning the shield from the pace is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "landan2012_epipolymorphism": {
+      "novelty_evaluation": {
+        "paper_title": "Epigenetic polymorphism and the stochastic formation of differentially methylated regions in normal and cancerous tissues (abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only (limits this verdict): over 300 generations of immortalised fibroblasts, methylation changes arise as a stream of stochastic aberrations, with loci gaining or losing resistance to accumulation in step with histone marks and CTCF.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Generation-linked stochastic drift in culture is stated; locus resistance is tied to chromatin, not division; non-dividing cells are not studied.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "meyer2024_stochastic_variation": {
+      "novelty_evaluation": {
+        "paper_title": "Aging clocks based on accumulating stochastic variation",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on cell division as a driver of methylation drift, nor on a promoter shield in dividing versus non-dividing cells.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "moqri2024_prc2_ageindex": {
+      "novelty_evaluation": {
+        "paper_title": "PRC2-AgeIndex as a universal biomarker of aging and rejuvenation",
+        "phenomenon_effect": {
+          "what_is_known": "High-PRC2 LMRs gain methylation with age 'in all examined somatic mitotic cells', with passage number in cultured fibroblasts and in tumours; post-mitotic oligodendrocytes show no significant gain with age.",
+          "what_introduced": "C4: division paces drift at look-alike CpGs; the shield is division-independent and as large in post-mitotic as renewing cells.",
+          "what_novel": "Division-driven drift (at PRC2 LMRs) and its absence in a post-mitotic type are explicit; the shield's behaviour in post-mitotic cells is not addressed.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Division-driven gain at PRC2 LMRs in culture and tissues, absent in post-mitotic oligodendrocytes.",
+          "what_introduced": "The same relation at matched promoter CpGs.",
+          "what_novel": "Core relation established.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "constraint_limitation": {
+          "what_is_known": "Moqri implies drift (at PRC2 LMRs) needs division.",
+          "what_introduced": "C4: some drift and the shield persist without division.",
+          "what_novel": "Not stated in Moqri; partly contrary to its oligodendrocyte observation for drift.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "nachun2021_chip_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Clonal hematopoiesis associated with epigenetic aging and clinical outcomes",
+        "phenomenon_effect": {
+          "what_is_known": "Cites that intrinsic epigenetic ageing may be partly driven by cell divisions and correlates with population doublings, and suggests clonal over-proliferation in CHIP accelerates it.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Division-linked ageing is a cited side remark; the shield is not addressed.",
+          "degree_of_novelty": "explicit_peripheral"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "rud2021_epigenetic_conservation": {
+      "novelty_evaluation": {
+        "paper_title": "Functional human genes typically exhibit epigenetic conservation",
+        "phenomenon_effect": {
+          "what_is_known": "Methylation of all genes drifts with time in serially passaged clonal lines (2.5, 14, 20 months), with essential genes conserved; conservation is larger in adult crypts, attributed to more divisions.",
+          "what_introduced": "C4: drift pace follows division; the shield does not need division and is as large in post-mitotic cells.",
+          "what_novel": "Time/division-linked drift with preferential conservation in proliferating cells is shown; the shield in non-dividing cells is not examined.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Rud explains conservation of essential genes by negative selection among proliferating cells ('purifying selection can act within weeks'), which requires turnover.",
+          "what_introduced": "C4 states the shield does not need division and is as large in post-mitotic cells.",
+          "what_novel": "This contradicts a proliferation-dependent selection mechanism for the shield; not in Rud.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Rud's model needs proliferation for selection to conserve functional genes.",
+          "what_introduced": "C4: the shield holds without division.",
+          "what_novel": "A limiting condition on Rud's selection account that the paper does not state.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "seeboth2020_outliers": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation outlier burden, health, and ageing in Generation Scotland and the Lothian Birth Cohorts of 1921 and 1936",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on cell division as a driver of methylation drift, nor on a promoter shield in dividing versus non-dividing cells.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "slieker2016_variability": {
+      "novelty_evaluation": {
+        "paper_title": "Age-related accrual of methylomic variability is linked to fundamental ageing mechanisms",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on cell division as a driver of methylation drift, nor on a promoter shield in dividing versus non-dividing cells.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2010_polycomb": {
+      "novelty_evaluation": {
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only (limits this verdict): Polycomb-target promoters gain methylation with age across tissues, including mesenchymal stem cells.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Division is not discussed in the abstract.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2013_thrift": {
+      "novelty_evaluation": {
+        "paper_title": "Age-associated epigenetic drift: implications, and a case of epigenetic thrift?",
+        "phenomenon_effect": {
+          "what_is_known": "The review cites a proposal that deregulation accrues 'in direct proportion to the number of cell divisions', distinguishes drift tracking stem-cell divisions from drift due to exposures, and states housekeeping/essential genes are more protected, speculatively by natural selection.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Division-proportional drift is stated as a cited proposal; protection is attributed to organism-level selection, which does not require somatic division, but the shield's size in post-mitotic versus renewing cells is not discussed.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Protection of essential genes is speculatively ascribed to germline natural selection, and drift partly to cell divisions.",
+          "what_introduced": "C4 separates the division-driven pace from a division-independent shield.",
+          "what_novel": "The separation is compatible with but not stated in the review.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2020_epitoc2": {
+      "novelty_evaluation": {
+        "paper_title": "A comparison of epigenetic mitotic-like clocks for cancer risk prediction",
+        "phenomenon_effect": {
+          "what_is_known": "epiTOC2 estimates intrinsic stem-cell division rates of tissues from age gain at unmethylated promoter CpGs, agreeing with experimental rates (r = 0.92).",
+          "what_introduced": "C4's division-paced drift plus division-independent shield.",
+          "what_novel": "Drift rate proportional to division rate is explicit and quantitative; the shield is not addressed.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Quantitative proportionality of promoter drift to division rate across tissues.",
+          "what_introduced": "The same in culture arms.",
+          "what_novel": "Established.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": {
+          "what_is_known": "Synthesises experimental division-rate estimates across tissues with DNAm-derived rates.",
+          "what_introduced": "C4's division-proportional regularity.",
+          "what_novel": "Explicitly established.",
+          "degree_of_novelty": "explicit_established"
+        }
+      }
+    },
+    "tong2024_stochastic_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Quantifying the stochastic component of epigenetic aging",
+        "phenomenon_effect": {
+          "what_is_known": "Stochastic DNAm accrual linked to stem-cell division underlies mitotic clocks (StocM/epiTOC2); Horvath clock CpGs are described as non-mitotic.",
+          "what_introduced": "C4's split of division-paced drift from a division-independent shield.",
+          "what_novel": "Both mitotic and non-mitotic stochastic drift are recognised; the shield is not addressed.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Distinguishes mitotic from non-mitotic stochastic components of clocks.",
+          "what_introduced": "C4 distinguishes pace (division) from protection (division-independent).",
+          "what_novel": "Adjacent decomposition; not the same.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "vaidya2023_entropy_division": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation entropy as a measure of stem cell replication and aging",
+        "phenomenon_effect": {
+          "what_is_known": "Fold change of methylation entropy with age across mouse tissues correlates strongly with stem-cell turnover (heart ~1-fold, colon ~3-fold); stem and non-stem intestinal cells drift identically; authors conclude drift is 'primarily caused by' stem-cell replication.",
+          "what_introduced": "C4: division paces drift at look-alike CpGs, part accrues without division, and the shield is as large in post-mitotic as renewing cell types.",
+          "what_novel": "Division-paced drift in vivo is explicit; the residual non-division component and the division-independent shield are not, and the latter qualifies Vaidya's replication-only conclusion.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Vaidya establishes in vivo, across eight mouse tissues, that drift rate scales with division rate.",
+          "what_introduced": "C4 shows it in culture arms at promoter look-alike CpGs.",
+          "what_novel": "The core relation is established; C4 applies it to another system.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "constraint_limitation": {
+          "what_is_known": "Vaidya attributes most drift to stem-cell replication and finds minimal change in low-turnover heart.",
+          "what_introduced": "C4: part of drift accrues without division, and protection persists without division.",
+          "what_novel": "Both constraints qualify Vaidya's conclusion and are not stated in it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": {
+          "what_is_known": "Vaidya synthesises tissue turnover estimates with entropy change across tissues.",
+          "what_introduced": "C4's division-paced drift regularity.",
+          "what_novel": "The cross-tissue regularity is explicitly stated by Vaidya.",
+          "degree_of_novelty": "explicit_established"
+        }
+      }
+    },
+    "west2013_connectivity": {
+      "novelty_evaluation": {
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "The paper does not report on cell division as a driver of methylation drift, nor on a promoter shield in dividing versus non-dividing cells. (abstract only)",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Nothing in this paper bears on it.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "yang2016_epitoc": {
+      "novelty_evaluation": {
+        "paper_title": "Correlation of an epigenetic mitotic clock with cancer risk",
+        "phenomenon_effect": {
+          "what_is_known": "Gain at PRC2-target promoter CpGs defines a tick rate correlating with tissue stem-cell division rates; the model ignores post-mitotic changes, acknowledged as a limitation.",
+          "what_introduced": "C4's division-paced drift plus division-independent shield.",
+          "what_novel": "Division-paced promoter drift is explicit; the shield's independence is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Division-proportional gain at promoter CpGs in vivo.",
+          "what_introduced": "The relation in culture at look-alike CpGs.",
+          "what_novel": "Core relation established.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "constraint_limitation": {
+          "what_is_known": "Yang lists post-mitotic active changes as outside epiTOC.",
+          "what_introduced": "C4: part of drift accrues without division; the shield is division-independent.",
+          "what_novel": "The first is a stated limitation; the second is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "zhou2018_solo_wcgw": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation loss in late-replicating domains is linked to mitotic cell division",
+        "phenomenon_effect": {
+          "what_is_known": "PMD hypomethylation tracks cell divisions from fetal development on, strongest in high-turnover tissues; post-mitotic brain lacks clear PMDs; H3K36me3-marked transcribed regions resist loss.",
+          "what_introduced": "C4's division-paced drift and division-independent shield.",
+          "what_novel": "Division-paced drift is explicit for PMDs; the shield's division independence is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": {
+          "what_is_known": "Division-linked methylation loss across tissues.",
+          "what_introduced": "The relation at promoter look-alike CpGs.",
+          "what_novel": "Established core relation.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    }
+  },
+  "aggregated": {
+    "novelty_evaluation": {
+      "paper_title": "C4: aggregated over 21 prior papers",
+      "phenomenon_effect": {
+        "what_is_known": "That division sets the pace of methylation drift is shown directly in culture by Endicott 2022 (proportional slowing with serum deprivation, arrest by mitomycin C, some loss without replication) and in vivo by Vaidya 2023, Teschendorff 2020, Yang 2016, Zhou 2018 and Moqri 2024 (no gain in post-mitotic oligodendrocytes); Krepelova 2025 shows drift not driven by division.",
+        "what_introduced": "The same pace law at matched look-alike promoter CpGs, plus the dissociation: the essential-promoter shield is as large in post-mitotic as in renewing cell types and partly kept in contact-inhibited cells.",
+        "what_novel": "The division-pace half is established; the shield's independence of division and its equal size in post-mitotic cells are stated nowhere and run against Rud 2021's proliferation-dependent selection account and Vaidya's replication-only reading.",
+        "degree_of_novelty": "genuinely_new",
+        "references": {
+          "Endicott 2022": "endicott2022_replitali",
+          "Vaidya 2023": "vaidya2023_entropy_division",
+          "Teschendorff 2020": "teschendorff2020_epitoc2",
+          "Yang 2016": "yang2016_epitoc",
+          "Zhou 2018": "zhou2018_solo_wcgw",
+          "Moqri 2024": "moqri2024_prc2_ageindex",
+          "Krepelova 2025": "krepelova2025_tet_iron",
+          "Rud 2021": "rud2021_epigenetic_conservation"
+        }
+      },
+      "explanatory_mechanistic": {
+        "what_is_known": "Drift pace is explained by imperfect maintenance at replication (Endicott 2022, Zhou 2018) and by non-mitotic TET/iron mechanisms (Krepelova 2025); protection is explained by transcription (Endicott) or by selection among proliferating cells (Rud 2021) or germline selection (Teschendorff 2013).",
+        "what_introduced": "Two separate causes: division sets the pace; protection is not produced by division.",
+        "what_novel": "The separation follows in hindsight from Endicott's expression protection plus Krepelova's non-mitotic drift, but no paper states it, and it excludes Rud's proliferation-selection mechanism.",
+        "degree_of_novelty": "derivable_unstated",
+        "references": {
+          "Endicott 2022": "endicott2022_replitali",
+          "Zhou 2018": "zhou2018_solo_wcgw",
+          "Krepelova 2025": "krepelova2025_tet_iron",
+          "Rud 2021": "rud2021_epigenetic_conservation",
+          "Teschendorff 2013": "teschendorff2013_thrift"
+        }
+      },
+      "unification": {
+        "what_is_known": "Mitotic-clock work (Yang 2016, Teschendorff 2020, Endicott 2022, Vaidya 2023) and gene-protection work (Teschendorff 2013, Rud 2021) are separate literatures.",
+        "what_introduced": "The statement places both in one picture: division-driven pace acting on all promoters, with a division-independent shield on top.",
+        "what_novel": "The joint picture is implicit and unstated in prior work; it reconciles rather than subsumes the two lines.",
+        "degree_of_novelty": "derivable_unstated",
+        "references": {
+          "Yang 2016": "yang2016_epitoc",
+          "Teschendorff 2020": "teschendorff2020_epitoc2",
+          "Endicott 2022": "endicott2022_replitali",
+          "Vaidya 2023": "vaidya2023_entropy_division",
+          "Teschendorff 2013": "teschendorff2013_thrift",
+          "Rud 2021": "rud2021_epigenetic_conservation"
+        }
+      },
+      "generalization_scope_expansion": {
+        "what_is_known": "Division-proportional drift with a residual non-division part is established in these same culture arms (Endicott 2022) and across tissues (Vaidya 2023, Teschendorff 2020, Moqri 2024).",
+        "what_introduced": "The relation re-measured at matched look-alike promoter CpGs with a distance-from-young metric.",
+        "what_novel": "An application of a known relation to another CpG class on the same data; no analytical extension.",
+        "degree_of_novelty": "explicit_established",
+        "references": {
+          "Endicott 2022": "endicott2022_replitali",
+          "Vaidya 2023": "vaidya2023_entropy_division",
+          "Teschendorff 2020": "teschendorff2020_epitoc2",
+          "Moqri 2024": "moqri2024_prc2_ageindex"
+        }
+      },
+      "constraint_limitation": {
+        "what_is_known": "Endicott 2022 and Krepelova 2025 state that some drift occurs without division; Vaidya 2023 concludes drift is primarily replication-driven; Rud 2021's conservation requires selection among dividing cells.",
+        "what_introduced": "The shield does not require division: equal in post-mitotic and renewing types, partly kept under contact inhibition.",
+        "what_novel": "The 'part without division' clause is established; the division independence of the shield is new and limits proliferation-based selection accounts.",
+        "degree_of_novelty": "genuinely_new",
+        "references": {
+          "Endicott 2022": "endicott2022_replitali",
+          "Krepelova 2025": "krepelova2025_tet_iron",
+          "Vaidya 2023": "vaidya2023_entropy_division",
+          "Rud 2021": "rud2021_epigenetic_conservation"
+        }
+      },
+      "conceptual_reframing_abstraction": {
+        "what_is_known": "Drift is already partitioned into mitotic and non-mitotic components (Krepelova 2025, Tong 2024, Teschendorff 2013).",
+        "what_introduced": "A partition of pace (division) versus protection (division-independent).",
+        "what_novel": "Adjacent to the established mitotic/non-mitotic split but applied to the shield; unstated.",
+        "degree_of_novelty": "derivable_unstated",
+        "references": {
+          "Krepelova 2025": "krepelova2025_tet_iron",
+          "Tong 2024": "tong2024_stochastic_clocks",
+          "Teschendorff 2013": "teschendorff2013_thrift"
+        }
+      },
+      "empirical_synthesis_meta_regulariry": {
+        "what_is_known": "That drift rate scales with division rate is a repeatedly stated cross-study regularity (Vaidya 2023, Teschendorff 2020, Yang 2016, Endicott 2022, Moqri 2024).",
+        "what_introduced": "The regularity across 44 culture arms, plus a single-analysis finding on the shield.",
+        "what_novel": "The synthesised regularity is established; the novel part is not a cross-study synthesis.",
+        "degree_of_novelty": "explicit_established",
+        "references": {
+          "Vaidya 2023": "vaidya2023_entropy_division",
+          "Teschendorff 2020": "teschendorff2020_epitoc2",
+          "Yang 2016": "yang2016_epitoc",
+          "Endicott 2022": "endicott2022_replitali",
+          "Moqri 2024": "moqri2024_prc2_ageindex"
+        }
+      }
+    }
+  },
+  "binary": {
+    "phenomenon_effect": "novel",
+    "explanatory_mechanistic": "novel",
+    "unification": "novel",
+    "generalization_scope_expansion": "not_novel",
+    "constraint_limitation": "novel",
+    "conceptual_reframing_abstraction": "novel",
+    "empirical_synthesis_meta_regulariry": "not_novel"
+  }
+}

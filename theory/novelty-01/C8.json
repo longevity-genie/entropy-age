@@ -1,0 +1,491 @@
+{
+  "claim": {
+    "id": "C8",
+    "statement": "Drift at the shielded set is not Polycomb drift: the essential-promoter gap nearly doubles at non-Polycomb islands, and replication timing barely explains housekeeping drift at fixed expression.",
+    "scope": "Human tissues; Polycomb-target annotation; replication-timing maps.",
+    "theory_description": "Active promoters drift less with age across human tissues and mammals"
+  },
+  "method": "asta-theorizer qualified novelty (EvaluationQualifiedNovelty.py at bb3a1b2), judged by hand by a Claude agent following its prompts; no model API call",
+  "per_paper": {
+    "crofts2026_scarlet": {
+      "novelty_evaluation": {
+        "paper_title": "A unifying model of stem cell dynamics explains age-related methylation patterns across mammals (abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "day2013_tissue_drift": {
+      "novelty_evaluation": {
+        "paper_title": "Differential DNA methylation with age displays both common and dynamic features across human tissues that are influenced by CpG landscape",
+        "phenomenon_effect": {
+          "what_is_known": "Common age-gain CpGs sit in bivalent/poised (H3K27me3) states and near poorly expressed genes; tissue-specific loss CpGs sit in active promoters and enhancers; gain CpGs are enriched in lamina-associated domains.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap is not Polycomb drift (it nearly doubles at non-Polycomb islands) and that replication timing barely explains housekeeping drift once expression is fixed.",
+          "what_novel": "No essential-gene gap tested at non-Polycomb islands, nor replication timing at fixed expression.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Abstract states 'tissue-specific gene expression may protect against common age-dependent methylation', alongside the bivalent-chromatin association.",
+          "what_introduced": "C8 excludes Polycomb targeting and replication timing as the cause of the shield, leaving promoter use/activity (stated in sibling claims) as the candidate.",
+          "what_novel": "Expression-based protection is stated, which makes an expression rather than Polycomb account of the shield derivable, but the two are not disentangled.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Separates common (poised/bivalent) from tissue-specific (active chromatin) age effects.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_novel": "The chromatin-class partition of drift is explicit and central here.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "endicott2022_replitali": {
+      "novelty_evaluation": {
+        "paper_title": "Cell division drives DNA methylation loss in late-replicating domains in primary human cells",
+        "phenomenon_effect": {
+          "what_is_known": "In culture, PMD solo-WCGWs in the latest-replicating regions lose methylation fastest, and high expression of the associated gene is protective; the two are reported side by side, not with RT tested at fixed expression.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap is not Polycomb drift (it nearly doubles at non-Polycomb islands) and that replication timing barely explains housekeeping drift once expression is fixed.",
+          "what_novel": "RT at fixed expression for housekeeping promoters is not tested; it is derivable only by noting that housekeeping CGI promoters are not PMD solo-WCGWs. Polycomb is not analysed.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "RT governs loss within PMDs; expression independently protects.",
+          "what_introduced": "C8 bounds the reach of the two established drift mechanisms: PRC2-target hypermethylation does not account for the essential-promoter gap, and replication-timing-driven loss does not account for housekeeping drift at fixed expression.",
+          "what_novel": "That RT has little purchase on housekeeping promoter drift is derivable but not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "hollmann2020_clonal_culture": {
+      "novelty_evaluation": {
+        "paper_title": "Genetic barcoding reveals clonal dominance in iPSC-derived mesenchymal stromal cells",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "jenkinson2017_entropy": {
+      "novelty_evaluation": {
+        "paper_title": "Potential energy landscapes identify the information-theoretic nature of the epigenome",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Supplementary-note finding that Jensen-Shannon distances associate with PRC2 binding at enhancers, suggesting PRC2 controls methylation stochasticity.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_novel": "Polycomb as a governor of methylation variability is stated peripherally.",
+          "degree_of_novelty": "explicit_peripheral"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "krepelova2025_tet_iron": {
+      "novelty_evaluation": {
+        "paper_title": "Iron homeostasis and cell clonality drive cancer-associated intestinal DNA methylation drift in aging",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "landan2012_epipolymorphism": {
+      "novelty_evaluation": {
+        "paper_title": "Epigenetic polymorphism and the stochastic formation of differentially methylated regions in normal and cancerous tissues (abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": {
+          "what_is_known": "Abstract only. Locus susceptibility to methylation accumulation correlates with histone modification and CTCF occupancy.",
+          "what_introduced": "C8 excludes Polycomb targeting and replication timing as the cause of the shield, leaving promoter use/activity (stated in sibling claims) as the candidate.",
+          "what_novel": "A chromatin-state basis for susceptibility is stated generically; the specific exclusion of Polycomb and RT for the shield is not, and the full text was not available.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "meyer2024_stochastic_variation": {
+      "novelty_evaluation": {
+        "paper_title": "Aging clocks based on accumulating stochastic variation",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Cites, as background, that age-related variably methylated positions are enriched at Polycomb-repressed regions.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_novel": "Polycomb drift is mentioned only as cited background.",
+          "degree_of_novelty": "explicit_peripheral"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "moqri2024_prc2_ageindex": {
+      "novelty_evaluation": {
+        "paper_title": "PRC2-AgeIndex as a universal biomarker of aging and rejuvenation",
+        "phenomenon_effect": {
+          "what_is_known": "High-PRC2 LMRs gain methylation with age in all examined mitotic tissues and species and account for ~90% of the genome-wide age-dependent gain; low-PRC2 LMRs gain little. Gene classes such as essential or housekeeping genes are not contrasted within non-PRC2 regions.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap is not Polycomb drift (it nearly doubles at non-Polycomb islands) and that replication timing barely explains housekeeping drift once expression is fixed.",
+          "what_novel": "An essential-versus-matched gap that grows at non-Polycomb islands is not shown or implied; replication timing is not analysed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Attributes age gain to PRC2-bound LMRs and cell division; in the Discussion it remarks that PRC2 LMR promoters, being silent or lowly expressed, 'might afford to gain marginal DNAm without being immediately deleterious' (a tolerance-by-silence idea).",
+          "what_introduced": "C8 excludes Polycomb targeting and replication timing as the cause of the shield, leaving promoter use/activity (stated in sibling claims) as the candidate.",
+          "what_novel": "The side remark points to expression rather than PRC2 binding per se as what tolerates drift, so excluding Polycomb as the shield's cause is in hindsight consistent, but the paper never states it.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Presents PRC2-LMR gain as the dominant (~90%) and universal form of age-related methylation gain.",
+          "what_introduced": "C8 bounds the reach of the two established drift mechanisms: PRC2-target hypermethylation does not account for the essential-promoter gap, and replication-timing-driven loss does not account for housekeeping drift at fixed expression.",
+          "what_novel": "That a gene-class drift gap persists and strengthens outside PRC2 targets marks a limit on the PRC2-centred account that the paper does not state.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "'Polycomb drift' as a named, central class of age-related methylation change (the PRC2-AgeIndex) is the paper's main contribution.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_novel": "The category C8 sets itself against is established; the separation draws on it rather than introducing a new lens.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "nachun2021_chip_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Clonal hematopoiesis associated with epigenetic aging and clinical outcomes",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "rud2021_epigenetic_conservation": {
+      "novelty_evaluation": {
+        "paper_title": "Functional human genes typically exhibit epigenetic conservation",
+        "phenomenon_effect": {
+          "what_is_known": "Essential genes are preferentially conserved in methylation; no stratification by Polycomb status or replication timing.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap is not Polycomb drift (it nearly doubles at non-Polycomb islands) and that replication timing barely explains housekeeping drift once expression is fixed.",
+          "what_novel": "Whether the conservation is a Polycomb or RT confound is not addressed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Explains conservation by negative selection on function-relevant configurations, a non-Polycomb account.",
+          "what_introduced": "C8 excludes Polycomb targeting and replication timing as the cause of the shield, leaving promoter use/activity (stated in sibling claims) as the candidate.",
+          "what_novel": "Consistent with C8's exclusion of Polycomb, but the confound is never considered.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "seeboth2020_outliers": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation outlier burden, health, and ageing in Generation Scotland and the Lothian Birth Cohorts of 1921 and 1936",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "slieker2016_variability": {
+      "novelty_evaluation": {
+        "paper_title": "Age-related accrual of methylomic variability is linked to fundamental ageing mechanisms",
+        "phenomenon_effect": {
+          "what_is_known": "aVMPs are enriched at Polycomb-repressed and bivalent regions and depleted at strong transcription; loss-aVMPs also occur at active/transcription-flanking regions, so age variability outside Polycomb is shown.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap is not Polycomb drift (it nearly doubles at non-Polycomb islands) and that replication timing barely explains housekeeping drift once expression is fixed.",
+          "what_novel": "Drift outside Polycomb exists here, but no essential-versus-matched gap at non-Polycomb islands and no replication timing.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Shows age variability is not confined to PcG regions (enhancer loss class).",
+          "what_introduced": "C8 bounds the reach of the two established drift mechanisms: PRC2-target hypermethylation does not account for the essential-promoter gap, and replication-timing-driven loss does not account for housekeeping drift at fixed expression.",
+          "what_novel": "That Polycomb does not account for all drift is shown; that it does not account for a gene-class gap is not.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Classifies aVMPs into PRC2-CGI gain versus enhancer loss classes.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_novel": "Partition by Polycomb status is established.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2010_polycomb": {
+      "novelty_evaluation": {
+        "paper_title": "Age-dependent DNA methylation of genes that are suppressed in stem cells is a hallmark of cancer (abstract only)",
+        "phenomenon_effect": {
+          "what_is_known": "Abstract only. Stem-cell PcG target promoters are far more likely to gain methylation with age than non-targets (OR 5.3), across tissues and platforms.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap is not Polycomb drift (it nearly doubles at non-Polycomb islands) and that replication timing barely explains housekeeping drift once expression is fixed.",
+          "what_novel": "No contrast of essential genes within non-targets and no replication timing; the full text was not available to check further.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Establishes PcG-target hypermethylation as a distinct age signature.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_novel": "The Polycomb-drift category is established here.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2013_thrift": {
+      "novelty_evaluation": {
+        "paper_title": "Age-associated epigenetic drift: implications, and a case of epigenetic thrift?",
+        "phenomenon_effect": {
+          "what_is_known": "Review: drift has a tissue-independent component at bivalent/PCGT developmental promoters, and housekeeping/high-connectivity genes 'appear to be more protected'. The two are presented side by side, never tested against each other.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap is not Polycomb drift (it nearly doubles at non-Polycomb islands) and that replication timing barely explains housekeeping drift once expression is fixed.",
+          "what_novel": "Whether housekeeping protection survives removal of PcG targets is not addressed.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Speculates that drift at essential genes is weeded out by natural selection, a function-based, non-Polycomb account of housekeeping protection.",
+          "what_introduced": "C8 excludes Polycomb targeting and replication timing as the cause of the shield, leaving promoter use/activity (stated in sibling claims) as the candidate.",
+          "what_novel": "A non-Polycomb explanation of the protection is offered speculatively; C8's explicit exclusion of Polycomb is derivable from pairing it with the PCGT-drift literature but is not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Decomposes drift into components, with PCGT/bivalent hypermethylation as a named one.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_novel": "The Polycomb-versus-other partition of drift is established.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "teschendorff2020_epitoc2": {
+      "novelty_evaluation": {
+        "paper_title": "A comparison of epigenetic mitotic-like clocks for cancer risk prediction",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": {
+          "what_is_known": "States that most age hypermethylation is non-functional because it occurs at PcG target genes not expressed in fetal tissue, and that late-replication solo-WCGW loss (HypoClock) is significant only under high replicative stress.",
+          "what_introduced": "C8 excludes Polycomb targeting and replication timing as the cause of the shield, leaving promoter use/activity (stated in sibling claims) as the candidate.",
+          "what_novel": "Both ingredients of C8's exclusion are adjacent (drift tracks non-expression; RT-driven loss minor in normal tissue), but neither is applied to the essential-promoter gap.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "Limits the replication-timing (solo-WCGW) mechanism to high replicative stress, explicitly.",
+          "what_introduced": "C8 bounds the reach of the two established drift mechanisms: PRC2-target hypermethylation does not account for the essential-promoter gap, and replication-timing-driven loss does not account for housekeeping drift at fixed expression.",
+          "what_novel": "That RT barely explains housekeeping promoter drift at fixed expression follows in hindsight from this limit plus the CGI/early-replication location of housekeeping promoters, but is not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "epiTOC2 is built on PcG-marked promoter CpGs as the mitotic-drift class.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_novel": "Established category.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "tong2024_stochastic_clocks": {
+      "novelty_evaluation": {
+        "paper_title": "Quantifying the stochastic component of epigenetic aging",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Treats PRC2-marked CpGs as the pool that stochastically gains methylation with division (epiTOC2 analogue).",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_novel": "Polycomb drift as a category is used as established.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "vaidya2023_entropy_division": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation entropy as a measure of stem cell replication and aging",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "west2013_connectivity": {
+      "novelty_evaluation": {
+        "paper_title": "Distinctive topology of age-associated epigenetic drift in the human interactome (abstract only)",
+        "phenomenon_effect": null,
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "yang2016_epitoc": {
+      "novelty_evaluation": {
+        "paper_title": "Correlation of an epigenetic mitotic clock with cancer risk",
+        "phenomenon_effect": {
+          "what_is_known": "Builds epiTOC from PcG-target promoter CpGs unmethylated in fetal tissues whose gain tracks stem-cell divisions.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap is not Polycomb drift (it nearly doubles at non-Polycomb islands) and that replication timing barely explains housekeeping drift once expression is fixed.",
+          "what_novel": "No essential-gene comparison outside PcG targets.",
+          "degree_of_novelty": "genuinely_new"
+        },
+        "explanatory_mechanistic": null,
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": null,
+        "conceptual_reframing_abstraction": {
+          "what_is_known": "Treats PcG-target promoter gain as the canonical mitotic drift.",
+          "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift', treating them as distinct classes of age-related change.",
+          "what_novel": "Polycomb drift as a category is established.",
+          "degree_of_novelty": "explicit_established"
+        },
+        "empirical_synthesis_meta_regulariry": null
+      }
+    },
+    "zhou2018_solo_wcgw": {
+      "novelty_evaluation": {
+        "paper_title": "DNA methylation loss in late-replicating domains is linked to mitotic cell division",
+        "phenomenon_effect": {
+          "what_is_known": "Late replication drives progressive methylation loss at solo-WCGWs in PMDs (CpG islands excluded); H3K36me3-linked maintenance at transcribed regions acts independently of replication timing; promoters/CGIs are governed by TET rather than PMD loss.",
+          "what_introduced": "C8 asserts the essential-promoter drift gap is not Polycomb drift (it nearly doubles at non-Polycomb islands) and that replication timing barely explains housekeeping drift once expression is fixed.",
+          "what_novel": "The replication-timing half of C8 (RT barely explains housekeeping promoter drift at fixed expression) follows in hindsight, since housekeeping CGI promoters lie outside the RT-driven PMD process; the Polycomb half is untouched.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "explanatory_mechanistic": {
+          "what_is_known": "Names replication timing and H3K36me3/transcription as independent determinants of methylation maintenance.",
+          "what_introduced": "C8 excludes Polycomb targeting and replication timing as the cause of the shield, leaving promoter use/activity (stated in sibling claims) as the candidate.",
+          "what_novel": "Independence of transcription-linked protection from RT is explicit for solo-WCGWs; its extension to the essential-promoter shield is unstated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "unification": null,
+        "generalization_scope_expansion": null,
+        "constraint_limitation": {
+          "what_is_known": "The RT mechanism is defined on PMD solo-WCGWs, outside CGIs.",
+          "what_introduced": "C8 bounds the reach of the two established drift mechanisms: PRC2-target hypermethylation does not account for the essential-promoter gap, and replication-timing-driven loss does not account for housekeeping drift at fixed expression.",
+          "what_novel": "The limit of RT for promoter drift is derivable from the paper's scope but not stated.",
+          "degree_of_novelty": "derivable_unstated"
+        },
+        "conceptual_reframing_abstraction": null,
+        "empirical_synthesis_meta_regulariry": null
+      }
+    }
+  },
+  "aggregated": {
+    "novelty_evaluation": {
+      "paper_title": "Aggregated over 21 papers",
+      "phenomenon_effect": {
+        "what_is_known": "Polycomb-target hypermethylation with age is established (Teschendorff 2010, Yang 2016, Teschendorff 2020, Slieker 2016, Moqri 2024: ~90% of age gain at PRC2 LMRs), and drift outside Polycomb exists (Slieker 2016 loss class, Day 2013 active-chromatin CpGs). Replication timing drives loss at PMD solo-WCGWs outside CGIs, with expression/H3K36me3 protective independently (Zhou 2018, Endicott 2022).",
+        "what_introduced": "C8 asserts the essential-promoter drift gap nearly doubles at non-Polycomb islands, and that replication timing barely explains housekeeping drift at fixed expression.",
+        "what_novel": "The Polycomb half is not shown or implied in any paper: none stratifies the essential-gene gap by Polycomb status. The replication-timing half is derivable in hindsight from Zhou 2018 and Endicott 2022, whose RT mechanism acts on PMD solo-WCGWs that housekeeping CGI promoters are not.",
+        "degree_of_novelty": "genuinely_new",
+        "references": {
+          "Moqri 2024": "moqri2024_prc2_ageindex",
+          "Teschendorff 2010": "teschendorff2010_polycomb",
+          "Yang 2016": "yang2016_epitoc",
+          "Teschendorff 2020": "teschendorff2020_epitoc2",
+          "Slieker 2016": "slieker2016_variability",
+          "Day 2013": "day2013_tissue_drift",
+          "Zhou 2018": "zhou2018_solo_wcgw",
+          "Endicott 2022": "endicott2022_replitali"
+        }
+      },
+      "explanatory_mechanistic": {
+        "what_is_known": "Non-Polycomb accounts of protection exist: expression protects against age-dependent gain (Day 2013) and against PMD loss (Endicott 2022), transcription-linked maintenance is independent of RT (Zhou 2018), silent PRC2 promoters 'might afford' drift (Moqri 2024), and selection on essential genes (Teschendorff 2013, Rud 2021).",
+        "what_introduced": "C8 excludes Polycomb targeting and replication timing as the cause of the shield.",
+        "what_novel": "The exclusion follows in hindsight from combining these papers but no paper tests or states it for the essential-promoter gap.",
+        "degree_of_novelty": "derivable_unstated",
+        "references": {
+          "Day 2013": "day2013_tissue_drift",
+          "Endicott 2022": "endicott2022_replitali",
+          "Zhou 2018": "zhou2018_solo_wcgw",
+          "Moqri 2024": "moqri2024_prc2_ageindex",
+          "Teschendorff 2013": "teschendorff2013_thrift",
+          "Rud 2021": "rud2021_epigenetic_conservation"
+        }
+      },
+      "unification": null,
+      "generalization_scope_expansion": null,
+      "constraint_limitation": {
+        "what_is_known": "Moqri 2024 presents PRC2-LMR gain as ~90% of age-dependent gain; Teschendorff 2020 limits RT-driven solo-WCGW loss to high replicative stress; Zhou 2018 and Endicott 2022 define the RT mechanism on PMD solo-WCGWs outside CGIs; Slieker 2016 shows variability outside Polycomb.",
+        "what_introduced": "C8 bounds both established mechanisms: neither PRC2 drift nor RT accounts for the essential-promoter gap.",
+        "what_novel": "The RT bound is derivable from Teschendorff 2020, Zhou 2018 and Endicott 2022; the Polycomb bound on a gene-class gap is not stated anywhere, though drift outside Polycomb is known (Slieker 2016). Overall unstated but partly derivable.",
+        "degree_of_novelty": "derivable_unstated",
+        "references": {
+          "Moqri 2024": "moqri2024_prc2_ageindex",
+          "Teschendorff 2020": "teschendorff2020_epitoc2",
+          "Zhou 2018": "zhou2018_solo_wcgw",
+          "Endicott 2022": "endicott2022_replitali",
+          "Slieker 2016": "slieker2016_variability"
+        }
+      },
+      "conceptual_reframing_abstraction": {
+        "what_is_known": "Partitioning age drift by Polycomb/bivalent status versus active chromatin is central in Day 2013, Slieker 2016, Teschendorff 2010/2013 and Moqri 2024 (PRC2-AgeIndex).",
+        "what_introduced": "C8 separates drift at the shielded set from 'Polycomb drift'.",
+        "what_novel": "The partition it relies on is established; the claim adds no new lens on this dimension.",
+        "degree_of_novelty": "explicit_established",
+        "references": {
+          "Day 2013": "day2013_tissue_drift",
+          "Slieker 2016": "slieker2016_variability",
+          "Teschendorff 2010": "teschendorff2010_polycomb",
+          "Teschendorff 2013": "teschendorff2013_thrift",
+          "Moqri 2024": "moqri2024_prc2_ageindex"
+        }
+      },
+      "empirical_synthesis_meta_regulariry": null
+    }
+  },
+  "binary": {
+    "phenomenon_effect": "novel",
+    "explanatory_mechanistic": "novel",
+    "unification": null,
+    "generalization_scope_expansion": null,
+    "constraint_limitation": "novel",
+    "conceptual_reframing_abstraction": "not_novel",
+    "empirical_synthesis_meta_regulariry": null
+  }
+}
