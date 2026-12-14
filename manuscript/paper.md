@@ -527,8 +527,11 @@ unsettled, since the two sorted-neuron series disagree.
 Crofts et al. (2026), whose model ties the lifespan scaling of methylation rates to stem-cell dynamics and needs no change in maintenance efficiency. The shield persists through transient reprogramming and has no clear RNA counterpart. In
 EPIC-Italy, an association of drift at look-alike promoters with later breast cancer came largely from arrays whose
 raw signal had failed. Without them the adjusted estimate's interval included 1 on the authors' processed data and on rebuilt arrays.
-Only the age-matched model on the processed data kept an interval above 1 (1.49, 1.04-2.69; Supplementary Note 16), and
-that estimate is not robust to how the arrays are processed, so drift B is not a marker of breast-cancer risk on this evidence.
+Two matched models kept an interval above 1: age-matched sets on the processed data (1.49, 1.04-2.69) and, on rebuilt
+arrays, controls from each case's own chip over all cases (1.59, 1.06-2.38). For cases over 2 years after the draw
+the latter fell to 1.49 (0.93-2.39) (Supplementary Note 16). The estimate thus moves with processing and with how chip
+is handled, so on this evidence drift B is not an established marker of breast-cancer risk; a cohort with cases and
+controls on shared chips by design would decide it.
 
 **Limits.** (i) Processing moves results of this size. Effects of 0.02 to 0.1 in a gap are near the ±0.05 SD
 preprocessing uncertainty. One cultured series (Endicott et al. 2022) shows a shield on deposited values and none
