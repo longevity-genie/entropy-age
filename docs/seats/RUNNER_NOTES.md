@@ -106,3 +106,9 @@ this file, and the kit's role `classes/runner/RUNNER.md`.
   6811723->6813816, 6811724->6813817, 6811725->6813818, 6811726->6813819, 6811727->6813820, then the analysis
   6813821. These are the lead's jobs: never touch them. If an alignment is resubmitted or cancelled, tell the lead
   the new job id at once; otherwise its tally waits forever.
+
+## 2026-12-14
+
+- 01:16: run 7 (6811727) done in 24 h 41 min, logged, its CHG/CHH files deleted, sent to the lead. R197 complete:
+  no alignment was resubmitted, so the lead's tally ids stand. SRA files (184 GB) stay until the lead says the
+  BAMs are checked.
