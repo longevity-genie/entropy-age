@@ -153,3 +153,37 @@ def test_a_set_like_its_lookalikes_sits_inside_its_null():
     frame, membership = _frame(4000, rng, shift=0.0)
     rows = ce.set_gaps(frame, membership, rng, n_shuffle=200)
     assert all(r["p_shuffle"] > 0.01 for r in rows)
+
+
+def _replicates(rng, n: int = 6000, depth: int = 8):
+    """Two noisy readings (start, later) of unchanged CpGs and a deep independent reference. Set CpGs sit at 0.05,
+    controls anywhere: a stratum picked by a noisy low start reading holds controls that truly sit higher."""
+    in_set = rng.random(n) < 0.15
+    true = np.where(in_set, 0.05, rng.random(n))
+    cpg = [f"cg{i}" for i in range(n)]
+
+    def reading(d: int) -> pl.DataFrame:
+        m = rng.binomial(d, true)
+        return pl.DataFrame({"cpg": cpg, "depth": np.full(n, d), "level": m / d, "reads4": np.full(n, 0), "pdr": 0.0})
+
+    islands = pl.DataFrame({"cpg": cpg, "cpg_island": np.full(n, True)})
+    members = [c for c, s in zip(cpg, in_set, strict=True) if s]
+    membership = pl.DataFrame(
+        {"feature": members * 3, "group": [g for g in ce.SETS for _ in members], "gene": members * 3}
+    )
+    return reading(depth), reading(depth), reading(400), islands, membership
+
+
+def test_an_independent_stratifier_removes_the_gap_two_readings_of_one_sample_make():
+    rng = np.random.default_rng(5)
+    start, later, reference, islands, membership = _replicates(rng)
+
+    def level_gap(ref):
+        frame = ce.change_table(start, later, islands, ref).with_columns(pl.col("level_change").alias("pdr_change"))
+        rows = ce.set_gaps(frame, membership, rng, n_shuffle=200)
+        return [r for r in rows if r["measure"] == "level_change"]
+
+    for r in level_gap(None):  # stratified on the start reading itself: a gap with no change at all
+        assert r["gap_sd"] < r["null_low"] and r["p_shuffle"] < 0.01
+    for r in level_gap(reference):
+        assert r["p_shuffle"] > 0.01

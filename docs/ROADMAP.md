@@ -94,9 +94,11 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
   picked by a noisy low reading. PDR: the null is near zero (housekeeping −0.02 SD, core +0.03), the passages are
   not, and grow with passage in both lines (housekeeping −0.06 to −0.12 SD from P5 to P8 in the neonatal line, −0.11
   to −0.18 in the old; non-essential +0.09 to +0.18): essential promoters gain discordant reads more slowly.
-  Caveat: the null runs at depth 6, not 15-19, and the PDR can carry the same matching bias. Next (unattended):
-  stratify on an independent measurement (the other line's passage 2, or run A for the old line with run B as the
-  start), rerun, and read PDR again; the samples table's mean PDR is NaN (nulls averaged), to fix with it.
+  Caveat: the null runs at depth 6, not 15-19, and the PDR can carry the same matching bias. Rerun: each
+  comparison stratified both ways, on its start level and on the other line's passage 2 (column `stratifier`);
+  the samples table's mean PDR now averages pairs with 4+ long reads (was NaN). An independent stratifier removes
+  the shared-noise part only: a set truly lower than its stratum's controls still changes less under binomial
+  noise, so the null comparison under the new stratifier is the check.
 - (5) done (R60): slide batch explains 36 % of B against 13 % by chance, 20-23 % of F and S; smoking moves only S;
   chemotherapy moves F against B (alkylating F −0.16, anthracyclines +0.21). Batch must be held in every use.
 

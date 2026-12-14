@@ -260,19 +260,31 @@ def relative_entropy(later: np.ndarray, start: np.ndarray) -> np.ndarray:
     return q * np.log2(q / p) + (1 - q) * np.log2((1 - q) / (1 - p))
 
 
-def change_table(start: pl.DataFrame, later: pl.DataFrame, islands: pl.DataFrame) -> pl.DataFrame:
-    """Per CpG measured in both: ``baseline`` (the start level), ``depth_min``, ``cpg_island`` and the three changes;
-    ``pdr_change`` null where either side has fewer than ``MIN_READS4`` long pairs."""
+def change_table(
+    start: pl.DataFrame, later: pl.DataFrame, islands: pl.DataFrame, reference: pl.DataFrame | None = None
+) -> pl.DataFrame:
+    """Per CpG measured in both: ``baseline``, ``depth_min``, ``cpg_island`` and the three changes;
+    ``pdr_change`` null where either side has fewer than ``MIN_READS4`` long pairs.
+
+    ``baseline`` is the start level, or, given ``reference`` (an independent sample, kept where it has
+    ``MIN_DEPTH``), the reference's level. Stratifying on the start level itself matches a set that sits truly low
+    with controls picked by a noisy low reading, which regress toward their true level: the gap then appears between
+    two runs of one library (the first result, 2026-12-14). An independent reading carries no such shared noise."""
     both = (
         start.join(later, on="cpg", suffix="_later", maintain_order="left")
         .filter((pl.col("depth") >= MIN_DEPTH) & (pl.col("depth_later") >= MIN_DEPTH))
         .join(islands, on="cpg", maintain_order="left")
     )
+    if reference is not None:
+        ref = reference.filter(pl.col("depth") >= MIN_DEPTH).select("cpg", pl.col("level").alias("ref_level"))
+        both = both.join(ref, on="cpg", maintain_order="left")
+    else:
+        both = both.with_columns(pl.col("level").alias("ref_level"))
     kl = relative_entropy(both["level_later"].to_numpy(), both["level"].to_numpy())
     pdr_ok = (pl.col("reads4") >= MIN_READS4) & (pl.col("reads4_later") >= MIN_READS4)
     return both.select(
         pl.col("cpg").alias("feature"),
-        pl.col("level").alias("baseline"),
+        pl.col("ref_level").alias("baseline"),
         pl.min_horizontal("depth", "depth_later").alias("depth_min"),
         "cpg_island",
         (pl.col("level_later") - pl.col("level")).abs().alias("level_change"),
@@ -335,16 +347,31 @@ def set_gaps(frame: pl.DataFrame, membership: pl.DataFrame, rng: np.random.Gener
     return rows
 
 
-def comparisons(tallies: dict[str, pl.DataFrame]) -> list[tuple[str, str, pl.DataFrame, pl.DataFrame]]:
-    """(line, comparison, start sample, later sample): passage 2 to 5 and to 8 per line, and the two runs of one
-    passage-2 library (the null)."""
+OTHER_LINE = {"NEO": "OLD", "OLD": "NEO"}
+
+
+def comparisons(
+    tallies: dict[str, pl.DataFrame],
+) -> list[tuple[str, str, pl.DataFrame, pl.DataFrame, pl.DataFrame]]:
+    """(line, comparison, start sample, later sample, reference): passage 2 to 5 and to 8 per line, and the two runs
+    of one passage-2 library (the null). The reference, for the independent stratifier, is the other line's
+    passage 2 (for the null, the neonatal line's)."""
     out = []
     for line in ("NEO", "OLD"):
         start = sample_table(tallies, RUNS[(line, 2)])
+        reference = sample_table(tallies, RUNS[(OTHER_LINE[line], 2)])
         for later in (5, 8):
-            out.append((line, f"P2 -> P{later}", start, sample_table(tallies, RUNS[(line, later)])))
+            out.append((line, f"P2 -> P{later}", start, sample_table(tallies, RUNS[(line, later)]), reference))
     a, b = HALVES
-    out.append(("OLD", "P2 run A -> run B (null)", sample_table(tallies, (a,)), sample_table(tallies, (b,))))
+    out.append(
+        (
+            "OLD",
+            "P2 run A -> run B (null)",
+            sample_table(tallies, (a,)),
+            sample_table(tallies, (b,)),
+            sample_table(tallies, RUNS[("NEO", 2)]),
+        )
+    )
     return out
 
 
@@ -357,18 +384,19 @@ def analyse(paths: ProjectPaths, folder: Path, seed: int = 42, n_shuffle: int = 
     islands, membership = _promoter_probes(paths)
     rng = np.random.default_rng([seed, 197])
     rows, coverage = [], []
-    for line, comparison, start, later in comparisons(tallies):
-        frame = change_table(start, later, islands)
-        coverage.append(
-            {
-                "line": line,
-                "comparison": comparison,
-                "cpgs": frame.height,
-                "cpgs_pdr": int(frame["pdr_change"].is_not_null().sum()),
-                "median_depth_min": float(frame["depth_min"].median()),
-            }
-        )
-        rows += [{"line": line, "comparison": comparison} | r for r in set_gaps(frame, membership, rng, n_shuffle)]
+    for line, comparison, start, later, reference in comparisons(tallies):
+        for stratifier, ref in (("start level", None), ("other line's P2", reference)):
+            frame = change_table(start, later, islands, ref).filter(pl.col("baseline").is_not_null())
+            key = {"line": line, "comparison": comparison, "stratifier": stratifier}
+            coverage.append(
+                key
+                | {
+                    "cpgs": frame.height,
+                    "cpgs_pdr": int(frame["pdr_change"].is_not_null().sum()),
+                    "median_depth_min": float(frame["depth_min"].median()),
+                }
+            )
+            rows += [key | r for r in set_gaps(frame, membership, rng, n_shuffle)]
     out = paths.output / "culture_epialleles"
     depth = (
         pl.concat(
@@ -384,7 +412,7 @@ def analyse(paths: ProjectPaths, folder: Path, seed: int = 42, n_shuffle: int = 
             pl.len().alias("probes_seen"),
             pl.col("depth").median().alias("median_depth"),
             pl.col("reads4").median().alias("median_reads4"),
-            pl.col("pdr").mean().alias("mean_pdr"),
+            pl.col("pdr").filter(pl.col("reads4") >= MIN_READS4).mean().alias("mean_pdr"),
             pl.col("level").mean().alias("mean_level"),
         )
     )
