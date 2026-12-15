@@ -506,7 +506,7 @@ Source: `docs/PROVENANCE.md`, `docs/extension.md`.
 | Read-level gap in post-mitotic and renewing cell types (−0.090 and −0.090; Supplementary Note 17) | — | R205 | `data/output/read_entropy_classes/classes.csv`, `differences.csv`, `leave_one_block_out.csv` |
 | Within-person directed and divergent change, SJLIFE and SATSA (SJLIFE with chip held −0.132; Supplementary Note 17) | — | R209 | `data/output/within_person_split/gaps.csv`, `differences.csv`, `shares.csv` |
 | Discordant reads in passaged fibroblasts (housekeeping −0.10 and −0.16 by passage 8, null −0.015; Supplementary Note 11) | — | R197 | `data/output/culture_epialleles/gaps.csv`, `coverage.csv`, `samples.csv` |
-| Mitotic-clock link to F with 11 blood-cell fractions held (epiTOC2 −0.38 to −0.62; Supplementary Note 17) | — | R201 | `data/output/clock_composition/partial.csv`, `fractions_r2.csv` |
+| Mitotic-clock link to F with 11 blood-cell fractions held (epiTOC2 −0.38 to −0.61; Supplementary Note 17) | — | R201 | `data/output/clock_composition/partial.csv`, `fractions_r2.csv` |
 
 ## Supplementary Table S4. Provenance of every comparison
 

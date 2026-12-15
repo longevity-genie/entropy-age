@@ -4,6 +4,13 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-15: Numbers of the Abstract and Results traced to `data/output/` (about 142 match). Fixed in the text:
+  epiTOC2 with cell fractions held −0.38 to −0.61 (was −0.62, also in the results index); the Box 1 range of real
+  gaps; cortex essentiality remainder +0.023; own-tissue gene counts 103 to 244 (measured promoter CpGs); the arrest
+  sentence (housekeeping within +0.01, no set beyond 0.05); culture depth 15 to 19; SATSA up to 19 years;
+  DunedinPACE and Horvath medians are over non-brain groups; the Discussion labels the bootstrap interval; the culture
+  share sentence names its measure and model; the Abstract's monocyte genes are defined by atlas breadth. Left as is:
+  SJLIFE's 372 (the tracked table counts 365 people with a first-to-last span).
 - 2026-12-14: D8, the paper wrapped on what survived run 03's refuting tests (26 verdicts: 17 survive, 6 refuted,
   3 unknown; `theory/README.md`). Text changes:
   - "that use must be broad" becomes use in the cells measured (MESA monocytes: monocyte-specific top-decile genes
