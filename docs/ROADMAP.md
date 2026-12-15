@@ -16,8 +16,8 @@ the answers to #48, and a last check of every quoted number against `data/output
 2026-12-02 are settled (`docs/seats/LEAD_NOTES.md`).
 
 2026-12-14, D8: the paper is frozen for new analyses on the claims that survived run 03's refuting tests
-(`theory/README.md`); the text was cut and qualified to match. Left: the title (desk #200, default keep), an integrity
-pass over numbers and references (lead, unattended), and #48.
+(`theory/README.md`); the text was cut and qualified to match. The numbers pass ran on 2026-12-15 (43b12cf). Left: the title
+(desk #200, default keep), a reference check, and #48.
 
 ## RM42 — Provenance of every comparison: the artifact's table and icons
 
