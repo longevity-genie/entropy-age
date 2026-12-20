@@ -388,7 +388,7 @@ cohort shares (Supplementary Note 12). The shield share F also fell within a per
 people and with an interval that includes zero. Its size within a person is therefore not settled; its direction
 agrees with every cross-sectional cohort (Supplementary Fig. S25).
 
-**A second cohort repeats this once chip is held.** In 372 childhood-cancer survivors of the St. Jude Lifetime cohort
+**A second cohort repeats this once chip is held.** In 365 childhood-cancer survivors of the St. Jude Lifetime cohort
 (SJLIFE) with two to five blood draws over a median 5.5 years, a person's draws always lay on different chips, and chip
 batch dominated their change. With each CpG's chip effect removed, the housekeeping gap in the size of directed change was −0.13 SD (−0.21 to −0.03), as in SATSA (−0.14, −0.20 to −0.10); on an estimator free of measurement noise it was −0.049 (−0.138 to +0.006), against −0.070 (−0.126 to −0.021) in SATSA. Neither cohort showed a gap in the part of change that
 diverges between people (SATSA −0.015, −0.070 to +0.041; SJLIFE +0.024, −0.015 to +0.081). Without the chip term

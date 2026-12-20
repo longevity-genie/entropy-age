@@ -900,7 +900,7 @@ though leaving out the adipocytes or the islet cells keeps the gap (−0.102 and
 matched against their own look-alikes (Supplementary Fig. S28).
 
 **Within a person, in a second longitudinal cohort, the shield again sits in directed change once chip is held.**
-SJLIFE (GSE314261, rebuilt EPIC arrays, PBMC): 372 survivors with two to five arrays, 422 consecutive pairs of distinct
+SJLIFE (GSE314261, rebuilt EPIC arrays, PBMC): 372 survivors with two to five arrays (365 with draws on different days, the people analysed; the other 7 have same-day replicates only), 422 consecutive pairs of distinct
 draws (median 4.7 years apart) and 365 first-to-last spans (median 5.5 years), on 85,663 drift CpGs measured in every
 array. SATSA (E-MTAB-7309, rebuilt 450k waves, 287 people in 172 twin pairs, 628 pairs, median span 10.2 years) was run
 again with the same code. Gaps are housekeeping promoters minus look-alikes in SD of each per-CpG change measure, below
