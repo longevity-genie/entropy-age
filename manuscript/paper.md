@@ -1,7 +1,7 @@
 # Active promoters drift less with age across human tissues and mammals
 
-<!-- Author list and affiliations are for the authors to fill. -->
-Anton Kulaga, …
+<!-- Affiliation and funding are for the author to fill (desk #48 default: single author). -->
+Anton Kulaga
 
 ## Abstract
 
@@ -779,6 +779,12 @@ MIT-licensed code keep their attribution). The series descriptions, gap estimate
 clock summaries are released as a dataset at https://huggingface.co/datasets/longevity-genie/entropy-age-atlas
 (CC BY 4.0). To protect donors, it gives human ages in 5-year bins capped at 90 and holds no per-person clock
 predictions.
+
+### Use of artificial intelligence
+
+The analyses, the code and the text were produced by AI agents (Claude, Anthropic) directed by the author, who
+checked the results. Code and claims were also reviewed by AI agents built on a second family of language models
+(Methods, Analysis practices).
 
 ## References
 
