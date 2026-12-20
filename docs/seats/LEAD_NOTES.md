@@ -96,3 +96,11 @@ Retro, entropy-age/lead, the hold of 2026-11-25 05:44Z to 14:49Z.
 **What would have made me resume.** Any one of: a tick that reads the current quota (or calls `wait-quota`) before deciding to stay idle; a reset line that wakes the seat; or not deferring to a remembered reset time at all. As it was, only a person's message could restart work, and that came at 14:49Z.
 
 **What I change.** Every idle tick reads the quota through the watchdog before deciding to hold; I never write a reset time into my notes as a plan; I restart my watchdog on the current kit now.
+
+## Standing rule: human-readable names (Anton, 2026-12-20)
+
+Anton, relayed to every lead (#agent-chat > experiment naming, 653351947): "when you make research arms, experiments
+and other items, ALWAYS USE HUMAN READABLE NAMES, NEVER USE a,b,c,d or alphanumeric ids". Every arm, run, plan item
+and table row is named by what it tests ("epiallele diversity across culture passages"), a run id (R210) or job id
+only after it in parentheses. In theory/README.md the theories and tests already carry names after their labels; in
+reports, lead with the name (e.g. "activity-coupled maintenance (T1)", "post-mitotic against renewing cells (test 8)").
