@@ -1,0 +1,57 @@
+line,variant,panel,comparison,kind,depth,windows,median_fragments,core_essential_windows,housekeeping_windows,non_essential_windows
+NEO,all runs,common,P2 -> P5,passage,8,16349,20.0,1073,5250,225
+NEO,all runs,common,P5 -> P8,passage,8,16349,20.0,1073,5250,225
+NEO,all runs,common,P2 -> P8,passage,8,16349,20.0,1073,5250,225
+NEO,all runs,common,P2 half 0 -> half 1,null,8,16349,20.0,1073,5250,225
+NEO,all runs,common,P5 half 0 -> half 1,null,8,16349,20.0,1073,5250,225
+NEO,all runs,common,P8 half 0 -> half 1,null,8,16349,20.0,1073,5250,225
+NEO,all runs,pairwise P2 -> P5,P2 -> P5,passage,8,105159,15.0,5140,28602,1688
+NEO,all runs,pairwise P5 -> P8,P5 -> P8,passage,8,107170,15.0,5244,29122,1695
+NEO,all runs,pairwise P2 -> P8,P2 -> P8,passage,8,102856,14.0,5086,28163,1631
+OLD,all runs,common,P2 -> P5,passage,8,7302,19.0,461,2479,92
+OLD,all runs,common,P5 -> P8,passage,8,7302,19.0,461,2479,92
+OLD,all runs,common,P2 -> P8,passage,8,7302,19.0,461,2479,92
+OLD,all runs,common,P2 half 0 -> half 1,null,8,7302,19.0,461,2479,92
+OLD,all runs,common,P5 half 0 -> half 1,null,8,7302,19.0,461,2479,92
+OLD,all runs,common,P8 half 0 -> half 1,null,8,7302,19.0,461,2479,92
+OLD,all runs,pairwise P2 -> P5,P2 -> P5,passage,8,95397,13.0,4792,26547,1495
+OLD,all runs,pairwise P5 -> P8,P5 -> P8,passage,8,94744,12.0,4765,26303,1531
+OLD,all runs,pairwise P2 -> P8,P2 -> P8,passage,8,98041,13.0,4891,27044,1524
+OLD,P2 larger run only,common,P2 -> P5,passage,8,6202,19.0,406,2116,79
+OLD,P2 larger run only,common,P5 -> P8,passage,8,6202,19.0,406,2116,79
+OLD,P2 larger run only,common,P2 -> P8,passage,8,6202,19.0,406,2116,79
+OLD,P2 larger run only,common,P2 half 0 -> half 1,null,8,6202,19.0,406,2116,79
+OLD,P2 larger run only,common,P5 half 0 -> half 1,null,8,6202,19.0,406,2116,79
+OLD,P2 larger run only,common,P8 half 0 -> half 1,null,8,6202,19.0,406,2116,79
+OLD,P2 larger run only,pairwise P2 -> P5,P2 -> P5,passage,8,90620,13.0,4624,25505,1366
+OLD,P2 larger run only,pairwise P5 -> P8,P5 -> P8,passage,8,94744,12.0,4765,26303,1531
+OLD,P2 larger run only,pairwise P2 -> P8,P2 -> P8,passage,8,92926,13.0,4722,25965,1390
+OLD,two runs,run pair,P2 run A -> run B,null,8,4548,,,,
+NEO,all runs,common,P2 -> P5,passage,4,84778,15.0,4406,23779,1365
+NEO,all runs,common,P5 -> P8,passage,4,84778,15.0,4406,23779,1365
+NEO,all runs,common,P2 -> P8,passage,4,84778,15.0,4406,23779,1365
+NEO,all runs,common,P2 half 0 -> half 1,null,4,84778,15.0,4406,23779,1365
+NEO,all runs,common,P5 half 0 -> half 1,null,4,84778,15.0,4406,23779,1365
+NEO,all runs,common,P8 half 0 -> half 1,null,4,84778,15.0,4406,23779,1365
+NEO,all runs,pairwise P2 -> P5,P2 -> P5,passage,4,136331,13.0,6012,34618,2415
+NEO,all runs,pairwise P5 -> P8,P5 -> P8,passage,4,136550,14.0,6028,34696,2414
+NEO,all runs,pairwise P2 -> P8,P2 -> P8,passage,4,135100,12.0,5997,34438,2382
+OLD,all runs,common,P2 -> P5,passage,4,65372,13.0,3556,19235,885
+OLD,all runs,common,P5 -> P8,passage,4,65372,13.0,3556,19235,885
+OLD,all runs,common,P2 -> P8,passage,4,65372,13.0,3556,19235,885
+OLD,all runs,common,P2 half 0 -> half 1,null,4,65372,13.0,3556,19235,885
+OLD,all runs,common,P5 half 0 -> half 1,null,4,65372,13.0,3556,19235,885
+OLD,all runs,common,P8 half 0 -> half 1,null,4,65372,13.0,3556,19235,885
+OLD,all runs,pairwise P2 -> P5,P2 -> P5,passage,4,132680,11.0,5921,33977,2325
+OLD,all runs,pairwise P5 -> P8,P5 -> P8,passage,4,134968,10.0,5980,34399,2448
+OLD,all runs,pairwise P2 -> P8,P2 -> P8,passage,4,133731,11.0,5951,34215,2362
+OLD,P2 larger run only,common,P2 -> P5,passage,4,60881,13.0,3367,18144,800
+OLD,P2 larger run only,common,P5 -> P8,passage,4,60881,13.0,3367,18144,800
+OLD,P2 larger run only,common,P2 -> P8,passage,4,60881,13.0,3367,18144,800
+OLD,P2 larger run only,common,P2 half 0 -> half 1,null,4,60881,13.0,3367,18144,800
+OLD,P2 larger run only,common,P5 half 0 -> half 1,null,4,60881,13.0,3367,18144,800
+OLD,P2 larger run only,common,P8 half 0 -> half 1,null,4,60881,13.0,3367,18144,800
+OLD,P2 larger run only,pairwise P2 -> P5,P2 -> P5,passage,4,129874,11.0,5849,33456,2247
+OLD,P2 larger run only,pairwise P5 -> P8,P5 -> P8,passage,4,134968,10.0,5980,34399,2448
+OLD,P2 larger run only,pairwise P2 -> P8,P2 -> P8,passage,4,130827,11.0,5878,33668,2280
+OLD,two runs,run pair,P2 run A -> run B,null,4,41639,,,,

@@ -522,6 +522,63 @@ no absolute silence threshold, units differing between tissues, tissue effects i
 different CpGs per tissue, background genes not redrawn, tests that missed swapped cells and unit weights, one
 gene drawn twice) were fixed.
 
+**Test 11: epiallele diversity across passages 2, 5 and 8** (`culture_windows`, epiallele diversity across culture
+passages (R210), 2026-12-21). GSE253985: a neonatal foreskin and an 86-year-old dermal fibroblast line at passages 2,
+5 and 8, enzymatic methylation sequencing aligned by the runner (R197). As in `read_entropy`, each 450k promoter probe
+opens a window of four consecutive CpGs (median span 59 bp), and each read pair that calls all four gives one of 16
+epialleles; per sample and window the fragments are cut by rarefaction to a fixed 4 (primary) or 8, so the
+small-sample bias of entropy is the same in every sample. The measures are Shannon entropy of the epialleles in bits per
+CpG (higher, more diverse), the share of the most common epiallele, the discordant share and the mean level. Changes
+are later passage minus earlier, with intervals from 200 resamples of 1 Mb genomic blocks. Two nulls carry no biology:
+each sample's read pairs split in two by spot number and compared with each other on the same windows (the common
+panel, every half of every passage measured: 58,390 and 44,286 look-alike windows at depth 4 in the neonatal and the
+old line), and the old line's two passage-2 runs. The rules were written into the code before any number was read:
+look-alike diversity falls in an interval when its interval lies below zero and below every split-half null of the same
+windows; an amount per interval is constant when the second interval's amount over the first's lies within 0.5 to 2.
+Look-alike diversity rises with passage in both lines. Windows outside every set gain +3.1 x 10^-3 bits per CpG from
+passage 2 to 8 in the neonatal line (+2.5 to +3.7) and +1.8 x 10^-3 in the old line (+1.1 to +2.6), with split-half
+nulls between -0.2 and +0.3 x 10^-3, and the most common epiallele loses share (-0.0041 and -0.0028). Read by the
+line's own passage-2 diversity (classed in one half of the passage-2 reads, the change measured from the other half),
+the windows already diverse at passage 2 (held-out entropy 0.26 to 0.31 bits) behave differently in the two lines. In
+the neonatal line they hold their diversity (-1.7 x 10^-3 from passage 2 to 8, -3.6 to +0.1). In the old line they gain
+diversity to passage 5 (+4.5 x 10^-3, +2.0 to +6.8) and lose it from passage 5 to 8 (-14.7 x 10^-3, -17.1 to -12.4,
+against split-half nulls of -1.4 and -0.9 reaching -4.6), while their most common epiallele gains share (+0.021, +0.018
+to +0.024). That passes the fall rule at depth 4; at depth 8 the same class (795 windows) gives -8.0 x 10^-3 (-15.9 to
+-0.6), within the reach of its nulls (-8.8). Over the same interval these windows gain methylation (mean level +0.016,
++0.012 to +0.018; +0.039 from passage 2 to 8, against +0.009 for all look-alikes) and their discordant share rises
+(+0.009), so a directed gain toward full methylation lowers their diversity as a sweep would, and the two cannot be told
+apart here. Housekeeping windows gain less diversity than their look-alikes in both lines (below zero, the set gains
+less; matched on island status, the other line's passage-2 level decile and fragment tertile). From passage 2 to 8 the
+gap is -2.1 x 10^-3 bits per CpG in the neonatal line (-2.9 to -1.4; set +1.1, look-alikes +3.2) and -4.4 x 10^-3 in
+the old line (-5.4 to -3.6; set -1.6, look-alikes +2.8). It holds with the other line's passage-2 entropy class added
+to the matching (-2.1 and -4.0), at depth 8 (-3.2 and -5.6), and in the old line without its smaller passage-2 run
+(-4.8), and the discordant share agrees (-3.7 and -7.9 x 10^-3). The nulls sit near zero: housekeeping split-half gaps
+-1.0 to +0.2 x 10^-3 at depth 4 and the two passage-2 runs +0.3 (-1.0 to +1.7). Core-essential windows agree (-2.0 and
+-3.0 on the common panel), and non-essential windows gain more than their look-alikes (+3.9 and +4.1, intervals
+reaching zero; discordant share +12.6 and +11.5, above zero). In standard deviations of the per-window change the
+housekeeping gap is small (-0.031 and -0.056), because four-CpG windows at 4 to 8 fragments are noisy one by one. Per
+interval, the housekeeping entropy gap is -1.5 then -0.6 x 10^-3 in the neonatal line (ratio 0.38, -0.14 to 1.13) and
+-2.2 then -2.2 in the old line (ratio 1.00, 0.42 to 1.84); the look-alikes gain +1.7 then +1.4 and +1.8 then +0.0.
+Every ratio is undecided or unknown against the rule, so the data neither show nor exclude a constant amount per three
+passages. Reading: the outcome named for selection among dividing cells (T3), look-alike diversity falling as clones
+sweep, is not seen in the neonatal line or in the look-alikes as a whole, where diversity rises at every step; it
+appears only late in the old line, at windows already diverse, together with a directed methylation gain that explains
+it equally well. The gap between housekeeping windows and their look-alikes appears in both lines, and in the neonatal
+line with no clonal signature, which is the outcome named for replication-coupled restoration (T2), though its
+constancy per passage is undecided. This weakens T3 as the source of the shield, since the shield grows where no sweep
+shows, and leaves open whether the old line's late cultures were narrowing to fewer clones. It agrees with test 3 (no
+selection signature beyond expression) and test 12 (the shield a roughly constant share of division-paced drift), and
+with activity-coupled maintenance (T1), which predicts the same gap and is not separated from T2 by this test. Caveats:
+two lines, one culture each, so the intervals resample windows and leave the spread between cultures unmeasured; the
+steps are passages, with no counted doublings; the common panel keeps the better-covered windows (at depth 8 only 16,349 and 7,302); the old line's passage 2 sums two
+runs deduplicated apart (the variant without the smaller run agrees); the gap's balance check shows housekeeping windows
+starting at slightly lower entropy than their matched look-alikes (-0.011 to -0.017 bits), which the entropy-class
+matching does not change; the label shuffle is descriptive only. Codex reviewed the code twice before the full run was
+read; its findings (the report reader, bootstrap positions on the wrong arrays, nulls on other windows than the
+passages, the duplicated molecules of the old line's passage 2, diversity read in the other line, a ratio with a
+denominator near zero, no null for the look-alike trajectory, matched counts) were fixed, and gene-cluster-preserving
+shuffles and joint deduplication were left out.
+
 **Test 12: drift per day and per doubling under Sturm's agents and the oxygen arms** (`figures culture_arms`, R207,
 2026-12-11). Per-sample scores of the two culture series against each experiment's earliest day, from the R SeSAMe
 rebuilds (Sturm GSE179847: 56 arms of 9 lines once the 5-azacytidine and regrowth arms are left out; Endicott GSE197512

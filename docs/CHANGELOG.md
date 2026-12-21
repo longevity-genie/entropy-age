@@ -4,6 +4,15 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-21: Epiallele diversity across culture passages (R210, theory test 11): new module `culture_windows` with
+  tests reads R197's Bismark BAMs as `read_entropy` reads the atlas (4-CpG windows at 450k promoter probes, epialleles
+  per read pair, rarefied to 4 and 8 fragments, split-half and two-run nulls, 1 Mb block intervals). Look-alike
+  epiallele entropy rises with passage in both GSE253985 lines (passage 2 to 8: +3.1 and +1.8 x 10^-3 bits per CpG;
+  higher is more diverse), so no clonal sweep shows overall; only the old line's windows already diverse at passage 2
+  lose entropy from passage 5 to 8 (-14.7 x 10^-3), together with a methylation gain (+0.016) that lowers diversity
+  equally. Housekeeping windows gain less entropy than their look-alikes (-2.1 and -4.4 x 10^-3; below zero, the set
+  gains less; nulls -1.0 to +0.3), in both three-passage intervals, with constancy per interval undecided. Weakens
+  selection (T3) as the shield's source; reading in `theory/README.md`, test 11. Tables `data/output/culture_windows/`.
 - 2026-12-15: Numbers of the Abstract and Results traced to `data/output/` (about 142 match). Fixed in the text:
   epiTOC2 with cell fractions held −0.38 to −0.61 (was −0.62, also in the results index); the Box 1 range of real
   gaps; cortex essentiality remainder +0.023; own-tissue gene counts 103 to 244 (measured promoter CpGs); the arrest

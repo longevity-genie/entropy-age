@@ -3,6 +3,27 @@
 Owned by the runner seat (`docs/seats/RUNNER.md`): one entry per run, newest first, with its inputs, the
 commit it ran, its job ids, its scale and seed, and its result or its failure with the cause.
 
+## R210 — epiallele diversity across culture passages, `culture_windows` (theory/README.md, test 11), 2026-12-20/21
+
+- **Run:** window table from run 4's CpG report (job 6969193, 19 s, 4.1 GB; 192,858 of 192,997 promoter probes at a
+  CpG, median window span 59 bp), then `culture_windows extract` per deduplicated BAM, 2 cores and 24 GB asked, compute
+  partition with nice 100 (jobs 6969194 to 6969200, 1 min 34 s for the small run 1 and 6 to 12 min for the others,
+  7.5 GB peak), then `culture_windows analyse` at e65a929 (job 6969455, 4 cores, 16 GB asked, 2 h 01 min 36 s, 1.7 GB
+  peak; the next run fits in 4 GB). Seed 42; 200 block resamples, 200 label shuffles, 10 rarefaction draws; depths 8
+  and 4. An earlier window job (6969095) failed on the report reader and its extractions were cancelled; two smoke runs
+  (6969333 at depth 8 only, 6969406 at both depths; 10 resamples) checked the panels before the full run, and their
+  tables were overwritten (6969405 was cancelled on a syntax error before it ran).
+- **Inputs:** R197's seven deduplicated BAMs; counts per run in the account's GSE253985 folder (`windows/`), never in
+  the repository. Complete-window fragments per sample: 1.8 to 2.6 million over about 170,000 windows (run 1, the
+  smaller part of the old line's passage 2: 0.39 million). Common panel (every half of every passage measured):
+  84,778 (neonatal) and 65,372 (old) windows at depth 4, 16,349 and 7,302 at depth 8.
+- **Result, as measured (entropy in bits per CpG, higher more diverse):** look-alikes passage 2 to 8 +3.1 x 10^-3
+  (+2.5 to +3.7) neonatal and +1.8 x 10^-3 (+1.1 to +2.6) old; old line's diverse windows passage 5 to 8 -14.7 x 10^-3
+  (-17.1 to -12.4); housekeeping gap passage 2 to 8 (below zero, the set gains less) -2.1 x 10^-3 (-2.9 to -1.4) and
+  -4.4 x 10^-3 (-5.4 to -3.6). Tables in `data/output/culture_windows/` (`trajectory.csv`, `increments.csv`,
+  `coverage.csv`, `samples.csv`; `gaps` as parquet only, too many rows for the CSV copy); the reading is in
+  `theory/README.md`, test 11.
+
 ## R209 — theory test 9, `figures within_person_split` (theory/README.md, test 9), 2026-12-11
 
 - **Run:** `entropy-age figures within_person_split --scale paper --seed 42`, 8 cores, 32 GB asked, compute partition
