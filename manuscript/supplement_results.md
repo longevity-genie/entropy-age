@@ -731,7 +731,7 @@ stronger shield.
 
 ## Supplementary Note 17. Tests of what keeps essential promoters clean
 
-**Nine tests on data already in hand asked where the shield comes from: from Polycomb targets among the matched
+**Ten tests on data already in hand asked where the shield comes from: from Polycomb targets among the matched
 CpGs, from cell composition, from a gene's current activity in one tissue, from replication, or from selection among
 dividing cells. The shield belongs to promoters unmethylated in every cell type, holds in cells that do not divide,
 shows no signature of selection, and sits in the directed part of change within a person.** Unless a paragraph says
@@ -872,6 +872,29 @@ essentiality effect beyond expression in either series (Sturm −0.005, −0.022
 cells predicts an effect beyond expression that grows with doublings and is absent in arrest; that signature is not
 seen. Caveats: the RNA is a culture mean unpaired with the arrays, so the binary-entropy residual may be residual
 confounding by expression; entropy's slope also falls when a CpG moves toward 0 or 1.
+
+**Across passages, epiallele diversity rises at look-alike promoters and rises less at housekeeping promoters.** In the
+two passaged fibroblast lines of GSE253985 (neonatal foreskin and an 86-year-old donor's dermis, passages 2, 5 and 8;
+the discordant-read paragraph of Supplementary Note 11), each promoter probe opened a window of four consecutive CpGs,
+and each read pair calling all four gave one epiallele; the fragments per window were cut by rarefaction to 4 (and, as
+a check, 8) in every sample, and diversity was the Shannon entropy of the epialleles in bits per CpG (higher, more
+diverse). Intervals come from 200 resamples of 1 Mb genomic blocks, and two nulls carry no biology: each sample's read
+pairs split in two and compared on the same windows, and the old line's two runs of one passage-2 library. Selection
+among dividing cells predicts that clones sweeping through the culture lower the diversity of the look-alikes. In
+both lines look-alike diversity rose from passage 2 to 8, by +3.1 × 10⁻³ bits per CpG in the neonatal line (+2.5 to +3.7 ×
+10⁻³) and +1.8 × 10⁻³ in the old line (+1.1 to +2.6 × 10⁻³), with split-half nulls between −0.2 and +0.3 × 10⁻³. Only
+in the old line did the windows already diverse at passage 2 lose diversity, from passage 5 to 8 (−14.7 × 10⁻³, −17.1 to
+−12.4 × 10⁻³; nulls reaching −4.6 × 10⁻³), and over the same interval they gained methylation (+0.016 in mean level), a
+directed change that lowers diversity as a sweep would. Housekeeping windows, matched on island status, the other
+line's passage-2 level decile and fragment count, gained less diversity than their look-alikes (below zero, the set
+gains less): −2.1 × 10⁻³ in the neonatal line (−2.9 to −1.4 × 10⁻³) and −4.4 × 10⁻³ in the old line (−5.4 to −3.6 ×
+10⁻³), against nulls of −1.0 to +0.3 × 10⁻³. The gap held at 8 fragments (−3.2 and −5.6 × 10⁻³), with the other
+line's passage-2 diversity added to the matching, and in the old line without its smaller passage-2 run, and it accrued
+in both three-passage intervals; whether by the same amount in each could not be decided (housekeeping, second interval
+over the first, 0.38, −0.14 to 1.13, and 1.00, 0.42 to 1.84). Caveats: two lines, one culture each, so the intervals
+resample windows; the steps are passages, with no counted doublings; the old line's late loss of diversity at diverse
+windows is consistent with a narrowing to fewer clones as well as with the methylation gain, which this design cannot
+tell apart. Table: `data/output/culture_windows/`; code `culture_windows`.
 
 **The read-level gap is as large in post-mitotic as in renewing sorted cell types.** In sorted cells of the Loyfer
 atlas (GSE186458, whole-genome bisulfite reads), 4-CpG windows at 450k promoter probes were scored for the Shannon
