@@ -1,19 +1,21 @@
-**Where entropy-age stands (2026-12-08 09:40 CET).** The paper, "Active promoters drift less with age across human tissues and mammals", is written for Clinical Epigenetics and waits on three decisions before submission (desk #48: authors, fee, AI statement). Its claims, from the abstract in `manuscript/paper.md`:
+**Where entropy-age stands, 22 December.** The paper is written and frozen: it now changes only where a test checks a claim that it already makes.
 
-| Finding | Backing | Mark |
+Its title is "Active promoters drift less with age across human tissues and mammals", and it is aimed at Clinical Epigenetics. The claims and how each one stands:
+
+| Claim | Evidence | Verdict |
 |---|---|---|
-| Essential and housekeeping promoters drift less than CpGs matched on island status and starting level | most human tissues, most mouse organs, 88 % of species-tissue groups of 65 mammals; 56 independent series | holds |
-| Not made by matching, cell mix, probes or preprocessing | placebo gene sets, composition held, arrays rebuilt from raw IDATs | holds |
-| The shield follows how strongly a promoter is used | three systems with expression in the same samples | holds |
-| In culture it accrues with cell division | cultures kept from dividing show neither drift nor shield | holds |
-| Mitotic clocks call people with less housekeeping drift older | six clocks, nearly every non-brain tissue | holds; sorted neurons disagree between two series |
-| Death in childhood-cancer survivors (SJLIFE): drift adds nothing beside DunedinPACE | 277 deaths; 1.01 deposited, 1.08 (0.98-1.19) on rebuilt arrays | null, checked 2026-12-08 |
+| Housekeeping promoters drift less than matched look-alike CpGs | human tissues, mouse organs, 65 mammals | holds |
+| Matching, cell mix and array processing do not make the gap | placebo gene sets, arrays rebuilt from raw files | holds |
+| The promoters held clean are the ones active in every cell type | single-read atlas of sorted cells | holds |
+| The gap holds in cells that no longer divide | sorted post-mitotic cells | holds |
+| Cell division paces most look-alike drift | 44 culture arms | holds; about a fifth comes with time alone |
+| Selection of clones does not make the gap | culture tests on arrays and on single reads | holds |
 
-**Next, in order**
+One disagreement stays open in the paper. Arrays show a larger gap in dividing tissues, while single reads show equal gaps.
 
-1. Submission (RM37): blocked on desk #48.
-2. Results page (RM42): blocked on desk #154, the page belongs to another account's organisation.
-3. Row order of tables (RM44): code done; three figures rerun to size the effect and the cost (runner, R196).
-4. Dated checks: RM13 and RM14 on 2026-12-13; RM19, RM4, RM40 on 2026-12-14.
+**What waits on Anton**
 
-Open for Anton: `#entropy-age > human decisions` (#48 blocks; #132, #133, #40, #154 have defaults applied).
+1. Submission: the authors, fee and AI statement (desk #48), and the title (desk #200, default: keep it).
+2. A check of the paper's argument by the argument-map skill, which runs only on his yes.
+
+His open decisions are listed in `#entropy-age > human decisions`.
