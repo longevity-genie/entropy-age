@@ -104,3 +104,9 @@ and other items, ALWAYS USE HUMAN READABLE NAMES, NEVER USE a,b,c,d or alphanume
 and table row is named by what it tests ("epiallele diversity across culture passages"), a run id (R210) or job id
 only after it in parentheses. In theory/README.md the theories and tests already carry names after their labels; in
 reports, lead with the name (e.g. "activity-coupled maintenance (T1)", "post-mitotic against renewing cells (test 8)").
+
+## Submission facts from the person's session (2026-12-23)
+
+- Anton is the only author of the paper (the desk #48 default is confirmed in the session).
+- The publication fee: IBIMA at the University of Rostock will be asked to pay it.
+- The AI-use statement is in the paper (Declarations). Desk #48 still shows open on the desk; only Anton closes it there.

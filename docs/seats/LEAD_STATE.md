@@ -15,7 +15,7 @@ One disagreement stays open in the paper. Arrays show a larger gap in dividing t
 
 **What waits on Anton**
 
-1. Submission: the fee and the AI statement (desk #48), and the title (desk #200, default: keep it). Anton is the only author.
+1. Submission: only the title (desk #200, default: keep it). Anton is the only author, and IBIMA at the University of Rostock will be asked to pay the fee.
 2. A check of the paper's argument by the argument-map skill, which runs only on his yes.
 
 His open decisions are listed in `#entropy-age > human decisions`.
