@@ -110,3 +110,6 @@ reports, lead with the name (e.g. "activity-coupled maintenance (T1)", "post-mit
 - Anton is the only author of the paper (the desk #48 default is confirmed in the session).
 - The publication fee: IBIMA at the University of Rostock will be asked to pay it.
 - The AI-use statement is in the paper (Declarations). Desk #48 still shows open on the desk; only Anton closes it there.
+
+## Codex reviews while Codex is down (2026-12-23)
+- Anton, through the desk's secretary: Codex-based seats are down for now (a sign-in failure after an account swap). A review that would go to Codex goes to a fresh subagent that reads the code and data itself, and the post says so. This holds until the secretary posts that Codex is back.
