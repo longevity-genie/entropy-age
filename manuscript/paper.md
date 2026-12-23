@@ -368,7 +368,10 @@ neurons, differ from this one in platform, measure and donors, and we report the
 drifted predicts an effect of essentiality that grows with doublings and vanishes in arrest. In two fibroblast series
 more essential genes drifted less beyond their expression on one entropy measure (+0.042 SD per unit of DepMap gene
 effect per 10 doublings in Sturm's lines, +0.028 to +0.058), but the effect did not grow with doublings (late minus
-early −0.002 in both series), and contact-inhibited cells kept part of it (Supplementary Note 17). Together with the flat housekeeping drift across replication timing and the shield in post-mitotic cells, this leaves the shield without need of selection or of maintenance coupled to replication.
+early −0.002 in both series), and contact-inhibited cells kept part of it (Supplementary Note 17). On single reads,
+epiallele diversity at matched promoters rose with passage in both lines, and housekeeping promoters gained less of
+it; only windows already diverse in the old line lost diversity late, alongside a methylation gain (Supplementary
+Note 17). Together with the flat housekeeping drift across replication timing and the shield in post-mitotic cells, this leaves the shield without need of selection or of maintenance coupled to replication.
 
 ![Figure 6](../docs/figures/division_shield.png)
 
