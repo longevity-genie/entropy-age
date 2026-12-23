@@ -23,6 +23,11 @@ cmd = "sh kit:bin/py.sh kit:classes/lead/plan-watch.py"
 [seat.lead.watch.desk]
 cmd = "sh kit:bin/py.sh kit:classes/desk/watch-answers.py entropy-age lead"
 
+# The repository's own GitHub issues, each a line (the kit's duty issues, D364): the lead holds it acting,
+# since no seat of this table holds it by its roles or duties.
+[seat.lead.watch.issues]
+cmd = "sh kit:bin/py.sh kit:drivers/github/watch-issues.py --origin"
+
 # The runner (docs/seats/RUNNER.md, D5): keeps the batch runs of docs/RUNS.md going on a cluster, logs each.
 [seat.runner]
 # The lead hands it runs; the desk's secretary relays the maintainers' answers.
