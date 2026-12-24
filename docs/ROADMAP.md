@@ -6,7 +6,7 @@ The order and the rule for each item are argued in `docs/RESEARCH_PLAN.md`.
 
 ## RM37 — Manuscript: submission to Clinical Epigenetics
 
-**State:** blocked: desk #48 (authors, affiliation, funding, who pays the fee and the AI-use statement are the authors'; submission waits for them) · **Owner:** lead
+**State:** blocked: desk #200 (the title; default: keep it). Desk #48 closed: Anton is the only author, IBIMA at the University of Rostock will be asked to pay the fee, and the AI-use statement is in the paper · **Owner:** lead
 
 Where it stands (2026-12-07): rounds v0.1 to v0.3 and the manuscript-improve run of 2026-12-02 landed
 (`manuscript/paper.md`, `supplement.md`, `supplement_results.md`; figures at print size). The title is "Active
