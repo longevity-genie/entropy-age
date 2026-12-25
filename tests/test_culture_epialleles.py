@@ -207,3 +207,32 @@ def test_a_false_read_two_start_neither_counts_nor_cancels_its_mate():
     assert dict(calls.select("pos", "methylated").iter_rows()) == {1: True, 3: True, 5: True, 7: True}
     alone = ce.parse_sam([mate2])
     assert alone["pos"].to_list() == [5, 7]
+
+
+def test_left_out_cpgs_remove_the_probes_on_and_near_them_on_their_own_chromosome(tmp_path):
+    path = tmp_path / "RUN.left_out_cpgs.tsv"
+    path.write_text(
+        "contig\tposition\tstart\tend\tstrand_with_variant_signal\treason\treads\tmethylated\tunmethylated\n"
+        "1\t1000\t999\t1000\t+\tvariant\t8\t3\t5\n"
+        "X\t5000\t4999\t5000\t-\tvariant\t9\t1\t8\n"
+    )
+    left_out = ce.read_left_out(path)
+    probes = pl.DataFrame(
+        {
+            "cpg": ["on", "near", "edge", "beyond", "other_chrom", "on_x"],
+            "chrom": ["chr1", "chr1", "chr1", "chr1", "chr2", "chrX"],
+            "pos": [1000, 1001, 850, 849, 1000, 5000],
+        }
+    )
+    assert ce.near_variant(probes, left_out, 0).to_list() == ["on", "on_x"]
+    assert ce.near_variant(probes, left_out, 150).to_list() == ["edge", "near", "on", "on_x"]
+
+
+def test_the_variant_check_refuses_when_no_list_is_there(tmp_path):
+    tallies = tmp_path / "tallies"
+    tallies.mkdir()
+    for runs in ce.RUNS.values():
+        for r in runs:
+            pl.DataFrame({"cpg": ["a"]}).write_parquet(tallies / f"{r}.parquet")
+    with pytest.raises(SystemExit, match="left_out_cpgs"):
+        ce.variant_check(ce.ProjectPaths.default(), tallies, tmp_path)

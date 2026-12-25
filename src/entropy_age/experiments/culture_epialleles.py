@@ -26,7 +26,9 @@ tallies of all seven runs from ``ENTROPY_AGE_CULTURE_TALLIES`` (default ``data/i
 refuses when one is missing. Checked on R197's first run (SRR27696462): on chr1 the tally's depth equals that of
 Bismark's own CpG report at 99.6 % of 19,112 probes (correlation 0.9995; the rest is mate-overlap handling), in
 74 s for a 7.6 GB BAM (measured before ``mask_read2``, which drops calls Bismark's report keeps). Usage:
-``python -m entropy_age.experiments.culture_epialleles extract BAM OUT`` and ``... analyse``.
+``python -m entropy_age.experiments.culture_epialleles extract BAM OUT`` and ``... analyse``;
+``... variants FOLDER`` repeats the discordance gaps
+without the probes on or near a likely DNA variant (``variant_check``).
 """
 
 from __future__ import annotations
@@ -75,6 +77,10 @@ _CIGAR = re.compile(r"(\d+)([MIDNSHP=X])")
 #: before that date took them, about 1.3 % of all CpG calls).
 R2_START = 3
 R2_LAST = 150
+#: Distances from a probe within which a left-out CpG (a likely DNA variant) removes it from ``variant_check``: the
+#: probe itself, and the CpGs one 150-base read over the probe can also cover, since discordance reads every CpG
+#: of the pair (a mate can reach further).
+VARIANT_REACH = (0, 150)
 
 
 def mask_read2(flag: int, xm: str) -> str:
@@ -230,15 +236,20 @@ def _promoter_probes(paths: ProjectPaths) -> tuple[pl.DataFrame, pl.DataFrame]:
     return probes.select("cpg", "cpg_island"), membership
 
 
+def _manifest(paths: ProjectPaths) -> pl.DataFrame:
+    path = paths.input / "annotation" / "zhou" / MANIFEST
+    if not path.exists():
+        raise SystemExit(f"culture_epialleles: missing {path}; nothing run")
+    return pl.read_csv(path, separator="\t", null_values="NA", infer_schema_length=0)
+
+
 def extract(bam: Path, out: Path, paths: ProjectPaths) -> Path:
     samtools = os.environ.get("ENTROPY_AGE_SAMTOOLS") or shutil.which("samtools")
     if not samtools:
         raise SystemExit("culture_epialleles: no samtools (set ENTROPY_AGE_SAMTOOLS); nothing run")
-    manifest = paths.input / "annotation" / "zhou" / MANIFEST
-    if not manifest.exists():
-        raise SystemExit(f"culture_epialleles: missing {manifest}; nothing run")
+    manifest = _manifest(paths)
     promoter, _ = _promoter_probes(paths)
-    probes = probe_positions(pl.read_csv(manifest, separator="\t", null_values="NA", infer_schema_length=0), promoter)
+    probes = probe_positions(manifest, promoter)
     with tempfile.NamedTemporaryFile("w", suffix=".bed", delete=False) as bed:
         for chrom, pos in probes.select("chrom", "pos").sort("chrom", "pos").iter_rows():
             bed.write(f"{chrom}\t{pos - 1}\t{pos + 1}\n")
@@ -442,6 +453,90 @@ def analyse(paths: ProjectPaths, folder: Path, seed: int = 42, n_shuffle: int = 
     ]
 
 
+def read_left_out(path: Path) -> pl.DataFrame:
+    """``chrom``, ``pos`` (1-based top-strand C, both strands) of the CpGs another pipeline left out of a run as DNA
+    variants (just-pipelines' ``<run>.left_out_cpgs.tsv``; contigs come without ``chr``)."""
+    table = pl.read_csv(path, separator="\t", schema_overrides={"contig": pl.String})
+    contig = pl.col("contig").str.strip_prefix("chr")
+    return table.select(("chr" + contig).alias("chrom"), pl.col("position").cast(pl.Int64).alias("pos")).unique(
+        maintain_order=True
+    )
+
+
+def near_variant(probes: pl.DataFrame, left_out: pl.DataFrame, reach: int) -> pl.Series:
+    """The probes (``cpg``) with a left-out CpG at most ``reach`` bases away on their chromosome (0: at the probe)."""
+    hits = (
+        probes.sort("pos")
+        .join_asof(
+            left_out.select("chrom", "pos", pl.col("pos").alias("variant")).sort("pos"),
+            on="pos",
+            by="chrom",
+            strategy="nearest",
+            check_sortedness=False,
+        )
+        .filter((pl.col("variant") - pl.col("pos")).abs() <= reach)
+    )
+    return hits["cpg"].sort()
+
+
+def variant_check(
+    paths: ProjectPaths, folder: Path, lists: Path, seed: int = 42, n_shuffle: int = N_SHUFFLE
+) -> list[Path]:
+    """The gaps of each line whose donor has a list of left-out CpGs, over all probes and without the probes on or near
+    one (``VARIANT_REACH``). A list from any run of a line serves the line, since a variant belongs to the donor. A line
+    with no list is named and left out, never reported as free of variants."""
+    tallies = {r: pl.read_parquet(folder / f"{r}.parquet") for r in sorted({r for v in RUNS.values() for r in v})}
+    found = {
+        line: [
+            f
+            for (own, _), runs in RUNS.items()
+            if own == line
+            for r in runs
+            if (f := lists / f"{r}.left_out_cpgs.tsv").exists()
+        ]
+        for line in OTHER_LINE
+    }
+    if not any(found.values()):
+        raise SystemExit(f"culture_epialleles: no *.left_out_cpgs.tsv of these runs in {lists}; nothing run")
+    islands, membership = _promoter_probes(paths)
+    probes = probe_positions(_manifest(paths), islands)
+    rows, counts = [], []
+    for line, files in found.items():
+        if not files:
+            print(f"culture_epialleles: no list of left-out CpGs for line {line}; its gaps are not checked")
+            continue
+        left_out = pl.concat([read_left_out(f) for f in files]).unique(maintain_order=True)
+        for reach in (None, *VARIANT_REACH):
+            drop = pl.Series("cpg", [], dtype=pl.String) if reach is None else near_variant(probes, left_out, reach)
+            label = "all probes" if reach is None else f"no variant within {reach} bp"
+            counts += [
+                {"line": line, "probes": label, "group": g, "dropped": n_drop, "of": n}
+                for g, n_drop, n in [("promoter probes", len(drop), probes.height)]
+                + [
+                    (
+                        g,
+                        m.filter(pl.col("feature").is_in(drop.implode()))["feature"].n_unique(),
+                        m["feature"].n_unique(),
+                    )
+                    for g in SETS
+                    for m in [membership.filter(pl.col("group") == g)]
+                ]
+            ]
+            kept = {r: t.filter(~pl.col("cpg").is_in(drop.implode())) for r, t in tallies.items()}
+            rng = np.random.default_rng([seed, 198])
+            for own, comparison, start, later, reference in comparisons(kept):
+                if own != line:
+                    continue
+                frame = change_table(start, later, islands, reference).filter(pl.col("baseline").is_not_null())
+                key = {"line": line, "comparison": comparison, "probes": label}
+                rows += [key | r for r in set_gaps(frame, membership, rng, n_shuffle) if r["measure"] == "pdr_change"]
+    out = paths.output / "culture_epialleles"
+    return [
+        write_table(pl.DataFrame(rows), out / "variant_gaps"),
+        write_table(pl.DataFrame(counts), out / "variant_counts"),
+    ]
+
+
 def main(argv: list[str]) -> None:
     paths = ProjectPaths.default()
     if argv[:1] == ["extract"] and len(argv) == 3:
@@ -450,8 +545,12 @@ def main(argv: list[str]) -> None:
         folder = Path(os.environ.get("ENTROPY_AGE_CULTURE_TALLIES") or paths.interim / "culture_epialleles")
         for p in analyse(paths, folder):
             print(p)
+    elif argv[:1] == ["variants"] and len(argv) == 2:
+        folder = Path(os.environ.get("ENTROPY_AGE_CULTURE_TALLIES") or paths.interim / "culture_epialleles")
+        for p in variant_check(paths, folder, Path(argv[1])):
+            print(p)
     else:
-        raise SystemExit("usage: culture_epialleles extract BAM OUT.parquet | analyse")
+        raise SystemExit("usage: culture_epialleles extract BAM OUT.parquet | analyse | variants FOLDER_OF_LISTS")
 
 
 if __name__ == "__main__":

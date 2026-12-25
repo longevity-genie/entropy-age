@@ -4,6 +4,9 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-25: New command `culture_epialleles variants FOLDER` with tests: the discordant-read gaps without the probes on
+  or near a CpG that another pipeline left out as a likely DNA variant (just-pipelines' lists). A donor without a list is
+  named, never counted as free of variants. No result changed yet; the full run waits for the newborn donor's list.
 - 2026-12-25: `culture_epialleles.parse_sam` masks read 2's first three bases and its base 150 (`mask_read2`), used by
   `culture_windows` too. Found while answering the just-pipelines lead: Bismark's M-bias tables show these positions 2,
   24, 60 and 100 % methylated against 66 % inside the read, in all seven GSE253985 runs. Both analyses are rerun.
