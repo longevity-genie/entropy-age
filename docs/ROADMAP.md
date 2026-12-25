@@ -23,8 +23,7 @@ left; that was wrong. Left, all the author's:
 
 
 
-The three v0.4 Google Docs match the manuscript as of a591f20 (2026-12-25, read back); the paragraph on DNA variants in
-Supplementary Note 11 came after that.
+The three v0.4 Google Docs match the manuscript as of 62af49c (2026-12-25, read back).
 
 ## RM42 — Provenance of every comparison: the artifact's table and icons
 
