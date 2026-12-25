@@ -239,7 +239,7 @@ def test_a_damaged_list_is_refused_rather_than_read_as_no_variants(tmp_path):
         "no CpG on chr22": whole[:-1],
         "no CpG on chr1, ": [whole[0]] + ["NC_" + row for row in whole[1:]],
         "empty value": whole + ["1\t\t\t\t+\tvariant\t8\t3\t5\n"],
-        "no column position": [whole[0].replace("position", "pos")] + whole[1:],
+        "no column start": [whole[0].replace("start", "begin")] + whole[1:],
         "cannot be read": [],
     }
     for why, lines in damaged.items():

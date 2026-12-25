@@ -81,7 +81,7 @@ R2_LAST = 150
 #: probe itself, one 150-base read, and a whole read pair, since discordance reads every CpG of the pair (inserts in
 #: SRR27696463: median 209, 99th percentile 464, maximum 500 in the first 1.5 million alignments at the probes).
 VARIANT_REACH = (0, 150, 500)
-LIST_COLUMNS = ("contig", "position", "reads", "methylated")
+LIST_COLUMNS = ("contig", "start", "reads", "methylated")
 MIN_SHARED = 100  # probes a list must share with its own run's tally, both at MIN_DEPTH, to be checked against it
 MIN_AGREEMENT = 0.8  # correlation of the two levels there (0.98 for SRR27696463); a list on another build shares few
 
@@ -473,8 +473,8 @@ LIST_STATUS = {
 def read_left_out(path: Path) -> pl.DataFrame:
     """``chrom``, ``pos`` (1-based top-strand C, both strands), ``reads``, ``methylated`` of the CpGs another pipeline
     left out of a run as likely DNA variants (just-pipelines' ``<run>.left_out_cpgs.tsv``; contigs come without
-    ``chr``). A list that is empty, lacks a column or a position, or names no CpG on one of chromosomes 1 to 22 is
-    refused: it would read as a donor without variants."""
+    ``chr``, ``start`` counts from 0). A list that is empty, lacks a column or a position, or names no CpG on one of
+    chromosomes 1 to 22 is refused: it would read as a donor without variants."""
 
     def refuse(why: str) -> SystemExit:
         return SystemExit(f"culture_epialleles: {path.name} {why}; nothing run")
@@ -491,7 +491,7 @@ def read_left_out(path: Path) -> pl.DataFrame:
         raise refuse(f"has {n_null} rows with an empty value")
     out = table.select(
         ("chr" + pl.col("contig").str.strip_prefix("chr")).alias("chrom"),
-        pl.col("position").cast(pl.Int64).alias("pos"),
+        (pl.col("start").cast(pl.Int64) + 1).alias("pos"),
         "reads",
         "methylated",
     ).unique(["chrom", "pos"], keep="first", maintain_order=True)
