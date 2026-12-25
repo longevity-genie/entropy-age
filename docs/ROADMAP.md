@@ -6,7 +6,7 @@ The order and the rule for each item are argued in `docs/RESEARCH_PLAN.md`.
 
 ## RM37 — Manuscript: submission to Clinical Epigenetics
 
-**State:** blocked: the author's word on four things (below); the title alone is on the desk (#200, default: keep it) · **Owner:** lead
+**State:** blocked: desk #200 (the title; default: keep it), and the points below, which that question does not cover · **Owner:** lead
 
 The paper is frozen for new analyses (D8). The numbers pass (2026-12-15), the online reference check (2026-12-14) and a
 whole-text submission pass (2026-12-25, 5e0a0cc) are done. Corrected 2026-12-25: this item said that only the title was
@@ -177,7 +177,7 @@ Tet3 loss weakening it in brain. Hypotheses, each with its test:
 
 ## RM28 — Does the shield (and drift) predict death and disease? Open follow-up cohorts
 
-**State:** blocked: controlled-access applications, which only a maintainer can make (desk #40 closed) · **Owner:** lead
+**State:** waits until 2027-01-14 (looked at again with RM40; the cohorts left need a controlled-access application, which only a maintainer can make; desk #40 closed) · **Owner:** lead
 
 Progress: asked by antonkulaga (2026-11-12) for longitudinal cohorts with age and health; survey in
 docs/LONGITUDINAL_SURVEY.md. Open: SJLIFE GSE314261 (4,520 people, 294 deaths with age at death, 378 with 2-5
