@@ -435,7 +435,7 @@ donors whose arrays are not ordered by time along the chip; genes resampled).
 
 ## Supplementary Note 12. The shield within one person over time
 
-**Within the same people followed for up to 20 years, housekeeping CpGs change less in direction than look-alikes.**
+**Within the same people followed for up to 19 years, housekeeping CpGs change less in direction than look-alikes.**
 SATSA (E-MTAB-7309; Wang et al. 2018) drew blood from the same Swedish twins up to five times. The deposited betas had cell counts and
 batch regressed out, and on them the cross-sectional shield almost vanished (|mean change| +0.00 SD). We therefore rebuilt the
 series from its 1,072 raw arrays (444 people, 628 consecutive within-person pairs). Each person's change between two
@@ -971,8 +971,8 @@ estimated from the same arrays with a whole-blood reference (applied to PBMC in 
 unremoved and the surviving link is an upper bound on what is free of cell mix; in the SATSA rebuild the fractions rest
 on 249 of the 600 reference CpGs; HypoClock and epiCMIT fail the 90 % coverage rule in the SJLIFE and SATSA rebuilds.
 
-**Later refuting tests (2026-12-14) qualify three of these readings.** Each ran on data already in hand, as a module
-function with tests (`theory/README.md`, "Refuting tests, run 03").
+**Later refuting tests qualify three of these readings.** Each ran on data already in hand, as a module
+function with tests (Software and reproducibility).
 - *Use in the cell rather than breadth.* In MESA monocytes, CpGs of top-decile expressed genes outside every set that
   are unmethylated in fewer than 15 of the 33 atlas groups were shielded at −0.310 (−0.423 to −0.177; 620 CpGs), more
   than housekeeping promoters under the same matching (−0.101). Atlas variability, added after expression, took the

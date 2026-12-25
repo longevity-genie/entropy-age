@@ -46,8 +46,9 @@ Source: `docs/METRIC_AUDIT.md`; runs R68, R73.
 Three earlier statements are not made in the paper: (1) essentiality protects beyond chromatin in blood (R58; the
 remainder is entropy-only, and on relative entropy it is cortex's); (2) the shield's share of drift grows with species
 lifespan (R22; +1.43, p 0.23 on relative entropy); (3) a large shield in sorted CD4+ T cells (R44; −0.015 SD on
-relative entropy). Read-level epiallele entropy (R50-R53) is not yet recomputed; the paper quotes its partner measure,
-the share of discordant reads, instead.
+relative entropy). Single DNA reads carry no
+methylation level between 0 and 100 %, so there the paper quotes the share of discordant reads and the entropy of the
+patterns of four neighbouring CpGs (Supplementary Notes 6, 15 and 17).
 
 Two steps of the method were replaced. Donor-bootstrap intervals first divided each resample by its own spread across
 CpGs, which resampling inflates, and so drew intervals toward zero; each resample is now divided by the full sample's
@@ -334,7 +335,7 @@ items still open).
   the genes both arrays cover (R120); RRBS and array estimates are not ranked against each other.
 - **Second tracks.** For each analysis Supplementary Table S4 says whether chromatin, expression or outcome comes
   from the same samples, the same study or another study, and from the same cell or tissue type.
-- **Published clocks.** Scoring with each clock's own inputs, reference and missing-data rule is not yet done (RM41). The share of each clock's weight that is measured is audited per array, and a clock is scored in a tissue group only when at least 90 % of its weight is measured in 90 % of arrays (Supplementary Fig. S23); results that use published clocks are reported as indices computed on our matrices with each clock's published
+- **Published clocks.** Scoring with each clock's own inputs, reference and missing-data rule was not done. The share of each clock's weight that is measured is audited per array, and a clock is scored in a tissue group only when at least 90 % of its weight is measured in 90 % of arrays (Supplementary Fig. S23); results that use published clocks are reported as indices computed on our matrices with each clock's published
 coefficients.
 
 ## Supplementary figures
@@ -617,7 +618,7 @@ itself. Runs are described in the run log of the repository.
 | Arrested fibroblasts | human | confluent fibroblasts | E-MTAB-15859 | EPIC | rebuilt | 3 donors (2 usable) | R112 | not run | within chip (R112) | not run | not run | not run | not run | month reorderings |
 | Four tissues of the same adults | human | buccal, saliva, dried blood spot, PBMC | GSE280465 | EPIC v2 | rebuilt | 32-43 donors per pair | R131 | not run | chip (R131) | not run | not run | not run | not run | donors |
 | Read-level blood | human | white blood cells and 27 sorted cell types | GSE186458 | WGBS | deposited reads | 23 donors | R50 | not run | not run | not run | not run | not run | not run | genes |
-| Within one person | human | blood over 20 years | E-MTAB-7309 | 450k | rebuilt | 444 people | R66 | not run | batch (R66) | not run | not run | not run | not run | people |
+| Within one person | human | blood over up to 19 years | E-MTAB-7309 | 450k | rebuilt | 444 people | R66 | not run | batch (R66) | not run | not run | not run | not run | people |
 | Single muscle stem cells | mouse | muscle stem cells | GSE121437 | scBS-seq | deposited coverage | 275 cells of 6 mice | R140 | not run | not run | not run | R140 R140b (same cells) | not run | not run | cells within mouse |
 | Colon and hippocampus | mouse | colon and hippocampus | GSE233734 GSE304754 | RRBS | deposited coverage | 82 and 83 mice | R114 | R114c | shared flowcells (not modelled) | not run | not run | not run | not run | mice |
 | Four tissues of the same mice | mouse | lung, heart, cortex, liver | GSE225166 | RRBS | deposited coverage | 30-32 mice per tissue | R141b | R141c | lane (R141b) | not run | not run | not run | not run | mice |
@@ -643,13 +644,6 @@ itself. Runs are described in the run log of the repository.
 
 <!-- coverage:end -->
 
-## Open items for the authors
-
-- Read-level epiallele entropy and the per-person `K` measure are not yet recomputed on relative entropy.
-- Joint models with DunedinPACE/PhenoAge (EPIC-Italy, SJLIFE) and the clock-composition shares (R38 addendum) were run
-  ad hoc from per-person tables and are not yet in the pipeline.
-- The culture runs (GSE197512) predate the R-numbered run log; their run identifiers are not recorded there.
-
 ![Supplementary Figure S23](../docs/figures/clock_atlas.png)
 
 **Supplementary Figure S23. Every clock in every rebuilt tissue group.** Correlation of each clock's prediction with
@@ -660,3 +654,55 @@ mitotic and stochastic, other predictors). Rows are named by tissue group and ac
 study has several; "tumour-field CpGs out (0.10)" and "(0.20)" mark the lung series without the CpGs that differ
 by at least 0.10 or 0.20 beta between lung adenocarcinomas and normal lung. How to read: a dark red column is a clock that tracks age wherever it can be
 scored; a clock that is red only outside its tissue ranks donors by age without being calibrated there.
+
+## Supplementary references
+
+Works cited only in the supplementary information; all others are in the reference list of the main text.
+
+Basrai S, et al. 2026. Blood-based epigenetic instability linked to human aging and disease. Nat Commun 17:2754. doi:10.1038/s41467-026-69430-z.
+
+Bertucci-Richter EM, Parrott BB. 2023. The rate of epigenetic drift scales with maximum lifespan across mammals. Nat Commun 14:7731. doi:10.1038/s41467-023-43417-6.
+
+Browder KC, et al. 2022. In vivo partial reprogramming alters age-associated molecular changes during physiological aging in mice. Nat Aging 2:243-253. doi:10.1038/s43587-022-00183-2.
+
+Catching A, et al. 2026. Single-nucleus multiome analysis in the human prefrontal cortex identifies gene expression and cis-regulatory elements associated with aging. Cell Rep 45:117110. doi:10.1016/j.celrep.2026.117110. Data: Zenodo, doi:10.5281/zenodo.18394349.
+
+Chondronasiou D, et al. 2022. Multi-omic rejuvenation of naturally aged tissues by a single cycle of transient reprogramming. Aging Cell 21:e13578. doi:10.1111/acel.13578.
+
+Crofts SJC, Latorre-Crespo E, Chandra T. 2024. DNA methylation rates scale with maximum lifespan across mammals. Nat Aging 4:27-32. doi:10.1038/s43587-023-00535-6.
+
+Durso DF, et al. 2017. Acceleration of leukocytes' epigenetic age as an early tumor and sex-specific marker of breast and colorectal cancer. Oncotarget 8:23237-23245. doi:10.18632/oncotarget.15573.
+
+Flunkert J, Maierhofer A, Dittrich M, Müller T, Horvath S, Nanda I, Haaf T. 2018. Genetic and epigenetic changes in clonal descendants of irradiated human fibroblasts. Exp Cell Res 370:322-332. doi:10.1016/j.yexcr.2018.06.034.
+
+Gill D, et al. 2022. Multi-omic rejuvenation of human cells by maturation phase transient reprogramming. eLife 11:e71624. doi:10.7554/eLife.71624.
+
+Heyn P, et al. 2019. Gain-of-function DNMT3A mutations cause microcephalic dwarfism and hypermethylation of Polycomb-regulated regions. Nat Genet 51:96-105. doi:10.1038/s41588-018-0274-x.
+
+Holland P. 2024. DNA methylation data of hematopoietic transplantation patients. Mendeley Data, version 1. doi:10.17632/j5krtjfj6y.1.
+
+Hollmann J, et al. 2020. Genetic barcoding reveals clonal dominance in iPSC-derived mesenchymal stromal cells. Stem Cell Res Ther 11:105. doi:10.1186/s13287-020-01619-5.
+
+Horvath S, et al. 2018. Epigenetic clock for skin and blood cells applied to Hutchinson Gilford Progeria Syndrome and ex vivo studies. Aging 10:1758-1775. doi:10.18632/aging.101508.
+
+Jeffries AR, et al. 2019. Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging. Genome Res 29:1057-1066. doi:10.1101/gr.243584.118.
+
+Jin SG, et al. 2016. Tet3 reads 5-carboxylcytosine through its CXXC domain and is a potential guardian against neurodegeneration. Cell Rep 14:493-505. doi:10.1016/j.celrep.2015.12.044.
+
+Mao W, Chen KM, et al. 2026. A framework for genome-wide characterization of DNA methylation and variant effect prediction. Nat Genet 58:2859. doi:10.1038/s41588-026-02807-4.
+
+Martin-Herranz DE, et al. 2019. Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1. Genome Biol 20:146. doi:10.1186/s13059-019-1753-9.
+
+Morandini F, et al. 2024. ATAC-clock: an aging clock based on chromatin accessibility. GeroScience 46:1789-1806. doi:10.1007/s11357-023-00986-0.
+
+Sarni D, et al. 2026. A progeria syndrome links DNA hypermethylation to age-related pathology. Nat Genet 58:1632-1642. doi:10.1038/s41588-026-02633-8.
+
+Sturm G, et al. 2023. OxPhos defects cause hypermetabolism and reduce lifespan in cells and in patients with mitochondrial diseases. Commun Biol 6:22. doi:10.1038/s42003-022-04303-x.
+
+Tong H, et al. 2024. Quantifying the stochastic component of epigenetic aging. Nat Aging 4:886-901. doi:10.1038/s43587-024-00600-8.
+
+van Veldhoven K, et al. 2015. Epigenome-wide association study reveals decreased average methylation levels years before breast cancer diagnosis. Clin Epigenetics 7:67. doi:10.1186/s13148-015-0104-2.
+
+Ying K, et al. 2024. Causality-enriched epigenetic age uncouples damage and adaptation. Nat Aging 4:231-246. doi:10.1038/s43587-023-00557-0.
+
+Zhang Q, et al. 2019. Improved precision of epigenetic clock estimates across tissues and its implication for biological ageing. Genome Med 11:54. doi:10.1186/s13073-019-0667-1.

@@ -4,6 +4,13 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-25: Paper, submission pass (whole-text read). Abstract cut from 481 to 349 words with a Conclusions part (the
+  journal's limit is recorded as 350), and its division sentence scoped to the one fibroblast study. Methods pointed to a
+  Fig. 8c that does not exist: now Supplementary Fig. S27a. Main-text cohorts cite their source papers; the 24 works cited
+  only in the supplement moved to a reference list there. Added abbreviations and consent for publication. Supplement:
+  the internal list of open items is out, Note 2 no longer says the read-level entropy is unquoted, SATSA follow-up is up
+  to 19 years as in the main text. No result changed. Still the author's: affiliation, funding, competing interests,
+  contributions.
 - 2026-12-21: Epiallele diversity across culture passages (R210, theory test 11): new module `culture_windows` with
   tests reads R197's Bismark BAMs as `read_entropy` reads the atlas (4-CpG windows at 450k promoter probes, epialleles
   per read pair, rarefied to 4 and 8 fragments, split-half and two-run nulls, 1 Mb block intervals). Look-alike

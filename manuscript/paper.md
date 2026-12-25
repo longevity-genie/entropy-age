@@ -5,19 +5,30 @@ Anton Kulaga
 
 ## Abstract
 
-**Background:** DNA methylation drifts with age, and epigenetic clocks read that drift. That drift spares some CpGs has
-been suspected, but earlier comparisons did not separate a gene set from the island status and starting level of its CpGs: promoters of essential genes sit at unmethylated CpG islands, which
-move differently from other sites whatever genes they serve.
+**Background:** DNA methylation drifts with age, and epigenetic clocks read that drift. Whether some CpGs are spared has
+been unclear, because promoters of essential genes sit at unmethylated CpG islands, which move differently from other
+sites whatever genes they serve.
 
-**Methods:** We matched each promoter CpG of essential and
-housekeeping genes with CpGs of the same island status and starting level, and measured drift as the distance of
-methylation from its young state.
+**Methods:** We matched each promoter CpG of essential and housekeeping genes with CpGs of the same island status and
+starting level, and measured drift as the distance of methylation from its young state.
 
-**Results:** In most human tissues, in most mouse organs and in 88 % of species-tissue groups of
-65 mammals (83 % for core-essential genes), housekeeping promoters drift less than these matched CpGs: they are shielded. Random placebo gene
-sets show no shield, and holding cell composition in blood, masking unreliable probes or reprocessing the raw data of all but one rebuilt series does not remove it. In three systems where expression was measured in the same samples, matching on it removes most of the housekeeping gap, so in these cells the shield follows how strongly a promoter
-is used there. In sorted monocytes, highly expressed genes whose promoter CpGs are unmethylated in few other cell types are shielded too, and matching on how little a CpG varies between cell types removes what expression leaves. Across the 65 mammals, the gap was proportional to the drift at matched CpGs: housekeeping promoters accrued about half of it, whatever the species' lifespan or size. Division sets the pace of drift at the matched CpGs (across 44 culture arms, drift per day rose in proportion to the division rate), but the shield does not need division: in a single-read atlas of sorted human cell types it was as large in neurons, cardiomyocytes and other post-mitotic cells as in renewing ones, although array contrasts in mouse colon and in one glial fraction show a larger gap in dividing cells. Six clocks that count cell divisions call people whose housekeeping promoters (those of broadly expressed genes) drift less than their matched CpGs older for their age, in nearly every non-brain tissue where they could be scored. One of them, HypoClock, shares no CpG with three of the others, the epiTOC clocks, so the association holds for clocks built on different CpGs; in blood, though, HypoClock's link is mostly cell mix, while epiTOC2's keeps most of its size with 11 cell fractions held. The association extends to matched promoters outside the housekeeping set and to matched CpGs outside promoters, so a person these clocks call older deviates less from their peers across the methylome as a whole, with a modest additional share at housekeeping promoters. In sorted neurons, which do not
-divide, the two available series disagree on whether these clocks track the shield. Pace-of-ageing clocks such as DunedinPACE show at most a weak link to it.
+**Results:** Housekeeping promoters drift less than matched CpGs in most human tissues, in most mouse organs and in 88 %
+of species-tissue groups of 65 mammals (83 % for core-essential genes): they are shielded. Random gene sets show no
+shield, and holding cell composition in blood, masking unreliable probes or reprocessing the raw data of all but one
+rebuilt series does not remove it. In three systems with expression measured in the same samples, matching on it
+removes most of the housekeeping gap: there the shield follows promoter use. Across the mammals,
+housekeeping promoters accrue about half of the drift at matched CpGs, whatever the species' lifespan or size. In one
+fibroblast study (44 culture arms), drift per day at matched CpGs rose in proportion to the division rate. The shield
+does not need division: in a single-read atlas of sorted human cell types it was as large in post-mitotic as in renewing
+cells, although arrays of mouse colon and one glial fraction show a larger gap in dividing cells. Six clocks
+that count cell divisions call people with a stronger shield older for their age in nearly every non-brain tissue
+tested. Those people deviate less from their peers across the whole methylome, with a modest
+additional share at housekeeping promoters. In blood part of this link is cell mix, and in sorted neurons the two
+available series disagree. Pace-of-ageing clocks such as DunedinPACE show at most a weak link.
+
+**Conclusions:** Promoters of essential and housekeeping genes stay closer to their young methylation state than
+comparable CpGs, by a modest and reproducible margin. Promoter activity predicts most of that margin, and cells keep it
+without dividing.
 
 **Keywords:** DNA methylation; Epigenetic drift; Ageing; Epigenetic clocks; Mitotic clocks; Essential genes; Housekeeping genes; CpG islands; Cell division
 
@@ -221,7 +232,7 @@ vanishes off the 0 % floor (+0.004, p 0.83; Supplementary Note 15). Below zero, 
 ### Chromatin accounts for most of the shield in blood and less in cortex
 
 **Active chromatin accounts for most of the gap in blood and for less of it in cortex.** Adding the tissue's own
-reference chromatin state (Roadmap chromHMM) to the matching removed 83-91 % of the blood housekeeping gap and 25 %
+reference chromatin state (Roadmap chromHMM; Roadmap Epigenomics Consortium et al. 2015) to the matching removed 83-91 % of the blood housekeeping gap and 25 %
 of the cortex gap (Fig. 4; Supplementary Note 8). In cortex, the state together with sorted neuron and glia
 accessibility and the gene's expression decile removed 77 %. This matching may be partly circular, because active
 chromatin and an unmethylated promoter can both be outcomes of the same protection.
@@ -613,18 +624,18 @@ The same rules apply to every series; the subsections below give the details.
 All data are public; Supplementary Table S1 lists every dataset with its accession, platform, whether deposited
 or rebuilt values were used, and the analyses that read it. The main human cohorts are Hannum blood (GSE40279, 450k,
 656 donors aged 19-101), Jaffe prefrontal cortex (GSE74193, 450k, 213 adult controls aged 21-85), Lunnon blood and
-four brain regions (GSE59685), GTEx nine tissues (GSE213478, EPIC), SATSA (Swedish twins, repeated draws; E-MTAB-7309), EPIC-Italy (a prospective cohort; GSE51032) and the St. Jude Lifetime cohort (SJLIFE) of childhood-cancer survivors (GSE314261; Eulalio et al. 2026); read-level whole-genome bisulfite sequencing (WGBS) is from GSE186458. Series found by a later search of the public repositories, all rebuilt from
-raw files, are epidermis with RNA-seq of the same women (E-MTAB-8993, E-MTAB-8992, E-MTAB-8995), fibroblasts with
+four brain regions (GSE59685), GTEx nine tissues (GSE213478, EPIC; Oliva et al. 2023), SATSA (Swedish twins, repeated draws; E-MTAB-7309; Wang et al. 2018), EPIC-Italy (a prospective cohort; GSE51032) and the St. Jude Lifetime cohort (SJLIFE) of childhood-cancer survivors (GSE314261; Eulalio et al. 2026); read-level whole-genome bisulfite sequencing (WGBS) is from GSE186458. Series found by a later search of the public repositories, all rebuilt from
+raw files, are epidermis with RNA-seq of the same women (E-MTAB-8993, E-MTAB-8992, E-MTAB-8995; Holzscheck et al. 2020), fibroblasts with
 and without telomerase (GSE268145), four tissues of the same adults (GSE280465; Apsley et al. 2025), orbitofrontal cortex (GSE254293; Fröhlich et al. 2024),
 passaged astrocytes (GSE202554; Higgins-Chen et al. 2022), astrocytes immortalised with telomerase (GSE226079; Minteer et al. 2023), three brain regions of about 300 donors (GSE349373), sorted cortical neurons
 (GSE112179; Pai et al. 2019) and senescent fibroblasts and stromal cells (GSE227160; Kwiatkowska et al. 2023). Further series are sorted cortical nuclei
 (GSE279509, Walker et al. 2025; GSE66351, Gasparoni et al. 2018), a second cortex series (GSE252501; White et al. 2024), fibroblasts made senescent in three ways (GSE197723),
-arrested fibroblasts (E-MTAB-15859), mouse colon and hippocampus by RRBS (GSE233734, Olecka et al. 2024; GSE304754), monocytes and T cells of MESA with expression (GSE56046, GSE56045, GSE56581, GSE56580), fibroblast cultures with RNA-seq (GSE179847,
+arrested fibroblasts (E-MTAB-15859), mouse colon and hippocampus by RRBS (GSE233734, Olecka et al. 2024; GSE304754), monocytes and T cells of MESA with expression (GSE56046, GSE56045, GSE56581, GSE56580; Reynolds et al. 2014), fibroblast cultures with RNA-seq (GSE179847,
 GSE179848; Sturm et al. 2022) and a breast case-control series (GSE283951; Sokolowska et al. 2025). Mouse and mammal data are the Mammalian Methylation Consortium
-(GSE223748), Huang et al. 2025 (GSE279437), RRBS series GSE80672, GSE120132 and GSE121141, and BXD liver on the mammalian array
+(GSE223748; Lu et al. 2023; Haghani et al. 2023), Huang et al. 2025 (GSE279437), RRBS series GSE80672 (Petkovich et al. 2017), GSE120132 (Thompson et al. 2018) and GSE121141 (Meer et al. 2018), and BXD liver on the mammalian array
 (GSE199979; Mozhui et al. 2022); Tet1 mutants are
-GSE271375. Chromatin references are Roadmap 15-state chromHMM (E062, E030, E073) and sorted neuron and glia ATAC
-(GSE96614). SHA-256 checksums of all 753 downloaded archive files are kept in the repository.
+GSE271375 (Foong et al. 2024). Chromatin references are Roadmap 15-state chromHMM (E062, E030, E073) and sorted neuron and glia ATAC
+(GSE96614; Rizzardi et al. 2019). SHA-256 checksums of all 753 downloaded archive files are kept in the repository.
 
 ### Gene sets and promoter CpGs
 
@@ -758,7 +769,7 @@ fixed (see Matched comparison), and resampling intervals carry the inference. Th
 
 Incident cancer (EPIC-Italy) and death (SJLIFE) were modelled by logistic regression per SD of each score, with age and
 sex (SJLIFE: diagnosis and four treatment exposures), then with mean methylation over all array CpGs, 11 cell fractions
-and the score centred within chip. Lag analyses left out cases diagnosed soon after the draw, keeping diagnoses over 2 or 5 years after it. In EPIC-Italy, controls were the participants without a cancer diagnosis. As a check on the breast-cancer result, the models were also fitted in women only. The odds ratios in Results come from these models. For Fig. 8c, on arrays processed from raw files, each breast case was matched to cancer-free women whose age differed by at most 3 years, on the same chip where possible, and conditional logistic regression was used, with intervals from resampling matched sets. Arrays whose mean intensity was below a quarter of the series median among arrays passing detection were left out of every analysis, deposited or rebuilt (127 EPIC-Italy arrays; none in any other series).
+and the score centred within chip. Lag analyses left out cases diagnosed soon after the draw, keeping diagnoses over 2 or 5 years after it. In EPIC-Italy, controls were the participants without a cancer diagnosis. As a check on the breast-cancer result, the models were also fitted in women only. The odds ratios in Results come from these models. For Supplementary Fig. S27a, on arrays processed from raw files, each breast case was matched to cancer-free women whose age differed by at most 3 years, on the same chip where possible, and conditional logistic regression was used, with intervals from resampling matched sets. Arrays whose mean intensity was below a quarter of the series median among arrays passing detection were left out of every analysis, deposited or rebuilt (127 EPIC-Italy arrays; none in any other series).
 
 ### Software and reproducibility
 
@@ -767,12 +778,25 @@ per figure with seed 42, except the joint outcome models of Supplementary Table 
 reproduces their noise-trained clock on blood (r 0.88 against 0.87). Published clock coefficients come from biolearn
 at commit 0d714f5 (each file checked against its hash).
 
+## Abbreviations
+
+ATAC: assay for transposase-accessible chromatin; B: per-person drift at look-alike promoters; CpG: cytosine followed by
+guanine; F: per-person shield share; GTEx: Genotype-Tissue Expression project; IDAT: raw intensity file of an Illumina
+methylation array; MESA: Multi-Ethnic Study of Atherosclerosis; QC: quality control; RRBS: reduced-representation
+bisulfite sequencing; SATSA: Swedish Adoption/Twin Study of Aging; SD: standard deviation; SJLIFE: St. Jude Lifetime
+cohort; TPM: transcripts per million; TSS: transcription start site; WCGW: CpG flanked by A or T on both sides; WGBS:
+whole-genome bisulfite sequencing.
+
 ## Declarations
 
 ### Ethics approval and consent to participate
 
 This study reanalyses public, de-identified data. Ethical approval and consent were obtained by the original
 studies; no new samples were collected.
+
+### Consent for publication
+
+Not applicable.
 
 ### Availability of data and materials
 
@@ -793,25 +817,11 @@ checked the results. Code and claims were also reviewed by AI agents built on a 
 
 Apsley AT, et al. 2025. Cross-tissue comparison of epigenetic aging clocks in humans. Aging Cell 24:e14451. doi:10.1111/acel.14451.
 
-Basrai S, et al. 2026. Blood-based epigenetic instability linked to human aging and disease. Nat Commun 17:2754. doi:10.1038/s41467-026-69430-z.
-
 Belsky DW, et al. 2022. DunedinPACE, a DNA methylation biomarker of the pace of aging. eLife 11:e73420. doi:10.7554/eLife.73420.
-
-Bertucci-Richter EM, Parrott BB. 2023. The rate of epigenetic drift scales with maximum lifespan across mammals. Nat Commun 14:7731. doi:10.1038/s41467-023-43417-6.
-
-Browder KC, et al. 2022. In vivo partial reprogramming alters age-associated molecular changes during physiological aging in mice. Nat Aging 2:243-253. doi:10.1038/s43587-022-00183-2.
-
-Catching A, et al. 2026. Single-nucleus multiome analysis in the human prefrontal cortex identifies gene expression and cis-regulatory elements associated with aging. Cell Rep 45:117110. doi:10.1016/j.celrep.2026.117110. Data: Zenodo, doi:10.5281/zenodo.18394349.
-
-Chondronasiou D, et al. 2022. Multi-omic rejuvenation of naturally aged tissues by a single cycle of transient reprogramming. Aging Cell 21:e13578. doi:10.1111/acel.13578.
-
-Crofts SJC, Latorre-Crespo E, Chandra T. 2024. DNA methylation rates scale with maximum lifespan across mammals. Nat Aging 4:27-32. doi:10.1038/s43587-023-00535-6.
 
 Crofts SJC, et al. 2026. A unifying model of stem cell dynamics explains age-related methylation patterns across mammals. Nat Aging 6:1319-1329. doi:10.1038/s43587-026-01125-y.
 
 Day K, et al. 2013. Differential DNA methylation with age displays both common and dynamic features across human tissues that are influenced by CpG landscape. Genome Biol 14:R102. doi:10.1186/gb-2013-14-9-r102.
-
-Durso DF, et al. 2017. Acceleration of leukocytes' epigenetic age as an early tumor and sex-specific marker of breast and colorectal cancer. Oncotarget 8:23237-23245. doi:10.18632/oncotarget.15573.
 
 Eisenberg E, Levanon EY. 2013. Human housekeeping genes, revisited. Trends Genet 29:569-574. doi:10.1016/j.tig.2013.05.010.
 
@@ -821,15 +831,11 @@ Endicott JL, et al. 2022. Cell division drives DNA methylation loss in late-repl
 
 Eulalio T, et al. 2026. Epigenome-wide analysis identifies DNA methylation mediators of treatment-related cardiometabolic risk in survivors of childhood cancer. Nat Commun 17:1979. doi:10.1038/s41467-026-68689-6.
 
-Flunkert J, Maierhofer A, Dittrich M, Müller T, Horvath S, Nanda I, Haaf T. 2018. Genetic and epigenetic changes in clonal descendants of irradiated human fibroblasts. Exp Cell Res 370:322-332. doi:10.1016/j.yexcr.2018.06.034.
-
 Foong YH, et al. 2024. TET1 displays catalytic and non-catalytic functions in the adult mouse cortex. Epigenetics 19:2374979. doi:10.1080/15592294.2024.2374979.
 
 Fröhlich AS, et al. 2024. Single-nucleus transcriptomic profiling of human orbitofrontal cortex reveals convergent effects of aging and psychiatric disease. Nat Neurosci 27:2021-2032. doi:10.1038/s41593-024-01742-z.
 
 Gasparoni G, et al. 2018. DNA methylation analysis on purified neurons and glia dissects age and Alzheimer's disease-specific changes in the human cortex. Epigenetics Chromatin 11:41. doi:10.1186/s13072-018-0211-3.
-
-Gill D, et al. 2022. Multi-omic rejuvenation of human cells by maturation phase transient reprogramming. eLife 11:e71624. doi:10.7554/eLife.71624.
 
 Haghani A, et al. 2023. DNA methylation networks underlying mammalian traits. Science 381:eabq5693. doi:10.1126/science.abq5693.
 
@@ -839,29 +845,17 @@ Hart T, et al. 2014. Measuring error rates in genomic perturbation screens: gold
 
 Hart T, et al. 2017. Evaluation and design of genome-wide CRISPR/SpCas9 knockout screens. G3 (Bethesda) 7:2719-2727. doi:10.1534/g3.117.041277.
 
-Heyn P, et al. 2019. Gain-of-function DNMT3A mutations cause microcephalic dwarfism and hypermethylation of Polycomb-regulated regions. Nat Genet 51:96-105. doi:10.1038/s41588-018-0274-x.
-
 Higgins-Chen AT, et al. 2022. A computational solution for bolstering reliability of epigenetic clocks: implications for clinical trials and longitudinal tracking. Nat Aging 2:644-661. doi:10.1038/s43587-022-00248-2.
-
-Holland P. 2024. DNA methylation data of hematopoietic transplantation patients. Mendeley Data, version 1. doi:10.17632/j5krtjfj6y.1.
-
-Hollmann J, et al. 2020. Genetic barcoding reveals clonal dominance in iPSC-derived mesenchymal stromal cells. Stem Cell Res Ther 11:105. doi:10.1186/s13287-020-01619-5.
 
 Holzscheck N, et al. 2020. Multi-omics network analysis reveals distinct stages in the human aging progression in epidermal tissue. Aging (Albany NY) 12:12393-12409. doi:10.18632/aging.103499.
 
 Horvath S. 2013. DNA methylation age of human tissues and cell types. Genome Biol 14:R115. doi:10.1186/gb-2013-14-10-r115.
-
-Horvath S, et al. 2018. Epigenetic clock for skin and blood cells applied to Hutchinson Gilford Progeria Syndrome and ex vivo studies. Aging 10:1758-1775. doi:10.18632/aging.101508.
 
 Houseman EA, et al. 2012. DNA methylation arrays as surrogate measures of cell mixture distribution. BMC Bioinformatics 13:86. doi:10.1186/1471-2105-13-86.
 
 Huang J, et al. 2025. Body-wide multi-omic counteraction of aging with GLP-1R agonism. Cell Metab 37:2362-2380.e8. doi:10.1016/j.cmet.2025.10.014.
 
 Jaffe AE, et al. 2016. Mapping DNA methylation across development, genotype and schizophrenia in the human frontal cortex. Nat Neurosci 19:40-47. doi:10.1038/nn.4181.
-
-Jeffries AR, et al. 2019. Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging. Genome Res 29:1057-1066. doi:10.1101/gr.243584.118.
-
-Jin SG, et al. 2016. Tet3 reads 5-carboxylcytosine through its CXXC domain and is a potential guardian against neurodegeneration. Cell Rep 14:493-505. doi:10.1016/j.celrep.2015.12.044.
 
 Krepelova A, et al. 2025. Iron homeostasis and cell clonality drive cancer-associated intestinal DNA methylation drift in aging. Nat Aging 5:2432-2448. doi:10.1038/s43587-025-01021-x.
 
@@ -879,17 +873,11 @@ Luo Q, et al. 2023. A meta-analysis of immune-cell fractions at high resolution 
 
 Meer MV, et al. 2018. A whole lifespan mouse multi-tissue DNA methylation clock. eLife 7:e40675. doi:10.7554/eLife.40675.
 
-Mao W, Chen KM, et al. 2026. A framework for genome-wide characterization of DNA methylation and variant effect prediction. Nat Genet 58:2859. doi:10.1038/s41588-026-02807-4.
-
-Martin-Herranz DE, et al. 2019. Screening for genes that accelerate the epigenetic aging clock in humans reveals a role for the H3K36 methyltransferase NSD1. Genome Biol 20:146. doi:10.1186/s13059-019-1753-9.
-
 Meyer DH, Schumacher B. 2024. Aging clocks based on accumulating stochastic variation. Nat Aging 4:871-885. doi:10.1038/s43587-024-00619-x.
 
 Minteer CJ, et al. 2023. More than bad luck: cancer and aging are linked to replication-driven changes to the epigenome. Sci Adv 9:eadf4163. doi:10.1126/sciadv.adf4163.
 
 Moqri M, et al. 2024. PRC2-AgeIndex as a universal biomarker of aging and rejuvenation. Nat Commun 15:5956. doi:10.1038/s41467-024-50098-2.
-
-Morandini F, et al. 2024. ATAC-clock: an aging clock based on chromatin accessibility. GeroScience 46:1789-1806. doi:10.1007/s11357-023-00986-0.
 
 Mozhui K, et al. 2022. Genetic loci and metabolic states associated with murine epigenetic aging. eLife 11:e75244. doi:10.7554/eLife.75244.
 
@@ -911,8 +899,6 @@ Roadmap Epigenomics Consortium, Kundaje A, et al. 2015. Integrative analysis of 
 
 Rud D, Marjoram P, Siegmund K, Shibata D. 2021. Functional human genes typically exhibit epigenetic conservation. PLoS One 16:e0253250. doi:10.1371/journal.pone.0253250.
 
-Sarni D, et al. 2026. A progeria syndrome links DNA hypermethylation to age-related pathology. Nat Genet 58:1632-1642. doi:10.1038/s41588-026-02633-8.
-
 Seeboth A, et al. 2020. DNA methylation outlier burden, health, and ageing in Generation Scotland and the Lothian Birth Cohorts of 1921 and 1936. Clin Epigenetics 12:49. doi:10.1186/s13148-020-00838-0.
 
 Slieker RC, et al. 2016. Age-related accrual of methylomic variability is linked to fundamental ageing mechanisms. Genome Biol 17:191. doi:10.1186/s13059-016-1053-6.
@@ -920,8 +906,6 @@ Slieker RC, et al. 2016. Age-related accrual of methylomic variability is linked
 Sokolowska KE, et al. 2025. Synergic effect of arsenic exposure related methylation changes in three cohorts exposed to levels of this toxicant. Int Arch Occup Environ Health 98:515-523. doi:10.1007/s00420-025-02147-6.
 
 Sturm G, et al. 2022. A multi-omics longitudinal aging dataset in primary human fibroblasts with mitochondrial perturbations. Sci Data 9:751. doi:10.1038/s41597-022-01852-y.
-
-Sturm G, et al. 2023. OxPhos defects cause hypermetabolism and reduce lifespan in cells and in patients with mitochondrial diseases. Commun Biol 6:22. doi:10.1038/s42003-022-04303-x.
 
 Teschendorff AE. 2020. A comparison of epigenetic mitotic-like clocks for cancer risk prediction. Genome Med 12:56. doi:10.1186/s13073-020-00752-3.
 
@@ -933,13 +917,9 @@ Teschendorff AE, Breeze CE, Zheng SC, Beck S. 2017. A comparison of reference-ba
 
 Thompson MJ, et al. 2018. A multi-tissue full lifespan epigenetic clock for mice. Aging 10:2832-2854. doi:10.18632/aging.101590.
 
-Tong H, et al. 2024. Quantifying the stochastic component of epigenetic aging. Nat Aging 4:886-901. doi:10.1038/s43587-024-00600-8.
-
 Triche TJ, et al. 2013. Low-level processing of Illumina Infinium DNA Methylation BeadArrays. Nucleic Acids Res 41:e90. doi:10.1093/nar/gkt090.
 
 Vaidya H, et al. 2023. DNA methylation entropy as a measure of stem cell replication and aging. Genome Biol 24:27. doi:10.1186/s13059-023-02866-4.
-
-van Veldhoven K, et al. 2015. Epigenome-wide association study reveals decreased average methylation levels years before breast cancer diagnosis. Clin Epigenetics 7:67. doi:10.1186/s13148-015-0104-2.
 
 Walker EM, et al. 2025. Guidance for the design and analysis of cell-type-specific DNA methylation epidemiology studies. Brief Bioinform 26:bbaf427. doi:10.1093/bib/bbaf427.
 
@@ -950,10 +930,6 @@ West J, Widschwendter M, Teschendorff AE. 2013. Distinctive topology of age-asso
 White JD, et al. 2024. Alcohol use disorder-associated DNA methylation in the nucleus accumbens and dorsolateral prefrontal cortex. Biol Psychiatry Glob Open Sci 4:100375. doi:10.1016/j.bpsgos.2024.100375.
 
 Yang Z, et al. 2016. Correlation of an epigenetic mitotic clock with cancer risk. Genome Biol 17:205. doi:10.1186/s13059-016-1064-3.
-
-Ying K, et al. 2024. Causality-enriched epigenetic age uncouples damage and adaptation. Nat Aging 4:231-246. doi:10.1038/s43587-023-00557-0.
-
-Zhang Q, et al. 2019. Improved precision of epigenetic clock estimates across tissues and its implication for biological ageing. Genome Med 11:54. doi:10.1186/s13073-019-0667-1.
 
 Zhou W, Laird PW, Shen H. 2017. Comprehensive characterization, annotation and innovative use of Infinium DNA methylation BeadChip probes. Nucleic Acids Res 45:e22. doi:10.1093/nar/gkw967.
 
