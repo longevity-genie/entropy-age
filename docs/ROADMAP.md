@@ -6,19 +6,24 @@ The order and the rule for each item are argued in `docs/RESEARCH_PLAN.md`.
 
 ## RM37 — Manuscript: submission to Clinical Epigenetics
 
-**State:** blocked: desk #200 (the title; default: keep it). Desk #48 closed: Anton is the only author, IBIMA at the University of Rostock will be asked to pay the fee, and the AI-use statement is in the paper · **Owner:** lead
+**State:** blocked: the author's word on four things (below); the title alone is on the desk (#200, default: keep it) · **Owner:** lead
 
-Where it stands (2026-12-07): rounds v0.1 to v0.3 and the manuscript-improve run of 2026-12-02 landed
-(`manuscript/paper.md`, `supplement.md`, `supplement_results.md`; figures at print size). The title is "Active
-promoters drift less with age across human tissues and mammals" under desk #132's default; the paper keeps both
-halves under desk #133's default. Both questions stay open on the desk and block nothing. Left before submission:
-the answers to #48, and a last check of every quoted number against `data/output/` once the uncommitted tables of
-2026-12-02 are settled (`docs/seats/LEAD_NOTES.md`).
+The paper is frozen for new analyses (D8). The numbers pass (2026-12-15), the online reference check (2026-12-14) and a
+whole-text submission pass (2026-12-25, 5e0a0cc) are done. Corrected 2026-12-25: this item said that only the title was
+left; that was wrong. Left, all the author's:
 
-2026-12-14, D8: the paper is frozen for new analyses on the claims that survived run 03's refuting tests
-(`theory/README.md`); the text was cut and qualified to match. The numbers pass ran on 2026-12-15 (43b12cf). The reference check (online, every DOI and PMID) found
-nothing to fix the same day. Left: the title (desk #200, default keep) and #48, which also holds the funding,
-competing-interests, contributions and code-availability statements.
+1. The journal's AI rule. The paper declares that AI agents produced the analyses, the code and the text. Search excerpts
+   of Springer Nature's guidance (2026-12-25; the policy pages themselves answered 503) put AI that writes the discussion
+   and interprets the findings by itself in the red category, and AI drafting that the author checks and declares in the
+   amber one. The rule saved in the manuscript plugin lists AI-written results or discussion as not permitted. Which side
+   this paper falls on is the editor's call. Ways out: ask the editor before submitting; or the author rewrites Results
+   and Discussion. Aging Cell is no sure way round: Wiley asks for disclosure and also that AI does not replace the
+   author's own judgement. The declaration stays true in every case.
+2. Affiliation, funding statement, competing interests and author's contributions: absent from the paper.
+3. The title (desk #200).
+4. IBIMA at the University of Rostock is to be asked to pay the fee.
+
+The Google Docs still show the text before the submission pass; the update waits on a new sign-in to the connector.
 
 ## RM42 — Provenance of every comparison: the artifact's table and icons
 
@@ -54,7 +59,7 @@ it out. Left: the same test in the culture series (EPIC manifest needed for the 
 doublings), and what cortex's two strongly age-tracking components are.
 ## RM13 — Answer the prior work (novelty review)
 
-**State:** building (R197 aligns GSE253985 for item 3 (b), read depth and epialleles; D6) · **Owner:** lead
+**State:** after RM37 (the culture reads were analysed, R197 and R210; what is left is optional) · **Owner:** lead
 
 Progress: `docs/NOVELTY_REVIEW.md`. To make the paper new, in order: (1) does essentiality still predict protection
 after matching on chromatin, expression level and breadth? First answer from R4's tables (`docs/extension.md`):
@@ -167,7 +172,7 @@ Tet3 loss weakening it in brain. Hypotheses, each with its test:
 
 ## RM28 — Does the shield (and drift) predict death and disease? Open follow-up cohorts
 
-**State:** blocked: desk #40 · **Owner:** lead
+**State:** blocked: controlled-access applications, which only a maintainer can make (desk #40 closed) · **Owner:** lead
 
 Progress: asked by antonkulaga (2026-11-12) for longitudinal cohorts with age and health; survey in
 docs/LONGITUDINAL_SURVEY.md. Open: SJLIFE GSE314261 (4,520 people, 294 deaths with age at death, 378 with 2-5
@@ -265,11 +270,12 @@ rebuilt culture series, and `figures culture_pace` fits one model across all of 
 
 Left, in order:
 
-1. The primary model restricted to series whose arms separate doublings from days, by a rule written before the
-   rerun (the astrocytes split only by growth curvature).
-2. The per-arm form across series: drift per day = c0 + c1 × rate, with the c0 interval.
-3. epiTOC2 and RepliTali on the culture arrays: does a mitotic clock keep the per-day term?
-4. The outline turned into a short paper, once 1 to 3 are in. This item shares RM5's need for an arrest with more
+1. Done 2026-12-25 (`figures culture_pace_primary`): two series qualify, Sturm and Endicott; floor share 0.23 and 0.17.
+2. Done 2026-12-25, same run: c0 is above zero under every weighting, and its share of drift is 0.26 to 0.46. The size of
+   the floor is not settled by the public series (`docs/DIVISION_PACED_DRIFT.md`, section 1b).
+3. Done 2026-12-14 (609c1ae, `data/output/culture_pace/clock_effects.csv`): epiTOC2 and epiTOC3 rise with doublings,
+   and their per-day term is not resolved (both intervals include 0).
+4. The outline turned into a short paper, after RM37 is submitted. Its claim is that a floor exists; its size stays open. This item shares RM5's need for an arrest with more
    drift.
 
 ## RM5 — Direct selection test: protection against division count in culture

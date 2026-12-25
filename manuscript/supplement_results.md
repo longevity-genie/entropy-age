@@ -414,8 +414,8 @@ and the discordant-read gap remains: housekeeping −0.041 (P5) and −0.098 (P8
 +0.139 (all p 0.001). Limits: two lines, three passages, and a null at depth 6. Table:
 `data/output/culture_epialleles/gaps.csv`; code `culture_epialleles`.
 
-In these series promoter drift in culture follows division more than time (about a fifth of it accrues with time at
-a fixed number of doublings; Supplementary Note 17), and where there is drift the shield is mostly there. Testis is the
+In these series promoter drift in culture follows the division rate, and part of it accrues with time at
+a fixed number of doublings (between about a fifth and a half, depending on the model; Supplementary Note 17), and where there is drift the shield is mostly there. Testis is the
 exception: in GTEx its promoters outside the gene sets drift faster than blood's (relative-entropy pace 3.8 × 10⁻⁵
 against 2.1 × 10⁻⁵ per year; `tissue_pace/paces.csv`) with no housekeeping gap (+0.001). It was larger in the dividing member of each contrast, but across all tissue series of this paper its size
 does not order by turnover (testis and muscle in GTEx, muscle and blood in Thompson's series, Huang's tissues
@@ -845,6 +845,17 @@ moved by +0.07 per doubling of the rate (−0.06 to +0.09), inside the margin of
 on absolute deviations (+0.03 to +0.13, undecided); core-essential promoters agreed (elasticity 1.00, share +0.03).
 Part of the drift accrues with time: a joint fit gives C +0.0091 per 10 doublings and +0.0079 per 100 days at fixed
 doublings (+0.0018 to +0.0094), about a fifth of look-alike drift at the median rate of 0.30 doublings a day.
+The size of that part depends on the model. We refitted the two series whose arms separate doublings from days, chosen
+by a rule on their design (Sturm and Endicott, 640 arrays of 16 lines). Fitted over arrays, C rose +0.0091 per 100 days
+at fixed doublings (+0.0056 to +0.0126), which is 23 % of the drift at the median rate in Sturm and 17 % in Endicott.
+Fitted over the 73 arms, as drift per day against division rate, the intercept at rate 0 was 26 % of the drift at the
+median rate (8 to 45 %) when long arms weigh most. It was 46 % (19 to 63 %) when the weights include the scatter
+between arms, and 43 % (17 to 61 %) with equal weights. The contact-inhibited arms themselves drifted +0.0066 per 100 days
+(+0.0052 to +0.0089), about half of the fitted intercepts, though the difference was not resolved (+0.0071, −0.0008 to
++0.0124, with the scatter between arms included). Endicott's intercept is an extrapolation, since its arrested arms cover
+only 7 days. The housekeeping gap at rate 0 was 33 to 52 % of the look-alikes' intercept (the set drifts less), and its
+intervals reached 0; in the fit over arrays the gap's share per day was resolved (−0.61, −0.89 to −0.12). Tables:
+`data/output/culture_pace_primary/`.
 Contact-inhibited Sturm arms, dividing at under 2 % of their sister arms' rate, kept 29 % of their drift per day (20 to
 93 %, five contrasts; descriptive, since each arm is fitted over its own span), and mitomycin-arrested Endicott arms
 kept 5 % (−1 to 11 %) over the 7 days both arms cover. Ambient against 3 % oxygen raised look-alike drift per 10

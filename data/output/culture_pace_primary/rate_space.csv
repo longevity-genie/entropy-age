@@ -1,0 +1,1327 @@
+arms,weights,scope,score,term,estimate,ci_low,ci_high,valid_draws,note,series_used,group
+all,span,shared,C,per_10_pd,0.00989365627139515,0.006404626048914847,0.014316004230702957,2000,,primary,housekeeping
+all,span,shared,C,arms,73.0,,,,,primary,housekeeping
+all,span,shared,C,c0 shared,0.011651295631088006,0.004079034855760184,0.018423997304883623,2000,,primary,housekeeping
+all,span,shared,C,floor_share shared,0.26278640580511164,0.08028670724221365,0.4463407598623106,2000,,primary,housekeeping
+all,span,shared,C,measured shared,0.006457248241357957,0.005191250393077779,0.008579728048461317,1991,,primary,housekeeping
+all,span,shared,C,c0 less measured shared,0.005194047389730049,-0.0028252208760942542,0.01136575614759456,1991,,primary,housekeeping
+all,between,shared,C,per_10_pd,0.004945103138348065,0.0029185990920127,0.008901864806729417,2000,,primary,housekeeping
+all,between,shared,C,arms,73.0,,,,,primary,housekeeping
+all,between,shared,C,c0 shared,0.01365430185727559,0.006764212948620864,0.018368320452307338,2000,,primary,housekeeping
+all,between,shared,C,floor_share shared,0.45526917893787333,0.19059134059119207,0.6256829835476826,2000,,primary,housekeeping
+all,between,shared,C,measured shared,0.006597795580015317,0.005163512431810352,0.00887648604058682,1991,,primary,housekeeping
+all,between,shared,C,c0 less measured shared,0.007056506277260273,-0.0007579310426061611,0.012421776485799955,1991,,primary,housekeeping
+all,equal,shared,C,per_10_pd,0.0054733643299711855,0.0031869363973503315,0.009290116990966216,2000,,primary,housekeeping
+all,equal,shared,C,arms,73.0,,,,,primary,housekeeping
+all,equal,shared,C,c0 shared,0.013628285804720006,0.006336648897677333,0.01878397601385798,2000,,primary,housekeeping
+all,equal,shared,C,floor_share shared,0.4297660481861141,0.17194074449364327,0.6147080213667079,2000,,primary,housekeeping
+all,equal,shared,C,measured shared,0.006603948958342566,0.0051679320658790375,0.00887518642916955,1991,,primary,housekeeping
+all,equal,shared,C,c0 less measured shared,0.00702433684637744,-0.0012949284278218817,0.012787695069179445,1991,,primary,housekeeping
+all,span,series,C,per_10_pd,0.006492050053782619,9.293575057297429e-6,0.012306258835780797,2000,,primary,housekeeping
+all,span,series,C,c0 Endicott primary cells (GSE197512),0.035716885894752005,0.0015839474868958904,0.07828327002088148,2000,,primary,housekeeping
+all,span,series,C,floor_share Endicott primary cells (GSE197512),0.5398564173392443,0.025294368546619858,0.9993789493216854,2000,,primary,housekeeping
+all,span,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.015453411015941568,0.005970170077000749,0.025106610466242605,2000,,primary,housekeeping
+all,span,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.43917802808065837,0.1530654467404854,0.9988003960771265,2000,,primary,housekeeping
+all,span,series,C,measured Sturm dermal fibroblasts (GSE179847),0.006457248241357957,0.005191250393077779,0.008579728048461317,1991,,primary,housekeeping
+all,span,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.008996162774583611,-0.0012427724790420784,0.01808573563382615,1991,,primary,housekeeping
+all,between,series,C,per_10_pd,0.004237651345489165,0.002302284959109688,0.007952396712542387,2000,,primary,housekeeping
+all,between,series,C,c0 Endicott primary cells (GSE197512),0.030300201920450902,0.015711494886543484,0.04248384118510295,2000,,primary,housekeeping
+all,between,series,C,floor_share Endicott primary cells (GSE197512),0.603929348594968,0.31263862636231765,0.7655640434167157,2000,,primary,housekeeping
+all,between,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.011477256678677474,0.004287721186631715,0.017247659409058126,2000,,primary,housekeeping
+all,between,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.47118400718768927,0.17713883371826378,0.722730617384779,2000,,primary,housekeeping
+all,between,series,C,measured Sturm dermal fibroblasts (GSE179847),0.006597011993922619,0.00516271194590752,0.00887655451243594,1991,,primary,housekeeping
+all,between,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.004880244684754854,-0.002594480159457403,0.010803584209614197,1991,,primary,housekeeping
+all,equal,series,C,per_10_pd,0.00488257943719885,0.0026122326761665827,0.008574938369279753,2000,,primary,housekeeping
+all,equal,series,C,c0 Endicott primary cells (GSE197512),0.02885427996237146,0.012991126972355764,0.04221526349049505,2000,,primary,housekeeping
+all,equal,series,C,floor_share Endicott primary cells (GSE197512),0.5575695822400899,0.25562479953809153,0.7486267598717798,2000,,primary,housekeeping
+all,equal,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.011508200646005363,0.0038365528754425787,0.017576313574791076,2000,,primary,housekeeping
+all,equal,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.4367497067709892,0.1474711826906905,0.713618199543577,2000,,primary,housekeeping
+all,equal,series,C,measured Sturm dermal fibroblasts (GSE179847),0.006603948958342566,0.0051679320658790375,0.00887518642916955,1991,,primary,housekeeping
+all,equal,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.0049042516876627975,-0.003009779336138208,0.011190598371982944,1991,,primary,housekeeping
+dividing,span,shared,C,per_10_pd,0.009348782860939518,0.0053631096830686065,0.014571065878259494,2000,,primary,housekeeping
+dividing,span,shared,C,arms,63.0,,,,,primary,housekeeping
+dividing,span,shared,C,c0 shared,0.013856343958073869,0.0031138688103972876,0.02278407139941885,2000,,primary,housekeeping
+dividing,span,shared,C,floor_share shared,0.3096913395603386,0.0622732202306595,0.5396810378657491,2000,,primary,housekeeping
+dividing,between,shared,C,per_10_pd,0.00367076132389349,0.001086217617349735,0.008704314613513231,2000,,primary,housekeeping
+dividing,between,shared,C,arms,63.0,,,,,primary,housekeeping
+dividing,between,shared,C,c0 shared,0.019844432116256337,0.006630326824063447,0.02829395528906916,2000,,primary,housekeeping
+dividing,between,shared,C,floor_share shared,0.6206868710079056,0.18213164781286909,0.8662414408271274,2000,,primary,housekeeping
+dividing,equal,shared,C,per_10_pd,0.004248868358510406,0.001413314837235169,0.0092265040010832,2000,,primary,housekeeping
+dividing,equal,shared,C,arms,63.0,,,,,primary,housekeeping
+dividing,equal,shared,C,c0 shared,0.019410529271776895,0.005403699287625105,0.028134136971317218,2000,,primary,housekeeping
+dividing,equal,shared,C,floor_share shared,0.5803239215746193,0.14555074979394936,0.839328727765027,2000,,primary,housekeeping
+dividing,span,series,C,per_10_pd,0.005165315100189391,-0.0019094867408616593,0.012127722143410813,2000,,primary,housekeeping
+dividing,span,series,C,c0 Endicott primary cells (GSE197512),0.0422680385030839,0.0039175428839627454,0.09014371135594518,2000,,primary,housekeeping
+dividing,span,series,C,floor_share Endicott primary cells (GSE197512),0.635708215207825,0.06255379390245865,1.1308257352396731,2000,,primary,housekeeping
+dividing,span,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.019677478766669886,0.005802218626636685,0.0328097243476349,2000,,primary,housekeeping
+dividing,span,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.5562011560530742,0.1457385598624813,1.1827123174361585,2000,,primary,housekeeping
+dividing,between,series,C,per_10_pd,0.0015761082062517983,-0.0005452634265542348,0.00615887036868145,2000,,primary,housekeeping
+dividing,between,series,C,c0 Endicott primary cells (GSE197512),0.04921740354414685,0.023463655681818834,0.06723250923531307,2000,,primary,housekeeping
+dividing,between,series,C,floor_share Endicott primary cells (GSE197512),0.8694390499414378,0.45909473659910016,1.0474274356924573,2000,,primary,housekeeping
+dividing,between,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.021348012460786197,0.00981684914172626,0.028679297236919966,2000,,primary,housekeeping
+dividing,between,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.8167153092904039,0.37843961786373476,1.0552735047399129,2000,,primary,housekeeping
+dividing,equal,series,C,per_10_pd,0.0025367162939836387,-0.0002585769258683347,0.007641654666876618,2000,,primary,housekeeping
+dividing,equal,series,C,c0 Endicott primary cells (GSE197512),0.04513492346984612,0.01564978224278316,0.06637713868297077,2000,,primary,housekeeping
+dividing,equal,series,C,floor_share Endicott primary cells (GSE197512),0.791419857776147,0.30246095497463493,1.023370244302694,2000,,primary,housekeeping
+dividing,equal,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.020367986638151637,0.00740021502313746,0.028389878201578404,2000,,primary,housekeeping
+dividing,equal,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.7253872823251879,0.26168616884203827,1.0255309264873695,2000,,primary,housekeeping
+all,span,shared,Q,per_10_pd,-0.005334808325179022,-0.007558812377704041,-0.003373801619981852,2000,,primary,housekeeping
+all,span,shared,Q,arms,73.0,,,,,primary,housekeeping
+all,span,shared,Q,c0 shared,-0.006112329860811597,-0.010042495142623755,0.0005805325964164718,2000,,primary,housekeeping
+all,span,shared,Q,set_share c0 shared,-0.5246051644679471,-0.8788736850603094,0.05069705453765468,1996,,primary,housekeeping
+all,span,shared,Q,set_share per_10_pd shared,-0.5392150463730165,-0.6330838467677563,-0.40915435525953026,2000,,primary,housekeeping
+all,between,shared,Q,per_10_pd,-0.0026110818762315616,-0.004012563116204035,-0.0017983405812423546,2000,,primary,housekeeping
+all,between,shared,Q,arms,73.0,,,,,primary,housekeeping
+all,between,shared,Q,c0 shared,-0.004530094493947543,-0.007495417071985507,0.00005302914780341502,2000,,primary,housekeeping
+all,between,shared,Q,set_share c0 shared,-0.3317704955770929,-0.5954698355418593,0.008121736603665386,2000,,primary,housekeeping
+all,between,shared,Q,set_share per_10_pd shared,-0.5280136335242961,-0.7391889163977688,-0.3340279383518541,2000,,primary,housekeeping
+all,equal,shared,Q,per_10_pd,-0.0027077284214047166,-0.004192004205675591,-0.0017625242217425817,2000,,primary,housekeeping
+all,equal,shared,Q,arms,73.0,,,,,primary,housekeeping
+all,equal,shared,Q,c0 shared,-0.004589580041622725,-0.00811578214056045,0.0004205784467977808,2000,,primary,housekeeping
+all,equal,shared,Q,set_share c0 shared,-0.33676869617990945,-0.6692805335732339,0.040155836923891276,2000,,primary,housekeeping
+all,equal,shared,Q,set_share per_10_pd shared,-0.49471006462655326,-0.6981459639846221,-0.3167374861435333,2000,,primary,housekeeping
+all,span,series,Q,per_10_pd,-0.004840027200549014,-0.008171620064350425,-0.0022024250313911324,2000,,primary,housekeeping
+all,span,series,Q,c0 Endicott primary cells (GSE197512),-0.009612793775149668,-0.020825998467410758,0.005172595381476541,2000,,primary,housekeeping
+all,span,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.2691386310518775,-0.7695278157471148,0.20159653636236363,1962,,primary,housekeeping
+all,span,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.7455314054038991,-2.384955151319059,-0.4504860209791031,1950,,primary,housekeeping
+all,span,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.006665367104320426,-0.009529727776416367,-0.000779567957269373,2000,,primary,housekeeping
+all,span,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4313201206804444,-0.7285664238686393,-0.061444054320577264,1999,,primary,housekeeping
+all,span,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.7455314054038991,-2.384955151319059,-0.4504860209791031,1950,,primary,housekeeping
+all,between,series,Q,per_10_pd,-0.002389978940385391,-0.003497103167548155,-0.0016178004741069767,2000,,primary,housekeeping
+all,between,series,Q,c0 Endicott primary cells (GSE197512),-0.00917667161703211,-0.01778898448198578,-0.001531540896311682,2000,,primary,housekeeping
+all,between,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.302858431145912,-0.7791970470457247,-0.05398541307713926,1999,,primary,housekeeping
+all,between,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.563986686382173,-0.9224618533254825,-0.2991836415215923,1999,,primary,housekeeping
+all,between,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.004170880605463643,-0.007130653277387103,-0.000028553557474601305,2000,,primary,housekeeping
+all,between,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.3634039668392477,-0.7340683445579882,-0.006915604612180346,1995,,primary,housekeeping
+all,between,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.563986686382173,-0.9224618533254825,-0.2991836415215923,1999,,primary,housekeeping
+all,equal,series,Q,per_10_pd,-0.002569345545039863,-0.003909598634786335,-0.0015832234380864438,2000,,primary,housekeeping
+all,equal,series,Q,c0 Endicott primary cells (GSE197512),-0.0081560504995297,-0.01711589680375097,0.00023100042730388805,2000,,primary,housekeeping
+all,equal,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.2826634561723915,-0.902477513778565,0.008494972470436618,1998,,primary,housekeeping
+all,equal,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.5262270851068639,-0.879254344224804,-0.2955807654223667,1999,,primary,housekeeping
+all,equal,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.0040929805415498115,-0.007456273096629479,0.0005301610860055215,2000,,primary,housekeeping
+all,equal,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.3556577320339418,-0.7786837171284303,0.05291899872860826,1993,,primary,housekeeping
+all,equal,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.5262270851068639,-0.879254344224804,-0.2955807654223667,1999,,primary,housekeeping
+dividing,span,shared,Q,per_10_pd,-0.005097992810421174,-0.007695399135569373,-0.0028149575383159832,2000,,primary,housekeeping
+dividing,span,shared,Q,arms,63.0,,,,,primary,housekeeping
+dividing,span,shared,Q,c0 shared,-0.007071172438516352,-0.012540591355992458,0.002386136816446252,2000,,primary,housekeeping
+dividing,span,shared,Q,set_share c0 shared,-0.5103202157735189,-0.9681435914419269,0.14323220930948322,1982,,primary,housekeeping
+dividing,span,shared,Q,set_share per_10_pd shared,-0.5453108587772724,-0.6856348705552828,-0.39304621074877816,2000,,primary,housekeeping
+dividing,between,shared,Q,per_10_pd,-0.0024542015778398953,-0.00432158200100671,-0.0013367330870579736,2000,,primary,housekeeping
+dividing,between,shared,Q,arms,63.0,,,,,primary,housekeeping
+dividing,between,shared,Q,c0 shared,-0.005328300277878316,-0.009765543428705363,0.0008590726559300578,2000,,primary,housekeeping
+dividing,between,shared,Q,set_share c0 shared,-0.26850354027079626,-0.5068861778300734,0.07272406095518033,1994,,primary,housekeeping
+dividing,between,shared,Q,set_share per_10_pd shared,-0.6685810820401642,-1.584072427962617,-0.3542831007685055,1997,,primary,housekeeping
+dividing,equal,shared,Q,per_10_pd,-0.002592675853870346,-0.0044882871658994345,-0.0014157377349960035,2000,,primary,housekeeping
+dividing,equal,shared,Q,arms,63.0,,,,,primary,housekeeping
+dividing,equal,shared,Q,c0 shared,-0.00522523135663966,-0.009933083711336235,0.0013770625600484933,2000,,primary,housekeeping
+dividing,equal,shared,Q,set_share c0 shared,-0.26919571761689154,-0.5307709040734758,0.12593852762844002,1993,,primary,housekeeping
+dividing,equal,shared,Q,set_share per_10_pd shared,-0.6102038554989033,-1.2847235106543435,-0.345941902623248,1999,,primary,housekeeping
+dividing,span,series,Q,per_10_pd,-0.004414584811004997,-0.008391547227596191,-0.0017636513744258464,2000,,primary,housekeeping
+dividing,span,series,Q,c0 Endicott primary cells (GSE197512),-0.011712484488581549,-0.022135091622441753,0.005947673170074432,2000,,primary,housekeeping
+dividing,span,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.2771002607023508,-0.7481680342946166,0.1779391161933522,1971,,primary,housekeeping
+dividing,span,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.8546593432108589,NaN,NaN,1871,denominator not above 0 in too many draws,primary,housekeeping
+dividing,span,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.008022108437401913,-0.012218249104608326,0.0005958191334917241,2000,,primary,housekeeping
+dividing,span,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.40767968968615653,-0.764218067310328,0.018774056341747145,1992,,primary,housekeeping
+dividing,span,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.8546593432108589,NaN,NaN,1871,denominator not above 0 in too many draws,primary,housekeeping
+dividing,between,series,Q,per_10_pd,-0.0019607999431764866,-0.003006995650396214,-0.0011981587368115538,2000,,primary,housekeeping
+dividing,between,series,Q,c0 Endicott primary cells (GSE197512),-0.012617808645005009,-0.019800222272789193,-0.005809261848376189,2000,,primary,housekeeping
+dividing,between,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.2563688398086082,-0.5648980134537047,-0.11672196804029634,1999,,primary,housekeeping
+dividing,between,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-1.2440769836733088,NaN,NaN,1856,denominator not above 0 in too many draws,primary,housekeeping
+dividing,between,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.005660331854921211,-0.009721731217187985,-0.0008300335312147823,2000,,primary,housekeeping
+dividing,between,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.26514561321896263,-0.5084136783863832,-0.05911081274718552,1999,,primary,housekeeping
+dividing,between,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-1.2440769836733088,NaN,NaN,1856,denominator not above 0 in too many draws,primary,housekeeping
+dividing,equal,series,Q,per_10_pd,-0.0021833262056042977,-0.003718017953582361,-0.001250015558566236,2000,,primary,housekeeping
+dividing,equal,series,Q,c0 Endicott primary cells (GSE197512),-0.011375544716654981,-0.018816484847333167,-0.003191490604031627,2000,,primary,housekeeping
+dividing,equal,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.2520342085935914,-0.6620781927277429,-0.08637740911921292,1995,,primary,housekeeping
+dividing,equal,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.8606899442332275,NaN,NaN,1926,denominator not above 0 in too many draws,primary,housekeeping
+dividing,equal,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.005454144923533362,-0.009868905088507808,0.00031192315166389214,2000,,primary,housekeeping
+dividing,equal,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.2677802681447712,-0.5391419928852589,0.02146829180612883,1996,,primary,housekeeping
+dividing,equal,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.8606899442332275,NaN,NaN,1926,denominator not above 0 in too many draws,primary,housekeeping
+all,span,shared,B,per_10_pd,0.012153519464266611,0.010028010570874919,0.01572191125279872,2000,,primary,housekeeping
+all,span,shared,B,arms,73.0,,,,,primary,housekeeping
+all,span,shared,B,c0 shared,0.01096808916671727,0.005177093760017331,0.015785816993217863,2000,,primary,housekeeping
+all,span,shared,B,floor_share shared,0.21455430434354616,0.09315508188420865,0.3044046884840382,2000,,primary,housekeeping
+all,span,shared,B,measured shared,0.012049172236398441,0.011477304167191872,0.013553006737359114,1991,,primary,housekeeping
+all,span,shared,B,c0 less measured shared,-0.0010810830696811706,-0.0069312735810280225,0.0034219711788909942,1991,,primary,housekeeping
+all,between,shared,B,per_10_pd,0.00977925153902142,0.0068897315565006525,0.015951191341799346,2000,,primary,housekeeping
+all,between,shared,B,arms,73.0,,,,,primary,housekeeping
+all,between,shared,B,c0 shared,0.016777099539622056,0.007375424710829749,0.022107650788797683,2000,,primary,housekeeping
+all,between,shared,B,floor_share shared,0.34179442602242843,0.12811160027089769,0.4617920159734807,2000,,primary,housekeeping
+all,between,shared,B,measured shared,0.012225563456533844,0.011449270003999458,0.013925277744247717,1991,,primary,housekeeping
+all,between,shared,B,c0 less measured shared,0.004551536083088212,-0.005507762117544622,0.009880526426657836,1991,,primary,housekeeping
+all,equal,shared,B,per_10_pd,0.010538055025941736,0.007429554938364128,0.01606496472909413,2000,,primary,housekeeping
+all,equal,shared,B,arms,73.0,,,,,primary,housekeeping
+all,equal,shared,B,c0 shared,0.015745580020067373,0.006077493676698749,0.022173621019952898,2000,,primary,housekeeping
+all,equal,shared,B,floor_share shared,0.31141914155691447,0.10449494382085506,0.45007198239965657,2000,,primary,housekeeping
+all,equal,shared,B,measured shared,0.012236566717061248,0.01149659799028126,0.01392338633935361,1991,,primary,housekeeping
+all,equal,shared,B,c0 less measured shared,0.0035090133030061255,-0.00680976219799057,0.010050845672966333,1991,,primary,housekeeping
+all,span,series,B,per_10_pd,0.008944658238275583,0.005331420336407746,0.013403537461507173,2000,,primary,housekeeping
+all,span,series,B,c0 Endicott primary cells (GSE197512),0.03367005245624197,0.010626296622666944,0.060798088278085395,2000,,primary,housekeeping
+all,span,series,B,floor_share Endicott primary cells (GSE197512),0.44528787651654134,0.14459769755396773,0.6778565795952366,2000,,primary,housekeeping
+all,span,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.014554765535084127,0.007458218769318313,0.02063755815416378,2000,,primary,housekeeping
+all,span,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.3486705494149044,0.16924720077688746,0.629252374147087,2000,,primary,housekeeping
+all,span,series,B,measured Sturm dermal fibroblasts (GSE179847),0.012049172236398441,0.011477304167191872,0.013553006737359114,1991,,primary,housekeeping
+all,span,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),0.002505593298685686,-0.0047058178427329175,0.00801435054240733,1991,,primary,housekeeping
+all,between,series,B,per_10_pd,0.008730289302796807,0.0061006121289331255,0.01453056699293894,2000,,primary,housekeeping
+all,between,series,B,c0 Endicott primary cells (GSE197512),0.04338977880225946,0.021603926538251803,0.05793564047701088,2000,,primary,housekeeping
+all,between,series,B,floor_share Endicott primary cells (GSE197512),0.5145321099140844,0.257032525684082,0.6293617719460579,2000,,primary,housekeeping
+all,between,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.013969269296768269,0.0024922014803018637,0.020917735332112945,2000,,primary,housekeeping
+all,between,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.34486490825069793,0.06171511709234261,0.5551121265917297,2000,,primary,housekeeping
+all,between,series,B,measured Sturm dermal fibroblasts (GSE179847),0.012223287968293098,0.01143829044408538,0.013925967792768876,1991,,primary,housekeeping
+all,between,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),0.0017459813284751713,-0.01009024749304504,0.00878684243901811,1991,,primary,housekeeping
+all,equal,series,B,per_10_pd,0.009658814422699395,0.006818952537444187,0.015012073778377622,2000,,primary,housekeeping
+all,equal,series,B,c0 Endicott primary cells (GSE197512),0.0384057943415883,0.016602244122549823,0.05433286108944453,2000,,primary,housekeeping
+all,equal,series,B,floor_share Endicott primary cells (GSE197512),0.45885744914693327,0.20976039378387631,0.5964844987245154,2000,,primary,housekeeping
+all,equal,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.012590345387837612,0.0018166908881889926,0.020577339541449247,2000,,primary,housekeeping
+all,equal,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.3001275236369708,0.04666581665585633,0.5248469970783617,2000,,primary,housekeeping
+all,equal,series,B,measured Sturm dermal fibroblasts (GSE179847),0.012236566717061248,0.01149659799028126,0.01392338633935361,1991,,primary,housekeeping
+all,equal,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),0.00035377867077636405,-0.011070202064051982,0.008421508721322595,1991,,primary,housekeeping
+dividing,span,shared,B,per_10_pd,0.012198478631136109,0.009709451915306177,0.01654332695141185,2000,,primary,housekeeping
+dividing,span,shared,B,arms,63.0,,,,,primary,housekeeping
+dividing,span,shared,B,c0 shared,0.010787259046349558,0.0023988458170552127,0.01756093086661383,2000,,primary,housekeeping
+dividing,span,shared,B,floor_share shared,0.211150359923269,0.04338812993484786,0.3367357537958203,2000,,primary,housekeeping
+dividing,between,shared,B,per_10_pd,0.008598312678982208,0.005332235703518159,0.016171314856735126,2000,,primary,housekeeping
+dividing,between,shared,B,arms,63.0,,,,,primary,housekeeping
+dividing,between,shared,B,c0 shared,0.022469719366445793,0.00481082967295751,0.031793347901095156,2000,,primary,housekeeping
+dividing,between,shared,B,floor_share shared,0.44165275718621405,0.08848123287329049,0.6125935018641718,2000,,primary,housekeeping
+dividing,equal,shared,B,per_10_pd,0.009516945052876227,0.005689591021033731,0.016467428955100845,2000,,primary,housekeeping
+dividing,equal,shared,B,arms,63.0,,,,,primary,housekeeping
+dividing,equal,shared,B,c0 shared,0.02053199913025641,0.002429703407096873,0.03171570075974366,2000,,primary,housekeeping
+dividing,equal,shared,B,floor_share shared,0.39504628354158583,0.043105090731697146,0.5994775272322543,2000,,primary,housekeeping
+dividing,span,series,B,per_10_pd,0.008516585223375095,0.004394324795132841,0.01414615486739462,2000,,primary,housekeeping
+dividing,span,series,B,c0 Endicott primary cells (GSE197512),0.035792550548783636,0.008534796097046323,0.0643412234997121,2000,,primary,housekeeping
+dividing,span,series,B,floor_share Endicott primary cells (GSE197512),0.472638297915141,0.11046519080326771,0.739324052062724,2000,,primary,housekeeping
+dividing,span,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.015910472395462297,0.004936157977862161,0.024547075812109444,2000,,primary,housekeeping
+dividing,span,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.380650528565676,0.11390915527249322,0.684576012808247,2000,,primary,housekeeping
+dividing,between,series,B,per_10_pd,0.005466787888633136,0.003286570135527231,0.011360852655277726,2000,,primary,housekeeping
+dividing,between,series,B,c0 Endicott primary cells (GSE197512),0.06914788594310979,0.029911838154217763,0.09575910780199169,2000,,primary,housekeeping
+dividing,between,series,B,floor_share Endicott primary cells (GSE197512),0.7295371786971049,0.36344279753672043,0.8492608374658422,2000,,primary,housekeeping
+dividing,between,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.025273687754131812,0.010761749275432579,0.032634836486537984,2000,,primary,housekeeping
+dividing,between,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.6033211365110915,0.2632386115333821,0.8081710286821623,2000,,primary,housekeeping
+dividing,equal,series,B,per_10_pd,0.006992764273939972,0.003892912930052777,0.013436276856629112,2000,,primary,housekeeping
+dividing,equal,series,B,c0 Endicott primary cells (GSE197512),0.058456797242445686,0.017676905995327886,0.08487762482519434,2000,,primary,housekeeping
+dividing,equal,series,B,floor_share Endicott primary cells (GSE197512),0.6406373409897993,0.23170692299296694,0.8070738558702366,2000,,primary,housekeeping
+dividing,equal,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.02194355335544844,0.005158961970964043,0.03126591062970258,2000,,primary,housekeeping
+dividing,equal,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.5079611797558217,0.12117226587567645,0.7582961529417458,2000,,primary,housekeeping
+all,span,shared,P,per_10_pd,-0.005024584713453094,-0.006110126852748094,-0.004343374075109057,2000,,primary,housekeeping
+all,span,shared,P,arms,73.0,,,,,primary,housekeeping
+all,span,shared,P,c0 shared,-0.005715322642520546,-0.0072643007660689535,-0.0014834325774079067,2000,,primary,housekeeping
+all,span,shared,P,set_share c0 shared,-0.5210864495762604,-0.9189134247696372,-0.1454934279165277,1993,,primary,housekeeping
+all,span,shared,P,set_share per_10_pd shared,-0.4134263106441074,-0.487039079053628,-0.3467105079584327,2000,,primary,housekeeping
+all,between,shared,P,per_10_pd,-0.0042208136243179015,-0.005646693734394056,-0.003321649171367741,2000,,primary,housekeeping
+all,between,shared,P,arms,73.0,,,,,primary,housekeeping
+all,between,shared,P,c0 shared,-0.006314705995782545,-0.008600905438536132,-0.0025316628715823498,2000,,primary,housekeeping
+all,between,shared,P,set_share c0 shared,-0.3763884204697756,-0.7306085356701236,-0.1884112408687253,1999,,primary,housekeeping
+all,between,shared,P,set_share per_10_pd shared,-0.4316090661412995,-0.5722491623160227,-0.2665987837977205,2000,,primary,housekeeping
+all,equal,shared,P,per_10_pd,-0.004379212268820451,-0.005950928407145145,-0.003351845935772023,2000,,primary,housekeeping
+all,equal,shared,P,arms,73.0,,,,,primary,housekeeping
+all,equal,shared,P,c0 shared,-0.0066031879185171494,-0.00931379405793586,-0.002445175042753424,2000,,primary,housekeeping
+all,equal,shared,P,set_share c0 shared,-0.41936771526368294,-0.8559610763872287,-0.19941990017031594,1998,,primary,housekeeping
+all,equal,shared,P,set_share per_10_pd shared,-0.41556171969495875,-0.5380778974667999,-0.2772489312068433,2000,,primary,housekeeping
+all,span,series,P,per_10_pd,-0.004507588516906599,-0.006328054564082114,-0.0031784206114580708,2000,,primary,housekeeping
+all,span,series,P,c0 Endicott primary cells (GSE197512),-0.00937295313764972,-0.016456038830223143,-0.0006317346918461066,2000,,primary,housekeeping
+all,span,series,P,set_share c0 Endicott primary cells (GSE197512),-0.2783765528678914,-0.7272730671856449,-0.02723272056396979,2000,,primary,housekeeping
+all,span,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.5039419502489125,-0.789096940721274,-0.3511398058663913,1999,,primary,housekeeping
+all,span,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.00629319058697058,-0.007893638778045324,-0.0021817571838164624,2000,,primary,housekeeping
+all,span,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4323800731657891,-0.705936950096131,-0.15096980249765832,1999,,primary,housekeeping
+all,span,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.5039419502489125,-0.789096940721274,-0.3511398058663913,1999,,primary,housekeeping
+all,between,series,P,per_10_pd,-0.0038707911985476325,-0.005007037959448993,-0.0028904898152941247,2000,,primary,housekeeping
+all,between,series,P,c0 Endicott primary cells (GSE197512),-0.014212039154761128,-0.019736949746790276,-0.008429755586532446,2000,,primary,housekeeping
+all,between,series,P,set_share c0 Endicott primary cells (GSE197512),-0.3275434802175359,-0.6236508617420189,-0.22163107409323263,2000,,primary,housekeeping
+all,between,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.44337490595043605,-0.6153042522704314,-0.2446685006254689,2000,,primary,housekeeping
+all,between,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.005617753251231698,-0.007650698787395729,-0.0025618549852929463,2000,,primary,housekeeping
+all,between,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4021508306473368,-1.3457667555347983,-0.20284861577651062,1982,,primary,housekeeping
+all,between,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.44337490595043605,-0.6153042522704314,-0.2446685006254689,2000,,primary,housekeeping
+all,equal,series,P,per_10_pd,-0.00404544216097135,-0.005136795417788456,-0.0030715952664387837,2000,,primary,housekeeping
+all,equal,series,P,c0 Endicott primary cells (GSE197512),-0.015205272660835538,-0.021597430798808378,-0.009331546800066584,2000,,primary,housekeeping
+all,equal,series,P,set_share c0 Endicott primary cells (GSE197512),-0.39591090150608543,-0.8593872619345763,-0.2403250702927542,1999,,primary,housekeeping
+all,equal,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.4188342361629877,-0.5686910399655625,-0.25788203764863854,2000,,primary,housekeeping
+all,equal,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.00540542362100295,-0.007953780988706003,-0.0018956257589511027,2000,,primary,housekeeping
+all,equal,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.42933084474589855,-1.4904998393138775,-0.18822534186844675,1976,,primary,housekeeping
+all,equal,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.4188342361629877,-0.5686910399655625,-0.25788203764863854,2000,,primary,housekeeping
+dividing,span,shared,P,per_10_pd,-0.004995951909342164,-0.006235165418077388,-0.004232149820714323,2000,,primary,housekeeping
+dividing,span,shared,P,arms,63.0,,,,,primary,housekeeping
+dividing,span,shared,P,c0 shared,-0.005832364667459225,-0.007543126850543197,-0.0011336827564105696,2000,,primary,housekeeping
+dividing,span,shared,P,set_share c0 shared,-0.5406716054930483,-1.2994771526983617,-0.11087829855862216,1973,,primary,housekeeping
+dividing,span,shared,P,set_share per_10_pd shared,-0.40955532738240036,-0.49566090305310995,-0.3399872190701129,2000,,primary,housekeeping
+dividing,between,shared,P,per_10_pd,-0.004526998799076231,-0.00631555696035581,-0.003666067904206015,2000,,primary,housekeeping
+dividing,between,shared,P,arms,63.0,,,,,primary,housekeeping
+dividing,between,shared,P,c0 shared,-0.005005425095364847,-0.007786557101017849,-0.00027871718227272203,2000,,primary,housekeeping
+dividing,between,shared,P,set_share c0 shared,-0.22276313351912563,-0.41512944092730486,-0.031693316441357304,1984,,primary,housekeeping
+dividing,between,shared,P,set_share per_10_pd shared,-0.5264985082645421,-0.7440769041375724,-0.33847079583308964,2000,,primary,housekeeping
+dividing,equal,shared,P,per_10_pd,-0.004741297914411845,-0.006703000907450142,-0.0036709311329040377,2000,,primary,housekeeping
+dividing,equal,shared,P,arms,63.0,,,,,primary,housekeeping
+dividing,equal,shared,P,c0 shared,-0.0049811491624890975,-0.008319844166912732,0.000264862920906757,2000,,primary,housekeeping
+dividing,equal,shared,P,set_share c0 shared,-0.2426041970335351,-0.5634610958162451,0.0023853558687929564,1975,,primary,housekeeping
+dividing,equal,shared,P,set_share per_10_pd shared,-0.4981953650114773,-0.6945047204074888,-0.34802928752895584,2000,,primary,housekeeping
+dividing,span,series,P,per_10_pd,-0.0043887122760533056,-0.006801586058487925,-0.0030961640091405067,2000,,primary,housekeeping
+dividing,span,series,P,c0 Endicott primary cells (GSE197512),-0.0099563852081442,-0.01720141468844864,0.0013109089164288362,2000,,primary,housekeeping
+dividing,span,series,P,set_share c0 Endicott primary cells (GSE197512),-0.27816920156539543,-0.8717125788508012,0.04730697582550566,1996,,primary,housekeeping
+dividing,span,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.5153136099675021,-0.999538217434469,-0.32924244628243504,1999,,primary,housekeeping
+dividing,span,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.006677315308566349,-0.008547238680171166,-0.001764048306400789,2000,,primary,housekeeping
+dividing,span,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.41968051875510215,-0.839653678665957,-0.13824792600764196,1990,,primary,housekeeping
+dividing,span,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.5153136099675021,-0.999538217434469,-0.32924244628243504,1999,,primary,housekeeping
+dividing,between,series,P,per_10_pd,-0.003938844946344849,-0.005474302022084458,-0.0027859298004196164,2000,,primary,housekeeping
+dividing,between,series,P,c0 Endicott primary cells (GSE197512),-0.013767582874100102,-0.02055384732219333,-0.005567252337475957,2000,,primary,housekeeping
+dividing,between,series,P,set_share c0 Endicott primary cells (GSE197512),-0.19910345321948295,-0.4651240304485885,-0.09467547291649163,1999,,primary,housekeeping
+dividing,between,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.7205044400084967,-1.1545008087622464,-0.3395761800378405,1997,,primary,housekeeping
+dividing,between,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.005424336985529431,-0.0077517567873062465,-0.001922756168019827,2000,,primary,housekeeping
+dividing,between,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.21462388228811782,-0.4028930869090763,-0.09162592900698158,1998,,primary,housekeeping
+dividing,between,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.7205044400084967,-1.1545008087622464,-0.3395761800378405,1997,,primary,housekeeping
+dividing,equal,series,P,per_10_pd,-0.0040512725821937965,-0.005520741346357351,-0.0029499926036908653,2000,,primary,housekeeping
+dividing,equal,series,P,c0 Endicott primary cells (GSE197512),-0.015348501467459134,-0.023129320864537183,-0.007171958520808994,2000,,primary,housekeeping
+dividing,equal,series,P,set_share c0 Endicott primary cells (GSE197512),-0.26256145036140527,-0.8143000069949689,-0.11958553435584966,1994,,primary,housekeeping
+dividing,equal,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.5793520878848624,-0.9729951442422519,-0.30230689927943977,1999,,primary,housekeeping
+dividing,equal,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.005367020167176967,-0.008197519509263,-0.0016478751103304085,2000,,primary,housekeeping
+dividing,equal,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.2445830025903426,-0.5988941349597934,-0.10451986721897728,1985,,primary,housekeeping
+dividing,equal,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.5793520878848624,-0.9729951442422519,-0.30230689927943977,1999,,primary,housekeeping
+all,span,shared,C,per_10_pd,0.009127444061521137,0.005122749372550432,0.013815402119303134,2000,,every,housekeeping
+all,span,shared,C,arms,75.0,,,,,every,housekeeping
+all,span,shared,C,c0 shared,0.01550639913391387,0.006203723372924351,0.026234140888731137,2000,,every,housekeeping
+all,span,shared,C,floor_share shared,0.34047472786682165,0.12504272448058043,0.6164800690179439,2000,,every,housekeeping
+all,span,shared,C,measured shared,0.006457248241357957,0.005191250393077779,0.008579728048461317,1995,,every,housekeeping
+all,span,shared,C,c0 less measured shared,0.009049150892555913,-0.0004920620352767305,0.019201930159065586,1995,,every,housekeeping
+all,between,shared,C,per_10_pd,0.004526396872669174,0.002678332984645419,0.008360653119393211,2000,,every,housekeeping
+all,between,shared,C,arms,75.0,,,,,every,housekeeping
+all,between,shared,C,c0 shared,0.016232051678645363,0.00879123273614782,0.021627654210556485,2000,,every,housekeeping
+all,between,shared,C,floor_share shared,0.5214655693200102,0.2553853015450161,0.6854576645928554,2000,,every,housekeeping
+all,between,shared,C,measured shared,0.0065985452819177165,0.005163707806355652,0.008876458226895607,1995,,every,housekeeping
+all,between,shared,C,c0 less measured shared,0.009633506396727647,0.0011671892413640003,0.015783759746980205,1995,,every,housekeeping
+all,equal,shared,C,per_10_pd,0.00500808542624843,0.0029764280639711115,0.008696905806567288,2000,,every,housekeeping
+all,equal,shared,C,arms,75.0,,,,,every,housekeeping
+all,equal,shared,C,c0 shared,0.016227935138735557,0.008553062785410051,0.021924708071303128,2000,,every,housekeeping
+all,equal,shared,C,floor_share shared,0.4961335739086013,0.23869844349826116,0.6740814916217948,2000,,every,housekeeping
+all,equal,shared,C,measured shared,0.006603948958342566,0.0051679320658790375,0.00887518642916955,1995,,every,housekeeping
+all,equal,shared,C,c0 less measured shared,0.00962398618039299,0.0008268914375219338,0.016099543228858624,1995,,every,housekeeping
+all,span,series,C,per_10_pd,0.006474788105671492,0.0004944330629016421,0.012484871699035215,2000,,every,housekeeping
+all,span,series,C,c0 Endicott primary cells (GSE197512),0.03580190763696462,0.003977653656787326,0.07709947917107408,2000,,every,housekeeping
+all,span,series,C,floor_share Endicott primary cells (GSE197512),0.5411081779813534,0.058539486672685014,0.9686361290108357,2000,,every,housekeeping
+all,span,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.01548640577137482,0.005450815834266349,0.02494895348011765,2000,,every,housekeeping
+all,span,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.44035945928720005,0.14069368352198097,0.9614115204051132,2000,,every,housekeeping
+all,span,series,C,measured Sturm dermal fibroblasts (GSE179847),0.006457248241357957,0.005191250393077779,0.008579728048461317,1995,,every,housekeeping
+all,span,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.009029157530016863,-0.001540675444835533,0.017864908682332294,1995,,every,housekeeping
+all,span,series,C,c0 fetal astrocytes (GSE202554),0.08581453927990383,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,C,floor_share fetal astrocytes (GSE202554),0.9094308069780558,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,C,per_10_pd,0.004228921197947724,0.0023963389556108353,0.007887089450512922,2000,,every,housekeeping
+all,between,series,C,c0 Endicott primary cells (GSE197512),0.030402200017932774,0.01545273365571828,0.0415860356660854,2000,,every,housekeeping
+all,between,series,C,floor_share Endicott primary cells (GSE197512),0.6052257561403328,0.2993739162273633,0.7564120681641625,2000,,every,housekeeping
+all,between,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.011567324888004386,0.004417436469227933,0.01711494594293643,2000,,every,housekeeping
+all,between,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.4736462772295832,0.17425594237643416,0.7273971618236029,2000,,every,housekeeping
+all,between,series,C,measured Sturm dermal fibroblasts (GSE179847),0.0065974154719458476,0.005162396037742012,0.008876865718729615,1995,,every,housekeeping
+all,between,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.004969909416058538,-0.0028692608584462965,0.011115881390604616,1995,,every,housekeeping
+all,between,series,C,c0 fetal astrocytes (GSE202554),0.060897835750583974,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,C,floor_share fetal astrocytes (GSE202554),0.9160371853259726,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,C,per_10_pd,0.004855076707966908,0.002740041410213006,0.008639069199090039,2000,,every,housekeeping
+all,equal,series,C,c0 Endicott primary cells (GSE197512),0.028962880690790633,0.012548902780606165,0.04163216489939672,2000,,every,housekeeping
+all,equal,series,C,floor_share Endicott primary cells (GSE197512),0.5598885003802083,0.2413354885315568,0.7342484395500731,2000,,every,housekeeping
+all,equal,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.01159171210149914,0.003989000393352053,0.017472609596688646,2000,,every,housekeeping
+all,equal,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.43992053122985963,0.1489187946470794,0.7086269547085493,2000,,every,housekeeping
+all,equal,series,C,measured Sturm dermal fibroblasts (GSE179847),0.006603948958342566,0.0051679320658790375,0.00887518642916955,1995,,every,housekeeping
+all,equal,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.0049877631431565735,-0.0032904656341225854,0.011550800569294927,1995,,every,housekeeping
+all,equal,series,C,c0 fetal astrocytes (GSE202554),0.05614172833411399,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,C,floor_share fetal astrocytes (GSE202554),0.8975493314768049,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,shared,C,per_10_pd,0.00825784951584245,0.0033762202732529633,0.013441616864209511,2000,,every,housekeeping
+dividing,span,shared,C,arms,65.0,,,,,every,housekeeping
+dividing,span,shared,C,c0 shared,0.018997553323054302,0.006427219418698526,0.03402755303861758,2000,,every,housekeeping
+dividing,span,shared,C,floor_share shared,0.4114436804539942,0.12647695139557935,0.7400736011068023,2000,,every,housekeeping
+dividing,between,shared,C,per_10_pd,0.002885096542933901,0.0005652997558150288,0.00791805365568785,2000,,every,housekeeping
+dividing,between,shared,C,arms,65.0,,,,,every,housekeeping
+dividing,between,shared,C,c0 shared,0.02402140596283497,0.010017303301098358,0.033132821028132205,2000,,every,housekeeping
+dividing,between,shared,C,floor_share shared,0.7167181878928557,0.29274821661524725,0.937968536018484,2000,,every,housekeeping
+dividing,equal,shared,C,per_10_pd,0.0034391953038161093,0.0009190815494456814,0.008366383618826828,2000,,every,housekeeping
+dividing,equal,shared,C,arms,65.0,,,,,every,housekeeping
+dividing,equal,shared,C,c0 shared,0.02355970525118219,0.009352369348534707,0.032835993792379184,2000,,every,housekeeping
+dividing,equal,shared,C,floor_share shared,0.6754969830761177,0.2664843440393116,0.902156616789692,2000,,every,housekeeping
+dividing,span,series,C,per_10_pd,0.005143587113113355,-0.0017018296930216526,0.012327839146430996,2000,,every,housekeeping
+dividing,span,series,C,c0 Endicott primary cells (GSE197512),0.04237510916078214,0.0045414880903061824,0.0868817298679765,2000,,every,housekeeping
+dividing,span,series,C,floor_share Endicott primary cells (GSE197512),0.6372688844080078,0.07418233041245881,1.1208937811767161,2000,,every,housekeeping
+dividing,span,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.019724797282788184,0.004917872847497859,0.03238686539024619,2000,,every,housekeeping
+dividing,span,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.5578339437272922,0.12242345181781032,1.1511581906007113,2000,,every,housekeeping
+dividing,span,series,C,c0 fetal astrocytes (GSE202554),0.08742364333200685,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,C,floor_share fetal astrocytes (GSE202554),0.9279386162093425,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,C,per_10_pd,0.0015547646353323372,-0.00045968691607972104,0.006551077246810474,2000,,every,housekeeping
+dividing,between,series,C,c0 Endicott primary cells (GSE197512),0.04937643815699487,0.021158264525967894,0.06665608005561681,2000,,every,housekeeping
+dividing,between,series,C,floor_share Endicott primary cells (GSE197512),0.871341077007235,0.4209879834508798,1.0390863275738669,2000,,every,housekeeping
+dividing,between,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.02150045123256286,0.008762378400896862,0.0285609019197342,2000,,every,housekeeping
+dividing,between,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.819800980255396,0.3251872526053222,1.0449052555369691,2000,,every,housekeeping
+dividing,between,series,C,c0 fetal astrocytes (GSE202554),0.06424441982870883,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,C,floor_share fetal astrocytes (GSE202554),0.9690457922180141,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,C,per_10_pd,0.0024903215721373564,-0.0001313649375654797,0.008127186326447865,2000,,every,housekeeping
+dividing,equal,series,C,c0 Endicott primary cells (GSE197512),0.04536046402515035,0.014212439564641745,0.0655362284980216,2000,,every,housekeeping
+dividing,equal,series,C,floor_share Endicott primary cells (GSE197512),0.7952632954515659,0.27990038071108964,1.0130670984454608,2000,,every,housekeeping
+dividing,equal,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.020528651568847697,0.0060688769109810865,0.028131816561586486,2000,,every,housekeeping
+dividing,equal,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.7305981892468635,0.21793136649383277,1.0125374427664846,2000,,every,housekeeping
+dividing,equal,series,C,c0 fetal astrocytes (GSE202554),0.05926300545246709,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,C,floor_share fetal astrocytes (GSE202554),0.9474498292715862,NaN,NaN,0,too few lines,every,housekeeping
+all,span,shared,Q,per_10_pd,-0.004903096541500063,-0.007157106607306444,-0.0025351549552281396,2000,,every,housekeeping
+all,span,shared,Q,arms,75.0,,,,,every,housekeeping
+all,span,shared,Q,c0 shared,-0.00828470229107506,-0.013732188659764995,-0.0013546957504482326,2000,,every,housekeeping
+all,span,shared,Q,set_share c0 shared,-0.5342763474310216,-0.7911205951632986,-0.14524510422033227,1999,,every,housekeeping
+all,span,shared,Q,set_share per_10_pd shared,-0.5371817683518003,-0.6427037648691772,-0.39122311690848033,2000,,every,housekeeping
+all,between,shared,Q,per_10_pd,-0.002321518084138229,-0.003752455219432145,-0.0014565784481720022,2000,,every,housekeeping
+all,between,shared,Q,arms,75.0,,,,,every,housekeeping
+all,between,shared,Q,c0 shared,-0.006169802010056103,-0.009340331238471656,-0.0015173346536679093,2000,,every,housekeeping
+all,between,shared,Q,set_share c0 shared,-0.3800999486819648,-0.6053687671095443,-0.11953587018161957,2000,,every,housekeeping
+all,between,shared,Q,set_share per_10_pd shared,-0.5128843425453437,-0.7545982856211066,-0.3057142769405075,2000,,every,housekeeping
+all,equal,shared,Q,per_10_pd,-0.0024116673095659026,-0.003876663641419447,-0.0014444068522770591,2000,,every,housekeeping
+all,equal,shared,Q,arms,75.0,,,,,every,housekeeping
+all,equal,shared,Q,c0 shared,-0.006249511588989502,-0.009728103888432246,-0.001502451388242954,2000,,every,housekeeping
+all,equal,shared,Q,set_share c0 shared,-0.38510824301189867,-0.6586009620005379,-0.11130256098619278,2000,,every,housekeeping
+all,equal,shared,Q,set_share per_10_pd shared,-0.48155474683515714,-0.6994520941916567,-0.3018690660004523,2000,,every,housekeeping
+all,span,series,Q,per_10_pd,-0.004830447137594996,-0.008069316498995801,-0.0022340395645790425,2000,,every,housekeeping
+all,span,series,Q,c0 Endicott primary cells (GSE197512),-0.00965997927458539,-0.020429167129665603,0.004786125757183365,2000,,every,housekeeping
+all,span,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.26981744583385525,-0.8166559160717818,0.1696138430806913,1971,,every,housekeeping
+all,span,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.7460394160797076,-2.6396235373323744,-0.43696463955210935,1964,,every,housekeeping
+all,span,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.006683678585282349,-0.009610701682810332,-0.0004981862845346668,2000,,every,housekeeping
+all,span,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4315835891137831,-0.7248958850979644,-0.051377065832324535,1996,,every,housekeeping
+all,span,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.7460394160797076,-2.6396235373323744,-0.43696463955210935,1964,,every,housekeeping
+all,span,series,Q,c0 fetal astrocytes (GSE202554),-0.0461901991642897,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.538256099163217,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-0.7460394160797076,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,Q,per_10_pd,-0.0023806370340201228,-0.003559508389370835,-0.0016347530658223763,2000,,every,housekeeping
+all,between,series,Q,c0 Endicott primary cells (GSE197512),-0.00918880106724541,-0.017807064155528445,-0.0016669262001446775,2000,,every,housekeeping
+all,between,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.3022413200960912,-0.7938217066083041,-0.05885432191205777,2000,,every,housekeeping
+all,between,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.5629419236223732,-0.9160866740024071,-0.3052637490428354,2000,,every,housekeeping
+all,between,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.00421456204734141,-0.007065924133509839,-0.00001979242026628308,2000,,every,housekeeping
+all,between,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.3643506245520967,-0.7254294842937035,-0.006507469457452798,1996,,every,housekeeping
+all,between,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.5629419236223732,-0.9160866740024071,-0.3052637490428354,2000,,every,housekeeping
+all,between,series,Q,c0 fetal astrocytes (GSE202554),-0.034306037474147705,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.5633375480641565,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-0.5629419236223732,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,Q,per_10_pd,-0.002554215153225281,-0.003910599468767622,-0.00162549117037838,2000,,every,housekeeping
+all,equal,series,Q,c0 Endicott primary cells (GSE197512),-0.008215796263612735,-0.01721157934965335,-0.00012938585097072963,2000,,every,housekeeping
+all,equal,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.28366640567715085,-0.9399528358746648,-0.004987387899064308,1999,,every,housekeeping
+all,equal,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.5260916164381002,-0.8573401311750164,-0.29593573348518987,2000,,every,housekeeping
+all,equal,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.004138923656212028,-0.007331279539982691,0.0003470216297835203,2000,,every,housekeeping
+all,equal,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.35705887275070847,-0.7632889416230113,0.03704499132637142,1996,,every,housekeeping
+all,equal,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.5260916164381002,-0.8573401311750164,-0.29593573348518987,2000,,every,housekeeping
+all,equal,series,Q,c0 fetal astrocytes (GSE202554),-0.031540284924999995,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.561797540989397,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-0.5260916164381002,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,shared,Q,per_10_pd,-0.0044801592653259305,-0.0071863215448905995,-0.001572642573595487,2000,,every,housekeeping
+dividing,span,shared,Q,arms,65.0,,,,,every,housekeeping
+dividing,span,shared,Q,c0 shared,-0.009983117873239973,-0.01752908273861062,-0.0011967861488345025,2000,,every,housekeeping
+dividing,span,shared,Q,set_share c0 shared,-0.525494925766312,-0.8070988039192917,-0.13199381183085904,1990,,every,housekeeping
+dividing,span,shared,Q,set_share per_10_pd shared,-0.5425334109965158,-0.6963776588940996,-0.34516335036297147,1996,,every,housekeeping
+dividing,between,shared,Q,per_10_pd,-0.0019165115729942444,-0.0037868367282665478,-0.0006935473750807892,2000,,every,housekeeping
+dividing,between,shared,Q,arms,65.0,,,,,every,housekeeping
+dividing,between,shared,Q,c0 shared,-0.008103789292258275,-0.013127724120159273,-0.0015338697929178058,2000,,every,housekeeping
+dividing,between,shared,Q,set_share c0 shared,-0.3373569933748323,-0.533187721919273,-0.10245274934034113,2000,,every,housekeeping
+dividing,between,shared,Q,set_share per_10_pd shared,-0.6642798757248216,-1.8272854391212627,-0.27073497554997866,1984,,every,housekeeping
+dividing,equal,shared,Q,per_10_pd,-0.0020320099561605943,-0.0038732802056732356,-0.0007830460289484563,2000,,every,housekeeping
+dividing,equal,shared,Q,arms,65.0,,,,,every,housekeeping
+dividing,equal,shared,Q,c0 shared,-0.008106840470350965,-0.013083569180042474,-0.0016264434576558694,2000,,every,housekeeping
+dividing,equal,shared,Q,set_share c0 shared,-0.3440977034270909,-0.5590635026134684,-0.0995125840793073,2000,,every,housekeeping
+dividing,equal,shared,Q,set_share per_10_pd shared,-0.5908387796139082,-1.4016790676016635,-0.26239018991401636,1995,,every,housekeeping
+dividing,span,series,Q,per_10_pd,-0.004402502468025152,-0.008204725997863736,-0.0016980293527121678,2000,,every,housekeeping
+dividing,span,series,Q,c0 Endicott primary cells (GSE197512),-0.011772023570819606,-0.022057464397572883,0.0048996416890618915,2000,,every,housekeeping
+dividing,span,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.2778051503337372,-0.7969972728389064,0.12790377587368076,1982,,every,housekeeping
+dividing,span,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.8559206583283405,NaN,NaN,1879,denominator not above 0 in too many draws,every,housekeeping
+dividing,span,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.00804842097795331,-0.012267854769994157,0.0007071782821538353,2000,,every,housekeeping
+dividing,span,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4080356752247256,-0.7499371983169291,0.01812425497342815,1986,,every,housekeeping
+dividing,span,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.8559206583283405,NaN,NaN,1879,denominator not above 0 in too many draws,every,housekeeping
+dividing,span,series,Q,c0 fetal astrocytes (GSE202554),-0.04670748205825561,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.5342660209306953,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-0.8559206583283405,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,Q,per_10_pd,-0.0019380206022798943,-0.003106631540739035,-0.0012013668538195345,2000,,every,housekeeping
+dividing,between,series,Q,c0 Endicott primary cells (GSE197512),-0.012717347758478874,-0.019504622458007225,-0.00532039373479941,2000,,every,housekeeping
+dividing,between,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.2575590348992656,-0.5971980395646901,-0.11818347796124476,2000,,every,housekeeping
+dividing,between,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-1.2465041706236357,NaN,NaN,1866,denominator not above 0 in too many draws,every,housekeeping
+dividing,between,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.005758211360122403,-0.009683427324631089,-0.0007193097570140204,2000,,every,housekeeping
+dividing,between,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.2678181633416827,-0.5051053792154826,-0.04728773075138557,2000,,every,housekeeping
+dividing,between,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-1.2465041706236357,NaN,NaN,1866,denominator not above 0 in too many draws,every,housekeeping
+dividing,between,series,Q,c0 fetal astrocytes (GSE202554),-0.03475556585301077,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.5409896446364916,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-1.2465041706236357,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,Q,per_10_pd,-0.0021576538605632095,-0.0037684729413096645,-0.0012818947160908021,2000,,every,housekeeping
+dividing,equal,series,Q,c0 Endicott primary cells (GSE197512),-0.011500346735637077,-0.018608147950795295,-0.00300636983259102,2000,,every,housekeeping
+dividing,equal,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.2535323873508139,-0.6661567479347105,-0.08316006020660807,1994,,every,housekeeping
+dividing,equal,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.8664157612028274,NaN,NaN,1940,denominator not above 0 in too many draws,every,housekeeping
+dividing,equal,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.00554304825935889,-0.00975040986719479,0.0002970471643159258,2000,,every,housekeeping
+dividing,equal,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.2700152146266872,-0.5403193915499286,0.02331469532434265,1994,,every,housekeeping
+dividing,equal,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.8664157612028274,NaN,NaN,1940,denominator not above 0 in too many draws,every,housekeeping
+dividing,equal,series,Q,c0 fetal astrocytes (GSE202554),-0.03206371234886154,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.5410409428961342,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-0.8664157612028274,NaN,NaN,0,too few lines,every,housekeeping
+all,span,shared,B,per_10_pd,0.011230470843507482,0.008746004278192438,0.014460393077790462,2000,,every,housekeeping
+all,span,shared,B,arms,81.0,,,,,every,housekeeping
+all,span,shared,B,c0 shared,0.01420741942168058,0.007077456991328016,0.023044410193170814,2000,,every,housekeeping
+all,span,shared,B,floor_share shared,0.2742203691425639,0.1348959266594401,0.42365927328510283,2000,,every,housekeeping
+all,span,shared,B,measured shared,0.009058373832817516,0.005803404243249701,0.010696174721309461,2000,,every,housekeeping
+all,span,shared,B,c0 less measured shared,0.005149045588863064,-0.001738596143962975,0.01466429349184194,2000,,every,housekeeping
+all,between,shared,B,per_10_pd,0.009410648780213667,0.006762608824701139,0.014774482176330062,2000,,every,housekeeping
+all,between,shared,B,arms,81.0,,,,,every,housekeeping
+all,between,shared,B,c0 shared,0.018161376875542302,0.009674477810425783,0.023206080519337348,2000,,every,housekeeping
+all,between,shared,B,floor_share shared,0.36563412220885794,0.16442504874588926,0.4833455462847492,2000,,every,housekeeping
+all,between,shared,B,measured shared,0.009740574965931687,0.007166374266450343,0.010952361037632967,2000,,every,housekeeping
+all,between,shared,B,c0 less measured shared,0.008420801909610615,0.0003618254880265041,0.014475272891143007,2000,,every,housekeeping
+all,equal,shared,B,per_10_pd,0.010157969045357151,0.007268994205903084,0.015151210951182971,2000,,every,housekeeping
+all,equal,shared,B,arms,81.0,,,,,every,housekeeping
+all,equal,shared,B,c0 shared,0.017109317865720005,0.008436529278688147,0.022839354073641304,2000,,every,housekeeping
+all,equal,shared,B,floor_share shared,0.33468221858969965,0.13854923831223426,0.46016060623125477,2000,,every,housekeeping
+all,equal,shared,B,measured shared,0.009452423217038352,0.006547513244435905,0.010795445979981841,2000,,every,housekeeping
+all,equal,shared,B,c0 less measured shared,0.007656894648681653,-0.0007140940446782031,0.014336518308645036,2000,,every,housekeeping
+all,span,series,B,per_10_pd,0.008928634440361335,0.005468636286523077,0.013541901947317296,2000,,every,housekeeping
+all,span,series,B,c0 Endicott primary cells (GSE197512),0.03374897583190977,0.010317303048827801,0.06006969334951244,2000,,every,housekeeping
+all,span,series,B,floor_share Endicott primary cells (GSE197512),0.44630931141584634,0.1411022889512689,0.6801385419214351,2000,,every,housekeeping
+all,span,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.014585393671021574,0.006851211968496109,0.020588451899832643,2000,,every,housekeeping
+all,span,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.34955566090490714,0.15643576895219566,0.6171318109232509,2000,,every,housekeeping
+all,span,series,B,measured Sturm dermal fibroblasts (GSE179847),0.012049172236398441,0.011510523049256934,0.013569808089373993,1995,,every,housekeeping
+all,span,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),0.0025362214346231326,-0.0053583427830525155,0.008017802209011791,1995,,every,housekeeping
+all,span,series,B,"c0 confluent fibroblasts, six months (E-MTAB-15859)",0.0024606558410244714,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,B,"floor_share confluent fibroblasts, six months (E-MTAB-15859)",NaN,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,B,"measured confluent fibroblasts, six months (E-MTAB-15859)",0.0024606558410244796,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,B,"c0 less measured confluent fibroblasts, six months (E-MTAB-15859)",-8.239936510889834e-18,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,B,c0 fetal astrocytes (GSE202554),0.09521554862605036,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,B,floor_share fetal astrocytes (GSE202554),0.8898600152206503,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,B,c0 hTERT astrocytes (GSE226079),0.004842581436430656,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,B,floor_share hTERT astrocytes (GSE226079),0.11025335904424047,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,B,per_10_pd,0.008690261508968674,0.006007047337218636,0.01454088506646741,2000,,every,housekeeping
+all,between,series,B,c0 Endicott primary cells (GSE197512),0.04353245737778163,0.021731659886444026,0.05807952126133741,2000,,every,housekeeping
+all,between,series,B,floor_share Endicott primary cells (GSE197512),0.5164998059043178,0.26088701825486316,0.631622033377105,2000,,every,housekeeping
+all,between,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.014053916682372034,0.0026083788327332185,0.020861668011264593,2000,,every,housekeeping
+all,between,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.3472720479582928,0.06270581697817823,0.5617538468794074,2000,,every,housekeeping
+all,between,series,B,measured Sturm dermal fibroblasts (GSE179847),0.012222673368172026,0.011472412064119102,0.013961657436499169,1995,,every,housekeeping
+all,between,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),0.0018312433142000078,-0.009946110467043932,0.00864776066491474,1995,,every,housekeeping
+all,between,series,B,"c0 confluent fibroblasts, six months (E-MTAB-15859)",0.0033405349709037767,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,B,"floor_share confluent fibroblasts, six months (E-MTAB-15859)",NaN,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,B,"measured confluent fibroblasts, six months (E-MTAB-15859)",0.0033405349709037958,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,B,"c0 less measured confluent fibroblasts, six months (E-MTAB-15859)",-1.9081958235744878e-17,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,B,c0 fetal astrocytes (GSE202554),0.07614420717183601,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,B,floor_share fetal astrocytes (GSE202554),0.8690810776150525,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,B,c0 hTERT astrocytes (GSE226079),0.00611819683618895,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,B,floor_share hTERT astrocytes (GSE226079),0.13856311695643492,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,B,per_10_pd,0.009636299337919282,0.0067711972411093856,0.014936661875725328,2000,,every,housekeeping
+all,equal,series,B,c0 Endicott primary cells (GSE197512),0.03849470023114276,0.0166888200464406,0.05443979339096523,2000,,every,housekeeping
+all,equal,series,B,floor_share Endicott primary cells (GSE197512),0.4600113018778815,0.20299926554727799,0.594471737455757,2000,,every,housekeeping
+all,equal,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.012658711966466812,0.0016934539644292467,0.0205318879527463,2000,,every,housekeeping
+all,equal,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.3017577573723504,0.03791782601160637,0.5363714810732018,2000,,every,housekeeping
+all,equal,series,B,measured Sturm dermal fibroblasts (GSE179847),0.012236566717061248,0.011526626650350258,0.013963013035208366,1995,,every,housekeeping
+all,equal,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),0.0004221452494055644,-0.011714714657534998,0.00847705097299908,1995,,every,housekeeping
+all,equal,series,B,"c0 confluent fibroblasts, six months (E-MTAB-15859)",0.0029560883836515887,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,B,"floor_share confluent fibroblasts, six months (E-MTAB-15859)",NaN,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,B,"measured confluent fibroblasts, six months (E-MTAB-15859)",0.002956088383651597,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,B,"c0 less measured confluent fibroblasts, six months (E-MTAB-15859)",-8.239936510889834e-18,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,B,c0 fetal astrocytes (GSE202554),0.06998390762410868,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,B,floor_share fetal astrocytes (GSE202554),0.846207512316715,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,B,c0 hTERT astrocytes (GSE226079),0.0019158354314098072,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,B,floor_share hTERT astrocytes (GSE226079),0.04344994219086267,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,shared,B,per_10_pd,0.01049292982973689,0.006426328103636442,0.014528166788220049,2000,,every,housekeeping
+dividing,span,shared,B,arms,68.0,,,,,every,housekeeping
+dividing,span,shared,B,c0 shared,0.017180417622298525,0.006449639432239862,0.034382065154653,2000,,every,housekeeping
+dividing,span,shared,B,floor_share shared,0.32841126692336686,0.12117939623516727,0.602570895202786,2000,,every,housekeeping
+dividing,between,shared,B,per_10_pd,0.007366129253608829,0.004355755926453738,0.013877350766767356,2000,,every,housekeeping
+dividing,between,shared,B,arms,68.0,,,,,every,housekeeping
+dividing,between,shared,B,c0 shared,0.027760983783646827,0.011812374745107103,0.03699486253489965,2000,,every,housekeeping
+dividing,between,shared,B,floor_share shared,0.5295383646401696,0.19841840657059265,0.6853614522887832,2000,,every,housekeeping
+dividing,equal,shared,B,per_10_pd,0.008298769790615505,0.004847624704201778,0.01465653382308818,2000,,every,housekeeping
+dividing,equal,shared,B,arms,68.0,,,,,every,housekeeping
+dividing,equal,shared,B,c0 shared,0.025737237068095463,0.008712251288034783,0.03614587801889914,2000,,every,housekeeping
+dividing,equal,shared,B,floor_share shared,0.4808552549801689,0.1551941905081492,0.6645770268357916,2000,,every,housekeeping
+dividing,span,series,B,per_10_pd,0.008496457778269541,0.004397714247768728,0.014446330977520771,2000,,every,housekeeping
+dividing,span,series,B,c0 Endicott primary cells (GSE197512),0.03589173409384442,0.007168443486111572,0.06457915512201352,2000,,every,housekeeping
+dividing,span,series,B,floor_share Endicott primary cells (GSE197512),0.47391797039993894,0.09825335197342525,0.7340767733819359,2000,,every,housekeeping
+dividing,span,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.01595430530240914,0.004157726051627268,0.024170388104142897,2000,,every,housekeeping
+dividing,span,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.38185769693783084,0.09677195607995288,0.6747119814868353,2000,,every,housekeeping
+dividing,span,series,B,c0 fetal astrocytes (GSE202554),0.09573794698819393,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,B,floor_share fetal astrocytes (GSE202554),0.8951440943905925,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,B,c0 hTERT astrocytes (GSE226079),0.0067520488663086,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,B,floor_share hTERT astrocytes (GSE226079),0.1536645796731647,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,B,per_10_pd,0.005424127123064029,0.0031629466258687343,0.011465055386870369,2000,,every,housekeeping
+dividing,between,series,B,c0 Endicott primary cells (GSE197512),0.06935650893785732,0.030787757869127595,0.09536404077199472,2000,,every,housekeeping
+dividing,between,series,B,floor_share Endicott primary cells (GSE197512),0.7316720431411866,0.3739080028653663,0.8530865275631766,2000,,every,housekeeping
+dividing,between,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.025401261406034232,0.010139937733144314,0.03266235291420482,2000,,every,housekeeping
+dividing,between,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.6063969277262746,0.24211147901007585,0.8151712676094653,2000,,every,housekeeping
+dividing,between,series,B,c0 fetal astrocytes (GSE202554),0.08033972433164512,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,B,floor_share fetal astrocytes (GSE202554),0.9181775735552802,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,B,c0 hTERT astrocytes (GSE226079),0.020571819061509698,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,B,floor_share hTERT astrocytes (GSE226079),0.4642423749853993,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,B,per_10_pd,0.006955250561567103,0.004033184329823405,0.013653404652993731,2000,,every,housekeeping
+dividing,equal,series,B,c0 Endicott primary cells (GSE197512),0.0586391641838433,0.018963807329378475,0.08505917539170417,2000,,every,housekeeping
+dividing,equal,series,B,floor_share Endicott primary cells (GSE197512),0.642590476005257,0.22548285119468706,0.8053654146005806,2000,,every,housekeeping
+dividing,equal,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.022073463348626324,0.004059931040050283,0.03137929509909215,2000,,every,housekeeping
+dividing,equal,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.5107806371839317,0.09325083775186155,0.7645895047678734,2000,,every,housekeeping
+dividing,equal,series,B,c0 fetal astrocytes (GSE202554),0.07352266564265551,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,B,floor_share fetal astrocytes (GSE202554),0.8889962579187648,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,B,c0 hTERT astrocytes (GSE226079),0.013778318953896126,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,B,floor_share hTERT astrocytes (GSE226079),0.31158046532236244,NaN,NaN,0,too few lines,every,housekeeping
+all,span,shared,P,per_10_pd,-0.004882262517491076,-0.0058290013116214096,-0.004139196124094814,2000,,every,housekeeping
+all,span,shared,P,arms,81.0,,,,,every,housekeeping
+all,span,shared,P,c0 shared,-0.0065235354692381575,-0.008780522969379666,-0.0024743879864218108,2000,,every,housekeeping
+all,span,shared,P,set_share c0 shared,-0.4591639956291581,-0.699115394850958,-0.23404923619116386,1999,,every,housekeeping
+all,span,shared,P,set_share per_10_pd shared,-0.434733555300007,-0.5125627859291911,-0.3769139214241376,2000,,every,housekeeping
+all,between,shared,P,per_10_pd,-0.004240885265612813,-0.005508893739799397,-0.003417992037612488,2000,,every,housekeeping
+all,between,shared,P,arms,81.0,,,,,every,housekeeping
+all,between,shared,P,c0 shared,-0.006585171842773539,-0.008761200542404021,-0.003254464245746238,2000,,every,housekeeping
+all,between,shared,P,set_share c0 shared,-0.3625921034457309,-0.5938088511445264,-0.2097883913153612,2000,,every,housekeeping
+all,between,shared,P,set_share per_10_pd shared,-0.4506474914385791,-0.5945032189773667,-0.29533376503424624,2000,,every,housekeeping
+all,equal,shared,P,per_10_pd,-0.004351150736405669,-0.0056930746625018765,-0.0033877763711964983,2000,,every,housekeeping
+all,equal,shared,P,arms,81.0,,,,,every,housekeeping
+all,equal,shared,P,c0 shared,-0.006962863923777864,-0.009401903110176585,-0.0035282361298756165,2000,,every,housekeeping
+all,equal,shared,P,set_share c0 shared,-0.4069632686951572,-0.7087333600237306,-0.24251689787712252,2000,,every,housekeeping
+all,equal,shared,P,set_share per_10_pd shared,-0.4283484933825848,-0.5467750319157636,-0.2954767378524551,2000,,every,housekeeping
+all,span,series,P,per_10_pd,-0.004501768544639249,-0.006270043724277516,-0.0031313616234050112,2000,,every,housekeeping
+all,span,series,P,c0 Endicott primary cells (GSE197512),-0.00940161874240153,-0.016657206900911974,-0.0010066164281842893,2000,,every,housekeeping
+all,span,series,P,set_share c0 Endicott primary cells (GSE197512),-0.27857493481364454,-0.7284670432518986,-0.032499679921269856,1999,,every,housekeeping
+all,span,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.5041945187372981,-0.7722481288684131,-0.33402243204792476,1998,,every,housekeeping
+all,span,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.006304314972257419,-0.007921526753338431,-0.002300201415616653,2000,,every,housekeeping
+all,span,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4322348175478392,-0.738403131357785,-0.17078795363898305,2000,,every,housekeeping
+all,span,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.5041945187372981,-0.7722481288684131,-0.33402243204792476,1998,,every,housekeeping
+all,span,series,P,"c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.0002296681238575394,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,P,"set_share c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.09333614235216217,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,P,"set_share per_10_pd confluent fibroblasts, six months (E-MTAB-15859)",-0.5041945187372981,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,P,c0 fetal astrocytes (GSE202554),-0.03487152193955598,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,P,set_share c0 fetal astrocytes (GSE202554),-0.3662376832644259,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.5041945187372981,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,P,c0 hTERT astrocytes (GSE226079),-0.006978448021955063,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,P,set_share c0 hTERT astrocytes (GSE226079),-1.4410595079426687,NaN,NaN,0,too few lines,every,housekeeping
+all,span,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.5041945187372981,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,P,per_10_pd,-0.0038651681040691665,-0.004952042158157702,-0.0028541774220279064,2000,,every,housekeeping
+all,between,series,P,c0 Endicott primary cells (GSE197512),-0.014227895049869722,-0.01995493454998547,-0.0082612580597884,2000,,every,housekeeping
+all,between,series,P,set_share c0 Endicott primary cells (GSE197512),-0.3268341809054741,-0.626532787474901,-0.22102388700947734,2000,,every,housekeeping
+all,between,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.4447700566985434,-0.6140055499042419,-0.23905118013103988,2000,,every,housekeeping
+all,between,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0056302986534767716,-0.0075972349378236135,-0.0028107855912624324,2000,,every,housekeeping
+all,between,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4006213200722124,-1.2477752347599174,-0.2058122571182022,1968,,every,housekeeping
+all,between,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.4447700566985434,-0.6140055499042419,-0.23905118013103988,2000,,every,housekeeping
+all,between,series,P,"c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.00038317401995943603,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,P,"set_share c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.11470438815845382,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,P,"set_share per_10_pd confluent fibroblasts, six months (E-MTAB-15859)",-0.4447700566985434,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,P,c0 fetal astrocytes (GSE202554),-0.031081488231820654,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,P,set_share c0 fetal astrocytes (GSE202554),-0.4081924204907472,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.4447700566985434,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,P,c0 hTERT astrocytes (GSE226079),-0.009632969597272327,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,P,set_share c0 hTERT astrocytes (GSE226079),-1.5744785359460163,NaN,NaN,0,too few lines,every,housekeeping
+all,between,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.4447700566985434,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,P,per_10_pd,-0.004037269713839644,-0.00507316248803035,-0.003062239978012136,2000,,every,housekeeping
+all,equal,series,P,c0 Endicott primary cells (GSE197512),-0.015237543411275825,-0.021827189141289883,-0.009051100272326943,2000,,every,housekeeping
+all,equal,series,P,set_share c0 Endicott primary cells (GSE197512),-0.39583483751741066,-0.8854836522401084,-0.23673180153858522,1999,,every,housekeeping
+all,equal,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.41896474697011554,-0.5633133822960493,-0.2538482617742374,2000,,every,housekeeping
+all,equal,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0054302390838306125,-0.00796584708302938,-0.0021351610037969302,2000,,every,housekeeping
+all,equal,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4289724814195494,-1.5429864103720634,-0.19030136200463624,1964,,every,housekeeping
+all,equal,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.41896474697011554,-0.5633133822960493,-0.2538482617742374,2000,,every,housekeeping
+all,equal,series,P,"c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.0003741442571513851,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,P,"set_share c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.1265673446100462,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,P,"set_share per_10_pd confluent fibroblasts, six months (E-MTAB-15859)",-0.41896474697011554,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,P,c0 fetal astrocytes (GSE202554),-0.026303304473902358,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,P,set_share c0 fetal astrocytes (GSE202554),-0.37584789656474055,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.41896474697011554,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,P,c0 hTERT astrocytes (GSE226079),-0.008856596389543194,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,P,set_share c0 hTERT astrocytes (GSE226079),-4.62283776797357,NaN,NaN,0,too few lines,every,housekeeping
+all,equal,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.41896474697011554,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,shared,P,per_10_pd,-0.004519685545176786,-0.005693984095791206,-0.0033305846022797614,2000,,every,housekeeping
+dividing,span,shared,P,arms,68.0,,,,,every,housekeeping
+dividing,span,shared,P,c0 shared,-0.007985310162339084,-0.012314366598472714,-0.0032802836187308666,2000,,every,housekeeping
+dividing,span,shared,P,set_share c0 shared,-0.4647913885384789,-0.7879551221708306,-0.261379211258805,1997,,every,housekeeping
+dividing,span,shared,P,set_share per_10_pd shared,-0.4307362784765823,-0.557739544019347,-0.36416425109407974,1999,,every,housekeeping
+dividing,between,shared,P,per_10_pd,-0.004139741463833247,-0.005665789567866245,-0.003198757782988342,2000,,every,housekeeping
+dividing,between,shared,P,arms,68.0,,,,,every,housekeeping
+dividing,between,shared,P,c0 shared,-0.007116929560611837,-0.010141078396318252,-0.002439446259445724,2000,,every,housekeeping
+dividing,between,shared,P,set_share c0 shared,-0.2563644579773217,-0.41108875640945336,-0.12768624650612964,2000,,every,housekeeping
+dividing,between,shared,P,set_share per_10_pd shared,-0.561996853612784,-0.8201992264588882,-0.3515816345685526,2000,,every,housekeeping
+dividing,equal,shared,P,per_10_pd,-0.004315034255282181,-0.006004179879712507,-0.0032470310931908388,2000,,every,housekeeping
+dividing,equal,shared,P,arms,68.0,,,,,every,housekeeping
+dividing,equal,shared,P,c0 shared,-0.007204573026820926,-0.010572415489135442,-0.0024062374241587956,2000,,every,housekeeping
+dividing,equal,shared,P,set_share c0 shared,-0.2799279894636359,-0.5144323812901775,-0.1591978506469589,1996,,every,housekeeping
+dividing,equal,shared,P,set_share per_10_pd shared,-0.5199607127506718,-0.7354276243074944,-0.35820634278067914,2000,,every,housekeeping
+dividing,span,series,P,per_10_pd,-0.00438139028466855,-0.006611431713211769,-0.0030676065325549837,2000,,every,housekeeping
+dividing,span,series,P,c0 Endicott primary cells (GSE197512),-0.00999246634306403,-0.01713209884058626,0.0009484012124973195,2000,,every,housekeeping
+dividing,span,series,P,set_share c0 Endicott primary cells (GSE197512),-0.2784057832629987,-0.9235281270036376,0.02624093116706947,1995,,every,housekeeping
+dividing,span,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.5156725777975795,-0.9399923223094558,-0.3133895104781854,1997,,every,housekeeping
+dividing,span,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.006693260907491144,-0.008625882408687799,-0.0020209547251582444,2000,,every,housekeeping
+dividing,span,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4195269415134261,-0.9466765954245572,-0.14445995560503533,1987,,every,housekeeping
+dividing,span,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.5156725777975795,-0.9399923223094558,-0.3133895104781854,1997,,every,housekeeping
+dividing,span,series,P,c0 fetal astrocytes (GSE202554),-0.035017030504368364,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,P,set_share c0 fetal astrocytes (GSE202554),-0.36575915408637855,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.5156725777975795,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,P,c0 hTERT astrocytes (GSE226079),-0.007510310074771355,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,P,set_share c0 hTERT astrocytes (GSE226079),-1.1123009065065168,NaN,NaN,0,too few lines,every,housekeeping
+dividing,span,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.5156725777975795,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,P,per_10_pd,-0.0039289848280256836,-0.005457453842367038,-0.0028213577091636224,2000,,every,housekeeping
+dividing,between,series,P,c0 Endicott primary cells (GSE197512),-0.013825453630236665,-0.02090615811680902,-0.005804425230082301,2000,,every,housekeeping
+dividing,between,series,P,set_share c0 Endicott primary cells (GSE197512),-0.19933894946506206,-0.44732056494834804,-0.09340436042224137,1999,,every,housekeeping
+dividing,between,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.7243533823754196,-1.213766021336528,-0.33325329902259077,1997,,every,housekeeping
+dividing,between,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.005459636368101116,-0.0077789716656704025,-0.0020791370814571917,2000,,every,housekeeping
+dividing,between,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.2149356396452085,-0.4154584188350783,-0.10575828170553372,1999,,every,housekeeping
+dividing,between,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.7243533823754196,-1.213766021336528,-0.33325329902259077,1997,,every,housekeeping
+dividing,between,series,P,c0 fetal astrocytes (GSE202554),-0.030827657102555295,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,P,set_share c0 fetal astrocytes (GSE202554),-0.3837162419838246,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.7243533823754196,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,P,c0 hTERT astrocytes (GSE226079),-0.00934943560231918,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,P,set_share c0 hTERT astrocytes (GSE226079),-0.4544778259211977,NaN,NaN,0,too few lines,every,housekeeping
+dividing,between,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.7243533823754196,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,P,per_10_pd,-0.004037370817788914,-0.0054387732515600645,-0.0029913533909574404,2000,,every,housekeeping
+dividing,equal,series,P,c0 Endicott primary cells (GSE197512),-0.01541608268227867,-0.0233816308134785,-0.00762983134292155,2000,,every,housekeeping
+dividing,equal,series,P,set_share c0 Endicott primary cells (GSE197512),-0.26289738090308973,-0.8025674414041015,-0.12562472770348718,1993,,every,housekeeping
+dividing,equal,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.580478126855468,-0.9818654343406921,-0.30286765162610435,1999,,every,housekeeping
+dividing,equal,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0054151619799905765,-0.008204325231763857,-0.0016038842050185337,2000,,every,housekeeping
+dividing,equal,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.24532452812066635,-0.7079710824731335,-0.10807292859788235,1984,,every,housekeeping
+dividing,equal,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.580478126855468,-0.9818654343406921,-0.30286765162610435,1999,,every,housekeeping
+dividing,equal,series,P,c0 fetal astrocytes (GSE202554),-0.02630317102522573,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,P,set_share c0 fetal astrocytes (GSE202554),-0.3577559490711048,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.580478126855468,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,P,c0 hTERT astrocytes (GSE226079),-0.008856149048210653,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,P,set_share c0 hTERT astrocytes (GSE226079),-0.6427597646595617,NaN,NaN,0,too few lines,every,housekeeping
+dividing,equal,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.580478126855468,NaN,NaN,0,too few lines,every,housekeeping
+all,span,shared,C,per_10_pd,0.006722571325221205,0.004425478522152868,0.009824668028277354,2000,,primary,core_essential
+all,span,shared,C,arms,73.0,,,,,primary,core_essential
+all,span,shared,C,c0 shared,0.00767291610254478,0.0021796868801421906,0.01257281662548976,2000,,primary,core_essential
+all,span,shared,C,floor_share shared,0.2567683025727438,0.0662452759330224,0.4516046173017762,2000,,primary,core_essential
+all,span,shared,C,measured shared,0.004363020760299752,0.0034722649855355755,0.005612002576358053,1985,,primary,core_essential
+all,span,shared,C,c0 less measured shared,0.0033098953422450277,-0.0022976060377243083,0.007745665479873011,1985,,primary,core_essential
+all,between,shared,C,per_10_pd,0.003291968637626589,0.0019503073998446152,0.00613692227364342,2000,,primary,core_essential
+all,between,shared,C,arms,73.0,,,,,primary,core_essential
+all,between,shared,C,c0 shared,0.009910454218666102,0.004761152219102509,0.013635621044637898,2000,,primary,core_essential
+all,between,shared,C,floor_share shared,0.47677789410925586,0.19947360776444512,0.6473789029744995,2000,,primary,core_essential
+all,between,shared,C,measured shared,0.004454514545018634,0.003460808982758667,0.005881879647682547,1985,,primary,core_essential
+all,between,shared,C,c0 less measured shared,0.005455939673647468,-0.00042090101840959194,0.009718156130646718,1985,,primary,core_essential
+all,equal,shared,C,per_10_pd,0.0036600187310731223,0.0021744432953483923,0.00634558104736377,2000,,primary,core_essential
+all,equal,shared,C,arms,73.0,,,,,primary,core_essential
+all,equal,shared,C,c0 shared,0.009863572499371306,0.0043981313687461564,0.013797200470471655,2000,,primary,core_essential
+all,equal,shared,C,floor_share shared,0.44925541751721965,0.1795832043691569,0.631089786187651,2000,,primary,core_essential
+all,equal,shared,C,measured shared,0.004459066600390646,0.003465471931908529,0.005879707399435081,1985,,primary,core_essential
+all,equal,shared,C,c0 less measured shared,0.005404505898980659,-0.0008499211331727778,0.009945269597570125,1985,,primary,core_essential
+all,span,series,C,per_10_pd,0.004345531183359995,-0.00005229124630373766,0.008330873085243782,2000,,primary,core_essential
+all,span,series,C,c0 Endicott primary cells (GSE197512),0.02448993442704203,0.001483825875353508,0.056199889183240356,2000,,primary,core_essential
+all,span,series,C,floor_share Endicott primary cells (GSE197512),0.5458294094412268,0.03294188890498811,1.0063284016592664,2000,,primary,core_essential
+all,span,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.010329831781670136,0.0037196252303323546,0.01733245828666019,2000,,primary,core_essential
+all,span,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.4388422492889068,0.15203815186556396,1.0083266153233779,2000,,primary,core_essential
+all,span,series,C,measured Sturm dermal fibroblasts (GSE179847),0.004363020760299752,0.0034722649855355755,0.005612002576358053,1985,,primary,core_essential
+all,span,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.005966811021370384,-0.0010394958555006253,0.012172118936243106,1985,,primary,core_essential
+all,between,series,C,per_10_pd,0.00264638709341817,0.0013110672763097055,0.0054304007249841475,2000,,primary,core_essential
+all,between,series,C,c0 Endicott primary cells (GSE197512),0.02435776225588936,0.011552014690217768,0.0331127481701952,2000,,primary,core_essential
+all,between,series,C,floor_share Endicott primary cells (GSE197512),0.6624820234376896,0.3340575759924306,0.820785302146106,2000,,primary,core_essential
+all,between,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.008317431469225426,0.0033019289972051297,0.012359784619149787,2000,,primary,core_essential
+all,between,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.5083512460203796,0.19168920840383968,0.7841216286327206,2000,,primary,core_essential
+all,between,series,C,measured Sturm dermal fibroblasts (GSE179847),0.004453589545331247,0.0034600596736122243,0.005882092806475495,1985,,primary,core_essential
+all,between,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.003863841923894179,-0.0018490840683232268,0.008234278905610473,1985,,primary,core_essential
+all,equal,series,C,per_10_pd,0.0031662596319525504,0.0015772201113504743,0.005937104403656457,2000,,primary,core_essential
+all,equal,series,C,c0 Endicott primary cells (GSE197512),0.02258897094891182,0.008322285269746947,0.03290762283877687,2000,,primary,core_essential
+all,equal,series,C,floor_share Endicott primary cells (GSE197512),0.6033947646102329,0.24342292516941044,0.7937958047306161,2000,,primary,core_essential
+all,equal,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.00809167319924951,0.002726112750021616,0.012563474901354683,2000,,primary,core_essential
+all,equal,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.4567420456142491,0.14522591891301848,0.7517989671471231,2000,,primary,core_essential
+all,equal,series,C,measured Sturm dermal fibroblasts (GSE179847),0.004459066600390646,0.003465471931908529,0.005879707399435081,1985,,primary,core_essential
+all,equal,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.0036326065988588636,-0.0024473886111480003,0.008362829884996112,1985,,primary,core_essential
+dividing,span,shared,C,per_10_pd,0.006373946193461266,0.0036596091675274093,0.00995141924363933,2000,,primary,core_essential
+dividing,span,shared,C,arms,63.0,,,,,primary,core_essential
+dividing,span,shared,C,c0 shared,0.009083837522773437,0.0012400748162931443,0.01558768769073012,2000,,primary,core_essential
+dividing,span,shared,C,floor_share shared,0.30137016163208213,0.0380106707437513,0.5523899275246874,2000,,primary,core_essential
+dividing,between,shared,C,per_10_pd,0.0025180040617321276,0.0007285476888601337,0.006394101329512594,2000,,primary,core_essential
+dividing,between,shared,C,arms,63.0,,,,,primary,core_essential
+dividing,between,shared,C,c0 shared,0.013677042501125657,0.0036192305707937696,0.019676755943262278,2000,,primary,core_essential
+dividing,between,shared,C,floor_share shared,0.6217993139348966,0.15372040475405968,0.8678569984020117,2000,,primary,core_essential
+dividing,equal,shared,C,per_10_pd,0.0029115867545312134,0.0009792257182490872,0.0067405765836561285,2000,,primary,core_essential
+dividing,equal,shared,C,arms,63.0,,,,,primary,core_essential
+dividing,equal,shared,C,c0 shared,0.013376723057512151,0.00287101471082731,0.019692616807345752,2000,,primary,core_essential
+dividing,equal,shared,C,floor_share shared,0.5817005365408553,0.11793204439839447,0.8382634201610688,2000,,primary,core_essential
+dividing,span,series,C,per_10_pd,0.003466873894950136,-0.001576626133078141,0.008345245461224267,2000,,primary,core_essential
+dividing,span,series,C,c0 Endicott primary cells (GSE197512),0.02882699197957955,0.0023818686632466205,0.06294187758004874,2000,,primary,core_essential
+dividing,span,series,C,floor_share Endicott primary cells (GSE197512),0.6394040055660386,0.05214220932834631,1.1626247852101401,2000,,primary,core_essential
+dividing,span,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.013128917039517244,0.003484764593370897,0.022673640010088383,2000,,primary,core_essential
+dividing,span,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.554733258748465,0.13921853546884563,1.2045459746662506,2000,,primary,core_essential
+dividing,between,series,C,per_10_pd,0.0009093233740677615,-0.0005482451206757006,0.004534587157436388,2000,,primary,core_essential
+dividing,between,series,C,c0 Endicott primary cells (GSE197512),0.036482966603923646,0.01607718951595509,0.04877473325573227,2000,,primary,core_essential
+dividing,between,series,C,floor_share Endicott primary cells (GSE197512),0.8953524503539428,0.4314077170582606,1.0653950797643288,2000,,primary,core_essential
+dividing,between,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.014878884231141209,0.005875943057838044,0.019976831675096896,2000,,primary,core_essential
+dividing,between,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.843334074057716,0.3143323414061857,1.0787790768504053,2000,,primary,core_essential
+dividing,equal,series,C,per_10_pd,0.001581881089656754,-0.00043280807832640327,0.005547519787487297,2000,,primary,core_essential
+dividing,equal,series,C,c0 Endicott primary cells (GSE197512),0.033355014354956414,0.009690388572713628,0.04901443251375799,2000,,primary,core_essential
+dividing,equal,series,C,floor_share Endicott primary cells (GSE197512),0.8180680542649369,0.2820150308955606,1.0487581461190474,2000,,primary,core_essential
+dividing,equal,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.014120311498236395,0.0037388700694891866,0.019584367090590703,2000,,primary,core_essential
+dividing,equal,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.745973131691357,0.18900499853607,1.0543215946102389,2000,,primary,core_essential
+all,span,shared,Q,per_10_pd,-0.0026447693872715117,-0.003937048740303562,-0.001674416836142607,2000,,primary,core_essential
+all,span,shared,Q,arms,73.0,,,,,primary,core_essential
+all,span,shared,Q,c0 shared,-0.004319651421472061,-0.0065635611310468425,0.0006039675719704683,2000,,primary,core_essential
+all,span,shared,Q,set_share c0 shared,-0.5629738894237898,-1.1245367907749264,0.08458079718454198,1991,,primary,core_essential
+all,span,shared,Q,set_share per_10_pd shared,-0.39341633719066355,-0.5036217194048481,-0.2957999795538444,2000,,primary,core_essential
+all,between,shared,Q,per_10_pd,-0.0013985024418630514,-0.0026048847551143244,-0.0005662003264834516,2000,,primary,core_essential
+all,between,shared,Q,arms,73.0,,,,,primary,core_essential
+all,between,shared,Q,c0 shared,-0.0029754855747041215,-0.005161247069170235,0.0010631044866988152,2000,,primary,core_essential
+all,between,shared,Q,set_share c0 shared,-0.3002370536256417,-0.6054226561815098,0.1281936756664899,2000,,primary,core_essential
+all,between,shared,Q,set_share per_10_pd shared,-0.4248225289507405,-0.7470337372713779,-0.1385627803611126,2000,,primary,core_essential
+all,equal,shared,Q,per_10_pd,-0.001142132729526117,-0.0022873538090641423,-0.00010717749311101165,2000,,primary,core_essential
+all,equal,shared,Q,arms,73.0,,,,,primary,core_essential
+all,equal,shared,Q,c0 shared,-0.004627947758422775,-0.007393736550602211,-0.0008215782952145152,2000,,primary,core_essential
+all,equal,shared,Q,set_share c0 shared,-0.4691958982121089,-1.042241759686491,-0.08392516694207187,2000,,primary,core_essential
+all,equal,shared,Q,set_share per_10_pd shared,-0.31205652578483994,-0.5782679442553168,-0.023077984061021534,2000,,primary,core_essential
+all,span,series,Q,per_10_pd,-0.0026795885957309703,-0.0046007908155438525,-0.0008414622755643711,2000,,primary,core_essential
+all,span,series,Q,c0 Endicott primary cells (GSE197512),-0.004073313441563689,-0.012778963236973173,0.005337498955938867,2000,,primary,core_essential
+all,span,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.166326024828629,-1.140791777610316,0.27346338584759217,1964,,primary,core_essential
+all,span,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.6166308519408883,NaN,NaN,1948,denominator not above 0 in too many draws,primary,core_essential
+all,span,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.004280732557940273,-0.006112423434616854,-0.00009843697575959163,2000,,primary,core_essential
+all,span,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.41440486625699535,-0.8937142284447392,-0.015322775509065661,1996,,primary,core_essential
+all,span,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.6166308519408883,NaN,NaN,1948,denominator not above 0 in too many draws,primary,core_essential
+all,between,series,Q,per_10_pd,-0.0010886291561313158,-0.0018896863367917427,1.3510553040936856e-6,2000,,primary,core_essential
+all,between,series,Q,c0 Endicott primary cells (GSE197512),-0.009206988577065837,-0.015175069186656344,-0.0050411601832840115,2000,,primary,core_essential
+all,between,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.3779899187923028,-1.090408438826048,-0.19821609174375573,1999,,primary,core_essential
+all,between,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.41136429316740764,-0.932143368668507,0.00042288802606804774,1999,,primary,core_essential
+all,between,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.002838201724230294,-0.004998790796894461,0.00016571742846353832,2000,,primary,core_essential
+all,between,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.34123536030704515,-0.9137857681645145,0.020790041048757823,1998,,primary,core_essential
+all,between,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.41136429316740764,-0.932143368668507,0.00042288802606804774,1999,,primary,core_essential
+all,equal,series,Q,per_10_pd,-0.0009090586718975667,-0.0018305917270973172,0.0003391524206012376,2000,,primary,core_essential
+all,equal,series,Q,c0 Endicott primary cells (GSE197512),-0.010634845164176147,-0.015985781123118464,-0.005739562358721209,2000,,primary,core_essential
+all,equal,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.47079812481181044,-1.597392491935602,-0.2404361835743068,1997,,primary,core_essential
+all,equal,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.28710806363563235,-0.6648916339107618,0.07629978674668722,1999,,primary,core_essential
+all,equal,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.0037915403680088295,-0.00604805414220059,-0.0008644965064905051,2000,,primary,core_essential
+all,equal,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.46857309664464564,-1.473633110616325,-0.10307355454965028,1996,,primary,core_essential
+all,equal,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.28710806363563235,-0.6648916339107618,0.07629978674668722,1999,,primary,core_essential
+dividing,span,shared,Q,per_10_pd,-0.002451695748660892,-0.004014767366897752,-0.0012726408139713998,2000,,primary,core_essential
+dividing,span,shared,Q,arms,63.0,,,,,primary,core_essential
+dividing,span,shared,Q,c0 shared,-0.00510152104467557,-0.00816420369349119,0.00122950283113652,2000,,primary,core_essential
+dividing,span,shared,Q,set_share c0 shared,-0.561604171352241,-1.3622183308080102,0.13585266691440148,1975,,primary,core_essential
+dividing,span,shared,Q,set_share per_10_pd shared,-0.3846433079676719,-0.5417644952118154,-0.26102149652639334,2000,,primary,core_essential
+dividing,between,shared,Q,per_10_pd,-0.0015452918737344243,-0.003111409340258892,-0.0007281907537184577,2000,,primary,core_essential
+dividing,between,shared,Q,arms,63.0,,,,,primary,core_essential
+dividing,between,shared,Q,c0 shared,-0.0023170412242771005,-0.005937585849682434,0.0030237801994661656,2000,,primary,core_essential
+dividing,between,shared,Q,set_share c0 shared,-0.169410983703999,-0.5029064821210381,0.36906709470161503,1991,,primary,core_essential
+dividing,between,shared,Q,set_share per_10_pd shared,-0.6136971330663472,-1.7026683700637015,-0.20556740809264004,1998,,primary,core_essential
+dividing,equal,shared,Q,per_10_pd,-0.0016902845299922372,-0.0032137280338830035,-0.000789774303379234,2000,,primary,core_essential
+dividing,equal,shared,Q,arms,63.0,,,,,primary,core_essential
+dividing,equal,shared,Q,c0 shared,-0.002094131754263973,-0.005934938647917414,0.0032159547332807903,2000,,primary,core_essential
+dividing,equal,shared,Q,set_share c0 shared,-0.15655043056961115,-0.5142554396545308,0.4228841667416843,1989,,primary,core_essential
+dividing,equal,shared,Q,set_share per_10_pd shared,-0.5805372370793002,-1.4215901151027723,-0.21916962804105602,2000,,primary,core_essential
+dividing,span,series,Q,per_10_pd,-0.0024047824267680222,-0.00473546778939037,-0.0005698846254499029,2000,,primary,core_essential
+dividing,span,series,Q,c0 Endicott primary cells (GSE197512),-0.005420129206119354,-0.013642659477861722,0.0056286544204456465,2000,,primary,core_essential
+dividing,span,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.18802271183753277,-1.164457501204307,0.2036429245892155,1966,,primary,core_essential
+dividing,span,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.693645774157185,NaN,NaN,1887,denominator not above 0 in too many draws,primary,core_essential
+dividing,span,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.005166799131343186,-0.00784305144954647,0.000439510261371959,2000,,primary,core_essential
+dividing,span,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.3935434366590507,-1.0042073602379862,0.015337724197856934,1987,,primary,core_essential
+dividing,span,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.693645774157185,NaN,NaN,1887,denominator not above 0 in too many draws,primary,core_essential
+dividing,between,series,Q,per_10_pd,-0.0012011469596754152,-0.0024759042525606626,-0.00006856004246229358,2000,,primary,core_essential
+dividing,between,series,Q,c0 Endicott primary cells (GSE197512),-0.00796952867780882,-0.01508936696604451,-0.0009191557782490085,2000,,primary,core_essential
+dividing,between,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.21844519291234715,-0.8220095330740953,-0.021706346732725073,1999,,primary,core_essential
+dividing,between,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-1.320923880249786,NaN,NaN,1812,denominator not above 0 in too many draws,primary,core_essential
+dividing,between,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.0025512023378545193,-0.005931028112130605,0.002042903615193597,2000,,primary,core_essential
+dividing,between,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.1714646272006676,-0.49953551143973357,0.16367881634448875,1997,,primary,core_essential
+dividing,between,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-1.320923880249786,NaN,NaN,1812,denominator not above 0 in too many draws,primary,core_essential
+dividing,equal,series,Q,per_10_pd,-0.0014138201903120345,-0.0031548981489254338,-0.00013786535645331685,2000,,primary,core_essential
+dividing,equal,series,Q,c0 Endicott primary cells (GSE197512),-0.006247896950118902,-0.013953137302495677,0.0029681278789908914,2000,,primary,core_essential
+dividing,equal,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.1873150730391004,-1.0120404105140859,0.12056739645441435,1996,,primary,core_essential
+dividing,equal,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.8937588290020039,NaN,NaN,1895,denominator not above 0 in too many draws,primary,core_essential
+dividing,equal,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.0022487341543959375,-0.0060211233971386845,0.0029471319654611134,2000,,primary,core_essential
+dividing,equal,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.1592552795083027,-0.5214835596246915,0.28356873168762514,1993,,primary,core_essential
+dividing,equal,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.8937588290020039,NaN,NaN,1895,denominator not above 0 in too many draws,primary,core_essential
+all,span,shared,B,per_10_pd,0.00860090929599255,0.006937800754788771,0.011245092883538562,2000,,primary,core_essential
+all,span,shared,B,arms,73.0,,,,,primary,core_essential
+all,span,shared,B,c0 shared,0.007064871141676697,0.002794993181486721,0.010811731195654074,2000,,primary,core_essential
+all,span,shared,B,floor_share shared,0.19912168842714473,0.07046393628909975,0.3095649842167183,2000,,primary,core_essential
+all,span,shared,B,measured shared,0.008631078659988923,0.0075015590966948775,0.01026951286870747,1985,,primary,core_essential
+all,span,shared,B,c0 less measured shared,-0.0015662075183122265,-0.005916920495542521,0.0016372610155387759,1985,,primary,core_essential
+all,between,shared,B,per_10_pd,0.0066915963216763975,0.004666212251544197,0.011723175030063943,2000,,primary,core_essential
+all,between,shared,B,arms,73.0,,,,,primary,core_essential
+all,between,shared,B,c0 shared,0.011666079685407985,0.004288422039418606,0.016048971722757398,2000,,primary,core_essential
+all,between,shared,B,floor_share shared,0.34542136027305603,0.10926355982355081,0.48773413970263907,2000,,primary,core_essential
+all,between,shared,B,measured shared,0.00877696845423054,0.007534160903270027,0.010559692371819324,1985,,primary,core_essential
+all,between,shared,B,c0 less measured shared,0.002889111231177445,-0.005080593624944814,0.007401073486081417,1985,,primary,core_essential
+all,equal,shared,B,per_10_pd,0.0073792587539732125,0.004990887575372565,0.011781246898537835,2000,,primary,core_essential
+all,equal,shared,B,arms,73.0,,,,,primary,core_essential
+all,equal,shared,B,c0 shared,0.010395760755242178,0.0023229562723824913,0.015718534587304062,2000,,primary,core_essential
+all,equal,shared,B,floor_share shared,0.2989433062626914,0.058660090111353314,0.4583643995868465,2000,,primary,core_essential
+all,equal,shared,B,measured shared,0.00878643931272155,0.0076011528878072165,0.010525637370145533,1985,,primary,core_essential
+all,equal,shared,B,c0 less measured shared,0.0016093214425206281,-0.006839518057640967,0.006910777668576446,1985,,primary,core_essential
+all,span,series,B,per_10_pd,0.006318455017381204,0.003956580896995847,0.009456630620219024,2000,,primary,core_essential
+all,span,series,B,c0 Endicott primary cells (GSE197512),0.02321271599808691,0.0068498623815814955,0.04254943791079939,2000,,primary,core_essential
+all,span,series,B,floor_share Endicott primary cells (GSE197512),0.4392872869342397,0.13567605571440297,0.6784451016630983,2000,,primary,core_essential
+all,span,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.009616064305365102,0.004541310810276948,0.013877185529644526,2000,,primary,core_essential
+all,span,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.3336350630859286,0.15036673085903657,0.6092700404435154,2000,,primary,core_essential
+all,span,series,B,measured Sturm dermal fibroblasts (GSE179847),0.008631078659988923,0.0075015590966948775,0.01026951286870747,1985,,primary,core_essential
+all,span,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),0.0009849856453761786,-0.004175347861099068,0.004558183550130377,1985,,primary,core_essential
+all,between,series,B,per_10_pd,0.005898731242926464,0.00392877964150165,0.010734917406385623,2000,,primary,core_essential
+all,between,series,B,c0 Endicott primary cells (GSE197512),0.03183661124640422,0.014887600517579468,0.042753187614294585,2000,,primary,core_essential
+all,between,series,B,floor_share Endicott primary cells (GSE197512),0.5350919761399924,0.250837765912756,0.6551231086141476,2000,,primary,core_essential
+all,between,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.010005124333819108,0.0001955394863738705,0.015331304841621554,2000,,primary,core_essential
+all,between,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.35815294236437023,0.007262627542260705,0.6044199863237678,2000,,primary,core_essential
+all,between,series,B,measured Sturm dermal fibroblasts (GSE179847),0.008774969189326675,0.00751786070236888,0.010561973251765645,1985,,primary,core_essential
+all,between,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),0.0012301551444924338,-0.008808424617831132,0.006612937270964959,1985,,primary,core_essential
+all,equal,series,B,per_10_pd,0.006779927748099634,0.004538897401123621,0.011119592880196566,2000,,primary,core_essential
+all,equal,series,B,c0 Endicott primary cells (GSE197512),0.02584200947549685,0.008126795810114305,0.037931536704466494,2000,,primary,core_essential
+all,equal,series,B,floor_share Endicott primary cells (GSE197512),0.44837325636578823,0.15892101023098523,0.6016150238480316,2000,,primary,core_essential
+all,equal,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.008245007094722048,-0.000741527527042989,0.014529811134185897,2000,,primary,core_essential
+all,equal,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.2857514409065383,-0.02500451581901904,0.5486582206309835,2000,,primary,core_essential
+all,equal,series,B,measured Sturm dermal fibroblasts (GSE179847),0.00878643931272155,0.0076011528878072165,0.010525637370145533,1985,,primary,core_essential
+all,equal,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),-0.0005414322179995018,-0.010151516347106641,0.005869242868029972,1985,,primary,core_essential
+dividing,span,shared,B,per_10_pd,0.008709089589126407,0.0067456494401530705,0.011914283117911982,2000,,primary,core_essential
+dividing,span,shared,B,arms,63.0,,,,,primary,core_essential
+dividing,span,shared,B,c0 shared,0.0066278878393718765,0.00006851817699255924,0.01170577176180689,2000,,primary,core_essential
+dividing,span,shared,B,floor_share shared,0.18722536646644544,0.0018029094330529643,0.33144452959932774,2000,,primary,core_essential
+dividing,between,shared,B,per_10_pd,0.00580293959706855,0.003598388960770238,0.011505278851697814,2000,,primary,core_essential
+dividing,between,shared,B,arms,63.0,,,,,primary,core_essential
+dividing,between,shared,B,c0 shared,0.015861455043441306,0.0025339769507123984,0.02272238159672,2000,,primary,core_essential
+dividing,between,shared,B,floor_share shared,0.4527582391972723,0.06366517312844668,0.6273832287462656,2000,,primary,core_essential
+dividing,equal,shared,B,per_10_pd,0.006635045858949498,0.0038409354971216596,0.011991278805982976,2000,,primary,core_essential
+dividing,equal,shared,B,arms,63.0,,,,,primary,core_essential
+dividing,equal,shared,B,c0 shared,0.01385324155311644,-0.0004845814580310771,0.022463650211756735,2000,,primary,core_essential
+dividing,equal,shared,B,floor_share shared,0.38724537086920224,-0.013553556552737954,0.6177079338196508,2000,,primary,core_essential
+dividing,span,series,B,per_10_pd,0.006125749985932046,0.00338919250301698,0.010160092207922453,2000,,primary,core_essential
+dividing,span,series,B,c0 Endicott primary cells (GSE197512),0.024172436981260065,0.0048235271001036365,0.04505300592192596,2000,,primary,core_essential
+dividing,span,series,B,floor_share Endicott primary cells (GSE197512),0.4569645572133852,0.09168134871346767,0.7173452186120105,2000,,primary,core_essential
+dividing,span,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.010222505736913134,0.0022771152096111307,0.015821683867578193,2000,,primary,core_essential
+dividing,span,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.35442159617330576,0.08230294545793991,0.6512452820380529,2000,,primary,core_essential
+dividing,between,series,B,per_10_pd,0.0036054487707621813,0.001823587049147986,0.008199068075786254,2000,,primary,core_essential
+dividing,between,series,B,c0 Endicott primary cells (GSE197512),0.05041959663778699,0.019409224800691422,0.07642035179722219,2000,,primary,core_essential
+dividing,between,series,B,floor_share Endicott primary cells (GSE197512),0.7488809873802578,0.3382684382197128,0.883696888567385,2000,,primary,core_essential
+dividing,between,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.01788752473681052,0.006099697832143095,0.023980908932835058,2000,,primary,core_essential
+dividing,between,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.6200845777157014,0.2046356233605477,0.8441368936129238,2000,,primary,core_essential
+dividing,equal,series,B,per_10_pd,0.004866795005923182,0.0023243306918356685,0.010111965784405751,2000,,primary,core_essential
+dividing,equal,series,B,c0 Endicott primary cells (GSE197512),0.040420497421767156,0.006271432091569232,0.06335048735044856,2000,,primary,core_essential
+dividing,equal,series,B,floor_share Endicott primary cells (GSE197512),0.6391370888766442,0.12781950203091705,0.8345735768788556,2000,,primary,core_essential
+dividing,equal,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.01484207008062017,0.0007229391270562034,0.022678490690722378,2000,,primary,core_essential
+dividing,equal,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.500820014458704,0.024244564409414526,0.7857854518164159,2000,,primary,core_essential
+all,span,shared,P,per_10_pd,-0.0027545850115293933,-0.0035176296885540406,-0.002385847832602461,2000,,primary,core_essential
+all,span,shared,P,arms,73.0,,,,,primary,core_essential
+all,span,shared,P,c0 shared,-0.003895095064098462,-0.005196506085016045,-0.000487431452854704,2000,,primary,core_essential
+all,span,shared,P,set_share c0 shared,-0.5513327824368562,-1.2769551729912794,-0.06319941889863351,1991,,primary,core_essential
+all,span,shared,P,set_share per_10_pd shared,-0.320266720265594,-0.4217988364904338,-0.2537117723805962,2000,,primary,core_essential
+all,between,shared,P,per_10_pd,-0.002457593940069479,-0.0035320164633423318,-0.0016039284138702973,2000,,primary,core_essential
+all,between,shared,P,arms,73.0,,,,,primary,core_essential
+all,between,shared,P,c0 shared,-0.003781657565171031,-0.006192314515561653,-0.00030070587093281194,2000,,primary,core_essential
+all,between,shared,P,set_share c0 shared,-0.32415838629159677,-0.9933256698440639,-0.02854292430296914,1995,,primary,core_essential
+all,between,shared,P,set_share per_10_pd shared,-0.36726571985648343,-0.5651728893349768,-0.16835283968011755,2000,,primary,core_essential
+all,equal,shared,P,per_10_pd,-0.00256640524476641,-0.003677236956674142,-0.001649084280883958,2000,,primary,core_essential
+all,equal,shared,P,arms,73.0,,,,,primary,core_essential
+all,equal,shared,P,c0 shared,-0.004290201821240947,-0.0071012165908550294,-0.0005641562485616812,2000,,primary,core_essential
+all,equal,shared,P,set_share c0 shared,-0.41268762548980026,-1.508948426036264,-0.07022075547058669,1994,,primary,core_essential
+all,equal,shared,P,set_share per_10_pd shared,-0.3477863197824011,-0.5114702987568785,-0.1802225319103673,2000,,primary,core_essential
+all,span,series,P,per_10_pd,-0.002698648985211269,-0.003920389815819516,-0.0016561566052534756,2000,,primary,core_essential
+all,span,series,P,c0 Endicott primary cells (GSE197512),-0.004290829727146649,-0.009704397688480134,0.0022433936134461873,2000,,primary,core_essential
+all,span,series,P,set_share c0 Endicott primary cells (GSE197512),-0.18484824126139657,-0.7442526319758075,0.10433949284006741,1999,,primary,core_essential
+all,span,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.4271058316926615,-0.7408266365271173,-0.24920215760057918,1995,,primary,core_essential
+all,span,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.003957617064772892,-0.005243466023529552,-0.0007435776639301936,2000,,primary,core_essential
+all,span,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.411563082264832,-0.8646922045256953,-0.0667156599605617,2000,,primary,core_essential
+all,span,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.4271058316926615,-0.7408266365271173,-0.24920215760057918,1995,,primary,core_essential
+all,between,series,P,per_10_pd,-0.0021745557179753405,-0.0031021657049610124,-0.0009777917795079558,2000,,primary,core_essential
+all,between,series,P,c0 Endicott primary cells (GSE197512),-0.009838474304720391,-0.01554541445345763,-0.0035472422931733943,2000,,primary,core_essential
+all,between,series,P,set_share c0 Endicott primary cells (GSE197512),-0.3090301988667716,-0.737776778707231,-0.1300841333797156,2000,,primary,core_essential
+all,between,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.368648041150033,-0.6228970106924102,-0.11490207399803577,2000,,primary,core_essential
+all,between,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.00342199057648096,-0.005302050907487525,-0.0006548610567108848,2000,,primary,core_essential
+all,between,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.34202379323903254,-1.6761688198072884,-0.059528673167318184,1957,,primary,core_essential
+all,between,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.368648041150033,-0.6228970106924102,-0.11490207399803577,2000,,primary,core_essential
+all,equal,series,P,per_10_pd,-0.002312609527800414,-0.003233801915723645,-0.001253807272998654,2000,,primary,core_essential
+all,equal,series,P,c0 Endicott primary cells (GSE197512),-0.010831147859362414,-0.01643092857858824,-0.004740556845624881,2000,,primary,core_essential
+all,equal,series,P,set_share c0 Endicott primary cells (GSE197512),-0.4191294748046744,-1.3299807395557215,-0.1839849899505099,1996,,primary,core_essential
+all,equal,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.34109648564449996,-0.5364956716211214,-0.13884843215035175,2000,,primary,core_essential
+all,equal,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0033794328773026627,-0.005665242418874108,-0.00045338055409245315,2000,,primary,core_essential
+all,equal,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4098762849417037,NaN,NaN,1929,denominator not above 0 in too many draws,primary,core_essential
+all,equal,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.34109648564449996,-0.5364956716211214,-0.13884843215035175,2000,,primary,core_essential
+dividing,span,shared,P,per_10_pd,-0.0027614525964081175,-0.0036189686413303592,-0.0023588909093809804,2000,,primary,core_essential
+dividing,span,shared,P,arms,63.0,,,,,primary,core_essential
+dividing,span,shared,P,c0 shared,-0.0038683121121447822,-0.005267711220674207,-0.00019643246238126773,2000,,primary,core_essential
+dividing,span,shared,P,set_share c0 shared,-0.583641758263577,-2.2403666330829863,-0.04491892820198392,1952,,primary,core_essential
+dividing,span,shared,P,set_share per_10_pd shared,-0.3170770685211327,-0.4398811806177667,-0.24165615560929699,2000,,primary,core_essential
+dividing,between,shared,P,per_10_pd,-0.0028831880628353173,-0.004212983665083874,-0.002167099566730464,2000,,primary,core_essential
+dividing,between,shared,P,arms,63.0,,,,,primary,core_essential
+dividing,between,shared,P,c0 shared,-0.0018670503249953246,-0.004227869573911037,0.001986780278172987,2000,,primary,core_essential
+dividing,between,shared,P,set_share c0 shared,-0.11770990239431708,-0.4196543534977193,0.21507551838061348,1976,,primary,core_essential
+dividing,between,shared,P,set_share per_10_pd shared,-0.4968495733251828,-0.7980894496086,-0.2581759209910676,2000,,primary,core_essential
+dividing,equal,shared,P,per_10_pd,-0.003092002188307232,-0.004467819959215846,-0.0023266956972481756,2000,,primary,core_essential
+dividing,equal,shared,P,arms,63.0,,,,,primary,core_essential
+dividing,equal,shared,P,c0 shared,-0.0019091232331793393,-0.0046212607538600415,0.002084876064119854,2000,,primary,core_essential
+dividing,equal,shared,P,set_share c0 shared,-0.13781057854649628,NaN,NaN,1940,denominator not above 0 in too many draws,primary,core_essential
+dividing,equal,shared,P,set_share per_10_pd shared,-0.4660106733304142,-0.747949104960833,-0.2828624720903291,2000,,primary,core_essential
+dividing,span,series,P,per_10_pd,-0.0027030517390965185,-0.004161949175516732,-0.0016166692385502647,2000,,primary,core_essential
+dividing,span,series,P,c0 Endicott primary cells (GSE197512),-0.004264936973144394,-0.009889378288937456,0.00335987104547736,2000,,primary,core_essential
+dividing,span,series,P,set_share c0 Endicott primary cells (GSE197512),-0.17643802221723986,-0.9171106182313095,0.16877924306896808,1989,,primary,core_essential
+dividing,span,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.4412605387591971,-0.8983067454265827,-0.2269276798282759,1994,,primary,core_essential
+dividing,span,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0039495746634037945,-0.005432953649392295,-0.0002890344101268931,2000,,primary,core_essential
+dividing,span,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.3863607186975703,-1.2101372511530133,-0.0351733014021038,1984,,primary,core_essential
+dividing,span,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.4412605387591971,-0.8983067454265827,-0.2269276798282759,1994,,primary,core_essential
+dividing,between,series,P,per_10_pd,-0.002553891378283729,-0.0038669752118941276,-0.0011929487910537077,2000,,primary,core_essential
+dividing,between,series,P,c0 Endicott primary cells (GSE197512),-0.007092989839615971,-0.01410720870729263,-0.0005157318446812043,2000,,primary,core_essential
+dividing,between,series,P,set_share c0 Endicott primary cells (GSE197512),-0.1406792261860367,-0.49606294782264454,-0.011632035048440084,1999,,primary,core_essential
+dividing,between,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.7083421622834052,-1.416066453069022,-0.21026535850519415,1990,,primary,core_essential
+dividing,between,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0020733329193962577,-0.004435026883663549,0.001321636338063612,2000,,primary,core_essential
+dividing,between,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.11590943687862922,-0.3912875664481067,0.09906703794800462,1993,,primary,core_essential
+dividing,between,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.7083421622834052,-1.416066453069022,-0.21026535850519415,1990,,primary,core_essential
+dividing,equal,series,P,per_10_pd,-0.002640269987014689,-0.003966052813357306,-0.0013236058962975343,2000,,primary,core_essential
+dividing,equal,series,P,c0 Endicott primary cells (GSE197512),-0.008696217358036067,-0.015687436619452863,-0.001605773749648969,2000,,primary,core_essential
+dividing,equal,series,P,set_share c0 Endicott primary cells (GSE197512),-0.2151437491551749,-1.2601030648665943,-0.04489577537081499,1983,,primary,core_essential
+dividing,equal,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.5425069237149545,-1.0992518135620997,-0.19384423297142112,1996,,primary,core_essential
+dividing,equal,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.002161737666626737,-0.0048568123102464165,0.0015634952357767161,2000,,primary,core_essential
+dividing,equal,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.14564933697822896,-0.6845555344309812,0.13919810689529794,1959,,primary,core_essential
+dividing,equal,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.5425069237149545,-1.0992518135620997,-0.19384423297142112,1996,,primary,core_essential
+all,span,shared,C,per_10_pd,0.006181129525092401,0.0035135195477772004,0.009393203273425545,2000,,every,core_essential
+all,span,shared,C,arms,75.0,,,,,every,core_essential
+all,span,shared,C,c0 shared,0.010397369056058339,0.004242420000598564,0.018206539644050883,2000,,every,core_essential
+all,span,shared,C,floor_share shared,0.3382517632785719,0.12315362564604766,0.6077662004648262,2000,,every,core_essential
+all,span,shared,C,measured shared,0.004363020760299752,0.003498912562615264,0.005738523062141375,1987,,every,core_essential
+all,span,shared,C,c0 less measured shared,0.006034348295758586,-0.0003386565639148207,0.013463526873160611,1987,,every,core_essential
+all,between,shared,C,per_10_pd,0.0029966628884367918,0.0016577616055972978,0.005910597655326621,2000,,every,core_essential
+all,between,shared,C,arms,75.0,,,,,every,core_essential
+all,between,shared,C,c0 shared,0.011727349248357647,0.0064358480704575305,0.01605845953098527,2000,,every,core_essential
+all,between,shared,C,floor_share shared,0.5432114067338605,0.2748411368762025,0.7176316905918669,2000,,every,core_essential
+all,between,shared,C,measured shared,0.004455064841471143,0.003530965520383415,0.0059532612972680275,1987,,every,core_essential
+all,between,shared,C,c0 less measured shared,0.007272284406886504,0.0012687071475799522,0.012149808061705495,1987,,every,core_essential
+all,equal,shared,C,per_10_pd,0.0033363793826060436,0.0018910031647381934,0.006097398359364335,2000,,every,core_essential
+all,equal,shared,C,arms,75.0,,,,,every,core_essential
+all,equal,shared,C,c0 shared,0.011671942888059169,0.00632874034592243,0.016133350221399927,2000,,every,core_essential
+all,equal,shared,C,floor_share shared,0.5152840485153506,0.2582180412244841,0.6981209309413438,2000,,every,core_essential
+all,equal,shared,C,measured shared,0.004459066600390646,0.003533805300065214,0.0059516489754303376,1987,,every,core_essential
+all,equal,shared,C,c0 less measured shared,0.007212876287668523,0.0011795154871289874,0.012305758744571463,1987,,every,core_essential
+all,span,series,C,per_10_pd,0.004333552145745541,0.00022212227435586794,0.008462594870329387,2000,,every,core_essential
+all,span,series,C,c0 Endicott primary cells (GSE197512),0.024548935800551844,0.001373509095154248,0.05502395188560862,2000,,every,core_essential
+all,span,series,C,floor_share Endicott primary cells (GSE197512),0.5471099394246945,0.03267840464619076,0.9813865303816555,2000,,every,core_essential
+all,span,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.010352728700017362,0.003843863321628816,0.017073701853756236,2000,,every,core_essential
+all,span,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.4400676556164649,0.14768469119003938,0.9724176205161325,2000,,every,core_essential
+all,span,series,C,measured Sturm dermal fibroblasts (GSE179847),0.004363020760299752,0.003498912562615264,0.005738523062141375,1987,,every,core_essential
+all,span,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.00598970793971761,-0.0008305021043196604,0.01214581849098245,1987,,every,core_essential
+all,span,series,C,c0 fetal astrocytes (GSE202554),0.0600575510901594,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,C,floor_share fetal astrocytes (GSE202554),0.9130413104761776,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,C,per_10_pd,0.0026447591222618938,0.0012851141382075348,0.005485758742001777,2000,,every,core_essential
+all,between,series,C,c0 Endicott primary cells (GSE197512),0.024399121941511184,0.011872023590940322,0.033134353243520195,2000,,every,core_essential
+all,between,series,C,floor_share Endicott primary cells (GSE197512),0.6629987746165519,0.3464031516953957,0.8231168839994061,2000,,every,core_essential
+all,between,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.0083694243628721,0.003235529994527206,0.012813333032635427,2000,,every,core_essential
+all,between,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.5100624078299263,0.19301634733860568,0.7776826967288433,2000,,every,core_essential
+all,between,series,C,measured Sturm dermal fibroblasts (GSE179847),0.004453933618599131,0.0035295835293264583,0.0059536845353229065,1987,,every,core_essential
+all,between,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.003915490744272969,-0.0017510847367700959,0.008412110564078628,1987,,every,core_essential
+all,between,series,C,c0 fetal astrocytes (GSE202554),0.0429687720869802,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,C,floor_share fetal astrocytes (GSE202554),0.9248625381415853,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,C,per_10_pd,0.003147179967082296,0.0015852284751198282,0.0059850096921576015,2000,,every,core_essential
+all,equal,series,C,c0 Endicott primary cells (GSE197512),0.022664311308242324,0.008438862727234389,0.03308355046307859,2000,,every,core_essential
+all,equal,series,C,floor_share Endicott primary cells (GSE197512),0.6056358356602962,0.24750992987101345,0.7960954898370839,2000,,every,core_essential
+all,equal,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.008149608197998606,0.002684056001856547,0.012928879172151068,2000,,every,core_essential
+all,equal,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.4600138232993059,0.15194545636829437,0.7528751947445552,2000,,every,core_essential
+all,equal,series,C,measured Sturm dermal fibroblasts (GSE179847),0.004459066600390646,0.003533805300065214,0.0059516489754303376,1987,,every,core_essential
+all,equal,series,C,c0 less measured Sturm dermal fibroblasts (GSE179847),0.00369054159760796,-0.0024321747433512972,0.008552915294717453,1987,,every,core_essential
+all,equal,series,C,c0 fetal astrocytes (GSE202554),0.03954823127097645,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,C,floor_share fetal astrocytes (GSE202554),0.904947399977562,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,shared,C,per_10_pd,0.005601387415139448,0.0023564045190245532,0.00910572089790436,2000,,every,core_essential
+dividing,span,shared,C,arms,65.0,,,,,every,core_essential
+dividing,span,shared,C,c0 shared,0.012724916346223013,0.004227383208334256,0.023962970908889766,2000,,every,core_essential
+dividing,span,shared,C,floor_share shared,0.40839633810811177,0.1305359460452484,0.7416679705388332,2000,,every,core_essential
+dividing,between,shared,C,per_10_pd,0.0019642910926069438,0.00019128173273784575,0.005770977915956535,2000,,every,core_essential
+dividing,between,shared,C,arms,65.0,,,,,every,core_essential
+dividing,between,shared,C,c0 shared,0.01662565357610393,0.007034617938932857,0.02321860842489366,2000,,every,core_essential
+dividing,between,shared,C,floor_share shared,0.7200418113777122,0.2937581532565132,0.9677928112727138,2000,,every,core_essential
+dividing,equal,shared,C,per_10_pd,0.002340723093640786,0.00044535675797558756,0.005994312906762742,2000,,every,core_essential
+dividing,equal,shared,C,arms,65.0,,,,,every,core_essential
+dividing,equal,shared,C,c0 shared,0.016302759261801147,0.0066193928483055785,0.0231542482752282,2000,,every,core_essential
+dividing,equal,shared,C,floor_share shared,0.6791194305579551,0.27195321574040365,0.9337618145118984,2000,,every,core_essential
+dividing,span,series,C,per_10_pd,0.0034517924150871044,-0.0012844933212649392,0.008444889647771027,2000,,every,core_essential
+dividing,span,series,C,c0 Endicott primary cells (GSE197512),0.028901310137186442,0.0026212541746021656,0.061768487417811234,2000,,every,core_essential
+dividing,span,series,C,floor_share Endicott primary cells (GSE197512),0.6410012988512894,0.059492650970338824,1.1359847399334533,2000,,every,core_essential
+dividing,span,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.01316176100456054,0.0035872969225301927,0.02208922941548745,2000,,every,core_essential
+dividing,span,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.556426617004303,0.14003355693205377,1.1913833109082717,2000,,every,core_essential
+dividing,span,series,C,c0 fetal astrocytes (GSE202554),0.06112338800247814,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,C,floor_share fetal astrocytes (GSE202554),0.9306316713098991,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,C,per_10_pd,0.0008941614558094855,-0.0005475944660128014,0.004564288754912931,2000,,every,core_essential
+dividing,between,series,C,c0 Endicott primary cells (GSE197512),0.03660262671320938,0.01644419342215575,0.04907495764506777,2000,,every,core_essential
+dividing,between,series,C,floor_share Endicott primary cells (GSE197512),0.8972198189048867,0.44539191010790924,1.0646158565237112,2000,,every,core_essential
+dividing,between,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.014986936865175403,0.0060711112197313925,0.02023067180741962,2000,,every,core_essential
+dividing,between,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.8464854701206221,0.34003333061364643,1.079500775965991,2000,,every,core_essential
+dividing,between,series,C,c0 fetal astrocytes (GSE202554),0.04512109676358352,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,C,floor_share fetal astrocytes (GSE202554),0.9745100621566405,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,C,per_10_pd,0.0015496882740017564,-0.0003728271912957345,0.005548785589973403,2000,,every,core_essential
+dividing,equal,series,C,c0 Endicott primary cells (GSE197512),0.03351151460392206,0.009910394470241174,0.04891670268644003,2000,,every,core_essential
+dividing,equal,series,C,floor_share Endicott primary cells (GSE197512),0.8217947546682534,0.273199399996632,1.0422444270540698,2000,,every,core_essential
+dividing,equal,series,C,c0 Sturm dermal fibroblasts (GSE179847),0.01423179522505468,0.00413709535109435,0.019903830365507198,2000,,every,core_essential
+dividing,equal,series,C,floor_share Sturm dermal fibroblasts (GSE179847),0.7513218655476146,0.2149168848139347,1.0496469738961216,2000,,every,core_essential
+dividing,equal,series,C,c0 fetal astrocytes (GSE202554),0.041656785426467155,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,C,floor_share fetal astrocytes (GSE202554),0.9531955905894023,NaN,NaN,0,too few lines,every,core_essential
+all,span,shared,Q,per_10_pd,-0.002298134039151518,-0.003554936197007999,-0.001015699764530872,2000,,every,core_essential
+all,span,shared,Q,arms,75.0,,,,,every,core_essential
+all,span,shared,Q,c0 shared,-0.0060645795409121055,-0.009618724550563779,-0.001238420076948196,2000,,every,core_essential
+all,span,shared,Q,set_share c0 shared,-0.5832802036952219,-0.9217737284233438,-0.178820750666036,1997,,every,core_essential
+all,span,shared,Q,set_share per_10_pd shared,-0.3717983953939492,-0.47674562809230403,-0.23058435549936976,2000,,every,core_essential
+all,between,shared,Q,per_10_pd,-0.0011175127566706478,-0.0022036129259511896,-0.0002459038748932012,2000,,every,core_essential
+all,between,shared,Q,arms,75.0,,,,,every,core_essential
+all,between,shared,Q,c0 shared,-0.0044870541376279185,-0.007170967807182103,-0.0008404051017263785,2000,,every,core_essential
+all,between,shared,Q,set_share c0 shared,-0.3826145229073234,-0.6594341581671718,-0.08143971954743583,2000,,every,core_essential
+all,between,shared,Q,set_share per_10_pd shared,-0.37291907641089317,-0.7370593771498521,-0.06830958613776639,2000,,every,core_essential
+all,equal,shared,Q,per_10_pd,-0.0009184044610291975,-0.002044791766400827,0.00012078564885078447,2000,,every,core_essential
+all,equal,shared,Q,arms,75.0,,,,,every,core_essential
+all,equal,shared,Q,c0 shared,-0.005882673540149691,-0.00885912092184987,-0.0022718119814438523,2000,,every,core_essential
+all,equal,shared,Q,set_share c0 shared,-0.5040012272650756,-0.9088707343161636,-0.21407691775385904,2000,,every,core_essential
+all,equal,shared,Q,set_share per_10_pd shared,-0.27526979270320046,-0.5621771787628765,0.029848101397479322,2000,,every,core_essential
+all,span,series,Q,per_10_pd,-0.002672442930921745,-0.0046424595388310855,-0.0008010107156272105,2000,,every,core_essential
+all,span,series,Q,c0 Endicott primary cells (GSE197512),-0.004108508592622924,-0.012950549047650185,0.006403020747128514,2000,,every,core_essential
+all,span,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.16735994692407674,-1.1304531869342846,0.44554760936444127,1968,,every,core_essential
+all,span,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.6166864597545948,-1.9641709911295377,-0.22435583975239198,1951,,every,core_essential
+all,span,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.004294390892519345,-0.006142314344659478,0.0001300439855557118,2000,,every,core_essential
+all,span,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4148076335190879,-0.8596459252675335,0.0062143105945608994,1996,,every,core_essential
+all,span,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.6166864597545948,-1.9641709911295377,-0.22435583975239198,1951,,every,core_essential
+all,span,series,Q,c0 fetal astrocytes (GSE202554),-0.03600222309505142,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.5994620566696813,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-0.6166864597545948,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,Q,per_10_pd,-0.0010691111216055028,-0.001889238008352245,-0.00002431263623323639,2000,,every,core_essential
+all,between,series,Q,c0 Endicott primary cells (GSE197512),-0.009253801650983858,-0.015185504286129112,-0.005108169804684243,2000,,every,core_essential
+all,between,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.37926781435687656,-1.106276325006384,-0.18912920688562165,2000,,every,core_essential
+all,between,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.40423761567033,-0.9817778521230931,-0.00571953188531955,2000,,every,core_essential
+all,between,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.0029064322429903557,-0.005026272239744171,-0.000027914597265485473,2000,,every,core_essential
+all,between,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.34726787852742685,-0.8678122722338113,-0.00747862384812366,1998,,every,core_essential
+all,between,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.40423761567033,-0.9817778521230931,-0.00571953188531955,2000,,every,core_essential
+all,between,series,Q,c0 fetal astrocytes (GSE202554),-0.028480189188995714,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.6628113349700627,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-0.40423761567033,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,Q,per_10_pd,-0.0008977805041419731,-0.0018491279547514599,0.00030654954546216825,2000,,every,core_essential
+all,equal,series,Q,c0 Endicott primary cells (GSE197512),-0.010679379552860345,-0.015942252233547463,-0.0052862019661479055,2000,,every,core_essential
+all,equal,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.47119806146399773,-1.5523120036375486,-0.22211386458634544,1999,,every,core_essential
+all,equal,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.2852650669908439,-0.6897177002862205,0.06583007114682163,2000,,every,core_essential
+all,equal,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.003825786285809556,-0.006188141071261269,-0.0009134779826228131,2000,,every,core_essential
+all,equal,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.46944419815778365,-1.310569226523807,-0.10193702478951601,1996,,every,core_essential
+all,equal,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.2852650669908439,-0.6897177002862205,0.06583007114682163,2000,,every,core_essential
+all,equal,series,Q,c0 fetal astrocytes (GSE202554),-0.025176441210663637,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.636600940207914,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-0.2852650669908439,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,shared,Q,per_10_pd,-0.0019556902042155407,-0.0034857085187339687,-0.0003037672314741358,2000,,every,core_essential
+dividing,span,shared,Q,arms,65.0,,,,,every,core_essential
+dividing,span,shared,Q,c0 shared,-0.007439888040016617,-0.01257209878833048,-0.0012029428682368637,2000,,every,core_essential
+dividing,span,shared,Q,set_share c0 shared,-0.584670880152773,-0.9783412818860264,-0.18367548122335003,1988,,every,core_essential
+dividing,span,shared,Q,set_share per_10_pd shared,-0.34914389226670783,-0.48780560039843707,-0.10395707400383734,1995,,every,core_essential
+dividing,between,shared,Q,per_10_pd,-0.0010945118111737936,-0.0024558878133911066,-0.00015351180236110133,2000,,every,core_essential
+dividing,between,shared,Q,arms,65.0,,,,,every,core_essential
+dividing,between,shared,Q,c0 shared,-0.004615149339680564,-0.008863208966285101,0.0004524174279313297,2000,,every,core_essential
+dividing,between,shared,Q,set_share c0 shared,-0.2775920548659767,-0.5665854720157298,0.03941246163499508,2000,,every,core_essential
+dividing,between,shared,Q,set_share per_10_pd shared,-0.5572044873049813,-2.4720010483343517,-0.06199315214451842,1979,,every,core_essential
+dividing,equal,shared,Q,per_10_pd,-0.001221834095645552,-0.002577368741525427,-0.0002260867240614971,2000,,every,core_essential
+dividing,equal,shared,Q,arms,65.0,,,,,every,core_essential
+dividing,equal,shared,Q,c0 shared,-0.004504613085234111,-0.008672678455839713,0.000534119556623877,2000,,every,core_essential
+dividing,equal,shared,Q,set_share c0 shared,-0.27630985730058777,-0.5660876075735531,0.04699375577983565,1999,,every,core_essential
+dividing,equal,shared,Q,set_share per_10_pd shared,-0.521990020504774,-1.7573256066767753,-0.10684482823047697,1994,,every,core_essential
+dividing,span,series,Q,per_10_pd,-0.0023957670948979966,-0.004776749935948701,-0.0005125811866313217,2000,,every,core_essential
+dividing,span,series,Q,c0 Endicott primary cells (GSE197512),-0.005464554743989643,-0.013762780968872523,0.006873058639370973,2000,,every,core_essential
+dividing,span,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.18907636775118253,-1.1769728242731916,0.3631373376326562,1972,,every,core_essential
+dividing,span,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.6940646501297618,NaN,NaN,1890,denominator not above 0 in too many draws,every,core_essential
+dividing,span,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.005186432433080274,-0.007847071129342268,0.0008604983164665823,2000,,every,core_essential
+dividing,span,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.39405307779735393,-0.9822201487381454,0.05187801624105567,1986,,every,core_essential
+dividing,span,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.6940646501297618,NaN,NaN,1890,denominator not above 0 in too many draws,every,core_essential
+dividing,span,series,Q,c0 fetal astrocytes (GSE202554),-0.036336658098746324,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.5944804318974124,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-0.6940646501297618,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,Q,per_10_pd,-0.0011853060574045474,-0.0024054948259561878,-0.00015677955955924783,2000,,every,core_essential
+dividing,between,series,Q,c0 Endicott primary cells (GSE197512),-0.007966496333196923,-0.01504994708669096,-0.0012097537450990294,2000,,every,core_essential
+dividing,between,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.21764821403710694,-0.7645452090577869,-0.029507558387410694,2000,,every,core_essential
+dividing,between,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-1.3256062981729495,NaN,NaN,1771,denominator not above 0 in too many draws,every,core_essential
+dividing,between,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.002615729198686273,-0.006000891890194494,0.0015216234840211317,2000,,every,core_essential
+dividing,between,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.17453394394183025,-0.48525686597578643,0.12145431822816252,1998,,every,core_essential
+dividing,between,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-1.3256062981729495,NaN,NaN,1771,denominator not above 0 in too many draws,every,core_essential
+dividing,between,series,Q,c0 fetal astrocytes (GSE202554),-0.028019493274943012,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.6209843129867595,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-1.3256062981729495,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,Q,per_10_pd,-0.0013945538006079224,-0.003025961417520763,-0.00020865883701902255,2000,,every,core_essential
+dividing,equal,series,Q,c0 Endicott primary cells (GSE197512),-0.0063415574369081185,-0.0141541153439242,0.0028099741278380646,2000,,every,core_essential
+dividing,equal,series,Q,set_share c0 Endicott primary cells (GSE197512),-0.18923517817263702,-0.8750466603002238,0.09738860429737448,1997,,every,core_essential
+dividing,equal,series,Q,set_share per_10_pd Endicott primary cells (GSE197512),-0.8998931101199916,NaN,NaN,1881,denominator not above 0 in too many draws,every,core_essential
+dividing,equal,series,Q,c0 Sturm dermal fibroblasts (GSE179847),-0.0023154536656548007,-0.006013225843515083,0.0025452039001874847,2000,,every,core_essential
+dividing,equal,series,Q,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.162695825019918,-0.5193035547917253,0.29825564015077743,1991,,every,core_essential
+dividing,equal,series,Q,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.8998931101199916,NaN,NaN,1881,denominator not above 0 in too many draws,every,core_essential
+dividing,equal,series,Q,c0 fetal astrocytes (GSE202554),-0.024520742402878173,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,Q,set_share c0 fetal astrocytes (GSE202554),-0.5886374128930894,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,Q,set_share per_10_pd fetal astrocytes (GSE202554),-0.8998931101199916,NaN,NaN,0,too few lines,every,core_essential
+all,span,shared,B,per_10_pd,0.007881093285282857,0.005972765549973974,0.010122045322285639,2000,,every,core_essential
+all,span,shared,B,arms,81.0,,,,,every,core_essential
+all,span,shared,B,c0 shared,0.00962269332869211,0.004773460718188425,0.016348939948474424,2000,,every,core_essential
+all,span,shared,B,floor_share shared,0.2672166291104655,0.12251216748692724,0.43784620628854803,2000,,every,core_essential
+all,span,shared,B,measured shared,0.006624135501944852,0.004157665925487707,0.008059679806049273,2000,,every,core_essential
+all,span,shared,B,c0 less measured shared,0.002998557826747258,-0.0016787043105498563,0.010601690554526066,2000,,every,core_essential
+all,between,shared,B,per_10_pd,0.0063508734799709605,0.00445318328412661,0.010375807828220557,2000,,every,core_essential
+all,between,shared,B,arms,81.0,,,,,every,core_essential
+all,between,shared,B,c0 shared,0.013048368644065621,0.006898955802228043,0.017141441608618725,2000,,every,core_essential
+all,between,shared,B,floor_share shared,0.38027592078810707,0.16692330973374242,0.508228562564778,2000,,every,core_essential
+all,between,shared,B,measured shared,0.007309296253171004,0.0053325367481174765,0.008412450623933579,2000,,every,core_essential
+all,between,shared,B,c0 less measured shared,0.0057390723908946175,-0.00023108357166505935,0.010361853658546347,2000,,every,core_essential
+all,equal,shared,B,per_10_pd,0.007052255924982003,0.004845988889608382,0.010908643811039663,2000,,every,core_essential
+all,equal,shared,B,arms,81.0,,,,,every,core_essential
+all,equal,shared,B,c0 shared,0.01167379461812717,0.004958838892541051,0.016416843429156634,2000,,every,core_essential
+all,equal,shared,B,floor_share shared,0.3308265644638613,0.12217160826893594,0.4820582116764683,2000,,every,core_essential
+all,equal,shared,B,measured shared,0.006941485609165096,0.004668361078156287,0.008233020947856032,2000,,every,core_essential
+all,equal,shared,B,c0 less measured shared,0.004732309008962075,-0.0017934278430878938,0.009952254494877499,2000,,every,core_essential
+all,span,series,B,per_10_pd,0.006308132600744383,0.0038462852978931096,0.009511289400936233,2000,,every,core_essential
+all,span,series,B,c0 Endicott primary cells (GSE197512),0.023263557875298997,0.006707329781811552,0.04225472471545234,2000,,every,core_essential
+all,span,series,B,floor_share Endicott primary cells (GSE197512),0.44022913649667167,0.12860031350646706,0.6823696774975625,2000,,every,core_essential
+all,span,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.009635794732673744,0.0045491481749572946,0.013923715097626316,2000,,every,core_essential
+all,span,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.3344547674379853,0.15124967621885535,0.6069081729257471,2000,,every,core_essential
+all,span,series,B,measured Sturm dermal fibroblasts (GSE179847),0.008631078659988923,0.007487690874060599,0.01026951286870747,1987,,every,core_essential
+all,span,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),0.001004716072684821,-0.0039477087999398005,0.004557127031095054,1987,,every,core_essential
+all,span,series,B,"c0 confluent fibroblasts, six months (E-MTAB-15859)",0.0021968076798892407,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,B,"floor_share confluent fibroblasts, six months (E-MTAB-15859)",NaN,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,B,"measured confluent fibroblasts, six months (E-MTAB-15859)",0.00219680767988925,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,B,"c0 less measured confluent fibroblasts, six months (E-MTAB-15859)",-9.540979117872439e-18,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,B,c0 fetal astrocytes (GSE202554),0.06945057019362674,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,B,floor_share fetal astrocytes (GSE202554),0.8929474424743953,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,B,c0 hTERT astrocytes (GSE226079),0.002278188435993525,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,B,floor_share hTERT astrocytes (GSE226079),0.07622357047316258,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,B,per_10_pd,0.005865649668649857,0.003930386745346751,0.010325775323530682,2000,,every,core_essential
+all,between,series,B,c0 Endicott primary cells (GSE197512),0.032011004997633666,0.014889920650009658,0.04343491561343868,2000,,every,core_essential
+all,between,series,B,floor_share Endicott primary cells (GSE197512),0.5378489381559286,0.2581499903807716,0.66238157083152,2000,,every,core_essential
+all,between,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.010080232184054155,0.0007505791254171908,0.01572795834132499,2000,,every,core_essential
+all,between,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.3611706038142197,0.029845603526546312,0.5969629302458979,2000,,every,core_essential
+all,between,series,B,measured Sturm dermal fibroblasts (GSE179847),0.008774336030842654,0.007420667832681613,0.010549687184067385,1987,,every,core_essential
+all,between,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),0.0013058961532115016,-0.00822393872339318,0.006981866204591718,1987,,every,core_essential
+all,between,series,B,"c0 confluent fibroblasts, six months (E-MTAB-15859)",0.0032759964761326452,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,B,"floor_share confluent fibroblasts, six months (E-MTAB-15859)",NaN,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,B,"measured confluent fibroblasts, six months (E-MTAB-15859)",0.0032759964761326487,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,B,"c0 less measured confluent fibroblasts, six months (E-MTAB-15859)",-3.469446951953614e-18,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,B,c0 fetal astrocytes (GSE202554),0.05635300349418016,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,B,floor_share fetal astrocytes (GSE202554),0.8792083269215044,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,B,c0 hTERT astrocytes (GSE226079),0.004720197483619113,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,B,floor_share hTERT astrocytes (GSE226079),0.15530261850181065,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,B,per_10_pd,0.006764469464403773,0.004565937896528897,0.011027270106694489,2000,,every,core_essential
+all,equal,series,B,c0 Endicott primary cells (GSE197512),0.02590304999461494,0.008453565977966156,0.03811630958024149,2000,,every,core_essential
+all,equal,series,B,floor_share Endicott primary cells (GSE197512),0.4495216300120507,0.15641337665804186,0.6007706888909066,2000,,every,core_essential
+all,equal,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.008291945846145232,-0.0005751148056345516,0.014617707974542721,2000,,every,core_essential
+all,equal,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.2873787131238416,-0.01955484707169347,0.5436469786743556,2000,,every,core_essential
+all,equal,series,B,measured Sturm dermal fibroblasts (GSE179847),0.00878643931272155,0.007529285847436806,0.010525637370145533,1987,,every,core_essential
+all,equal,series,B,c0 less measured Sturm dermal fibroblasts (GSE179847),-0.0004944934665763179,-0.009937554739158869,0.005952856556193331,1987,,every,core_essential
+all,equal,series,B,"c0 confluent fibroblasts, six months (E-MTAB-15859)",0.0026365936342000323,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,B,"floor_share confluent fibroblasts, six months (E-MTAB-15859)",NaN,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,B,"measured confluent fibroblasts, six months (E-MTAB-15859)",0.002636593634200039,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,B,"c0 less measured confluent fibroblasts, six months (E-MTAB-15859)",-6.5052130349130266e-18,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,B,c0 fetal astrocytes (GSE202554),0.051902913020470634,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,B,floor_share fetal astrocytes (GSE202554),0.8532251032657602,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,B,c0 hTERT astrocytes (GSE226079),0.0006650951924428926,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,B,floor_share hTERT astrocytes (GSE226079),0.02197028546277261,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,shared,B,per_10_pd,0.00744474457588626,0.0045444655367458545,0.010146986251925474,2000,,every,core_essential
+dividing,span,shared,B,arms,68.0,,,,,every,core_essential
+dividing,span,shared,B,c0 shared,0.011381352955332668,0.003754583161770144,0.024183635817188704,2000,,every,core_essential
+dividing,span,shared,B,floor_share shared,0.3134627278257773,0.09830825844116346,0.5963373860692539,2000,,every,core_essential
+dividing,between,shared,B,per_10_pd,0.00485093668347744,0.002831397343103079,0.009547274558626532,2000,,every,core_essential
+dividing,between,shared,B,arms,68.0,,,,,every,core_essential
+dividing,between,shared,B,c0 shared,0.019995633971273824,0.0088157116153652,0.027087302795810907,2000,,every,core_essential
+dividing,between,shared,B,floor_share shared,0.5517871453253035,0.22233519007958474,0.7107468984024953,2000,,every,core_essential
+dividing,equal,shared,B,per_10_pd,0.005711050706054607,0.0030514647085752617,0.010606443956111393,2000,,every,core_essential
+dividing,equal,shared,B,arms,68.0,,,,,every,core_essential
+dividing,equal,shared,B,c0 shared,0.01786757200279223,0.005035836869692442,0.02662658487119857,2000,,every,core_essential
+dividing,equal,shared,B,floor_share shared,0.4830406143816202,0.12382280609003839,0.6934471455890878,2000,,every,core_essential
+dividing,span,series,B,per_10_pd,0.006112757840258637,0.003364947576033524,0.010133243789131103,2000,,every,core_essential
+dividing,span,series,B,c0 Endicott primary cells (GSE197512),0.024236459367562795,0.004230633744296393,0.04456454470682543,2000,,every,core_essential
+dividing,span,series,B,floor_share Endicott primary cells (GSE197512),0.4581480237685184,0.07779496131605736,0.7213017907962983,2000,,every,core_essential
+dividing,span,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.010250799616705442,0.002475112578148278,0.01602280615804883,2000,,every,core_essential
+dividing,span,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.35554060127384635,0.08793984153012346,0.6565646407948899,2000,,every,core_essential
+dividing,span,series,B,c0 fetal astrocytes (GSE202554),0.06968673161518046,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,B,floor_share fetal astrocytes (GSE202554),0.8962340885937837,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,B,c0 hTERT astrocytes (GSE226079),0.003141404279167626,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,B,floor_share hTERT astrocytes (GSE226079),0.1050766160181331,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,B,per_10_pd,0.0035755300053558143,0.0017380500120404883,0.00815915086666692,2000,,every,core_essential
+dividing,between,series,B,c0 Endicott primary cells (GSE197512),0.05057752463445737,0.02033633195983848,0.07536942231227682,2000,,every,core_essential
+dividing,between,series,B,floor_share Endicott primary cells (GSE197512),0.7510300212181474,0.37119034822378844,0.8922920732306091,2000,,every,core_essential
+dividing,between,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.017974665272375942,0.006173793480766807,0.02458504977193925,2000,,every,core_essential
+dividing,between,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.6231875218592832,0.2076236151517056,0.8594358172284986,2000,,every,core_essential
+dividing,between,series,B,c0 fetal astrocytes (GSE202554),0.05928914570961427,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,B,floor_share fetal astrocytes (GSE202554),0.9262692530513146,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,B,c0 hTERT astrocytes (GSE226079),0.014853571938679425,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,B,floor_share hTERT astrocytes (GSE226079),0.48694964386388745,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,B,per_10_pd,0.004841063268064211,0.0023971995688606427,0.010171957366849067,2000,,every,core_essential
+dividing,equal,series,B,c0 Endicott primary cells (GSE197512),0.04054558816947947,0.007184334039702999,0.06294478058130132,2000,,every,core_essential
+dividing,equal,series,B,floor_share Endicott primary cells (GSE197512),0.6410701713639908,0.14474717804126783,0.8365131692057108,2000,,every,core_essential
+dividing,equal,series,B,c0 Sturm dermal fibroblasts (GSE179847),0.014931179093785447,0.0007491473028524694,0.022846141076848243,2000,,every,core_essential
+dividing,equal,series,B,floor_share Sturm dermal fibroblasts (GSE179847),0.50364172394886,0.025160481740012248,0.7888535196464974,2000,,every,core_essential
+dividing,equal,series,B,c0 fetal astrocytes (GSE202554),0.05444164680265869,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,B,floor_share fetal astrocytes (GSE202554),0.8949590111991621,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,B,c0 hTERT astrocytes (GSE226079),0.00917533734557896,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,B,floor_share hTERT astrocytes (GSE226079),0.3021763875818096,NaN,NaN,0,too few lines,every,core_essential
+all,span,shared,P,per_10_pd,-0.0026679557400205414,-0.003303799815155054,-0.002247322444121109,2000,,every,core_essential
+all,span,shared,P,arms,81.0,,,,,every,core_essential
+all,span,shared,P,c0 shared,-0.004438308699582628,-0.005965472155632181,-0.001548363075915847,2000,,every,core_essential
+all,span,shared,P,set_share c0 shared,-0.46123351830706955,-0.8175623584871412,-0.18838381803749538,2000,,every,core_essential
+all,span,shared,P,set_share per_10_pd shared,-0.3385260957388588,-0.4370928324568154,-0.27454102972357447,2000,,every,core_essential
+all,between,shared,P,per_10_pd,-0.0024452874173411902,-0.0033817166774046388,-0.001756590560131249,2000,,every,core_essential
+all,between,shared,P,arms,81.0,,,,,every,core_essential
+all,between,shared,P,c0 shared,-0.004073184830896819,-0.006143669519477411,-0.0012777314048509954,2000,,every,core_essential
+all,between,shared,P,set_share c0 shared,-0.3121604655727823,-0.6541990756053674,-0.10192668415074725,2000,,every,core_essential
+all,between,shared,P,set_share per_10_pd shared,-0.38503166927399907,-0.5680459071085633,-0.20277057420453018,2000,,every,core_essential
+all,equal,shared,P,per_10_pd,-0.0025313512989297736,-0.003552368819511137,-0.0017558001826673483,2000,,every,core_essential
+all,equal,shared,P,arms,81.0,,,,,every,core_essential
+all,equal,shared,P,c0 shared,-0.004594770040337687,-0.00678767854216092,-0.0017511273686716044,2000,,every,core_essential
+all,equal,shared,P,set_share c0 shared,-0.39359695717131155,-0.8921212115747714,-0.15881171811906986,2000,,every,core_essential
+all,equal,shared,P,set_share per_10_pd shared,-0.35894206419291763,-0.5084679681216203,-0.20594917800783882,2000,,every,core_essential
+all,span,series,P,per_10_pd,-0.002694471787587758,-0.003996698350827629,-0.001711594653473488,2000,,every,core_essential
+all,span,series,P,c0 Endicott primary cells (GSE197512),-0.004311404034127006,-0.009501772258993079,0.002471585234925016,2000,,every,core_essential
+all,span,series,P,set_share c0 Endicott primary cells (GSE197512),-0.18532866112903607,-0.7102028674839492,0.10875591986919662,1999,,every,core_essential
+all,span,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.42714254092721515,-0.7128027802604103,-0.24518846893520954,1997,,every,core_essential
+all,span,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.00396560142511837,-0.005150228869721432,-0.0007982239123648858,2000,,every,core_essential
+all,span,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4115489728804127,-0.8520575234222563,-0.07748719645501763,1999,,every,core_essential
+all,span,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.42714254092721515,-0.7128027802604103,-0.24518846893520954,1997,,every,core_essential
+all,span,series,P,"c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.000028635194976345778,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,P,"set_share c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.013034912085608476,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,P,"set_share per_10_pd confluent fibroblasts, six months (E-MTAB-15859)",-0.42714254092721515,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,P,c0 fetal astrocytes (GSE202554),-0.02365018666717335,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,P,set_share c0 fetal astrocytes (GSE202554),-0.3405326493538804,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.42714254092721515,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,P,c0 hTERT astrocytes (GSE226079),-0.003930972244132939,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,P,set_share c0 hTERT astrocytes (GSE226079),-1.7254816072396706,NaN,NaN,0,too few lines,every,core_essential
+all,span,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.42714254092721515,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,P,per_10_pd,-0.002172353711342891,-0.003096305671763702,-0.0010522353895104015,2000,,every,core_essential
+all,between,series,P,c0 Endicott primary cells (GSE197512),-0.009810857066872802,-0.015658936979265584,-0.00398523199033013,2000,,every,core_essential
+all,between,series,P,set_share c0 Endicott primary cells (GSE197512),-0.30648388164001866,-0.7237874589718999,-0.14177361470637806,2000,,every,core_essential
+all,between,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.37035176562853245,-0.6085420564258875,-0.11765135987393556,2000,,every,core_essential
+all,between,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0034198604132841086,-0.005380759191830494,-0.0008915539466202857,2000,,every,core_essential
+all,between,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.33926405174416124,-1.4429901613869884,-0.07872275778364023,1970,,every,core_essential
+all,between,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.37035176562853245,-0.6085420564258875,-0.11765135987393556,2000,,every,core_essential
+all,between,series,P,"c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.0001452151184834008,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,P,"set_share c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.04432700692487589,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,P,"set_share per_10_pd confluent fibroblasts, six months (E-MTAB-15859)",-0.37035176562853245,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,P,c0 fetal astrocytes (GSE202554),-0.02131605089762026,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,P,set_share c0 fetal astrocytes (GSE202554),-0.37825935754820356,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.37035176562853245,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,P,c0 hTERT astrocytes (GSE226079),-0.006040841211284924,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,P,set_share c0 hTERT astrocytes (GSE226079),-1.279785693765769,NaN,NaN,0,too few lines,every,core_essential
+all,between,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.37035176562853245,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,P,per_10_pd,-0.0023075387408772624,-0.0031841425984809476,-0.0013623762355089342,2000,,every,core_essential
+all,equal,series,P,c0 Endicott primary cells (GSE197512),-0.010851171005024392,-0.016396699032745574,-0.005036668178092944,2000,,every,core_essential
+all,equal,series,P,set_share c0 Endicott primary cells (GSE197512),-0.41891479988959884,-1.319155450174697,-0.18549688458743943,1995,,every,core_essential
+all,equal,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.34112634450049234,-0.5259321698819743,-0.1515439344105614,2000,,every,core_essential
+all,equal,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0033948302145225435,-0.005681973370217838,-0.000533867674608327,2000,,every,core_essential
+all,equal,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.4094129746518708,NaN,NaN,1932,denominator not above 0 in too many draws,every,core_essential
+all,equal,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.34112634450049234,-0.5259321698819743,-0.1515439344105614,2000,,every,core_essential
+all,equal,series,P,"c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.00014020557569746715,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,P,"set_share c0 confluent fibroblasts, six months (E-MTAB-15859)",-0.05317678609203153,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,P,"set_share per_10_pd confluent fibroblasts, six months (E-MTAB-15859)",-0.34112634450049234,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,P,c0 fetal astrocytes (GSE202554),-0.018741706755816226,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,P,set_share c0 fetal astrocytes (GSE202554),-0.3610916163496344,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.34112634450049234,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,P,c0 hTERT astrocytes (GSE226079),-0.005445158233724604,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,P,set_share c0 hTERT astrocytes (GSE226079),-8.187035924473541,NaN,NaN,0,too few lines,every,core_essential
+all,equal,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.34112634450049234,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,shared,P,per_10_pd,-0.0024414602560943076,-0.003229754926875308,-0.001700123561888745,2000,,every,core_essential
+dividing,span,shared,P,arms,68.0,,,,,every,core_essential
+dividing,span,shared,P,c0 shared,-0.00535136018824271,-0.008210259710512983,-0.00194848692349211,2000,,every,core_essential
+dividing,span,shared,P,set_share c0 shared,-0.470186647338387,-1.0061101356036872,-0.21782681720479571,1995,,every,core_essential
+dividing,span,shared,P,set_share per_10_pd shared,-0.3279441263844386,-0.4858647817769056,-0.2524978816073445,1999,,every,core_essential
+dividing,between,shared,P,per_10_pd,-0.0025996737115909626,-0.0037600343937778803,-0.0019034930839963774,2000,,every,core_essential
+dividing,between,shared,P,arms,68.0,,,,,every,core_essential
+dividing,between,shared,P,c0 shared,-0.0034255557790883956,-0.006013581825498385,-0.000013447081781321815,2000,,every,core_essential
+dividing,between,shared,P,set_share c0 shared,-0.17131518730587017,-0.3781709176331056,-0.0011385168277158262,2000,,every,core_essential
+dividing,between,shared,P,set_share per_10_pd shared,-0.5359116973110772,-0.8927977845651158,-0.2772931333491891,2000,,every,core_essential
+dividing,equal,shared,P,per_10_pd,-0.0027588941421821923,-0.003938605783063697,-0.00202909404844953,2000,,every,core_essential
+dividing,equal,shared,P,arms,68.0,,,,,every,core_essential
+dividing,equal,shared,P,c0 shared,-0.0036192062350780766,-0.0062284013186744355,-0.00015614115986683905,2000,,every,core_essential
+dividing,equal,shared,P,set_share c0 shared,-0.20255724921732457,-0.5328079224126563,-0.01008103493704237,1996,,every,core_essential
+dividing,equal,shared,P,set_share per_10_pd shared,-0.4830799592196464,-0.7890539664220851,-0.29224704718209793,2000,,every,core_essential
+dividing,span,series,P,per_10_pd,-0.002697768198675693,-0.0043321277356023905,-0.0016779294657565617,2000,,every,core_essential
+dividing,span,series,P,c0 Endicott primary cells (GSE197512),-0.004290973077908864,-0.009674944407241034,0.004020111605033255,2000,,every,core_essential
+dividing,span,series,P,set_share c0 Endicott primary cells (GSE197512),-0.17704620187434425,-0.977910287791691,0.19462555433820064,1995,,every,core_essential
+dividing,span,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.4413340539859416,-0.8522646952617365,-0.22480705979892365,1997,,every,core_essential
+dividing,span,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0039610809889409695,-0.005319025361051464,-0.0003198468889715798,2000,,every,core_essential
+dividing,span,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.38641678084173126,-1.1559850714166884,-0.044411780753047636,1983,,every,core_essential
+dividing,span,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.4413340539859416,-0.8522646952617365,-0.22480705979892365,1997,,every,core_essential
+dividing,span,series,P,c0 fetal astrocytes (GSE202554),-0.023646202093492403,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,P,set_share c0 fetal astrocytes (GSE202554),-0.33932143961163114,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.4413340539859416,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,P,c0 hTERT astrocytes (GSE226079),-0.003916407853780544,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,P,set_share c0 hTERT astrocytes (GSE226079),-1.2467060924798476,NaN,NaN,0,too few lines,every,core_essential
+dividing,span,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.4413340539859416,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,P,per_10_pd,-0.0025483975498059573,-0.0037657731707208732,-0.0012947180396947551,2000,,every,core_essential
+dividing,between,series,P,c0 Endicott primary cells (GSE197512),-0.007107554055396673,-0.014125204665129613,-0.00046108533411918444,2000,,every,core_essential
+dividing,between,series,P,set_share c0 Endicott primary cells (GSE197512),-0.14052791445934962,-0.4568904585836767,-0.01846209729106069,1999,,every,core_essential
+dividing,between,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.7127328105172359,-1.4610209032723809,-0.23952692861787947,1992,,every,core_essential
+dividing,between,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0020883424144679565,-0.004431647268839099,0.0009202956606212939,2000,,every,core_essential
+dividing,between,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.1161825482045215,-0.38284457669768346,0.0510931708026134,1994,,every,core_essential
+dividing,between,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.7127328105172359,-1.4610209032723809,-0.23952692861787947,1992,,every,core_essential
+dividing,between,series,P,c0 fetal astrocytes (GSE202554),-0.020840140562713896,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,P,set_share c0 fetal astrocytes (GSE202554),-0.35150009859788683,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.7127328105172359,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,P,c0 hTERT astrocytes (GSE226079),-0.004376879162731309,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,P,set_share c0 hTERT astrocytes (GSE226079),-0.29466845960019233,NaN,NaN,0,too few lines,every,core_essential
+dividing,between,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.7127328105172359,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,P,per_10_pd,-0.0026315493928539416,-0.0038282220764632785,-0.0014486872576221818,2000,,every,core_essential
+dividing,equal,series,P,c0 Endicott primary cells (GSE197512),-0.008738611138434514,-0.016091727973807878,-0.0016063952645514043,2000,,every,core_essential
+dividing,equal,series,P,set_share c0 Endicott primary cells (GSE197512),-0.21552557338439274,-1.1536191562421814,-0.04844430385696053,1982,,every,core_essential
+dividing,equal,series,P,set_share per_10_pd Endicott primary cells (GSE197512),-0.5435891346873918,-1.0540809972223941,-0.20604040387978576,1996,,every,core_essential
+dividing,equal,series,P,c0 Sturm dermal fibroblasts (GSE179847),-0.0021919370858862683,-0.004842457645490726,0.001114133334573729,2000,,every,core_essential
+dividing,equal,series,P,set_share c0 Sturm dermal fibroblasts (GSE179847),-0.14680267861756352,-0.6991586999145233,0.12241104521699885,1959,,every,core_essential
+dividing,equal,series,P,set_share per_10_pd Sturm dermal fibroblasts (GSE179847),-0.5435891346873918,-1.0540809972223941,-0.20604040387978576,1996,,every,core_essential
+dividing,equal,series,P,c0 fetal astrocytes (GSE202554),-0.01831404005206565,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,P,set_share c0 fetal astrocytes (GSE202554),-0.33639761336483437,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,P,set_share per_10_pd fetal astrocytes (GSE202554),-0.5435891346873918,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,P,c0 hTERT astrocytes (GSE226079),-0.004011550962538392,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,P,set_share c0 hTERT astrocytes (GSE226079),-0.43721018764190894,NaN,NaN,0,too few lines,every,core_essential
+dividing,equal,series,P,set_share per_10_pd hTERT astrocytes (GSE226079),-0.5435891346873918,NaN,NaN,0,too few lines,every,core_essential

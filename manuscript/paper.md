@@ -359,8 +359,8 @@ fixed, 0 would mean drift driven by time alone). The share of that drift that ho
 by +0.07 per doubling of the rate (−0.06 to +0.09). A fit across arms of the gap on the matched CpGs' drift, which allows a gap
 without drift, does not support a fixed share. In such a fit the gap per 10 doublings carries an intercept (Sturm
 −0.0042, p 0.0005; Endicott −0.0071, p 0.004). The gap per 100 days grows faster than drift with the division rate.
-Whether the share is fixed in culture therefore depends on the model (Supplementary Note 17). About a fifth of the drift at the median rate accrued with time at
-a fixed number of doublings (Supplementary Note 17). In tissue the division-linked drift also falls on the matched
+Whether the share is fixed in culture therefore depends on the model (Supplementary Note 17). Part of the drift accrued with time at a fixed number of doublings: between about a fifth and a half of the drift at
+the median rate, depending on the model (Supplementary Note 17). In tissue the division-linked drift also falls on the matched
 CpGs: late-replicating background promoters drifted more in blood and colon (Hannum +0.062 SD per SD later
 replication, +0.041 to +0.091) and stayed flat in cortex and muscle, while housekeeping drift at a given expression hardly
 followed replication timing in any tissue (Hannum +0.018, +0.002 to +0.041).

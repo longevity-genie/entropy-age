@@ -8,9 +8,10 @@ not manuscript text.
 
 In cultured human cells, stochastic DNA methylation drift at promoter CpGs is paced mostly by cell division: drift per
 day follows the division rate, and drift per doubling is about constant across agents, oxygen and cell types. A
-smaller part accrues with time at fixed doublings. That part is the division-free floor, about a fifth to a third of
-drift at the usual culture rates. The housekeeping-promoter shield (housekeeping promoters drift less than CpGs matched
-on island status and starting level) takes the same share of both parts. The shield therefore does not need division.
+smaller part accrues with time at fixed doublings. That part is the division-free floor, between about a fifth and a half
+of drift at the usual culture rates, depending on the model (section 1b). The housekeeping-promoter shield (housekeeping promoters drift less than CpGs matched
+on island status and starting level) takes the same share of both parts. The shield therefore does not need division; in
+the fit over arms its share of the floor has the same sign, with intervals that reach 0 (section 1b).
 This is the part the novelty scoring rated new (`theory/novelty-01/README.md`, the claim "division sets drift's pace,
 shield needs no division").
 
@@ -87,6 +88,31 @@ unexplained. It says which series can split the two terms:
 | hTERT astrocytes | 0.004 |
 
 Endicott's split is weak for that reason, not only because its arms are short.
+
+### 1b. The primary series alone, and the floor from arms (RM46 steps 1 and 2)
+
+`figures culture_pace_primary`, Slurm job 7024589, commit aae03ac, 2026-12-25, the reviewed code; tables in
+`data/output/culture_pace_primary/`. A series is primary when at least 3 of its experiments hold a dividing arm beside
+one growing at 0.75 of its rate or slower. The rule was committed before the run (293fc98), with each series' split
+diagnostic already known. Sturm (11 of 18 experiments) and Endicott (4 of 12) qualify.
+
+- **Over arrays** (640 arrays, 16 lines): C +0.0099 per 10 doublings (+0.0077 to +0.0132) and +0.0091 per 100 days
+  (+0.0056 to +0.0126). The floor share is 0.23 in Sturm (0.13 to 0.33) and 0.17 in Endicott (0.09 to 0.25). Leaving
+  Sturm out drops the doubling term to +0.0008, so the split still rests on Sturm. The shield takes −0.51 of the
+  doubling part and −0.61 (−0.89 to −0.12) of the day part.
+- **Over arms** (73 arms, drift per day = c0 + c1 x rate):
+
+| Weights | c0 per 100 days | Floor share | Gap's share of c0 (below 0: the set drifts less) |
+|---|---|---|---|
+| samples x span² (set before the run) | +0.0117 (+0.0041 to +0.0184) | 0.26 (0.08 to 0.45) | −0.52 (−0.88 to +0.05) |
+| with the scatter between arms | +0.0137 (+0.0068 to +0.0184) | 0.46 (0.19 to 0.63) | −0.33 (−0.60 to +0.01) |
+| equal | +0.0136 (+0.0063 to +0.0188) | 0.43 (0.17 to 0.61) | −0.34 (−0.67 to +0.04) |
+
+- The weights set before the run are poor ones: they ignore the scatter between arms, and a few long arms carry them.
+  The other two were added after a review of the code, which had already seen numbers from these data.
+- Contact-inhibited arms drift +0.0066 per 100 days, about half of c0. The difference is not resolved, but a straight
+  line may overstate the floor.
+- What holds under every version is that c0 is above zero. Its size is not settled by these data.
 
 ### 2. Earlier results the claim rests on
 

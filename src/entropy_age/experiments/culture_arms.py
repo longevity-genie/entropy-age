@@ -1277,7 +1277,7 @@ def run_pace_primary(ctx: Context) -> list[Path]:
     return [
         write_table(rule, out / "series_rule"),
         write_table(pl.concat(effects, how="diagonal"), out / "pace_effects"),
-        write_table(pl.concat(floors, how="diagonal"), out / "rate_space"),
+        write_table(pl.concat(floors, how="diagonal"), out / "rate_space", csv_max_rows=2000),
     ]
 
 

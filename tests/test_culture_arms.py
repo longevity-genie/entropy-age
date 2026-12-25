@@ -456,7 +456,7 @@ def _arms_with_scatter(sd):
             row = {"series": "Arms", "subexperiment": "s", "donor": f"d{line}", "agent": agent, "samples": 6}
             row |= {"days_span": 100.0 if line else 1000.0, "rate_pd_per_day": rate}
             for score in ("C", "Q", "B", "P"):
-                row |= {f"{score}_per_100_days": y, f"{score}_se": 1e-6}
+                row |= {f"{score}_per_100_days": y, f"{score}_se": 1e-6 if line else 1e-8}
             rows.append(row)
     return pl.DataFrame(rows)
 

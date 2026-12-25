@@ -4,6 +4,11 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-25: The division-free floor on the series that separate doublings from days (RM46 steps 1 and 2): new figure
+  target `culture_pace_primary` (tables only), with tests. The floor is above zero under every weighting; its share of
+  look-alike drift is 0.17 to 0.23 over arrays and 0.26 to 0.46 over arms. A fresh subagent reviewed the code (Codex is
+  down) and found the first weighting hid this. The paper and Supplementary Note 17 said "about a fifth": now "between
+  about a fifth and a half, depending on the model". Roadmap: RM37 waits on more than the title; RM13, RM28 states.
 - 2026-12-25: Paper, submission pass (whole-text read). Abstract cut from 481 to 349 words with a Conclusions part (the
   journal's limit is recorded as 350), and its division sentence scoped to the one fibroblast study. Methods pointed to a
   Fig. 8c that does not exist: now Supplementary Fig. S27a. Main-text cohorts cite their source papers; the 24 works cited
