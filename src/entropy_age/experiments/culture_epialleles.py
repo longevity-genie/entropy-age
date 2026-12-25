@@ -78,9 +78,12 @@ _CIGAR = re.compile(r"(\d+)([MIDNSHP=X])")
 R2_START = 3
 R2_LAST = 150
 #: Distances from a probe within which a left-out CpG (a likely DNA variant) removes it from ``variant_check``: the
-#: probe itself, and the CpGs one 150-base read over the probe can also cover, since discordance reads every CpG
-#: of the pair (a mate can reach further).
-VARIANT_REACH = (0, 150)
+#: probe itself, one 150-base read, and a whole read pair, since discordance reads every CpG of the pair (inserts in
+#: SRR27696463: median 209, 99th percentile 464, maximum 500 in the first 1.5 million alignments at the probes).
+VARIANT_REACH = (0, 150, 500)
+LIST_COLUMNS = ("contig", "position", "reads", "methylated")
+MIN_SHARED = 100  # probes a list must share with its own run's tally, both at MIN_DEPTH, to be checked against it
+MIN_AGREEMENT = 0.8  # correlation of the two levels there (0.98 for SRR27696463); a list on another build shares few
 
 
 def mask_read2(flag: int, xm: str) -> str:
@@ -405,12 +408,16 @@ def comparisons(
     return out
 
 
-def analyse(paths: ProjectPaths, folder: Path, seed: int = 42, n_shuffle: int = N_SHUFFLE) -> list[Path]:
+def read_tallies(folder: Path) -> dict[str, pl.DataFrame]:
     needed = sorted({r for runs in RUNS.values() for r in runs})
     missing = [r for r in needed if not (folder / f"{r}.parquet").exists()]
     if missing:
         raise SystemExit(f"culture_epialleles: no tally for {', '.join(missing)} in {folder}; nothing run")
-    tallies = {r: pl.read_parquet(folder / f"{r}.parquet") for r in needed}
+    return {r: pl.read_parquet(folder / f"{r}.parquet") for r in needed}
+
+
+def analyse(paths: ProjectPaths, folder: Path, seed: int = 42, n_shuffle: int = N_SHUFFLE) -> list[Path]:
+    tallies = read_tallies(folder)
     islands, membership = _promoter_probes(paths)
     rng = np.random.default_rng([seed, 197])
     rows, coverage = [], []
@@ -453,14 +460,66 @@ def analyse(paths: ProjectPaths, folder: Path, seed: int = 42, n_shuffle: int = 
     ]
 
 
+LIST_STATUS = {
+    "line": pl.String,
+    "run": pl.String,
+    "status": pl.String,
+    "left_out": pl.Int64,
+    "shared_probes": pl.Int64,
+    "level_correlation": pl.Float64,
+}
+
+
 def read_left_out(path: Path) -> pl.DataFrame:
-    """``chrom``, ``pos`` (1-based top-strand C, both strands) of the CpGs another pipeline left out of a run as DNA
-    variants (just-pipelines' ``<run>.left_out_cpgs.tsv``; contigs come without ``chr``)."""
-    table = pl.read_csv(path, separator="\t", schema_overrides={"contig": pl.String})
-    contig = pl.col("contig").str.strip_prefix("chr")
-    return table.select(("chr" + contig).alias("chrom"), pl.col("position").cast(pl.Int64).alias("pos")).unique(
-        maintain_order=True
+    """``chrom``, ``pos`` (1-based top-strand C, both strands), ``reads``, ``methylated`` of the CpGs another pipeline
+    left out of a run as likely DNA variants (just-pipelines' ``<run>.left_out_cpgs.tsv``; contigs come without
+    ``chr``). A list that is empty, lacks a column or a position, or names no CpG on one of chromosomes 1 to 22 is
+    refused: it would read as a donor without variants."""
+
+    def refuse(why: str) -> SystemExit:
+        return SystemExit(f"culture_epialleles: {path.name} {why}; nothing run")
+
+    try:
+        table = pl.read_csv(path, separator="\t", schema_overrides={"contig": pl.String})
+    except pl.exceptions.PolarsError as e:
+        raise refuse(f"cannot be read ({type(e).__name__})") from e
+    if absent := [c for c in LIST_COLUMNS if c not in table.columns]:
+        raise refuse(f"has no column {', '.join(absent)}")
+    if table.is_empty():
+        raise refuse("lists no CpG")
+    if n_null := table.select(pl.any_horizontal(pl.col(LIST_COLUMNS).is_null()).sum()).item():
+        raise refuse(f"has {n_null} rows with an empty value")
+    out = table.select(
+        ("chr" + pl.col("contig").str.strip_prefix("chr")).alias("chrom"),
+        pl.col("position").cast(pl.Int64).alias("pos"),
+        "reads",
+        "methylated",
+    ).unique(["chrom", "pos"], keep="first", maintain_order=True)
+    if absent := [c for n in range(1, 23) if (c := f"chr{n}") not in set(out["chrom"])]:
+        raise refuse(f"lists no CpG on {', '.join(absent)}, so it is cut short or names its contigs otherwise")
+    return out
+
+
+def check_list(name: str, left_out: pl.DataFrame, probes: pl.DataFrame, tally_: pl.DataFrame) -> tuple[int, float]:
+    """Refuse a list that does not describe its own run: at the probes it shares with the run's tally the two levels
+    must agree. Another genome build shares few probes; another run's or donor's list does not agree."""
+    both = (
+        probes.join(left_out.filter(pl.col("reads") >= MIN_DEPTH), on=["chrom", "pos"])
+        .join(tally_.filter(pl.col("depth") >= MIN_DEPTH).select("cpg", "depth", m="methylated"), on="cpg")
+        .select(theirs=pl.col("methylated") / pl.col("reads"), ours=pl.col("m") / pl.col("depth"))
     )
+    if both.height < MIN_SHARED:
+        raise SystemExit(
+            f"culture_epialleles: {name} shares {both.height} probes with its run's tally, fewer than {MIN_SHARED}: "
+            "another genome build, or a list cut short; nothing run"
+        )
+    agreement = float(both.select(pl.corr("theirs", "ours")).item())
+    if not agreement >= MIN_AGREEMENT:  # a NaN is refused too
+        raise SystemExit(
+            f"culture_epialleles: {name} and its run's tally correlate at {agreement:.2f} over {both.height} probes, "
+            f"below {MIN_AGREEMENT}: the list of another sample; nothing run"
+        )
+    return both.height, agreement
 
 
 def near_variant(probes: pl.DataFrame, left_out: pl.DataFrame, reach: int) -> pl.Series:
@@ -484,11 +543,13 @@ def variant_check(
 ) -> list[Path]:
     """The gaps of each line whose donor has a list of left-out CpGs, over all probes and without the probes on or near
     one (``VARIANT_REACH``). A list from any run of a line serves the line, since a variant belongs to the donor. A line
-    with no list is named and left out, never reported as free of variants."""
-    tallies = {r: pl.read_parquet(folder / f"{r}.parquet") for r in sorted({r for v in RUNS.values() for r in v})}
+    with no list has no gaps here and reads ``not checked`` in ``variant_lists``, never free of variants. A list names
+    only CpGs its pipeline could test (enough reads on the strand opposite the cytosine), so a probe that stays is one
+    with no CpG flagged near it, which is weaker than one without a variant."""
+    tallies = read_tallies(folder)
     found = {
         line: [
-            f
+            (r, f)
             for (own, _), runs in RUNS.items()
             if own == line
             for r in runs
@@ -500,15 +561,31 @@ def variant_check(
         raise SystemExit(f"culture_epialleles: no *.left_out_cpgs.tsv of these runs in {lists}; nothing run")
     islands, membership = _promoter_probes(paths)
     probes = probe_positions(_manifest(paths), islands)
-    rows, counts = [], []
+    rows, counts, status = [], [], []
     for line, files in found.items():
         if not files:
             print(f"culture_epialleles: no list of left-out CpGs for line {line}; its gaps are not checked")
+            status.append({"line": line, "run": None, "status": "not checked: no list"})
             continue
-        left_out = pl.concat([read_left_out(f) for f in files]).unique(maintain_order=True)
+        listed = []
+        for run, f in files:
+            one = read_left_out(f)
+            shared, agreement = check_list(f.name, one, probes, tallies[run])
+            status.append(
+                {
+                    "line": line,
+                    "run": run,
+                    "status": "checked",
+                    "left_out": one.height,
+                    "shared_probes": shared,
+                    "level_correlation": agreement,
+                }
+            )
+            listed.append(one.select("chrom", "pos"))
+        left_out = pl.concat(listed).unique(maintain_order=True)
         for reach in (None, *VARIANT_REACH):
             drop = pl.Series("cpg", [], dtype=pl.String) if reach is None else near_variant(probes, left_out, reach)
-            label = "all probes" if reach is None else f"no variant within {reach} bp"
+            label = "all probes" if reach is None else f"no flagged CpG within {reach} bp"
             counts += [
                 {"line": line, "probes": label, "group": g, "dropped": n_drop, "of": n}
                 for g, n_drop, n in [("promoter probes", len(drop), probes.height)]
@@ -534,6 +611,7 @@ def variant_check(
     return [
         write_table(pl.DataFrame(rows), out / "variant_gaps"),
         write_table(pl.DataFrame(counts), out / "variant_counts"),
+        write_table(pl.DataFrame(status, schema=LIST_STATUS), out / "variant_lists"),
     ]
 
 

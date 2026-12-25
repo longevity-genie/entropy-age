@@ -30,8 +30,10 @@ of 0.997 with our counts at promoter CpGs (2026-12-25). It leaves out 2,920 of o
 probably DNA variants, which look like lost methylation in bisulfite-type reads. The older donor's list is
 here (2026-12-25, SRR27696463): 823 of 192,997 promoter probes sit on such a CpG, 120 of them housekeeping. A trial of
 `culture_epialleles variants` leaves the old line's gaps where they were (housekeeping by passage 8: −0.164 over all
-probes, −0.164 without those, −0.162 without any probe within 150 bp of one). Left: the newborn's list, then the full
-run with 1,000 shuffles for both lines, a review of the new code, and a sentence in Supplementary Note 11.
+probes, −0.164 without those, −0.162 without any probe within 150 or 500 bp of one). The code is reviewed and its faults
+fixed (2026-12-25). Left: the newborn's list, then the full run with 1,000 shuffles for both lines, and a sentence in
+Supplementary Note 11. That sentence says "no CpG flagged as a likely variant": by the review's estimate about 5 % of the
+promoter probes had too few reads on both strands to be flagged, and more of the non-essential ones than of the others.
 
 ## RM42 — Provenance of every comparison: the artifact's table and icons
 

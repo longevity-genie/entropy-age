@@ -4,6 +4,10 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-25: `culture_epialleles variants` after a review by a fresh subagent (Codex is down): a list that is empty, cut
+  short, on another genome build or from another sample is refused (before, it read as a donor without variants); a third
+  reach of 500 bp covers whole read pairs; `variant_lists` says which line was checked; tests run the whole command, and
+  seven deliberate breaks each fail them. The old line's gaps did not move.
 - 2026-12-25: New command `culture_epialleles variants FOLDER` with tests: the discordant-read gaps without the probes on
   or near a CpG that another pipeline left out as a likely DNA variant (just-pipelines' lists). A donor without a list is
   named, never counted as free of variants. No result changed yet; the full run waits for the newborn donor's list.

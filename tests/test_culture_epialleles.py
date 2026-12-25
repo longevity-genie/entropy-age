@@ -209,14 +209,18 @@ def test_a_false_read_two_start_neither_counts_nor_cancels_its_mate():
     assert alone["pos"].to_list() == [5, 7]
 
 
-def test_left_out_cpgs_remove_the_probes_on_and_near_them_on_their_own_chromosome(tmp_path):
-    path = tmp_path / "RUN.left_out_cpgs.tsv"
+def write_list(path, rows):
+    """A left-out list with one far CpG on each autosome, so that it counts as whole, then ``rows``."""
+    rows = [(str(n), 10**8, 8, 3) for n in range(1, 23)] + rows
     path.write_text(
         "contig\tposition\tstart\tend\tstrand_with_variant_signal\treason\treads\tmethylated\tunmethylated\n"
-        "1\t1000\t999\t1000\t+\tvariant\t8\t3\t5\n"
-        "X\t5000\t4999\t5000\t-\tvariant\t9\t1\t8\n"
+        + "".join(f"{c}\t{p}\t{p - 1}\t{p}\t+\tvariant\t{n}\t{m}\t{n - m}\n" for c, p, n, m in rows)
     )
-    left_out = ce.read_left_out(path)
+    return path
+
+
+def test_left_out_cpgs_remove_the_probes_on_and_near_them_on_their_own_chromosome(tmp_path):
+    left_out = ce.read_left_out(write_list(tmp_path / "RUN.tsv", [("1", 1000, 8, 3), ("X", 5000, 9, 1)]))
     probes = pl.DataFrame(
         {
             "cpg": ["on", "near", "edge", "beyond", "other_chrom", "on_x"],
@@ -228,11 +232,112 @@ def test_left_out_cpgs_remove_the_probes_on_and_near_them_on_their_own_chromosom
     assert ce.near_variant(probes, left_out, 150).to_list() == ["edge", "near", "on", "on_x"]
 
 
-def test_the_variant_check_refuses_when_no_list_is_there(tmp_path):
+def test_a_damaged_list_is_refused_rather_than_read_as_no_variants(tmp_path):
+    whole = write_list(tmp_path / "whole.tsv", []).read_text().splitlines(keepends=True)
+    damaged = {
+        "lists no CpG;": whole[:1],
+        "no CpG on chr22": whole[:-1],
+        "no CpG on chr1, ": [whole[0]] + ["NC_" + row for row in whole[1:]],
+        "empty value": whole + ["1\t\t\t\t+\tvariant\t8\t3\t5\n"],
+        "no column position": [whole[0].replace("position", "pos")] + whole[1:],
+        "cannot be read": [],
+    }
+    for why, lines in damaged.items():
+        path = tmp_path / "bad.tsv"
+        path.write_text("".join(lines))
+        with pytest.raises(SystemExit, match=why):
+            ce.read_left_out(path)
+
+
+@pytest.fixture
+def variant_world(tmp_path, monkeypatch):
+    """Two lines whose sets behave like their look-alikes, except that the OLD line's housekeeping probes on a variant
+    gain many discordant reads. Returns (run, lists folder, probes, captured tables)."""
+    rng = np.random.default_rng(5)
+    n = 6000
+    cpg = np.array([f"cg{i:05d}" for i in range(n)])
+    probes = pl.DataFrame(
+        {"cpg": cpg, "chrom": [f"chr{i % 22 + 1}" for i in range(n)], "pos": 10_000 * (np.arange(n) + 1)}
+    )
+    group = rng.choice([*ce.SETS, "none"], n)
+    variant = (rng.random(n) < 0.1) | ((group == "housekeeping") & (rng.random(n) < 0.3))
+    level = rng.uniform(0.1, 0.9, n)
     tallies = tmp_path / "tallies"
     tallies.mkdir()
-    for runs in ce.RUNS.values():
+    for (line, passage), runs in ce.RUNS.items():
         for r in runs:
-            pl.DataFrame({"cpg": ["a"]}).write_parquet(tallies / f"{r}.parquet")
+            depth = rng.integers(30, 60, n)
+            pdr = 0.2 + 0.5 * ((line == "OLD") & (passage > 2) & variant & (group == "housekeeping"))
+            pl.DataFrame(
+                {
+                    "cpg": cpg,
+                    "depth": depth,
+                    "methylated": rng.binomial(depth, level),
+                    "reads4": depth,
+                    "discordant": rng.binomial(depth, pdr),
+                }
+            ).write_parquet(tallies / f"{r}.parquet")
+    islands = pl.DataFrame({"cpg": cpg, "cpg_island": rng.random(n) < 0.5})
+    in_set = group != "none"
+    membership = pl.DataFrame({"feature": cpg[in_set], "group": group[in_set], "gene": cpg[in_set]})
+    monkeypatch.setattr(ce, "_promoter_probes", lambda paths: (islands, membership))
+    monkeypatch.setattr(ce, "_manifest", lambda paths: None)
+    monkeypatch.setattr(ce, "probe_positions", lambda manifest, promoter: probes)
+    tables = {}
+    monkeypatch.setattr(ce, "write_table", lambda table, path: tables.setdefault(path.name, table) is None or path)
+    lists = tmp_path / "lists"
+    lists.mkdir()
+
+    def rows(shift=0, levels=level):
+        return [
+            (str(i % 22 + 1), 10_000 * (int(i) + 1) + shift, 40, int(round(40 * levels[i])))
+            for i in np.flatnonzero(variant)
+        ]
+
+    def run():
+        tables.clear()
+        ce.variant_check(ce.ProjectPaths.default(), tallies, lists, n_shuffle=20)
+        return tables
+
+    return run, lists, rows, variant, group
+
+
+def test_the_variant_check_removes_a_gap_that_only_variant_probes_make(variant_world):
+    run, lists, rows, variant, group = variant_world
+    write_list(lists / "SRR27696463.left_out_cpgs.tsv", rows())
+    tables = run()
+    gaps = tables["variant_gaps"].filter(
+        pl.col("group") == "housekeeping", pl.col("comparison").str.starts_with("P2 -> P")
+    )
+    assert set(gaps["line"]) == {"OLD"} and set(gaps["comparison"]) == {"P2 -> P5", "P2 -> P8"}
+    for (probes,), part in gaps.group_by("probes"):
+        if probes == "all probes":
+            assert part["gap_sd"].min() > 0.5
+        else:
+            assert part["gap_sd"].abs().max() < 0.2
+    counts = tables["variant_counts"].filter(pl.col("probes") == "no flagged CpG within 0 bp")
+    dropped = dict(counts.select("group", "dropped").iter_rows())
+    assert dropped["promoter probes"] == variant.sum()
+    assert dropped["housekeeping"] == (variant & (group == "housekeeping")).sum()
+    status = tables["variant_lists"].sort("line")
+    assert status["line"].to_list() == ["NEO", "OLD"]
+    assert status["status"].to_list() == ["not checked: no list", "checked"]
+
+
+def test_a_list_from_another_build_or_sample_is_refused(variant_world):
+    run, lists, rows, variant, _ = variant_world
+    path = lists / "SRR27696464.left_out_cpgs.tsv"
+    write_list(path, rows(shift=137))
+    with pytest.raises(SystemExit, match="another genome build"):
+        run()
+    write_list(path, rows(levels=np.random.default_rng(1).random(variant.size)))
+    with pytest.raises(SystemExit, match="another sample"):
+        run()
+
+
+def test_the_variant_check_refuses_when_no_list_or_no_tally_is_there(tmp_path, variant_world):
+    run, *_ = variant_world
     with pytest.raises(SystemExit, match="left_out_cpgs"):
-        ce.variant_check(ce.ProjectPaths.default(), tallies, tmp_path)
+        run()
+    with pytest.raises(SystemExit, match="no tally for"):
+        ce.variant_check(ce.ProjectPaths.default(), tmp_path, tmp_path)
