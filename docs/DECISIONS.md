@@ -138,3 +138,17 @@ Rejected: (a) a new paper focus built on the bottom-up theories, because those t
 rest on one cohort; (b) holding the paper for the unknowns. Those are: division drives background drift, which needs
 sorted monocytes scored; rapamycin, where no chip-shared data is on disk; and Lunnon, which has no shared chip. None of
 them backs a claim the paper makes.
+
+## D9 — No letter to the editor about AI; Anton adds his own writing before submission (2026-12-25)
+
+Anton, 2026-12-25 (https://longevity-genie.zulipchat.com/#narrow/channel/653632/topic/human%20decisions/near/654958349), on the draft letter that asked the journal
+whether it takes a paper written by AI agents: "do not ask stupid questions like that, we will try to go around stuff
+later when I will have time for some human slop on top of AI slop".
+
+- The journal is not asked. The submission waits until he has time to work on the text himself.
+- The seat does not ask him again about the AI rule, the title, the affiliation or the statements meanwhile. It keeps the
+  paper correct and ready, and names what is missing once, when he takes the text up.
+- The seat's reading, his to correct: the paper's statement on AI use stays, and is brought in line with what he then
+  wrote himself.
+
+Rejected: asking the editor first (the lead's proposal).

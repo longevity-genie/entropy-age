@@ -13,13 +13,10 @@ Its title is "Active promoters drift less with age across human tissues and mamm
 
 One disagreement stays open in the paper. Arrays show a larger gap in dividing tissues, while single reads show equal gaps.
 
-**What waits on Anton**
+**What comes next**
 
-An earlier version of this message said that only the title was left. That was wrong.
+Anton will add his own writing to the text when he has time, and the paper is submitted after that ([his message](https://longevity-genie.zulipchat.com/#narrow/channel/653632/topic/human%20decisions/near/654958349)). Nothing is asked of him until then.
 
-1. The journal's AI rule. Springer Nature's guidance rules out AI that writes the discussion and interprets the findings by itself, and allows drafting that the author checks and declares. Our paper says that AI agents wrote the text, so the editor should be asked before we submit.
-2. Affiliation, funding, competing interests and contributions. The paper has none of them yet.
-3. The title ([desk question](https://github.com/longevity-genie/desk/issues/200), default: keep it).
-4. The request to IBIMA at the University of Rostock to pay the fee.
+When he takes the text up, it still needs his affiliation, funding, competing interests and contributions, and the request to IBIMA at the University of Rostock to pay the fee. The title stays as it is unless he changes it ([desk question](https://github.com/longevity-genie/desk/issues/200)).
 
-The argument-map check has been run. His open decisions are listed in `#entropy-age > human decisions`.
+The argument-map check has been run.

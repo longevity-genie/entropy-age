@@ -6,7 +6,7 @@ The order and the rule for each item are argued in `docs/RESEARCH_PLAN.md`.
 
 ## RM37 — Manuscript: submission to Clinical Epigenetics
 
-**State:** blocked: desk #200 (the title; default: keep it), and the points below, which that question does not cover · **Owner:** lead
+**State:** blocked: desk #200 (the title; default: keep it); the submission waits for Anton's own pass over the text (D9), do not ask him meanwhile · **Owner:** lead
 
 The paper is frozen for new analyses (D8). The numbers pass (2026-12-15), the online reference check (2026-12-14) and a
 whole-text submission pass (2026-12-25, 5e0a0cc) are done. Corrected 2026-12-25: this item said that only the title was
@@ -15,10 +15,8 @@ left; that was wrong. Left, all the author's:
 1. The journal's AI rule. The paper declares that AI agents produced the analyses, the code and the text. Search excerpts
    of Springer Nature's guidance (2026-12-25; the policy pages themselves answered 503) put AI that writes the discussion
    and interprets the findings by itself in the red category, and AI drafting that the author checks and declares in the
-   amber one. The rule saved in the manuscript plugin lists AI-written results or discussion as not permitted. Which side
-   this paper falls on is the editor's call. Ways out: ask the editor before submitting; or the author rewrites Results
-   and Discussion. Aging Cell is no sure way round: Wiley asks for disclosure and also that AI does not replace the
-   author's own judgement. The declaration stays true in every case.
+   amber one. The rule saved in the manuscript plugin lists AI-written results or discussion as not permitted. Settled by D9:
+   the editor is not asked, and Anton adds his own writing when he has time. The declaration is then brought in line.
 2. Affiliation, funding statement, competing interests and author's contributions: absent from the paper.
 3. The title (desk #200).
 4. IBIMA at the University of Rostock is to be asked to pay the fee.
