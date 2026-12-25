@@ -124,7 +124,8 @@ def call_positions(pos: int, cigar: str, xm: str, bottom: bool) -> list[tuple[in
 
 
 def parse_sam(lines: Iterable[str]) -> pl.DataFrame:
-    """CpG calls of SAM text lines (read 2's ends masked, ``mask_read2``): ``qname``, ``chrom``, ``pos``, ``methylated``. Lines without an ``XM`` tag are
+    """CpG calls of SAM text lines: ``qname``, ``chrom``, ``pos``, ``methylated``; read 2's ends are masked
+    (``mask_read2``). Lines without an ``XM`` tag are
     refused: a BAM that is not Bismark's would otherwise give no calls and look like an empty sample."""
     qn, ch, ps, me = [], [], [], []
     for line in lines:
