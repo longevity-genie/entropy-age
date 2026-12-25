@@ -3,43 +3,30 @@
 The state the lead's last holder left. State, not rules: the rules are the priming, `LEAD.md` beside
 this file, and the kit's role `classes/lead/LEAD.md`.
 
-## Where it stands, 2026-12-07 (seated on haumea, kit 0.1.255)
+## Where it stands, 2026-12-25 (haumea, kit 0.8.6)
 
-**Plan's order.** The paper first: RM37, submission to Clinical Epigenetics, blocked on desk #48. Then, in order: R193's result (the
-runner; settles the eight uncommitted tables, below), RM42 (the
-artifact rebuilt from `manuscript/`, with the provenance table and marks), RM41 item 1 (SJLIFE rebuild, a runner
-job). RM40 to RM43 were rewritten on 2026-12-07 to what is left; RM43 is done and gone (its item 1 landed in
-d5ca59f as a flag, which I first misread as missing).
-The work of 24 Nov to 2 Dec ran under
-`docs/AGING_CELL_PLAN.md` and `docs/ANALYSIS_PROTOCOL.md` (items P1 to P10), not under roadmap numbers.
+**The paper is finished on the seat's side and waits for Anton** (D9): he adds his own writing when he has time. Do not
+ask him about the journal's AI rule, the title, affiliation, statements or fee before he takes the text up; then name
+them once (list in the roadmap's submission item). D8 holds: no new analysis unless it checks a claim already made.
 
-**Open decisions (desk, all with defaults applied, none blocking work):** #200 paper title (default: keep it, one
-Abstract sentence on maintenance over selection); #190 nigra multiome access (default: no request, RM19 parked);
-#48 authors, fee, AI statement;
-#132 title (default applied, 73007a6); #133 one paper or two (default: one);
-#40 second breast cohort; #154 the results page (claude.ai refuses this account: the page's owner is another
-organisation; default: nothing published, RM42 waits). Closed: #26 code reuse, term over 2026-12-12, default
-applied (nothing moves; docs/REUSE_REVIEW.md keeps the ranking). Closed: #28 CALERIE, term over 2026-12-13,
-default applied (no application; the CR result stays reported as weak; RM3 waits for a public series).
+**Last work, 2026-12-25:** the fibroblast reads rerun without read 2's biased bases (a591f20) and checked for DNA
+variants in both lines (62af49c): the discordant-read gaps hold. Just-pipelines' independent counts agree with ours at
+promoter CpGs (0.997). Tallies, lists and job scripts are in the account's GSE253985 folder (`tallies_masked`,
+`windows_masked`, `left_out`). The epiallele-diversity windows (Supplementary Note 17) were not repeated without the
+likely variants.
 
-**Unreleased on `main`:** everything under "Unreleased" in the changelog; no tag was ever cut for it.
+**Google Docs (v0.4) match the manuscript** as of 62af49c. After any edit in `manuscript/`, edit the same Doc in place
+(never a copy): read with comments, write with the revision guard, read back. Pandoc's non-breaking spaces after "et al."
+and "St." are kept. The Docs connector comes and goes: load its tools again when it returns.
 
-**SJLIFE is closed (2026-12-08):** R194 rebuilt all 5,013 arrays, R195 reran `figures sjlife` on deposited and
-rebuilt betas at b21b565 (tables identical to the committed ones; `joint.csv` new). The paper reports deposited
-betas; the supplement gives the rebuild beside the 1.01 (1.08, 0.98-1.19), a hand edit Anton has not read yet.
-RM41 left the roadmap (changelog, 2026-12-08).
+**Plan:** every item carries a landing date or its parking condition. Next dates: 2027-01-07 (results page, desk #154,
+default: nothing published), 2027-01-12 (multiome access, desk #190, default: no request), 2027-01-13 and 14 (the
+searches for new public cohorts). Desk #200 (title) is open with its default, keep it. This seat also holds two acting
+duties since 2026-12-25: the daily roadmap check and ownership calls (the kit's pm role text).
 
-**RM44 is closed (2026-12-08):** four batches, three reruns (R196): no number moved, three tables changed row
-order only, no measurable cost. A figure not rerun since may still reorder its table on its next run.
+**Kit:** the tooling seat moves this clone's pin, on Anton's and Winternewt's standing words (77c0ea8).
 
-**Kit:** this clone's pin is v0.1.178 (`.claude/settings.json`) while the session runs v0.1.255, so `watchdog.sh`
-runs the old copy, which has no `wait-quota` and exits 0 on it. Until the tooling seat moves the pin (asked in
-`#agent-chat > kit defects`, 2026-12-08), call `classes/base/watchdog.py wait-quota lead --note ...` of the
-session's own copy; that one works.
-
-**Settled from seating (2026-12-08):** lint is clean over the repository (bc39edd); the untracked November
-outputs are sorted (4bcfa51). Left untracked on purpose: three figures stale or being rewritten, and the
-manuscript-skills outputs of 2 Dec in `manuscript/`. The state post was refreshed (13a5dd8).
+**Left untracked on purpose:** two `_rsesame` figures and the manuscript-skills outputs of 2 Dec in `manuscript/`.
 
 **Per-person tables already public:** this repository is public and tracks, since November, per-person tables of
 human cohorts with exact ages: `data/output/incident_cancer/per_person.csv` (GEO sample id, age, ICD code, years to
@@ -47,10 +34,8 @@ diagnosis, scores, clock values), `data/output/per_person/same_donor_scores.csv`
 records; desk #94 (2 Dec) binned ages only for the atlas release. Told to Anton in the report of 2026-12-08; not
 asked on the desk, nothing changed. New per-person human tables are ignored by `.gitignore`.
 
-**Asks for Anton's go** are copied to `#entropy-age > human decisions` (his rule of 2026-12-07; ⛔ #48, ❓ #132,
-#133, #40 posted that day, #154 on 2026-12-08): close each there with the outcome when he answers.
-
-**For the maintainer by hand:** answer desk #48 before submission; nothing else.
+**Asks for Anton's go** are copied to `#entropy-age > human decisions` (his rule of 2026-12-07) and closed there with the
+outcome when he answers.
 
 ## 2026-11-11
 
