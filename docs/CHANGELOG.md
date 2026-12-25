@@ -4,6 +4,12 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-25: The discordant-read gaps in culture are not made by DNA variants: both cell lines, 1,000 shuffles (job
+  7032179, 1 h 51 min, 2 cores, seed 42). Without every probe that has a flagged CpG within 500 bases, housekeeping reads
+  −0.045 and −0.104 SD (neonatal line, passages 5 and 8) and −0.098 and −0.162 (old line), against −0.041, −0.099, −0.099
+  and −0.164 with all probes. The null moves from −0.012 to −0.022 (p 0.05). Tables `variant_gaps.csv`,
+  `variant_counts.csv`, `variant_lists.csv`; a paragraph in Supplementary Note 11. Before this, an independent run by
+  just-pipelines agreed with our counts for one run at promoter CpGs (correlation 0.997).
 - 2026-12-25: Roadmap: every item names a landing date or the condition it is parked on, and who checks it; RM46 waits for the paper (its state said `building`, though only the short paper is left).
 - 2026-12-25: `culture_epialleles variants` reads just-pipelines' own list format (`start` counted from 0; no `position` column).
 - 2026-12-25: `culture_epialleles variants` after a review by a fresh subagent (Codex is down): a list that is empty, cut

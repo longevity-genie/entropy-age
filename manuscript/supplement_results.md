@@ -414,8 +414,20 @@ only part way (housekeeping −0.081 and −0.058, p 0.001), so those two measur
 in level predicts. The discordant-read null stays near zero for housekeeping (−0.012, p 0.21) and core-essential CpGs (+0.032, p 0.06),
 and the discordant-read gap remains: housekeeping −0.041 (P5) and
 −0.099 (P8) in the neonatal line, −0.099 and −0.164 in the old line; core-essential −0.033, −0.088, −0.102 and
-−0.139; non-essential +0.070, +0.152, +0.108 and +0.152 (all p at most 0.002). Limits: two lines, three passages, and a null at depth 6. Table:
-`data/output/culture_epialleles/gaps.csv`; code `culture_epialleles`.
+−0.139; non-essential +0.070, +0.152, +0.108 and +0.152 (all p at most 0.002).
+
+DNA variants of the donors do not make this gap. A C-to-T variant reads as an unmethylated cytosine, so a second pipeline
+listed the CpGs of one run per line that look like variants (at least a quarter of five or more reads on the opposite
+strand show another base than G). Of the 192,997 promoter probes, 1,385 sit on such a CpG in the neonatal line and 823 in
+the old line. Without every probe that has a flagged CpG within 500 bases, the length of the longest read pairs, the
+housekeeping gaps are −0.045 (P5) and −0.104 (P8) in the neonatal line and −0.098 and −0.162 in the old line. The
+core-essential gaps move by at most 0.003 SD, and the non-essential ones stay between +0.09 and +0.18 (all p at most
+0.005). The housekeeping null is −0.022 on these fewer probes (p 0.05), small against the gaps at passage 8.
+In the old line's run, about 5 % of the promoter probes had fewer than five reads on each strand, so a variant there
+could not be flagged.
+
+Limits: two lines, three passages, and a null at depth 6. Tables: `data/output/culture_epialleles/gaps.csv`,
+`variant_gaps.csv`, `variant_counts.csv`, `variant_lists.csv`; code `culture_epialleles`.
 
 In these series promoter drift in culture follows the division rate, and part of it accrues with time at
 a fixed number of doublings (between about a fifth and a half, depending on the model; Supplementary Note 17), and where there is drift the shield is mostly there. Testis is the

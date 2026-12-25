@@ -1,0 +1,33 @@
+line,probes,group,dropped,of
+NEO,all probes,promoter probes,0,192997
+NEO,all probes,core_essential,0,6891
+NEO,all probes,housekeeping,0,42173
+NEO,all probes,non_essential,0,4945
+NEO,no flagged CpG within 0 bp,promoter probes,1385,192997
+NEO,no flagged CpG within 0 bp,core_essential,30,6891
+NEO,no flagged CpG within 0 bp,housekeeping,210,42173
+NEO,no flagged CpG within 0 bp,non_essential,50,4945
+NEO,no flagged CpG within 150 bp,promoter probes,22870,192997
+NEO,no flagged CpG within 150 bp,core_essential,811,6891
+NEO,no flagged CpG within 150 bp,housekeeping,4826,42173
+NEO,no flagged CpG within 150 bp,non_essential,551,4945
+NEO,no flagged CpG within 500 bp,promoter probes,59686,192997
+NEO,no flagged CpG within 500 bp,core_essential,2158,6891
+NEO,no flagged CpG within 500 bp,housekeeping,12554,42173
+NEO,no flagged CpG within 500 bp,non_essential,1435,4945
+OLD,all probes,promoter probes,0,192997
+OLD,all probes,core_essential,0,6891
+OLD,all probes,housekeeping,0,42173
+OLD,all probes,non_essential,0,4945
+OLD,no flagged CpG within 0 bp,promoter probes,823,192997
+OLD,no flagged CpG within 0 bp,core_essential,13,6891
+OLD,no flagged CpG within 0 bp,housekeeping,120,42173
+OLD,no flagged CpG within 0 bp,non_essential,35,4945
+OLD,no flagged CpG within 150 bp,promoter probes,15570,192997
+OLD,no flagged CpG within 150 bp,core_essential,521,6891
+OLD,no flagged CpG within 150 bp,housekeeping,3288,42173
+OLD,no flagged CpG within 150 bp,non_essential,352,4945
+OLD,no flagged CpG within 500 bp,promoter probes,42023,192997
+OLD,no flagged CpG within 500 bp,core_essential,1501,6891
+OLD,no flagged CpG within 500 bp,housekeeping,9029,42173
+OLD,no flagged CpG within 500 bp,non_essential,922,4945

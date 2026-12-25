@@ -23,18 +23,8 @@ left; that was wrong. Left, all the author's:
 
 
 
-The three v0.4 Google Docs match the manuscript as of a591f20 (2026-12-25, read back).
-
-The lead's, and no reason to hold the submission: just-pipelines ran SRR27696463 independently and reports a correlation
-of 0.997 with our counts at promoter CpGs (2026-12-25). It leaves out 2,920 of our promoter CpGs with 10 reads or more,
-probably DNA variants, which look like lost methylation in bisulfite-type reads. The older donor's list is
-here (2026-12-25, SRR27696463): 823 of 192,997 promoter probes sit on such a CpG, 120 of them housekeeping. A trial of
-`culture_epialleles variants` leaves the old line's gaps where they were (housekeeping by passage 8: −0.164 over all
-probes, −0.164 without those, −0.162 without any probe within 150 or 500 bp of one). The code is reviewed and its faults
-fixed (2026-12-25). The newborn's list is here too (SRR27696464: 1,385 promoter probes on such a CpG), and both
-lists agree with our own counts (levels correlate at 0.98). Left: read the full run with 1,000 shuffles for both lines
-(job 7031530), and a sentence in Supplementary Note 11. That sentence says "no CpG flagged as a likely variant": by the review's estimate about 5 % of the
-promoter probes had too few reads on both strands to be flagged, and more of the non-essential ones than of the others.
+The three v0.4 Google Docs match the manuscript as of a591f20 (2026-12-25, read back); the paragraph on DNA variants in
+Supplementary Note 11 came after that.
 
 ## RM42 — Provenance of every comparison: the artifact's table and icons
 
