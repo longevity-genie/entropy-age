@@ -187,3 +187,23 @@ def test_an_independent_stratifier_removes_the_gap_two_readings_of_one_sample_ma
         assert r["gap_sd"] < r["null_low"] and r["p_shuffle"] < 0.01
     for r in level_gap(reference):
         assert r["p_shuffle"] > 0.01
+
+
+def test_read_two_loses_its_false_ends_in_both_orientations_and_read_one_keeps_all():
+    xm = "Z" * 150
+    forward, reverse = ce.mask_read2(163, xm), ce.mask_read2(147, xm)
+    kept = "Z" * (ce.R2_LAST - 1 - ce.R2_START)
+    assert forward == "." * ce.R2_START + kept + "."
+    assert reverse == "." + kept + "." * ce.R2_START  # stored in reference orientation: it starts at the right
+    assert ce.mask_read2(99, xm) == xm and ce.mask_read2(83, xm) == xm
+    assert ce.mask_read2(163, "ZZ") == ".."  # a read shorter than the mask
+    assert ce.mask_read2(163, "ZZZZZ") == "...ZZ"  # trimmed before base 150: nothing taken off its end
+
+
+def test_a_false_read_two_start_neither_counts_nor_cancels_its_mate():
+    mate1 = sam("q", "chr1", 1, "8M", "Z.Z.Z.Z.")
+    mate2 = sam("q", "chr1", 1, "8M", "z.z.Z.Z.").replace("\t99\t", "\t163\t")
+    calls = ce.pair_calls(ce.parse_sam([mate1, mate2]))
+    assert dict(calls.select("pos", "methylated").iter_rows()) == {1: True, 3: True, 5: True, 7: True}
+    alone = ce.parse_sam([mate2])
+    assert alone["pos"].to_list() == [5, 7]

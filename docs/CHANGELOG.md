@@ -4,6 +4,9 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-25: `culture_epialleles.parse_sam` masks read 2's first three bases and its base 150 (`mask_read2`), used by
+  `culture_windows` too. Found while answering the just-pipelines lead: Bismark's M-bias tables show these positions 2,
+  24, 60 and 100 % methylated against 66 % inside the read, in all seven GSE253985 runs. Both analyses are rerun.
 - 2026-12-25: The division-free floor on the series that separate doublings from days (RM46 steps 1 and 2): new figure
   target `culture_pace_primary` (tables only), with tests. The floor is above zero under every weighting; its share of
   look-alike drift is 0.17 to 0.23 over arrays and 0.26 to 0.46 over arms. A fresh subagent reviewed the code (Codex is

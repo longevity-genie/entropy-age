@@ -70,6 +70,24 @@ RUNS = {
 HALVES = ("SRR27696462", "SRR27696463")  # one library, two runs: the design's null
 MEASURES = ("level_change", "kl", "pdr_change")
 _CIGAR = re.compile(r"(\d+)([MIDNSHP=X])")
+#: Read 2's false calls in these libraries (Bismark's M-bias tables, all seven runs): bases 1 to 3 read 2, 24 and 60 %
+#: methylated against 66 % further in, and base 150 reads 100 %. No call is taken there (found 2026-12-25; the runs
+#: before that date took them, about 1.3 % of all CpG calls).
+R2_START = 3
+R2_LAST = 150
+
+
+def mask_read2(flag: int, xm: str) -> str:
+    """``xm`` with the calls of read 2's first ``R2_START`` bases and of base ``R2_LAST`` blanked. ``xm`` is stored in
+    reference orientation, so a reverse-mapped read (flag 16) starts at its right end. Read 1 comes back unchanged."""
+    if not flag & 128:
+        return xm
+    s = xm[::-1] if flag & 16 else xm
+    n = min(R2_START, len(s))
+    s = "." * n + s[n:]
+    if len(s) >= R2_LAST:
+        s = s[: R2_LAST - 1] + "." + s[R2_LAST:]
+    return s[::-1] if flag & 16 else s
 
 
 # ----------------------------------------------------------------------------- reads -> calls
@@ -106,7 +124,7 @@ def call_positions(pos: int, cigar: str, xm: str, bottom: bool) -> list[tuple[in
 
 
 def parse_sam(lines: Iterable[str]) -> pl.DataFrame:
-    """CpG calls of SAM text lines: ``qname``, ``chrom``, ``pos``, ``methylated``. Lines without an ``XM`` tag are
+    """CpG calls of SAM text lines (read 2's ends masked, ``mask_read2``): ``qname``, ``chrom``, ``pos``, ``methylated``. Lines without an ``XM`` tag are
     refused: a BAM that is not Bismark's would otherwise give no calls and look like an empty sample."""
     qn, ch, ps, me = [], [], [], []
     for line in lines:
@@ -116,7 +134,7 @@ def parse_sam(lines: Iterable[str]) -> pl.DataFrame:
         tags = {t[:2]: t[5:] for t in f[11:]}
         if "XM" not in tags or "XG" not in tags:
             raise ValueError(f"culture_epialleles: a read without Bismark's XM/XG tags: {f[0]}")
-        for p, m in call_positions(int(f[3]), f[5], tags["XM"], tags["XG"] == "GA"):
+        for p, m in call_positions(int(f[3]), f[5], mask_read2(int(f[1]), tags["XM"]), tags["XG"] == "GA"):
             qn.append(f[0])
             ch.append(f[2])
             ps.append(p)

@@ -23,6 +23,11 @@ left; that was wrong. Left, all the author's:
 3. The title (desk #200).
 4. IBIMA at the University of Rostock is to be asked to pay the fee.
 
+5. The lead's: the culture results on single reads are being rerun (2026-12-25). Read 2 of all seven GSE253985 runs starts
+   with three falsely unmethylated bases (2, 24 and 60 % against 66 %), and we had not masked them, about 1.3 % of CpG
+   calls. The paper's discordant-read paragraph and Supplementary Notes 11 and 17 rest on these reads. The text waits for
+   the masked tables. Bismark's own CpG reports carry the same false calls and are not used for a result.
+
 The Google Docs still show the text before the submission pass; the update waits on a new sign-in to the connector.
 
 ## RM42 — Provenance of every comparison: the artifact's table and icons
