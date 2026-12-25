@@ -7,6 +7,12 @@ Newest first.
 - 2026-12-25: `culture_epialleles.parse_sam` masks read 2's first three bases and its base 150 (`mask_read2`), used by
   `culture_windows` too. Found while answering the just-pipelines lead: Bismark's M-bias tables show these positions 2,
   24, 60 and 100 % methylated against 66 % inside the read, in all seven GSE253985 runs. Both analyses are rerun.
+- 2026-12-25: The masked rerun is read, and the single-read results hold. Discordant-read gaps at housekeeping and
+  core-essential CpGs move by at most 0.003 SD (housekeeping -0.041, -0.099, -0.099, -0.164; null -0.012, p 0.21).
+  Housekeeping windows gain less epiallele diversity than their look-alikes by -2.3 and -4.7 x 10^-3 bits per CpG (were
+  -2.1 and -4.4). Two statements are weaker: one split-half null in the neonatal line now excludes zero (-1.4 x 10^-3),
+  and the neonatal gap is resolved to passage 5 only. Updated: paper, Supplementary Notes 11 and 17, theory test 11, run
+  log, roadmap.
 - 2026-12-25: The division-free floor on the series that separate doublings from days (RM46 steps 1 and 2): new figure
   target `culture_pace_primary` (tables only), with tests. The floor is above zero under every weighting; its share of
   look-alike drift is 0.17 to 0.23 over arrays and 0.26 to 0.46 over arms. A fresh subagent reviewed the code (Codex is

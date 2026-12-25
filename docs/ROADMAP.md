@@ -23,12 +23,9 @@ left; that was wrong. Left, all the author's:
 3. The title (desk #200).
 4. IBIMA at the University of Rostock is to be asked to pay the fee.
 
-5. The lead's: the culture results on single reads are being rerun (2026-12-25). Read 2 of all seven GSE253985 runs starts
-   with three falsely unmethylated bases (2, 24 and 60 % against 66 %), and we had not masked them, about 1.3 % of CpG
-   calls. The paper's discordant-read paragraph and Supplementary Notes 11 and 17 rest on these reads. The text waits for
-   the masked tables. Bismark's own CpG reports carry the same false calls and are not used for a result.
 
-The Google Docs still show the text before the submission pass; the update waits on a new sign-in to the connector.
+
+The Google Docs still show the text before the submission pass (the lead's to update in place).
 
 ## RM42 — Provenance of every comparison: the artifact's table and icons
 
@@ -119,7 +116,8 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
   as the true-level mismatch predicted. PDR: the null stays near zero (housekeeping −0.015, p 0.12; core-essential
   +0.037), and the passages keep their gap under the independent stratifier: housekeeping −0.041 (P5) and −0.098
   (P8) in the neonatal line, −0.099 and −0.163 in the old; core-essential −0.032, −0.090, −0.102, −0.137. Mean PDR
-  rises with passage (old line 0.240, 0.273, 0.278). Reading: essential promoters gain discordant reads more slowly
+  rises with passage (old line 0.240, 0.273, 0.278). Rerun with read 2's false start masked (2026-12-25): the same gaps
+  within 0.003 SD (housekeeping −0.041, −0.099, −0.099, −0.164; null −0.012). Reading: essential promoters gain discordant reads more slowly
   than matched CpGs as fibroblasts divide, and the gap grows with doublings in both lines. Left as caveats: the null
   runs at depth 6 against 15-24, and two lines only. In the paper since 2026-12-14 (Results, after the culture
   shield; Supplementary Note 11).

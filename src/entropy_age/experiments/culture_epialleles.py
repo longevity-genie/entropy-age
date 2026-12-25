@@ -25,8 +25,8 @@ streams the unsorted, deduplicated BAM, mates adjacent) and writes a per-probe t
 tallies of all seven runs from ``ENTROPY_AGE_CULTURE_TALLIES`` (default ``data/interim/culture_epialleles``) and
 refuses when one is missing. Checked on R197's first run (SRR27696462): on chr1 the tally's depth equals that of
 Bismark's own CpG report at 99.6 % of 19,112 probes (correlation 0.9995; the rest is mate-overlap handling), in
-74 s for a 7.6 GB BAM. Usage: ``python -m entropy_age.experiments.culture_epialleles extract BAM OUT`` and
-``... analyse``.
+74 s for a 7.6 GB BAM (measured before ``mask_read2``, which drops calls Bismark's report keeps). Usage:
+``python -m entropy_age.experiments.culture_epialleles extract BAM OUT`` and ``... analyse``.
 """
 
 from __future__ import annotations

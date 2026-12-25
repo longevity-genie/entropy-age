@@ -339,7 +339,7 @@ In these data we counted, at each promoter CpG, the share of reads covering four
 on island status and level, with the level read in the other line so that the matching does not share the noise of
 the change. The gap was −0.04 SD by passage 5 and −0.10 by passage 8 in the neonatal line, and −0.10 and −0.16 in the
 old line (each outside 1,000 within-stratum shuffles). Non-essential promoters gained discordant reads faster (+0.07
-to +0.15). Two sequencing runs of one sample, compared the same way, gave −0.015 (p 0.12). The study has two lines, and
+to +0.15). Two sequencing runs of one sample, compared the same way, gave −0.012 (p 0.21). The study has two lines, and
 its technical null runs at lower depth (6 reads against 15 to 19 in the passage comparisons), so we read it as a first read-level indication that
 the shield builds within molecules as cells divide (Supplementary Note 11).
 

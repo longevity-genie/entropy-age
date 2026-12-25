@@ -24,6 +24,12 @@ commit it ran, its job ids, its scale and seed, and its result or its failure wi
   `coverage.csv`, `samples.csv`; `gaps` as parquet only, too many rows for the CSV copy); the reading is in
   `theory/README.md`, test 11.
 
+- **Superseded 2026-12-25 (lead):** `culture_epialleles` (R197) and `culture_windows` rerun at b3b96b2 with read 2's first
+  three bases and base 150 left out (seven extractions each; analyses 7024770, 54 min 36 s, and 7024778, 1 h 48 min 46 s,
+  seed 42). Common panel now 82,715 and 63,449 windows at depth 4, 15,115 and 6,695 at depth 8. Look-alikes +3.1 and
+  +2.3 x 10^-3; old line's diverse windows -13.9 x 10^-3; housekeeping gap -2.3 (-3.0 to -1.6) and -4.7 x 10^-3 (-5.7 to
+  -3.9). Tables in `data/output/` are the masked ones.
+
 ## R209 — theory test 9, `figures within_person_split` (theory/README.md, test 9), 2026-12-11
 
 - **Run:** `entropy-age figures within_person_split --scale paper --seed 42`, 8 cores, 32 GB asked, compute partition

@@ -400,18 +400,21 @@ proportions that were not held.
 *Discordant reads in passaged fibroblasts.* GSE253985 (Moqri et al. 2024; BioProject PRJNA1068062): enzymatic
 whole-genome methylation sequencing of a neonatal foreskin and an 86-year-old dermal fibroblast line at passages 2,
 5 and 8, aligned with Bismark (median depth 15 to 24 at about 190,000 promoter CpGs of the 450k design per
-comparison). Per CpG, the discordant-read share is the fraction of read pairs carrying four or more CpGs whose calls
+comparison). The first three bases of read 2 and its base 150 were left out in every run: in all seven runs they read
+2, 24, 60 and 100 % methylated against about 66 % inside the read, a trace of library preparation. With these bases
+kept, the discordant-read gaps below differ by at most 0.003 SD for housekeeping and core-essential CpGs and by at most
+0.013 SD for non-essential ones. Per CpG, the discordant-read share is the fraction of read pairs carrying four or more CpGs whose calls
 disagree. Each set's change from passage 2 was compared with CpGs matched on island status, level decile and depth
 tertile, and the gap is given in SD of the matched CpGs' change, with 1,000 shuffles of set labels within strata as
 the null. Stratified on each line's own passage-2 level, level change and relative entropy show gaps of −0.06 to
 −0.11 SD, but so does the technical null (the old line's two passage-2 runs against each other; −0.07 to −0.11,
 p 0.001). That is regression to the mean: a set that truly sits low regresses less than controls picked by a noisy
 low reading. Stratified instead on the other line's passage-2 level, the level and relative-entropy nulls shrink
-only part way (housekeeping −0.082 and −0.059, p 0.001), so those two measures stay unreadable, as a true difference
-in level predicts. The discordant-read null stays near zero (housekeeping −0.015, p 0.12; core-essential +0.037),
-and the discordant-read gap remains: housekeeping −0.041 (P5) and −0.098 (P8) in the neonatal line, −0.099 and
-−0.163 in the old line; core-essential −0.032, −0.090, −0.102 and −0.137; non-essential +0.073, +0.150, +0.099 and
-+0.139 (all p 0.001). Limits: two lines, three passages, and a null at depth 6. Table:
+only part way (housekeeping −0.081 and −0.058, p 0.001), so those two measures stay unreadable, as a true difference
+in level predicts. The discordant-read null stays near zero for housekeeping (−0.012, p 0.21) and core-essential CpGs (+0.032, p 0.06),
+and the discordant-read gap remains: housekeeping −0.041 (P5) and
+−0.099 (P8) in the neonatal line, −0.099 and −0.164 in the old line; core-essential −0.033, −0.088, −0.102 and
+−0.139; non-essential +0.070, +0.152, +0.108 and +0.152 (all p at most 0.002). Limits: two lines, three passages, and a null at depth 6. Table:
 `data/output/culture_epialleles/gaps.csv`; code `culture_epialleles`.
 
 In these series promoter drift in culture follows the division rate, and part of it accrues with time at
@@ -888,21 +891,25 @@ confounding by expression; entropy's slope also falls when a CpG moves toward 0 
 two passaged fibroblast lines of GSE253985 (neonatal foreskin and an 86-year-old donor's dermis, passages 2, 5 and 8;
 the discordant-read paragraph of Supplementary Note 11), each promoter probe opened a window of four consecutive CpGs,
 and each read pair calling all four gave one epiallele; the fragments per window were cut by rarefaction to 4 (and, as
-a check, 8) in every sample, and diversity was the Shannon entropy of the epialleles in bits per CpG (higher, more
+a check, 8) in every sample, with the same bases of read 2 left out, and diversity was the Shannon entropy of the epialleles in bits per CpG (higher, more
 diverse). Intervals come from 200 resamples of 1 Mb genomic blocks, and two nulls carry no biology: each sample's read
 pairs split in two and compared on the same windows, and the old line's two runs of one passage-2 library. Selection
 among dividing cells predicts that clones sweeping through the culture lower the diversity of the look-alikes. In
-both lines look-alike diversity rose from passage 2 to 8, by +3.1 × 10⁻³ bits per CpG in the neonatal line (+2.5 to +3.7 ×
-10⁻³) and +1.8 × 10⁻³ in the old line (+1.1 to +2.6 × 10⁻³), with split-half nulls between −0.2 and +0.3 × 10⁻³. Only
-in the old line did the windows already diverse at passage 2 lose diversity, from passage 5 to 8 (−14.7 × 10⁻³, −17.1 to
-−12.4 × 10⁻³; nulls reaching −4.6 × 10⁻³), and over the same interval they gained methylation (+0.016 in mean level), a
+both lines look-alike diversity rose from passage 2 to 8, by +3.1 × 10⁻³ bits per CpG in the neonatal line (+2.5 to +3.8 ×
+10⁻³) and +2.3 × 10⁻³ in the old line (+1.6 to +3.1 × 10⁻³), with split-half nulls between −0.4 and +0.2 × 10⁻³. Only
+in the old line did the windows already diverse at passage 2 lose diversity, from passage 5 to 8 (−13.9 × 10⁻³, −16.4 to
+−11.9 × 10⁻³; nulls reaching −5.2 × 10⁻³), and over the same interval they gained methylation (+0.017 in mean level), a
 directed change that lowers diversity as a sweep would. Housekeeping windows, matched on island status, the other
 line's passage-2 level decile and fragment count, gained less diversity than their look-alikes (below zero, the set
-gains less): −2.1 × 10⁻³ in the neonatal line (−2.9 to −1.4 × 10⁻³) and −4.4 × 10⁻³ in the old line (−5.4 to −3.6 ×
-10⁻³), against nulls of −1.0 to +0.3 × 10⁻³. The gap held at 8 fragments (−3.2 and −5.6 × 10⁻³), with the other
-line's passage-2 diversity added to the matching, and in the old line without its smaller passage-2 run, and it accrued
-in both three-passage intervals; whether by the same amount in each could not be decided (housekeeping, second interval
-over the first, 0.38, −0.14 to 1.13, and 1.00, 0.42 to 1.84). Caveats: two lines, one culture each, so the intervals
+gains less): −2.3 × 10⁻³ in the neonatal line (−3.0 to −1.6 × 10⁻³) and −4.7 × 10⁻³ in the old line (−5.7 to −3.9 ×
+10⁻³), against nulls of −1.4 to +0.3 × 10⁻³. The largest null, between the two halves of the neonatal passage-5 reads,
+itself excludes zero (−1.4, −2.4 to −0.4 × 10⁻³), so the neonatal gap stands out from noise less clearly than the old
+line's. The gap held at 8 fragments (−3.3 and −5.7 × 10⁻³, where the nulls are wider, −3.5 to +3.3 × 10⁻³), with the
+other line's passage-2 diversity added to the matching, and in the old line without its smaller passage-2 run. In the
+old line it accrued in both three-passage intervals (−2.2 and −2.6 × 10⁻³). In the neonatal line it accrued by passage
+5 (−1.9 × 10⁻³), and the later interval is unresolved (−0.4, −1.1 to +0.3 × 10⁻³). Whether the amount per interval is
+constant could not be decided (housekeeping, second interval over the first, 0.21, −0.11 to 0.64, and 1.17, 0.58 to
+2.28). Caveats: two lines, one culture each, so the intervals
 resample windows; the steps are passages, with no counted doublings; the old line's late loss of diversity at diverse
 windows is consistent with a narrowing to fewer clones as well as with the methylation gain, which this design cannot
 tell apart. Table: `data/output/culture_windows/`; code `culture_windows`.
