@@ -176,6 +176,7 @@ from entropy_age.experiments.culture_arms import (  # noqa: E402
     TERT_SERIES,
     mitotic_loss,
     mortal_immortal,
+    pace_arm_table,
     pace_effects,
     pace_fit,
     pace_quantities,
@@ -183,6 +184,9 @@ from entropy_age.experiments.culture_arms import (  # noqa: E402
     pace_sizes,
     pd_left_share,
     per_doubling,
+    rate_space,
+    rate_space_effects,
+    separating_experiments,
 )
 
 PER_PD, PER_DAY = 0.004, 0.002  # look-alike drift C per 10 doublings and per 100 days
@@ -409,3 +413,34 @@ def test_clock_pace_reads_no_doubling_term_when_the_clock_only_follows_drift():
     ).row(0, named=True)
     assert row["ci_low"] <= 0 <= row["ci_high"]
     assert table.filter(pl.col("term") == "samples")["ci_low"].is_null().all()  # sizes carry no interval
+
+
+def test_only_series_with_arms_of_different_rates_are_primary():
+    f = _pace().rename({c: c.replace("_hk", "_housekeeping") for c in ("C_hk", "Q_hk", "B_hk", "P_hk")})
+    rule = {r["series"]: r for r in separating_experiments(pace_arm_table(f, "housekeeping")).to_dicts()}
+    assert rule["Arms"]["primary"] and rule["Arms"]["separating"] == 4
+    assert not rule["Passaged"]["primary"] and rule["Passaged"]["separating"] == 0  # curvature is not separation
+    assert not rule["Confluent"]["primary"]
+    assert "BJ" not in rule  # no days recorded
+
+
+def test_rate_space_recovers_the_floor_and_the_doubling_term():
+    f = _series("Arms", (("agent=control", 0.5), ("agent=slow", 0.1), ("agent=Contact_Inhibition", 0.002)), 6, 1)
+    f = f.rename({c: c.replace("_hk", "_housekeeping") for c in ("C_hk", "Q_hk", "B_hk", "P_hk")})
+    e = rate_space_effects(pace_arm_table(f, "housekeeping"), np.random.default_rng(0), draws=40)
+    for which in ("all", "dividing"):
+        for weights in ("precision", "equal"):
+            sel = e.filter(arms=which, weights=weights, scope="shared", score="C")
+            got = dict(zip(sel["term"], sel["estimate"], strict=True))
+            assert got["c0 shared"] == pytest.approx(PER_DAY, rel=0.05)
+            assert got["per_10_pd"] == pytest.approx(PER_PD, rel=0.05)
+    q = e.filter(arms="all", weights="precision", scope="shared", score="Q", term="c0 shared")["estimate"][0]
+    assert q == pytest.approx(SHARE_DAY * PER_DAY, rel=0.1)
+
+
+def test_rate_space_without_a_floor_reads_zero():
+    f = _series("Arms", (("agent=control", 0.5), ("agent=slow", 0.1)), 6, 1)
+    f = f.with_columns(C_hk=PER_PD * pl.col("doublings_gained") / 10)
+    f = f.rename({c: c.replace("_hk", "_housekeeping") for c in ("C_hk", "Q_hk", "B_hk", "P_hk")})
+    q = rate_space(pace_arm_table(f, "housekeeping"))
+    assert q["all|precision|shared|C|c0 shared"] == pytest.approx(0, abs=0.02 * PER_DAY)

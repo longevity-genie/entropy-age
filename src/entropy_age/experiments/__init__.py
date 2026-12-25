@@ -190,6 +190,7 @@ FIGURES: dict[str, Callable[[Context], list[Path]]] = {
     "culture_rates": culture_rates.run,
     "culture_arms": culture_arms.run,
     "culture_pace": culture_arms.run_pace,
+    "culture_pace_primary": culture_arms.run_pace_primary,
     "culture_clocks": culture_arms.run_clock_pace,
     "chromatin": chromatin_match.run,
     "chromatin_clocks": chromatin_clocks.run,

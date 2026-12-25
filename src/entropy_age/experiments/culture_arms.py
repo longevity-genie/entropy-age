@@ -1089,6 +1089,131 @@ def pace_sizes(pooled: pl.DataFrame) -> pl.DataFrame:
     return sizes.with_columns(pd_left_share=pl.col("series").replace_strict(left, return_dtype=pl.Float64))
 
 
+# --------------------------------------------- the primary model: only series whose arms separate doublings from days
+#: The rule, set on the design before the rerun (RM46, step 1): an experiment (one line in one sub-experiment)
+#: separates the two terms when it holds a dividing arm and another arm growing at ``SLOW_RATIO`` of its rate or
+#: slower over the same days; a series enters the primary model with ``MIN_UNITS`` such experiments or more. A
+#: single passaged arm separates them only by the curvature of its growth and never qualifies.
+SLOW_RATIO = 0.75
+
+
+def pace_arm_table(frame: pl.DataFrame, group: str) -> pl.DataFrame:
+    """``arm_table`` per series over the pooled samples (``pace_samples``), with ``series``; series without days
+    give no arms."""
+    parts = []
+    for (series,), s in frame.drop_nulls("days").group_by("series", maintain_order=True):
+        missing = [f"{x}_{group}" for x in SCORES if f"{x}_{group}" not in s.columns]
+        arms = arm_table(s.with_columns(pl.lit(None, dtype=pl.Float64).alias(c) for c in missing), group)
+        if arms.height:
+            parts.append(arms.with_columns(series=pl.lit(series)))
+    return pl.concat(parts, how="diagonal_relaxed")
+
+
+def separating_experiments(arms: pl.DataFrame) -> pl.DataFrame:
+    """Per series: experiments, those that separate doublings from days, and whether the series is ``primary``."""
+    rows = []
+    for (series,), s in arms.group_by("series", maintain_order=True):
+        separating = 0
+        experiments = s.partition_by("subexperiment", "donor")
+        for e in experiments:
+            r = e["rate_pd_per_day"].to_numpy()
+            r = r[np.isfinite(r)]
+            separating += bool(r.size >= 2 and r.max() > DIVIDING and r.min() <= SLOW_RATIO * r.max())
+        rows.append(
+            {
+                "series": series,
+                "experiments": len(experiments),
+                "separating": separating,
+                "primary": separating >= MIN_UNITS,
+            }
+        )
+    return pl.DataFrame(rows)
+
+
+def rate_space(arms: pl.DataFrame) -> dict[str, float]:
+    """Drift per 100 days of each arm = c0 + c1 x its division rate: ``c0`` is the drift at rate 0, the floor (RM46,
+    step 2). Keys ``arms|weights|scope|score|term``. ``arms``: every arm, or the dividing ones alone (c0 is then an
+    extrapolation). ``weights``: samples x days_span^2, the precision of an arm's slope up to its residual variance
+    (primary), or equal. ``scope``: one c0 for all series, or one per series with c1 shared. ``floor_share`` is c0
+    over the drift fitted at the median dividing rate; NaN when that drift is not above 0."""
+    out: dict[str, float] = {}
+    rate = arms["rate_pd_per_day"].to_numpy()
+    series = arms["series"].to_numpy()
+    span = arms["samples"].to_numpy() * arms["days_span"].to_numpy() ** 2
+    for score in ("C", "Q", "B", "P"):
+        y = arms[f"{score}_per_100_days"].cast(pl.Float64).fill_null(np.nan).to_numpy()
+        for which, keep in (("all", np.isfinite(rate)), ("dividing", rate > DIVIDING)):
+            ok = keep & np.isfinite(y)
+            names = sorted(set(series[ok]))
+            if ok.sum() < 5 or np.ptp(rate[ok]) == 0:
+                continue
+            for weights, w in (("precision", span), ("equal", np.ones_like(span))):
+                root = np.sqrt(w[ok])
+                for scope, levels in (("shared", ["shared"]), ("series", names)):
+                    dummies = [np.ones(ok.sum()) if g == "shared" else (series[ok] == g) * 1.0 for g in levels]
+                    x = np.column_stack([*dummies, rate[ok]])
+                    if np.linalg.matrix_rank(x * root[:, None]) < x.shape[1]:
+                        continue
+                    coef, *_ = np.linalg.lstsq(x * root[:, None], y[ok] * root, rcond=None)
+                    key = f"{which}|{weights}|{scope}|{score}"
+                    out |= {f"{key}|c0 {g}": float(c) for g, c in zip(levels, coef, strict=False)}
+                    out[f"{key}|per_10_pd"] = float(coef[-1]) / 10  # per 100 days per (PD a day) = per 100 PD
+                    if scope == "shared":
+                        total = coef[0] + coef[-1] * np.median(rate[ok & (rate > DIVIDING)])
+                        out[f"{key}|floor_share"] = float(coef[0] / total) if total > 0 else float("nan")
+                        out[f"{key}|arms"] = float(ok.sum())
+    return out
+
+
+def rate_space_effects(arms: pl.DataFrame, rng: np.random.Generator, draws: int = DRAWS) -> pl.DataFrame:
+    """``rate_space`` with 95 % intervals from resampling lines within each series."""
+    point = rate_space(arms)
+    boot = [rate_space(_resample_within_series(arms, rng)) for _ in range(draws)]
+    rows = []
+    for k, v in point.items():
+        which, weights, scope, score, term = k.split("|", 4)
+        row = {"arms": which, "weights": weights, "scope": scope, "score": score, "term": term, "estimate": v}
+        if term != "arms":
+            lo, hi, valid = _ci(np.array([b.get(k, np.nan) for b in boot], dtype=float), v)
+            row |= {"ci_low": lo, "ci_high": hi, "valid_draws": valid}
+        rows.append(row)
+    return pl.DataFrame(rows, infer_schema_length=None)
+
+
+def run_pace_primary(ctx: Context) -> list[Path]:
+    """``entropy-age figures culture_pace_primary`` (after ``figures passage_pipelines passage_others``): the shared
+    model on the series that separate doublings from days, and the floor from arms in rate space. Tables only."""
+    paths = {s: ctx.paths.output / f / "sample_scores.parquet" for s, f in PACE_SOURCES.items()}
+    others_path = ctx.paths.output / OTHERS / "sample_scores.parquet"
+    missing = [str(p) for p in [*paths.values(), others_path] if not p.exists()]
+    if missing:
+        print(f"culture_pace_primary: {', '.join(missing)} missing. Nothing was run.", file=sys.stderr)
+        return []
+    frames = {s: pl.read_parquet(p) for s, p in paths.items()}
+    others = pl.read_parquet(others_path)
+    frames |= {n: f for (n,), f in others.group_by("series", maintain_order=True)}
+    pooled = pace_samples(frames)
+    out = ctx.out_dir("culture_pace_primary")
+    effects, floors = [], []
+    for j, group in enumerate(GROUPS):
+        arms = pace_arm_table(pooled, group)
+        rule = separating_experiments(arms)
+        chosen = rule.filter("primary")["series"].to_list()
+        if not chosen:
+            print("culture_pace_primary: no series meets the rule. Nothing was run.", file=sys.stderr)
+            return []
+        primary = pooled.filter(pl.col("series").is_in(chosen))
+        effects.append(pace_effects(primary, group, ctx.rng(5400 + j)))
+        for k, (name, a) in enumerate((("primary", arms.filter(pl.col("series").is_in(chosen))), ("every", arms))):
+            f = rate_space_effects(a, ctx.rng(5500 + 10 * j + k))
+            floors.append(f.with_columns(series_used=pl.lit(name), group=pl.lit(group)))
+    return [
+        write_table(rule, out / "series_rule"),
+        write_table(pl.concat(effects, how="diagonal"), out / "pace_effects"),
+        write_table(pl.concat(floors, how="diagonal"), out / "rate_space"),
+    ]
+
+
 def run_pace(ctx: Context) -> list[Path]:
     """``entropy-age figures culture_pace`` (after ``figures passage_pipelines`` and ``figures passage_others``):
     the model of look-alike drift and the housekeeping gap on doublings and days shared by every rebuilt culture
