@@ -27,6 +27,11 @@ left; that was wrong. Left, all the author's:
 
 The three v0.4 Google Docs match the manuscript as of a591f20 (2026-12-25, read back).
 
+The lead's, and no reason to hold the submission: just-pipelines ran SRR27696463 independently and reports a correlation
+of 0.997 with our counts at promoter CpGs (2026-12-25). It leaves out 2,920 of our promoter CpGs with 10 reads or more,
+probably DNA variants, which look like lost methylation in bisulfite-type reads. When their list comes: count how many
+are 450k probe CpGs in each gene set, and recompute the discordant-read gaps without them.
+
 ## RM42 — Provenance of every comparison: the artifact's table and icons
 
 **State:** blocked: desk #154 (the page belongs to another account's organisation, claude.ai refuses this session; a new page is the maintainer's to allow) · **Owner:** lead
