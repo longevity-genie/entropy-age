@@ -4,6 +4,7 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-25: Roadmap: every item names a landing date or the condition it is parked on, and who checks it; RM46 waits for the paper (its state said `building`, though only the short paper is left).
 - 2026-12-25: `culture_epialleles variants` reads just-pipelines' own list format (`start` counted from 0; no `position` column).
 - 2026-12-25: `culture_epialleles variants` after a review by a fresh subagent (Codex is down): a list that is empty, cut
   short, on another genome build or from another sample is refused (before, it read as a donor without variants); a third

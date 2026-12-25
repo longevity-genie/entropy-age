@@ -6,7 +6,7 @@ The order and the rule for each item are argued in `docs/RESEARCH_PLAN.md`.
 
 ## RM37 — Manuscript: submission to Clinical Epigenetics
 
-**State:** blocked: desk #200 (the title; default: keep it); the submission waits for Anton's own pass over the text (D9), do not ask him meanwhile · **Owner:** lead
+**State:** blocked: desk #200 (the title; default: keep it); the submission waits for Anton's own pass over the text (D9), do not ask him meanwhile · **ETA:** parked until Anton takes the text up (D9); the lead checks at each day's first idle turn · **Owner:** lead
 
 The paper is frozen for new analyses (D8). The numbers pass (2026-12-15), the online reference check (2026-12-14) and a
 whole-text submission pass (2026-12-25, 5e0a0cc) are done. Corrected 2026-12-25: this item said that only the title was
@@ -38,7 +38,7 @@ promoter probes had too few reads on both strands to be flagged, and more of the
 
 ## RM42 — Provenance of every comparison: the artifact's table and icons
 
-**State:** blocked: desk #154 (the page belongs to another account's organisation, claude.ai refuses this session; a new page is the maintainer's to allow) · **Owner:** lead
+**State:** blocked: desk #154 (the page belongs to another account's organisation, claude.ai refuses this session; a new page is the maintainer's to allow) · **ETA:** parked until desk #154 is answered; its 30-day term ends 2027-01-07 on the default (no page published), and the lead then closes or re-scopes the item · **Owner:** lead
 
 Landed: `docs/provenance.csv`, Supplementary Tables S4 (provenance) and S5 (analysis coverage), the Methods
 paragraph, cross-study and cross-platform pairings named in Results, the chromatin reruns on matched references
@@ -48,7 +48,7 @@ artifact was last published before the December manuscript rounds; it is rebuilt
 
 ## RM40 — Replacement data: what the searches did not find
 
-**State:** waits until 2027-01-14 (search again, with RM4) · **Owner:** lead
+**State:** waits until 2027-01-14 (search again, with RM4) · **ETA:** 2027-01-14, the search itself · **Owner:** lead
 
 The external search's fetch order of 2026-11-19 is worked through (R109 to R192: colon and hippocampus RRBS,
 division against arrest, the expression-linked cohorts, the second breast series, the brain and neuron series of
@@ -62,7 +62,7 @@ unresolved); single-cell methylation with ages.
 
 ## RM15 — Directed demethylation outside promoters: the culture and cortex follow-ups
 
-**State:** after RM19 · **Owner:** lead
+**State:** after RM19 · **ETA:** parked with RM19 · **Owner:** lead
 
 Progress: first part done (`figures intergenic`, R14, `docs/extension.md`): in blood, solo-WCGW CpGs lose
 methylation 2.7 times as fast as other open-sea CpGs (directed, not noise); none in cortex; the PCA does not single
@@ -70,7 +70,7 @@ it out. Left: the same test in the culture series (EPIC manifest needed for the 
 doublings), and what cortex's two strongly age-tracking components are.
 ## RM13 — Answer the prior work (novelty review)
 
-**State:** after RM37 (the culture reads were analysed, R197 and R210; what is left is optional) · **Owner:** lead
+**State:** after RM37 (the culture reads were analysed, R197 and R210; what is left is optional) · **ETA:** parked with RM37; the lead checks at each day's first idle turn · **Owner:** lead
 
 Progress: `docs/NOVELTY_REVIEW.md`. To make the paper new, in order: (1) does essentiality still predict protection
 after matching on chromatin, expression level and breadth? First answer from R4's tables (`docs/extension.md`):
@@ -135,7 +135,7 @@ floor of near-0 % essential promoters; (5) the shield score against Seeboth 2020
 
 ## RM19 — Does chromatin accessibility become stochastic with age?
 
-**State:** blocked: desk #190 (request access to the substantia nigra multiome, Zenodo 24947733; default: no request, RM19 stays parked) · **Owner:** lead
+**State:** blocked: desk #190 (request access to the substantia nigra multiome, Zenodo 24947733; default: no request, RM19 stays parked) · **ETA:** parked until desk #190 is answered; its 30-day term ends 2027-01-12 on the default (no request), and the lead then closes or re-scopes the item · **Owner:** lead
 
 Progress: asked by antonkulaga (2026-11-12): can we collect enough comparable ATAC-seq data to test stochastic
 changes of chromatin opening? Test: per region, the age slope of between-individual (or between-cell)
@@ -161,7 +161,7 @@ public data (one tissue, one protocol, many individuals across ages, processed c
 ## RM20 — Why would long life or CR weaken the shield?
 
 **State:** after RM3 (parked by antonkulaga until the pattern is firmer; desk #28 closed 2026-12-13 on its default,
-no CALERIE data) · **Owner:** lead
+no CALERIE data) · **ETA:** parked with RM3, looked at again 2027-01-13 · **Owner:** lead
 
 Progress: asked by antonkulaga (2026-11-12). The pattern: no lifespan effect overall (p 0.40), a lean toward a
 weaker shield in blood of long-lived species (p 0.054), CR weakening it in one blood study and not in liver,
@@ -184,7 +184,7 @@ Tet3 loss weakening it in brain. Hypotheses, each with its test:
 
 ## RM28 — Does the shield (and drift) predict death and disease? Open follow-up cohorts
 
-**State:** waits until 2027-01-14 (looked at again with RM40; the cohorts left need a controlled-access application, which only a maintainer can make; desk #40 closed) · **Owner:** lead
+**State:** waits until 2027-01-14 (looked at again with RM40; the cohorts left need a controlled-access application, which only a maintainer can make; desk #40 closed) · **ETA:** 2027-01-14, the second look · **Owner:** lead
 
 Progress: asked by antonkulaga (2026-11-12) for longitudinal cohorts with age and health; survey in
 docs/LONGITUDINAL_SURVEY.md. Open: SJLIFE GSE314261 (4,520 people, 294 deaths with age at death, 378 with 2-5
@@ -207,7 +207,7 @@ application; links in the survey.
   cross-sectional shield reappears. Next: the mortality cohorts (waits on Anton).
 ## RM14 — Natural experiments in chromatin: broken writers, knockouts, edits
 
-**State:** waits until 2027-01-13 (search again for a cohort meeting the rule) · **Owner:** lead
+**State:** waits until 2027-01-13 (search again for a cohort meeting the rule) · **ETA:** 2027-01-13, the search itself · **Owner:** lead
 
 Progress: asked by antonkulaga (2026-11-11): cell lines tell little about clocks; can public data show what
 happens when chromatin is changed? Three sources, in order:
@@ -232,7 +232,7 @@ Rule: a cohort with at least 10 carriers and matched controls on one platform.
 ## RM3 — Interventions: replicate the CR result
 
 **State:** waits until 2027-01-13 (search again for a public CR or rapamycin series meeting the rule below; desk #28
-closed 2026-12-13 on its default: no CALERIE application, the paper reports the CR result as weak) · **Owner:** lead
+closed 2026-12-13 on its default: no CALERIE application, the paper reports the CR result as weak) · **ETA:** 2027-01-13, the search itself · **Owner:** lead
 
 Progress: GSE80672 done (`figures interventions`, `docs/extension.md`): in living mouse blood the shield's share
 grows with age, and CR weakens it by a quarter in the one within-batch comparison (B6D2F1, 12 against 10 mice,
@@ -247,7 +247,7 @@ robust to composition), without slowing drift. Left, to replicate it:
 ## RM4 — Stochasticity in RNA
 
 **State:** waits until 2027-01-14 (no RNA shield replicated: GTEx null, rat weak, Tabula Muris Senis null (R75);
-the intervention and RNA-clock items test a shield not yet shown, so they wait for a reason to expect one) · **Owner:** lead
+the intervention and RNA-clock items test a shield not yet shown, so they wait for a reason to expect one) · **ETA:** 2027-01-14, the second look · **Owner:** lead
 
 Progress: the turnover test is done in GTEx v10 (`figures rna_gtex`, 47 tissues) and in the mouse and rat
 atlases (`figures rna_rodents`); see `docs/extension.md`. Mouse repeats the methylation result (brain
@@ -270,7 +270,7 @@ Left:
 
 ## RM46 — Substory: drift paced by division, with a division-free floor (D7)
 
-**State:** building (outline and the shared model across culture series in `docs/DIVISION_PACED_DRIFT.md`) · **Owner:** lead
+**State:** after RM37 (steps 1 to 3 are done; step 4, the short paper, is left; outline and model in `docs/DIVISION_PACED_DRIFT.md`) · **ETA:** parked with RM37; the lead checks at each day's first idle turn · **Owner:** lead
 
 The maintainers chose to build this beside the main paper (D7). Done: `figures passage_others` scores four more
 rebuilt culture series, and `figures culture_pace` fits one model across all of them. Results so far:
@@ -292,7 +292,7 @@ Left, in order:
 
 ## RM5 — Direct selection test: protection against division count in culture
 
-**State:** after RM4 · **Owner:** lead
+**State:** after RM4 · **ETA:** parked with RM4, looked at again 2027-01-14 · **Owner:** lead
 
 Progress: GSE197512 and its replication GSE179847 done (`figures passage`, `figures passage_sturm`,
 `docs/extension.md`): in both the protection is a roughly constant fraction of drift and does not grow
