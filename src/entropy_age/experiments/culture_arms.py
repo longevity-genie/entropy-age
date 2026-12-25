@@ -1092,19 +1092,30 @@ def pace_sizes(pooled: pl.DataFrame) -> pl.DataFrame:
 # --------------------------------------------- the primary model: only series whose arms separate doublings from days
 #: The rule, set on the design before the rerun (RM46, step 1): an experiment (one line in one sub-experiment)
 #: separates the two terms when it holds a dividing arm and another arm growing at ``SLOW_RATIO`` of its rate or
-#: slower over the same days; a series enters the primary model with ``MIN_UNITS`` such experiments or more. A
-#: single passaged arm separates them only by the curvature of its growth and never qualifies.
+#: slower (rates over each arm's own days); a series enters the primary model with ``MIN_UNITS`` such experiments or
+#: more. A single passaged arm separates them only by the curvature of its growth and never qualifies.
 SLOW_RATIO = 0.75
 
 
 def pace_arm_table(frame: pl.DataFrame, group: str) -> pl.DataFrame:
-    """``arm_table`` per series over the pooled samples (``pace_samples``), with ``series``; series without days
-    give no arms."""
+    """``arm_table`` per series over the pooled samples (``pace_samples``), with ``series`` and the standard error of
+    each score's slope per 100 days (``<score>_se``); series without days give no arms."""
+    keys = ["subexperiment", "donor", "arm"]
     parts = []
     for (series,), s in frame.drop_nulls("days").group_by("series", maintain_order=True):
         missing = [f"{x}_{group}" for x in SCORES if f"{x}_{group}" not in s.columns]
-        arms = arm_table(s.with_columns(pl.lit(None, dtype=pl.Float64).alias(c) for c in missing), group)
+        s = s.with_columns(pl.lit(None, dtype=pl.Float64).alias(c) for c in missing)
+        arms = arm_table(s, group)
         if arms.height:
+            se = [
+                dict(zip(keys, k, strict=True))
+                | {
+                    f"{x}_se": 100 * _fit(a["days"].to_numpy(), a[f"{x}_{group}"].cast(pl.Float64).to_numpy())[1]
+                    for x in SCORES
+                }
+                for k, a in s.group_by(keys, maintain_order=True)
+            ]
+            arms = arms.join(pl.DataFrame(se), on=keys, how="left", maintain_order="left")
             parts.append(arms.with_columns(series=pl.lit(series)))
     return pl.concat(parts, how="diagonal_relaxed")
 
@@ -1130,52 +1141,108 @@ def separating_experiments(arms: pl.DataFrame) -> pl.DataFrame:
     return pl.DataFrame(rows)
 
 
+def _between_weights(x: np.ndarray, y: np.ndarray, se: np.ndarray) -> np.ndarray:
+    """1 / (se^2 + tau^2), with tau^2 the between-arm variance that brings the weighted residual sum of squares of
+    ``y`` on ``x`` down to its degrees of freedom (Paule-Mandel); 0 when the arms scatter no more than their errors."""
+    se2 = np.maximum(se, 1e-3 * np.median(se) + 1e-12) ** 2
+    df = y.size - x.shape[1]
+
+    def excess(tau2: float) -> float:
+        root = 1 / np.sqrt(se2 + tau2)
+        coef, *_ = np.linalg.lstsq(x * root[:, None], y * root, rcond=None)
+        return float((((y - x @ coef) * root) ** 2).sum() - df)
+
+    if df < 1 or excess(0.0) <= 0:
+        return 1 / se2
+    low, high = 0.0, float(np.var(y)) * y.size
+    for _ in range(25):
+        mid = (low + high) / 2
+        low, high = (mid, high) if excess(mid) > 0 else (low, mid)
+    return 1 / (se2 + high)
+
+
 def rate_space(arms: pl.DataFrame) -> dict[str, float]:
-    """Drift per 100 days of each arm = c0 + c1 x its division rate: ``c0`` is the drift at rate 0, the floor (RM46,
-    step 2). Keys ``arms|weights|scope|score|term``. ``arms``: every arm, or the dividing ones alone (c0 is then an
-    extrapolation). ``weights``: samples x days_span^2, the precision of an arm's slope up to its residual variance
-    (primary), or equal. ``scope``: one c0 for all series, or one per series with c1 shared. ``floor_share`` is c0
-    over the drift fitted at the median dividing rate; NaN when that drift is not above 0."""
+    """Drift per 100 days of each arm = c0 + c1 x its division rate (RM46, step 2). ``c0`` is the intercept of that
+    straight line, an estimate of the drift without division; ``measured`` is the mean over the arrested arms
+    themselves (contact inhibition, rate at or below ``DIVIDING``), and ``c0 less measured`` their difference, which
+    a straight line would make 0. Keys ``arms|weights|scope|score|term``.
+
+    ``arms``: every arm, or the dividing ones alone (no arrested agent, rate above ``DIVIDING``; c0 is then an
+    extrapolation). ``weights``: ``span`` = samples x days_span^2 (set before the run; it leaves the scatter between
+    arms out, so a few long arms carry it), ``between`` = 1 / (se^2 + tau^2), or ``equal``. ``scope``: one c0, or one
+    per series with c1 shared. ``floor_share`` is c0 over the drift fitted at the median dividing rate (of all arms,
+    or of the series); ``set_share`` (Q, P) is the set's c0 or doubling term over that of the look-alikes, below 0
+    where the set drifts less. A ratio whose denominator is not above 0 is NaN."""
     out: dict[str, float] = {}
+    nan = float("nan")
     rate = arms["rate_pd_per_day"].to_numpy()
     series = arms["series"].to_numpy()
+    held = arms["agent"].is_in(ARREST).to_numpy()
+    dividing = (rate > DIVIDING) & ~held
+    contact = (arms["agent"] == "Contact_Inhibition").to_numpy() & (rate <= DIVIDING)
     span = arms["samples"].to_numpy() * arms["days_span"].to_numpy() ** 2
     for score in ("C", "Q", "B", "P"):
         y = arms[f"{score}_per_100_days"].cast(pl.Float64).fill_null(np.nan).to_numpy()
-        for which, keep in (("all", np.isfinite(rate)), ("dividing", rate > DIVIDING)):
-            ok = keep & np.isfinite(y)
-            names = sorted(set(series[ok]))
+        se = arms[f"{score}_se"].cast(pl.Float64).fill_null(np.nan).to_numpy()
+        for which, keep in (("all", np.isfinite(rate)), ("dividing", dividing)):
+            ok = keep & np.isfinite(y) & np.isfinite(se)
             if ok.sum() < 5 or np.ptp(rate[ok]) == 0:
                 continue
-            for weights, w in (("precision", span), ("equal", np.ones_like(span))):
-                root = np.sqrt(w[ok])
-                for scope, levels in (("shared", ["shared"]), ("series", names)):
-                    dummies = [np.ones(ok.sum()) if g == "shared" else (series[ok] == g) * 1.0 for g in levels]
-                    x = np.column_stack([*dummies, rate[ok]])
-                    if np.linalg.matrix_rank(x * root[:, None]) < x.shape[1]:
-                        continue
+            for scope, levels in (("shared", ["shared"]), ("series", sorted(set(series[ok])))):
+                dummies = [np.ones(ok.sum()) if g == "shared" else (series[ok] == g) * 1.0 for g in levels]
+                x = np.column_stack([*dummies, rate[ok]])
+                if np.linalg.matrix_rank(x) < x.shape[1]:
+                    continue
+                weightings = {
+                    "span": span[ok],
+                    "between": _between_weights(x, y[ok], se[ok]),
+                    "equal": np.ones(ok.sum()),
+                }
+                for weights, w in weightings.items():
+                    root = np.sqrt(w / w.mean())
                     coef, *_ = np.linalg.lstsq(x * root[:, None], y[ok] * root, rcond=None)
                     key = f"{which}|{weights}|{scope}|{score}"
-                    out |= {f"{key}|c0 {g}": float(c) for g, c in zip(levels, coef, strict=False)}
                     out[f"{key}|per_10_pd"] = float(coef[-1]) / 10  # per 100 days per (PD a day) = per 100 PD
                     if scope == "shared":
-                        total = coef[0] + coef[-1] * np.median(rate[ok & (rate > DIVIDING)])
-                        out[f"{key}|floor_share"] = float(coef[0] / total) if total > 0 else float("nan")
                         out[f"{key}|arms"] = float(ok.sum())
+                    for g, c in zip(levels, coef, strict=False):
+                        out[f"{key}|c0 {g}"] = float(c)
+                        own = ok if g == "shared" else ok & (series == g)
+                        rates = rate[own & dividing]
+                        if score in ("C", "B"):
+                            total = c + coef[-1] * np.median(rates) if rates.size else nan
+                            out[f"{key}|floor_share {g}"] = float(c / total) if total > 0 else nan
+                            still = own & contact
+                            if which == "all" and still.any():
+                                measured = float(np.average(y[still], weights=w[still[ok]]))
+                                out[f"{key}|measured {g}"] = measured
+                                out[f"{key}|c0 less measured {g}"] = float(c) - measured
+                        else:
+                            base = f"{which}|{weights}|{scope}|{'C' if score == 'Q' else 'B'}"
+                            for name, term, v in (("c0", f"c0 {g}", c), ("per_10_pd", "per_10_pd", coef[-1] / 10)):
+                                den = out.get(f"{base}|{term}", nan)
+                                out[f"{key}|set_share {name} {g}"] = float(v / den) if den > 0 else nan
     return out
 
 
 def rate_space_effects(arms: pl.DataFrame, rng: np.random.Generator, draws: int = DRAWS) -> pl.DataFrame:
-    """``rate_space`` with 95 % intervals from resampling lines within each series."""
+    """``rate_space`` with 95 % intervals from resampling lines within each series; none for a term of one series
+    with fewer than ``MIN_LINES_CI`` lines, nor for a ratio undefined in too many draws."""
     point = rate_space(arms)
     boot = [rate_space(_resample_within_series(arms, rng)) for _ in range(draws)]
+    lines = {n: f["donor"].n_unique() for (n,), f in arms.group_by("series")}
     rows = []
     for k, v in point.items():
         which, weights, scope, score, term = k.split("|", 4)
         row = {"arms": which, "weights": weights, "scope": scope, "score": score, "term": term, "estimate": v}
-        if term != "arms":
+        few = any(term.endswith(f" {n}") and c < MIN_LINES_CI for n, c in lines.items())
+        if few:
+            row |= {"ci_low": np.nan, "ci_high": np.nan, "valid_draws": 0, "note": "too few lines"}
+        elif term != "arms":
             lo, hi, valid = _ci(np.array([b.get(k, np.nan) for b in boot], dtype=float), v)
             row |= {"ci_low": lo, "ci_high": hi, "valid_draws": valid}
+            if "share" in term and valid < UNDEFINED_SHARE * draws:
+                row |= {"ci_low": np.nan, "ci_high": np.nan, "note": "denominator not above 0 in too many draws"}
         rows.append(row)
     return pl.DataFrame(rows, infer_schema_length=None)
 

@@ -429,12 +429,12 @@ def test_rate_space_recovers_the_floor_and_the_doubling_term():
     f = f.rename({c: c.replace("_hk", "_housekeeping") for c in ("C_hk", "Q_hk", "B_hk", "P_hk")})
     e = rate_space_effects(pace_arm_table(f, "housekeeping"), np.random.default_rng(0), draws=40)
     for which in ("all", "dividing"):
-        for weights in ("precision", "equal"):
+        for weights in ("span", "between", "equal"):
             sel = e.filter(arms=which, weights=weights, scope="shared", score="C")
             got = dict(zip(sel["term"], sel["estimate"], strict=True))
             assert got["c0 shared"] == pytest.approx(PER_DAY, rel=0.05)
             assert got["per_10_pd"] == pytest.approx(PER_PD, rel=0.05)
-    q = e.filter(arms="all", weights="precision", scope="shared", score="Q", term="c0 shared")["estimate"][0]
+    q = e.filter(arms="all", weights="span", scope="shared", score="Q", term="c0 shared")["estimate"][0]
     assert q == pytest.approx(SHARE_DAY * PER_DAY, rel=0.1)
 
 
@@ -443,4 +443,55 @@ def test_rate_space_without_a_floor_reads_zero():
     f = f.with_columns(C_hk=PER_PD * pl.col("doublings_gained") / 10)
     f = f.rename({c: c.replace("_hk", "_housekeeping") for c in ("C_hk", "Q_hk", "B_hk", "P_hk")})
     q = rate_space(pace_arm_table(f, "housekeeping"))
-    assert q["all|precision|shared|C|c0 shared"] == pytest.approx(0, abs=0.02 * PER_DAY)
+    assert q["all|span|shared|C|c0 shared"] == pytest.approx(0, abs=0.02 * PER_DAY)
+
+
+def _arms_with_scatter(sd):
+    """Arms on the line c0 + c1 x rate, scattered between arms by ``sd`` while each slope's own error is tiny."""
+    rng = np.random.default_rng(3)
+    rows = []
+    for line in range(8):
+        for agent, rate in (("control", 0.5), ("slow", 0.2), ("Contact_Inhibition", 0.0)):
+            y = PER_DAY + 10 * rate * PER_PD + rng.normal(0, sd)
+            row = {"series": "Arms", "subexperiment": "s", "donor": f"d{line}", "agent": agent, "samples": 6}
+            row |= {"days_span": 100.0 if line else 1000.0, "rate_pd_per_day": rate}
+            for score in ("C", "Q", "B", "P"):
+                row |= {f"{score}_per_100_days": y, f"{score}_se": 1e-6}
+            rows.append(row)
+    return pl.DataFrame(rows)
+
+
+def test_between_arm_scatter_brings_the_weights_near_equal_and_leaves_span_to_one_line():
+    q = rate_space(_arms_with_scatter(0.005))
+    between, equal, span = (q[f"all|{w}|shared|C|c0 shared"] for w in ("between", "equal", "span"))
+    assert between == pytest.approx(equal, rel=0.01)
+    assert abs(span - equal) > 10 * abs(between - equal)
+
+
+def test_the_measured_arrest_is_set_beside_the_intercept_and_shows_a_bent_line():
+    a = _arms_with_scatter(0)
+    q = rate_space(a)
+    assert q["all|equal|shared|C|measured shared"] == pytest.approx(PER_DAY)
+    assert q["all|equal|shared|C|c0 less measured shared"] == pytest.approx(0, abs=1e-9)
+    bent = a.with_columns(
+        C_per_100_days=pl.when(pl.col("agent") == "Contact_Inhibition").then(0.0).otherwise("C_per_100_days")
+    )
+    assert rate_space(bent)["all|equal|shared|C|c0 less measured shared"] > 0
+    assert not any("measured" in k for k in q if k.startswith("dividing"))
+
+
+def test_an_arrested_arm_with_a_noisy_rate_is_not_dividing():
+    a = _arms_with_scatter(0).with_columns(
+        rate_pd_per_day=pl.when(pl.col("agent") == "Contact_Inhibition").then(0.08).otherwise("rate_pd_per_day")
+    )
+    assert rate_space(a)["dividing|equal|shared|C|arms"] == 16
+
+
+def test_rate_space_gives_no_interval_on_a_series_with_few_lines():
+    a = _arms_with_scatter(0.001)
+    few = a.filter(pl.col("donor").is_in(["d1", "d2"])).with_columns(series=pl.lit("Few"))
+    e = rate_space_effects(pl.concat([a, few]), np.random.default_rng(0), draws=30)
+    sel = e.filter(arms="all", weights="equal", scope="series", score="C")
+    got = {r["term"]: r for r in sel.to_dicts()}
+    assert np.isnan(got["c0 Few"]["ci_low"]) and got["c0 Few"]["note"] == "too few lines"
+    assert np.isfinite(got["c0 Arms"]["ci_low"])
