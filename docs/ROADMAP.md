@@ -6,7 +6,7 @@ The order and the rule for each item are argued in `docs/RESEARCH_PLAN.md`.
 
 ## RM37 — Manuscript: submission to Clinical Epigenetics
 
-**State:** blocked: desk #200 (the title; default: keep it); the submission waits for Anton's own pass over the text (D9), do not ask him meanwhile · **ETA:** parked until Anton takes the text up (D9); the lead checks at each day's first idle turn · **Owner:** lead
+**State:** waits until 2027-01-14 (looked at again; the submission waits for Anton's own pass over the text, D9; do not ask meanwhile) · **ETA:** parked until Anton takes the text up (D9); the lead checks at each day's first idle turn · **Owner:** lead
 
 The paper is frozen for new analyses (D8). The numbers pass (2026-12-15), the online reference check (2026-12-14) and a
 whole-text submission pass (2026-12-25, 5e0a0cc) are done. Corrected 2026-12-25: this item said that only the title was
@@ -18,7 +18,8 @@ left; that was wrong. Left, all the author's:
    amber one. The rule saved in the manuscript plugin lists AI-written results or discussion as not permitted. Settled by D9:
    the editor is not asked, and Anton adds his own writing when he has time. The declaration is then brought in line.
 2. Affiliation, funding statement, competing interests and author's contributions: absent from the paper.
-3. The title (desk #200).
+3. The title: the current one stays until Anton takes the text up (D9). Four candidates with their costs are in
+   https://github.com/longevity-genie/desk/issues/200, withdrawn 2026-12-28.
 4. IBIMA at the University of Rostock is to be asked to pay the fee.
 
 

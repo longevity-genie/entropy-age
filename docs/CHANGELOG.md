@@ -4,6 +4,7 @@ Newest first.
 
 ## Unreleased
 
+- 2026-12-28: Roadmap: the title question is withdrawn from the desk (#200, and the older #132 it replaced); the title stays until Anton takes the text up (D9).
 - 2026-12-25: The discordant-read gaps in culture are not made by DNA variants: both cell lines, 1,000 shuffles (job
   7032179, 1 h 51 min, 2 cores, seed 42). Without every probe that has a flagged CpG within 500 bases, housekeeping reads
   −0.045 and −0.104 SD (neonatal line, passages 5 and 8) and −0.098 and −0.162 (old line), against −0.041, −0.099, −0.099

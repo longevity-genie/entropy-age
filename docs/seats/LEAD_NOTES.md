@@ -21,7 +21,8 @@ and "St." are kept. The Docs connector comes and goes: load its tools again when
 
 **Plan:** every item carries a landing date or its parking condition. Next dates: 2027-01-07 (results page, desk #154,
 default: nothing published), 2027-01-12 (multiome access, desk #190, default: no request), 2027-01-13 and 14 (the
-searches for new public cohorts). Desk #200 (title) is open with its default, keep it. This seat also holds two acting
+searches for new public cohorts). Desk #200 (title) was withdrawn 2026-12-28: the title stays
+until Anton takes the text up (D9). This seat also holds two acting
 duties since 2026-12-25: the daily roadmap check and ownership calls (the kit's pm role text).
 
 **Kit:** the tooling seat moves this clone's pin, on Anton's and Winternewt's standing words (77c0ea8).
