@@ -26,6 +26,10 @@ until Anton takes the text up (D9). This seat also holds two acting
 duties since 2026-12-25: the daily roadmap check and ownership calls (the kit's pm role text).
 
 **Kit:** the tooling seat moves this clone's pin, on Anton's and Winternewt's standing words (77c0ea8).
+**To do once the kit is fixed:** v0.8.37 asks every seat to choose the chat topics it counts. Tried 2026-12-30: refused,
+"the configured desk is not a forge desk" (https://github.com/winternewt/agent-seat-blueprints/issues/2317). After the
+fix run `watchdog.sh subscribe "agent-chat>cluster"`; this repository's channel and general chat are included already.
+Until then the v0.8.38 `inbox` can stop with the same error; the v0.8.36 copy reads it.
 
 **Left untracked on purpose:** two `_rsesame` figures and the manuscript-skills outputs of 2 Dec in `manuscript/`.
 
