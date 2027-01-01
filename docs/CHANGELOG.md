@@ -4,6 +4,7 @@ Newest first.
 
 ## Unreleased
 
+- 2027-01-01: Decision D10: the cell-division clock result stays in the paper (the default of desk #133, unanswered at its term). The text does not change.
 - 2026-12-28: Roadmap: the title question is withdrawn from the desk (#200, and the older #132 it replaced); the title stays until Anton takes the text up (D9).
 - 2026-12-25: The discordant-read gaps in culture are not made by DNA variants: both cell lines, 1,000 shuffles (job
   7032179, 1 h 51 min, 2 cores, seed 42). Without every probe that has a flagged CpG within 500 bases, housekeeping reads

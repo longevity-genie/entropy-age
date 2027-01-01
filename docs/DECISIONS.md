@@ -152,3 +152,15 @@ later when I will have time for some human slop on top of AI slop".
   wrote himself.
 
 Rejected: asking the editor first (the lead's proposal).
+
+## D10 — The cell-division clock result stays in the paper (2027-01-01)
+
+Desk #133 (https://github.com/longevity-genie/desk/issues/133) asked whether the paper keeps its second half, that
+clocks counting cell divisions follow how far a person's methylome deviates from their peers. Nobody answered within
+the desk's term, so the question's default is the decision.
+
+- The paper keeps both halves. The clock section and its two figures (Figures 7 and 8) stay in the main text.
+- The authors can still change this when Anton takes the text up (D9).
+
+Rejected: one short section with Figure 8 moved to the supplement, which gives the newest result less space; a second
+paper on the clocks, which costs a second submission. The short paper on division-paced drift (D7) is a separate one.
