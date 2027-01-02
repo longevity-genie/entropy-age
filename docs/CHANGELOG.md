@@ -4,6 +4,12 @@ Newest first.
 
 ## Unreleased
 
+- 2027-01-02: New Supplementary Figure S30 (Anton: "Huge table with all theories tested can be an impressive normal or
+  supplementary figure"): seven explanations of the shield against twelve tests, and 26 predictions with their verdicts
+  (10 held up, 7 held weakly, 6 refuted, 3 could not tell). `figures theory_table` draws it from
+  `theory/mechanism_tests.csv` and `theory/prediction_tests.csv`; no analysis is new. A test compares every verdict with
+  `theory/README.md`. A fresh subagent checked each cell against that file: three verdicts went from "held up" to "held
+  weakly", and two marks in favour of an explanation were removed.
 - 2027-01-01: Decision D10: the cell-division clock result stays in the paper (the default of desk #133, unanswered at its term). The text does not change.
 - 2026-12-28: Roadmap: the title question is withdrawn from the desk (#200, and the older #132 it replaced); the title stays until Anton takes the text up (D9).
 - 2026-12-25: The discordant-read gaps in culture are not made by DNA variants: both cell lines, 1,000 shuffles (job

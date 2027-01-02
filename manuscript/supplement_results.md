@@ -752,6 +752,7 @@ dividing cells. The shield belongs to promoters unmethylated in every cell type,
 shows no signature of selection, and sits in the directed part of change within a person.** Unless a paragraph says
 otherwise, a gap is the age slope of relative entropy at set CpGs minus that at look-alikes of the same CpG-island
 status and young-level decile, in SD of the slope over the paper's CpGs; below zero, the set drifts less (Box 1).
+Supplementary Fig. S30 shows all explanations and predictions we tested, with those that failed.
 
 **Look-alikes drawn only from inactive chromatin without a Polycomb mark nearly double the blood gap.** In Hannum
 blood (GSE40279) and Jaffe cortex (GSE74193), both on deposited betas, each set CpG kept its island × young-level
@@ -1049,3 +1050,18 @@ their dividing sister arm: drift C per day (circles, 95 % intervals) and divisio
 C per 10 doublings at 3 % and ambient oxygen, one line per control or dexamethasone pair. How to read: in (a), drift
 rising with the division rate means division paces drift; in (c), a circle above its square means an arrested arm
 drifts more than its division rate allows.
+
+![Supplementary Figure S30](../docs/figures/theory_table.png)
+
+**Supplementary Figure S30. Every explanation and prediction we tested, with those that failed.** (a) Seven
+explanations of why active promoters drift less, against twelve tests. Gene use: an active promoter is kept clean in
+proportion to its use. Repair at division: errors are put right after each copying of the DNA. Loss of bad cells: cells
+with a damaged essential promoter die out. Active erasure: enzymes such as TET remove methylation faster than it is
+added. Polycomb gain: the matched CpGs include Polycomb targets, which gain methylation with age. Division history: the
+per-person score reflects how often a person's cells have divided. Cell mix, artefact: composition or the array makes
+the gap. Green, the result the explanation predicted; red, not the result it predicted; grey, the test does not decide.
+(b) Twenty-six predictions. For each, the result that would refute it was written down before its verdict; some verdicts
+were read from tables that already existed. A prediction that held up is not proven: the one result that would have
+refuted it was not seen. "Held weakly" means that the test could barely have refuted it, or that its interval or
+neighbouring tissues leave the refuting result possible. Gaps are in SD; below zero, the set drifts less than its
+look-alikes. How to read: a column in (a) with much red is an explanation the data speak against.

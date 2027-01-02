@@ -644,6 +644,7 @@ figure failing on refusal rows) were fixed before the reported run.
 
 ## Files
 
+- `mechanism_tests.csv`, `prediction_tests.csv`: the one-page summary of runs 01 and 03 that `figures theory_table` draws.
 - `run-01/build.py`, `schema.py`, `records_own.py`, `records_lit.py`, `theories.py`: the run, reproducible.
 - `run-01/theorystore.json`, `paperstore.json`, `01-papers.json`, `evidence_index.json`: the stores.
 - `run-01/html/`: the export (`index.html`).

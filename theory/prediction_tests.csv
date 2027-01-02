@@ -1,0 +1,27 @@
+question,prediction,readme_name,seen,verdict
+Why some promoters drift less,Protection is a fixed share of local drift,Fixed fraction of local drift,65 mammals: 1 of 3 measures; fails in culture,refuted
+Why some promoters drift less,Unmethylated in every cell type means protected,Unmethylated in every lineage,"Expression removes 76 % of the gap; this, the rest",held
+Why some promoters drift less,A gene must be active in many cell types,"Breadth, not level","Monocyte-specific −0.31, housekeeping −0.10 SD",refuted
+Why some promoters drift less,"Only the background moves, not the protected",Essential promoters do not move,Movement beyond background repeats (r 0.56),refuted
+Why some promoters drift less,A person's promoter movement is only noise,Constant deviation,Repeatability 0.56 and 0.68; limit 0.4,refuted
+Why some promoters drift less,Blood and brain differ less on shared chips,"Robust gaps, fragile contrasts",No chip in the cohort carried both tissues,unknown
+Why some promoters drift less,Protection vanishes at half-methylated sites,Resting level at zero,Colon −0.08 to −0.10; every interval includes zero,weak
+Which tissues and diseases,Tissues without protection barely drift,Shieldless tissues,"Testis drifts 1.8 times as fast as blood, no gap",refuted
+Which tissues and diseases,Hormone-cycled tissues have little protection,Hormone-cycled tissues,"Breast, testis above −0.08; ovary, prostate below",weak
+Which tissues and diseases,Smoke and scarring wear down the lung's protection,Lung exposures erode the shield,"With cell mix held, healthy lungs lose the gap too",weak
+Which tissues and diseases,Protection does not predict breast cancer,Disease spares the shield,Odds ratio 0.70 (0.40 to 1.24); 0.56 not excluded,weak
+Which tissues and diseases,Drift adds little to death risk beyond DunedinPACE,Noise adds little beyond pace,Odds ratio 1.14 (0.98 to 1.32); limit 1.3,weak
+What clocks read,"Division clocks track drift, not the protection",Mitotic clocks read generic drift,epiTOC2: extra housekeeping link in 5 of 23 groups,held
+What clocks read,Age can be read from the direction of change,Age information everywhere,Random noise carries at most 14 % as much,held
+What clocks read,Clocks disagree more in people with more drift,Disagreement grows with noise,Partial r 0.12; chance gives up to 0.03,held
+What clocks read,"The clock epiTOC2 counts noise, not divisions",epiTOC counts noise,"In culture, counts doublings at equal drift",refuted
+What clocks read,Clocks with always-active promoters work widely,Validity from active CpGs,Rank correlation +0.35 to +0.58 over 16 clocks,weak
+What sets the pace of drift,Long-lived species drift more slowly per year,Lifespan sets the yearly rate,Slope −1.18 to −1.44 on log lifespan; limit −0.8,held
+What sets the pace of drift,"The slope is −1.4, whatever the body weight",Exponent -1.4,"−1.36 (−1.76 to −0.95), so −1 is not excluded",weak
+What sets the pace of drift,Late copying speeds drift only in renewing tissue,Rate set by chromatin class,"Blood +0.10, colon +0.15; muscle, cortex about 0",held
+What sets the pace of drift,Division drives background drift in the body,Division drives the background,No methylation loss in blood to compare with,unknown
+What can change it,Lifespan treatments leave drift in place,Interventions leave drift in place,"Rapamycin, aged controls sat on different chips",unknown
+What can change it,Calorie restriction does not lower drift,"Rapamycin, not calorie restriction",Mouse liver: drift slightly higher within chip,held
+What can change it,Reprogramming adds drift,Reprogramming adds drift,Human cells +0.045 (3 donors); mice no change,held
+What can change it,Cells keep their identity while they drift,Identity holds,Marker methylation flat with age at every purity,held
+What can change it,RNA noise does not follow methylation noise,RNA noise runs opposite,Old male mice: lower in only 5 of 52 cell types,held

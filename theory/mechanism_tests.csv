@@ -1,0 +1,13 @@
+test,data,seen,activity,replication,selection,erasure,polycomb,history,artefact
+Split each person's score into promoters and background,"Blood, 4,500 cancer survivors","Deaths and epiTOC2 track the background, not the promoters",for,for,against,none,none,mixed,none
+Compare only with silent DNA free of Polycomb,"Blood, cortex",Blood gap grows from −0.15 to −0.26 SD,for,none,none,none,against,none,none
+Compare essential genes with others at equal expression,"Dividing, arrested cultures",No essentiality effect that grows with doublings,for,for,against,none,none,none,none
+Hold 11 blood-cell fractions,Four blood cohorts,Protection still tracks epiTOC2 (r −0.38 to −0.62),none,for,none,none,none,for,against
+Look for methylation gain in scarred lung,"344 fibrotic, 143 healthy lungs",No gain over background; near 0 with cell mix held,none,none,none,against,none,none,none
+Compare early- and late-copied promoters,"Blood, colon, cortex, muscle",Late copying speeds only the background,for,against,none,none,none,none,none
+Match on variability between 33 cell types,"Blood, cortex, sorted monocytes","Removes 65 to 77 % of the gap, in sorted cells as well",for,none,none,none,none,none,against
+Compare non-dividing with renewing cells,"Single reads, sorted cells",Same gap in both (−0.09 SD),for,against,against,for,none,none,none
+Split change within a person,"Two cohorts, 5 to 10 years","In shared, not random, change; cohort 2 if chip held",against,against,none,for,for,none,none
+Follow tissue-specific genes into their own tissue,"GTEx, four tissues",No protection seen there (+0.11; wide interval),against,none,none,none,none,none,none
+Count read patterns over passages,Two fibroblast lines,Diversity rises overall; late fall in old line unclear,none,for,against,none,none,none,none
+Slow or stop division,44 fibroblast arms,Background follows division rate; about 1/5 does not,none,for,none,none,none,none,none

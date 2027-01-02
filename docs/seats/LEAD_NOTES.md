@@ -12,7 +12,8 @@ them once (list in the roadmap's submission item). D8 holds: no new analysis unl
 **The story is being reworked, 2027-01-02:** Anton asked just-dna-lite/neon-reviewer to improve it
 (https://longevity-genie.zulipchat.com/#narrow/channel/653632/topic/paper/near/658430840). Leave `manuscript/paper.md`
 alone until the reviewer hands back a branch; then check every number and claim against the tables and D8's refuted list,
-merge, and update the Google Docs. Ideas for new analyses go to Anton as a list; D8 stays until he picks one.
+merge, and update the Google Docs. Supplementary Figure S30 (the table of tested theories, 2027-01-02) is in
+`supplement_results.md` and not yet in the Docs; it goes in with that update. Ideas for new analyses go to Anton as a list; D8 stays until he picks one.
 
 **Last work, 2026-12-25:** the fibroblast reads rerun without read 2's biased bases (a591f20) and checked for DNA
 variants in both lines (62af49c): the discordant-read gaps hold. Just-pipelines' independent counts agree with ours at
